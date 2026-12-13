@@ -29,7 +29,7 @@ export default async function quiz(ctx) {
   const qBox = h('div', { class: 'q-wrap' });
   const countBtn = h('button', { class: 'runner-count', type: 'button', 'aria-haspopup': 'dialog', onclick: () => openNav() });
   const subjectLabel = h('span', { class: 'runner-subject' });
-  const progressFill = h('i', { style: { width: '0%' } });
+  const progressFill = h('i', { style: { transform: 'scaleX(0)' } });
   const progress = h('div', { class: 'runner-progress', role: 'progressbar', 'aria-label': 'Progresso no teste', 'aria-valuemin': '0', 'aria-valuemax': String(s.ids.length) }, progressFill);
   s.times = s.times || {};
   const timerEl = h('span', { class: 'timer', role: 'timer', 'aria-live': 'off' });
@@ -50,7 +50,7 @@ export default async function quiz(ctx) {
 
   const current = () => map.get(s.ids[s.cur]);
   const setProgress = (n) => {
-    progressFill.style.width = `${(n / s.ids.length) * 100}%`;
+    progressFill.style.transform = `scaleX(${n / s.ids.length})`;
     progress.setAttribute('aria-valuenow', String(n));
   };
   const save = () => store.saveSession(s);
@@ -63,7 +63,7 @@ export default async function quiz(ctx) {
     countBtn.setAttribute('aria-label', `Questão ${s.cur + 1} de ${s.ids.length}. Abrir o mapa de questões`);
     setProgress(answered);
     ctx.setAccent(subject.color);
-    subjectLabel.replaceChildren(h('i'), subject.name);
+    subjectLabel.replaceChildren(icon(subject.icon), subject.name);
     const starred = store.isStarred(q.id);
     starBtn.setAttribute('aria-pressed', String(starred));
     starBtn.setAttribute('aria-label', starred ? 'Desmarcar questão' : 'Marcar questão para rever');
