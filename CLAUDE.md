@@ -91,16 +91,22 @@ o 4.º ano, juntar mais um objeto a `years`.
   `null`). `unit`: o nome da unidade curricular em `curriculum` (só se for
   diferente de `name`, como «Fisiologia 2» para «Fisiologia»).
 - `pattern`: o padrão da disciplina, um dos nove de `js/pattern.js` (ver
-  Design). `ondas` é o da marca. **Disciplina nova: escolher um padrão que
-  nenhuma outra use** (por ordem: `colinas`, `relevo`, `veus`, `riscas`,
-  `arcos`); só repetir quando estiverem todos usados, e nunca no mesmo
-  semestre.
+  Design). `ondas` é o da marca e não se usa em disciplinas. Os nove já estão
+  todos em uso, por isso **uma disciplina nova repete um padrão, mas nunca um
+  que já exista no mesmo ano e semestre**. As disciplinas em pares (1 e 2)
+  partilham padrão e ícone e distinguem-se pelo tom da cor.
 - `icon`: nome de um ícone [Phosphor](https://phosphoricons.com/) presente em
   `assets/icons.svg`. Para um ícone novo: `python3 tools/icons.py <nome>`. O
   validador recusa nomes que não estejam no sprite.
 - `color`: cor da disciplina; o ícone é branco por cima, por isso tem de ter
   contraste de pelo menos 3:1 com branco.
 - `count`: nunca à mão. `python3 tools/validate_quizzes.py --fix` atualiza-o.
+- `description`: uma ou duas frases sobre a disciplina; aparece na capa da
+  disciplina e, enquanto não houver questões, no cartão do início.
+- **Disciplina em preparação**: `shards: []`, `count: 0` e uma
+  `taxonomy.json` só com as facetas vazias. Aparece no início com
+  «Em preparação», na barra lateral mais discreta e com uma página própria;
+  o construtor reencaminha para essa página. Todo o 2.º ano está assim.
 - `presets`: predefinições que aparecem no início. `mode` é `treino` ou `exame`.
 
 ### `taxonomy.json`
@@ -121,6 +127,7 @@ Campos comuns a todos os tipos:
   "type": "choice",
   "tags": { "topic": ["endocrino/tiroide"], "area": ["histologia"], "source": ["manual"] },
   "case": "Caso clínico opcional (vinheta)…",
+  "image": { "src": "data/fisiologia/img/rx-01.webp", "alt": "Radiografia do tórax…", "caption": "Opcional" },
   "labs": [{ "param": "TSH", "value": "0,1 mUI/L", "ref": "N: 0,4–4" }],
   "prompt": "Enunciado…",
   "explanation": "Porque a resposta é esta…",
@@ -136,6 +143,10 @@ Campos comuns a todos os tipos:
 - Texto com formatação leve: `**negrito**`, `*itálico*`, listas com `1.` ou `-`,
   quebras de linha. Os sublinhados ficam como estão (`_____` é um espaço em branco).
 - Sem dificuldade declarada: o site mede-a pelas respostas de cada pessoa.
+- `image` é opcional: `src` (caminho no repositório, de preferência WebP) e
+  `alt` (obrigatório, descreve o que se vê); `caption` é opcional. A questão
+  arruma-se sozinha conforme tem imagem, caso, análises ou só enunciado (ver
+  Design).
 
 Campos por tipo:
 
@@ -228,6 +239,17 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
 [Phosphor](https://phosphoricons.com/). Manter assim: é escolha do utilizador.
 **Só modo claro** (`data-mode="light"` em `index.html`).
 
+- **Legibilidade**: a escala de letra está em `app.css` (`--text-xs` 13 px,
+  `--text-sm` 15 px, `--text-base` 16 px, mais no telemóvel) e, no
+  computador, o tamanho base acompanha o ecrã. Em Definições, «Tamanho do
+  texto» (Normal, Grande, Muito grande) muda `--text-zoom` em
+  `html[data-text]` e aumenta tudo por igual (`settings.textSize`,
+  `applyTextSize` em `ui.js`). Os botões do Kumo crescem em altura e
+  quebram linha em vez de cortar texto.
+- **Separadores**: cada bloco de página é uma `.section` (linha fina por cima
+  e espaço generoso) com `sectionHead` e um pequeno azulejo de ícone no
+  gradiente do sítio. Nada de blocos seguidos sem separação.
+
 - **Componentes do Kumo**: montar com `js/kumo.js` (`button`, `badge`,
   `layerCard`, `meter`, `tabs`, `switchControl`, `checkbox`, `input`, `field`,
   `banner`, `empty`) ou, para estruturas maiores, com as classes de
@@ -240,8 +262,10 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
 - **Ícones**: só Phosphor, peso «regular» (e «fill» para estados como a estrela
   marcada, `star-fill`). Nada de Lucide, emojis ou SVG soltos.
 - **Barra lateral**: a Sidebar do Kumo, recolhível para só ícones (botão no
-  topo ou Ctrl/Cmd+B). O estado fica em `settings.sidebar`. No telemóvel há a
-  barra de separadores em baixo.
+  topo ou Ctrl/Cmd+B), com animação curta (170 ms). Distingue-se do conteúdo:
+  fundo com um leve tom da marca, borda e sombra, item ativo em branco com
+  anel. O estado fica em `settings.sidebar`. No telemóvel há a barra de
+  separadores em baixo.
 - **Hierarquia da cor**, sempre a mesma:
   1. *Identidade*: gradiente completo com o seu padrão. Só nas capas
      (`pageHeader({ cover })`, início e página da disciplina) e nos azulejos de
@@ -252,8 +276,10 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
      a da disciplina dentro dela. O título e o ícone do topo vão na cor.
   3. *Conteúdo*: corpo branco e neutro.
   4. *Estado*: verde e vermelho só para certo e errado.
-  Nada de gradientes em botões (além do leve gradiente do próprio Kumo),
-  barras de progresso ou fundos de página.
+  O gradiente do sítio também preenche as barras de progresso (`.kfill`), o
+  anel de progresso e o número da questão no teste; as letras das opções e
+  os ícones de cabeçalho vão na cor do sítio. Nada de gradientes em botões
+  (além do leve gradiente do próprio Kumo) nem em fundos de página.
 - **Cor da marca**: o cobalto `#1548E8` (`--color-kumo-brand`). O gradiente da
   marca é sempre o mesmo: cobalto → azul → verde-azulado → verde
   (`BRAND_STOPS` em `js/color.js`, `--grad-brand` no CSS), com o padrão
@@ -278,11 +304,17 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
   barra lateral agrupa as disciplinas por «1.º ano · 2.º sem.», a página da
   disciplina e o construtor mostram o ano e o semestre, e o explorador e as
   estatísticas agrupam por semestre.
-- Cada disciplina tem uma cor saturada em `subjects.json` (Histologia e
-  Embriologia `#D3125B` framboesa, Bioquímica Nutricional `#2E7D32` verde com
-  ícone de comida `bowl-food`, Fisiologia `#A8102E` bordéus vivo). Escolher
-  cores bem distintas entre si e da marca; evitar índigo, violeta e azuis (são
-  da marca). Texto branco tem de ter contraste de pelo menos 4,5:1 sobre a cor.
+- Cada disciplina tem uma cor saturada em `subjects.json`. 1.º ano:
+  Histologia e Embriologia `#D3125B` framboesa, Bioquímica Nutricional
+  `#2E7D32` verde (`bowl-food`), Fisiologia `#A8102E` bordéus. 2.º ano:
+  Genética `#0E7C86` petróleo (`dna`), Anatomia Patológica 1 e 2 `#7C4A2D` e
+  `#5E3A23` sépia (`magnifying-glass-plus`), Farmacologia 1 e 2 `#C2410C` e
+  `#9A3412` laranja e ferrugem (`pill`), Fisiopatologia 1 e 2 `#4D7C0F` e
+  `#3F6212` oliva (`pulse`), Neurociências `#A3127F` magenta (`brain`),
+  Introdução à Prática Clínica `#047857` esmeralda (`stethoscope`),
+  Microbiologia `#A16207` mostarda (`virus`). Escolher cores bem distintas
+  entre si e da marca; evitar índigo, violeta e azuis (são da marca). Texto
+  branco tem de ter contraste de pelo menos 4,5:1 sobre a cor.
 - Para pintar um elemento com a cor de uma disciplina:
   `style: accentStyle(cor)` (de `js/color.js`). Define `--accent`,
   `--accent-hi`, `--accent-lo`, `--accent-soft`, `--accent-mid`,
@@ -293,8 +325,34 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
 - Letra: a do sistema (a do Kumo). Tamanhos do Kumo passados a `rem` em
   `app.css`; no computador o tamanho base acompanha o ecrã. Não usar px fixos
   em layout.
-- Teste: cabeçalho com azulejo da disciplina, anel de progresso, barra com
-  «5 / 20»; na horizontal, enunciado à esquerda e respostas à direita.
+- Teste: um só cartão de cabeçalho com «Sair», a barra de ações («Marcar» e
+  «Descartar», este em vermelho e sempre com confirmação), azulejo da
+  disciplina, anel de progresso e barra com «5 / 20».
+- **Questão** (`renderQuestion`): quatro partes, `q-top` (enunciado),
+  `q-ctx` (imagem, caso, valores), `q-ans` (respostas) e `q-fb` (correção).
+  O enunciado vai sempre em cima, a toda a largura e em letra grande; é o
+  mais importante. A classe `layout-*` diz o que a questão tem:
+  `stem` (só enunciado: coluna central estreita; opções curtas em duas
+  colunas), `case`, `labs`, `image` e `image-case`. Na horizontal, com
+  contexto: contexto à esquerda, fixo ao descer e com deslocamento próprio,
+  respostas e correção à direita; as proporções mudam com o tipo (imagem
+  mais larga, só análises mais estreita). Na vertical: enunciado, contexto,
+  respostas, correção.
+- **Correção** (`q-fb`): cartão com o veredito como cabeçalho (verde, vermelho
+  ou âmbar, com ícone e texto), explicação, raciocínio recolhível e fonte em
+  rodapé. Depois de responder, a página desce até o veredito ficar a um
+  terço do ecrã.
+- **Progresso** (`progressPanel` em `blocks.js`): no início e na disciplina,
+  um só cartão com anel (parte do banco respondida) e no máximo três
+  números (início: certas, dias seguidos, testes feitos; disciplina: certas,
+  por rever, marcadas). Na horizontal fica na coluna da direita, no topo;
+  na vertical fica antes do conteúdo. Nada de contagens que não ajudam (n.º
+  de disciplinas ou de questões).
+- Início: sem «teste aleatório» geral. As **predefinições** mostradas são só
+  as das disciplinas do ano escolhido e dos semestres abertos (os semestres
+  com disciplinas são pastas que se fecham). Um teste em curso aparece no
+  cartão da disciplina, com o título e «X de N respondidas» ao lado de
+  «Continuar teste»; só os testes sem disciplina têm faixa própria.
 - Casos clínicos (`js/components/case.js`): doente, texto e **uma só tabela
   de valores** com tudo junto: o que se lê do texto com o índice de
   `js/components/clinical.js` (sinais vitais, avaliação à cabeceira,
@@ -309,8 +367,16 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
   (`smoothRedraw` em `quiz.js`; nada com movimento reduzido).
 - Construtor: só um «Começar» visível; a barra fixa em baixo some quando o
   botão do painel está no ecrã.
+- Construtor, opções: um só **Modo**, em dois cartões (Treino: correção e
+  explicação logo após cada resposta; Exame: correção só no fim). O modo
+  decide a correção (`feedback` deriva dele) e nunca mexe no tempo. Ao lado
+  do número de questões, no mesmo cartão, o **tempo limite**: passos de
+  5 min, abaixo de 5 passa a «Sem limite» e ao voltar a ligar começa em 5;
+  atalhos «Sem limite», 30, 45, 60 e 90 min; e o **ritmo** (tempo por
+  questão) com atalhos de 1, 1,5, 2 e 2,5 min por questão, que calculam o
+  tempo total arredondado a 5 min.
 - Um teste em curso pode ser descartado no próprio teste (cabeçalho e mapa de
-  questões) e nas faixas «Teste em curso» do início e da disciplina.
+  questões) e nas faixas «Teste em curso» da disciplina (`discardButton`).
 - O modo escuro do sistema não pode trazer cores: o gerador do Kumo retira as
   variantes `dark:` das classes, e `-webkit-tap-highlight-color` está desligado
   (o realce azul do toque aparecia por baixo da cor da disciplina).

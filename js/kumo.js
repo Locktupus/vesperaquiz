@@ -53,7 +53,7 @@ export function meter({ value = 0, max = 100, label, valueText, showHead = true,
   },
   showHead && (label || valueText) ? h('div', { class: K.meter.head },
     h('span', { class: K.meter.label }, label), h('span', { class: K.meter.value }, valueText ?? `${Math.round(frac * 100)}%`)) : null,
-  h('div', { class: K.meter.track }, h('div', { class: K.meter.fill, style: { width: `${frac * 100}%` } })));
+  h('div', { class: K.meter.track }, h('div', { class: `${K.meter.fill} kfill`, style: { width: `${frac * 100}%` } })));
 }
 
 /* ---------- Switch ---------- */

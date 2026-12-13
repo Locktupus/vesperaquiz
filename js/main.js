@@ -1,5 +1,5 @@
 // Arranque, navegação e moldura da aplicação.
-import { h, icon, toast, emptyState, subjectTile, button } from './ui.js';
+import { h, icon, toast, emptyState, subjectTile, button, applyTextSize } from './ui.js';
 import { K, input as kinput } from './kumo.js';
 import { applyAccent, paintStyle, BRAND, BRAND_PATTERN } from './color.js';
 import { groupSubjects, yearLabel, semesterShort } from './curriculum.js';
@@ -100,7 +100,7 @@ function buildShell() {
           group(null, NAV.map(([href, ic, text, key]) => menuButton({ href, ic, text, key }))),
           h('div', { id: 'side-subjects' })))),
     h('div', { class: `${SB.footer} side-foot`, dataset: { sidebar: 'footer' } },
-      icon('hard-drives', SB.buttonIcon), h('span', null, 'Progresso guardado neste browser'))));
+      icon('hard-drives', SB.buttonIcon), h('span', { class: 'side-label' }, 'Progresso guardado neste browser'))));
 
   const tabbar = h('nav', { class: 'tabbar', 'aria-label': 'Navegação principal' },
     NAV.map(([href, ic, text, key]) => h('a', { href, dataset: { nav: key } }, icon(ic), h('span', null, text))));
@@ -125,7 +125,11 @@ async function fillSidebarSubjects(currentId) {
     const [list, curriculum] = await Promise.all([loadCatalog(), loadCurriculum()]);
     box.replaceChildren(...groupSubjects(curriculum, list).map((g, i) => group(
       g.year ? `${yearLabel(g.year)} · ${semesterShort(g.semester)}` : g.label,
-      g.subjects.map((s) => menuButton({ href: `#/d/${s.id}`, ic: s.icon, text: s.name, key: `subject:${s.id}`, color: s.color })),
+      g.subjects.map((s) => {
+        const li = menuButton({ href: `#/d/${s.id}`, ic: s.icon, text: s.name, key: `subject:${s.id}`, color: s.color });
+        if (s.count === 0 && !s.local) { li.classList.add('is-draft'); li.firstChild.title = `${s.name} (em preparação)`; }
+        return li;
+      }),
       `side-g${i}`)));
     markNav(currentNav, currentId);
   } catch { box.replaceChildren(); }
@@ -229,6 +233,7 @@ async function injectIcons() {
 
 async function boot() {
   await injectIcons();
+  applyTextSize(store.settings().textSize);
   buildShell();
   addEventListener('hashchange', render);
   addEventListener('keydown', (e) => {

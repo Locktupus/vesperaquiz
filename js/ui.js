@@ -176,6 +176,12 @@ export async function copyText(text) {
   }
 }
 
+/** Tamanho do texto: m (normal), l, xl. Tudo está em rem; muda-se só a raiz. */
+export function applyTextSize(v) {
+  const el = document.documentElement;
+  if (!v || v === 'm') delete el.dataset.text; else el.dataset.text = v;
+}
+
 /* ---------- controlos ---------- */
 /** Escolha única em separadores segmentados do Kumo. */
 export function segmented({ options, value, onChange, label }) {
@@ -210,7 +216,7 @@ export function stepper({ value, min = 1, max = 999, step = 1, onChange, label, 
 /** Barra de progresso simples (pista e preenchimento do Meter do Kumo). */
 export function bar(frac, cls = '') {
   return h('div', { class: `${K.meter.track} bar ${cls}`.trim(), role: 'presentation' },
-    h('div', { class: K.meter.fill, style: { width: `${Math.round(Math.max(0, Math.min(1, frac)) * 100)}%` } }));
+    h('div', { class: `${K.meter.fill} kfill`, style: { width: `${Math.round(Math.max(0, Math.min(1, frac)) * 100)}%` } }));
 }
 
 export function emptyState({ iconName = 'info', title, text, action, heading = 'h3' }) {

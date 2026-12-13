@@ -23,11 +23,17 @@ export function pageHeader({ kicker, title, sub, actions, tile, id, cover, cover
 }
 
 /** Cabeçalho de secção. */
-export function sectionHead({ title, sub, id, actions, level = 'h2' }) {
+/**
+ * Cabeçalho de secção: azulejo com o gradiente do sítio (marca ou disciplina),
+ * título forte e descrição. As secções separam-se por uma linha no CSS.
+ */
+export function sectionHead({ title, sub, id, actions, level = 'h2', icon: ic }) {
   return h('div', { class: 'section-head' },
-    h('div', null,
-      h(level, { class: `${K.text.heading3} section-title`, id: id || null }, title),
-      sub ? h('p', { class: `${K.text.secondary} section-sub` }, sub) : null),
+    h('div', { class: 'section-head-main' },
+      ic ? h('span', { class: 'gtile xs', 'aria-hidden': 'true' }, icon(ic)) : null,
+      h('div', null,
+        h(level, { class: `${K.text.heading3} section-title`, id: id || null }, title),
+        sub ? h('p', { class: `${K.text.secondary} section-sub` }, sub) : null)),
     actions ? h('div', { class: 'section-actions' }, actions) : null);
 }
 
@@ -63,4 +69,21 @@ export function listRow({ href, onclick, lead, title, sub, trail, chevron = !!(h
     h('span', { class: 'grow' }, h('span', { class: 'row-title' }, title), sub ? h('span', { class: 'row-sub' }, sub) : null),
     trail ?? null,
     chevron ? icon('caret-right', 'chev') : null);
+}
+
+/* Cartão de progresso: um anel com a parte do banco já respondida e até três
+   números que dizem alguma coisa. À direita na horizontal, no topo na vertical. */
+export function progressPanel({ seen, total, cells = [], empty, link, title = 'O seu progresso' }) {
+  const share = total ? seen / total : 0;
+  const pctTxt = `${Math.round(share * 100)}%`;
+  const ring = h('div', { class: 'prog-ring', style: { '--p': Math.round(share * 100) }, role: 'img', 'aria-label': `${pctTxt} respondidas` },
+    h('b', null, pctTxt));
+  const cell = ([ic, value, label, tone]) => h('div', { class: `prog-cell${tone ? ` ${tone}` : ''}` }, icon(ic), h('b', null, value), h('span', null, label));
+  return layerCard({ title: h('span', { class: 'kcard-title' }, icon('chart-bar'), title), class: 'prog-card', tag: 'section', 'aria-label': title },
+    h('div', { class: 'prog-top' }, ring,
+      h('div', { class: 'prog-main' },
+        h('b', null, `${seen.toLocaleString('pt-PT')} de ${total.toLocaleString('pt-PT')}`),
+        h('span', null, 'questões já respondidas'))),
+    cells.length ? h('div', { class: 'prog-cells' }, cells.map(cell)) : (empty ? h('p', { class: 'prog-empty' }, empty) : null),
+    link || null);
 }

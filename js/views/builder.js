@@ -1,4 +1,4 @@
-import { h, icon, segmented, stepper, toggleSwitch, plural, sheet, toast, copyText, button, subjectTile } from '../ui.js';
+import { h, icon, stepper, plural, sheet, toast, copyText, button, subjectTile } from '../ui.js';
 import { K, layerCard, input as kinput, field } from '../kumo.js';
 import { pageHeader } from '../components/blocks.js';
 import { termLabel } from '../curriculum.js';
@@ -7,11 +7,24 @@ import { loadSubject, label, topicPath } from '../data.js';
 import { filterQuestions, filtersFromParams, filtersToParams, createSession, pickIds, newSeed, EMPTY_FILTERS } from '../engine.js';
 import { filterPanel } from '../components/filters.js';
 
-const defaultTimer = (n) => Math.max(5, Math.round((n * 1.5) / 5) * 5);
+/* Ritmos de exame (minutos por questão) para calcular o tempo total. */
+const PACES = [[1, '1 min'], [1.5, '1,5 min'], [2, '2 min'], [2.5, '2,5 min']];
+const TIME_PRESETS = [30, 45, 60, 90];
+const snap5 = (v) => Math.max(5, Math.round(v / 5) * 5);
+const fmtMin = (m) => {
+  const whole = Math.floor(m), sec = Math.round((m - whole) * 60);
+  if (!whole) return `${sec} s`;
+  return sec ? `${whole} min ${sec} s` : `${whole} min`;
+};
 
 export default async function builder(ctx) {
   const [id] = ctx.params;
   const s = await loadSubject(id);
+  if (!s.questions.length) {
+    // Disciplina em preparação: não há nada para escolher; volta à página da disciplina.
+    setTimeout(() => ctx.navigate(`#/d/${s.id}`, { replace: true }));
+    return h('div');
+  }
   ctx.setTitle(`Novo teste, ${s.name}`);
   ctx.actionBar(true);
   ctx.setAccent(s.color);
@@ -26,7 +39,6 @@ export default async function builder(ctx) {
       q = filtersToParams({ ...EMPTY_FILTERS, ...p.filters });
       q.set('n', p.n || 20); q.set('m', p.mode || 'treino');
       if (p.timer) q.set('tm', p.timer);
-      if (p.feedback) q.set('c', p.feedback);
       q.set('nome', p.name);
     }
   }
@@ -35,15 +47,15 @@ export default async function builder(ctx) {
   const cfg = {
     n: Math.max(1, +q.get('n') || 20),
     mode: q.get('m') === 'exame' ? 'exame' : 'treino',
-    feedback: q.get('c') === 'fim' || (q.get('m') === 'exame' && q.get('c') !== 'imediata') ? 'fim' : 'imediato',
-    timer: Math.max(0, +q.get('tm') || 0),
+    timer: +q.get('tm') > 0 ? snap5(+q.get('tm')) : 0,
     seed: q.get('s') ? +q.get('s') : null,
   };
-  if (!q.get('tm') && cfg.mode === 'exame' && !q.get('preset')) cfg.timer = 0;
+  // Treino corrige cada resposta logo; exame só no fim. O tempo é à parte.
+  const feedbackOf = (mode) => (mode === 'exame' ? 'fim' : 'imediato');
 
   const syncUrl = () => {
     const p = filtersToParams(f);
-    p.set('n', cfg.n); p.set('m', cfg.mode); p.set('c', cfg.feedback === 'fim' ? 'fim' : 'imediata');
+    p.set('n', cfg.n); p.set('m', cfg.mode);
     if (cfg.timer) p.set('tm', cfg.timer);
     if (cfg.seed != null) p.set('s', cfg.seed);
     if (presetName) p.set('nome', presetName);
@@ -62,7 +74,7 @@ export default async function builder(ctx) {
   const startBtns = [];
   const nStepper = stepper({ value: cfg.n, min: 1, max: 999, label: 'Número de questões', onChange: (v) => { cfg.n = v; update(); } });
   const quick = h('div', { class: 'quick-n' });
-  const timerRow = h('div');
+  const timeBox = h('div', { class: 'time-box' });
 
   const pool = () => filterQuestions(s.questions, f);
   const update = () => {
@@ -77,16 +89,65 @@ export default async function builder(ctx) {
       b.disabled = n === 0;
       b.querySelector('.start-label').textContent = n === 0 ? 'Nenhuma questão' : `Começar com ${plural(take, 'questão', 'questões')}`;
     });
-    drawTimer();
+    drawTime();
     syncUrl();
   };
 
-  function drawTimer() {
-    timerRow.replaceChildren(...[
-      h('div', { class: 'option-row' }, h('span', { id: 'lbl-timer' }, 'Tempo limite'),
-        toggleSwitch({ checked: cfg.timer > 0, label: 'Tempo limite', onChange: (on) => { cfg.timer = on ? defaultTimer(Math.min(cfg.n, pool().length)) : 0; update(); } })),
-      cfg.timer > 0 ? h('div', { class: 'option-row' }, h('span', null, 'Minutos'),
-        stepper({ value: cfg.timer, min: 1, max: 600, step: 5, label: 'Minutos', format: (v) => `${v}`, onChange: (v) => { cfg.timer = v; syncUrl(); } })) : null].filter(Boolean));
+  /* Tempo limite: em passos de 5 min; abaixo de 5 fica sem limite, e voltar a
+     subir recomeça nos 5. Atalhos de tempo total e de ritmo por questão. */
+  const take = () => Math.max(1, Math.min(cfg.n, pool().length));
+  const setTimer = (v) => { cfg.timer = v > 0 ? snap5(v) : 0; drawTime(); syncUrl(); };
+  function drawTime() {
+    const t = cfg.timer, n = take();
+    const minus = button({ variant: 'secondary', square: true, icon: 'minus', 'aria-label': 'Menos 5 minutos', disabled: !t, onclick: () => setTimer(t <= 5 ? 0 : (Math.ceil(t / 5) - 1) * 5) });
+    const plus = button({ variant: 'secondary', square: true, icon: 'plus', 'aria-label': 'Mais 5 minutos', disabled: t >= 300, onclick: () => setTimer(t ? (Math.floor(t / 5) + 1) * 5 : 5) });
+    const pace = t ? t / n : null;
+    timeBox.replaceChildren(
+      h('div', { class: 'option-row' },
+        h('span', { class: 'opt-label' }, icon('timer'), 'Tempo limite'),
+        h('div', { class: 'stepper', role: 'group', 'aria-label': 'Tempo limite' },
+          minus, h('output', { 'aria-live': 'polite', class: t ? '' : 'off' }, t ? `${t} min` : 'Sem limite'), plus)),
+      h('div', { class: 'quick-n', role: 'group', 'aria-label': 'Tempo total' },
+        button({ variant: 'secondary', size: 'sm', class: 'toggle', 'aria-pressed': String(!t), onclick: () => setTimer(0) }, 'Sem limite'),
+        TIME_PRESETS.map((m) => button({ variant: 'secondary', size: 'sm', class: 'toggle', 'aria-pressed': String(t === m), onclick: () => setTimer(m) }, `${m} min`))),
+      h('div', { class: 'pace' },
+        h('div', { class: 'pace-head' },
+          h('span', { class: 'opt-label' }, icon('gauge'), 'Ritmo'),
+          h('b', { class: 'pace-value', 'aria-live': 'polite' }, pace ? `${fmtMin(pace)} por questão` : 'Ao seu ritmo')),
+        h('p', { class: 'pace-help' }, pace
+          ? `${plural(n, 'questão', 'questões')} em ${t} min.`
+          : `Escolha um ritmo para calcular o tempo de ${plural(n, 'questão', 'questões')}. Nos exames costuma ser 1,5 a 2 min por questão.`),
+        h('div', { class: 'quick-n', role: 'group', 'aria-label': 'Minutos por questão' },
+          PACES.map(([m, txt]) => button({
+            variant: 'secondary', size: 'sm', class: 'toggle', 'aria-pressed': String(!!t && t === snap5(n * m)),
+            onclick: () => setTimer(n * m),
+          }, `${txt}/questão`)))));
+  }
+
+  /* Modo: dois cartões. Treino corrige logo; exame corrige no fim. */
+  const MODES = [
+    ['treino', 'lightbulb', 'Treino', 'Vê se acertou e a explicação logo depois de cada resposta.'],
+    ['exame', 'exam', 'Exame', 'A correção só aparece no fim. Pode mudar respostas até terminar.'],
+  ];
+  const modeBox = h('div', { class: 'mode-cards', role: 'radiogroup', 'aria-label': 'Modo' });
+  function drawMode() {
+    modeBox.replaceChildren(...MODES.map(([v, ic, title, text]) => {
+      const on = cfg.mode === v;
+      return h('button', {
+        type: 'button', role: 'radio', class: `mode-card${on ? ' on' : ''}`, 'aria-checked': String(on), tabindex: on ? '0' : '-1',
+        onclick: () => { cfg.mode = v; cfg.feedback = feedbackOf(v); drawMode(); syncUrl(); },
+        onkeydown: (e) => {
+          if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
+          e.preventDefault();
+          const next = MODES[(MODES.findIndex((m) => m[0] === v) + 1) % MODES.length][0];
+          cfg.mode = next; cfg.feedback = feedbackOf(next); drawMode(); syncUrl();
+          modeBox.querySelector('[aria-checked="true"]')?.focus();
+        },
+      },
+      h('span', { class: 'gtile sm' }, icon(ic)),
+      h('span', { class: 'mode-text' }, h('b', null, title), h('span', null, text)),
+      icon(on ? 'check-circle' : 'circle', 'mode-check'));
+    }));
   }
 
   const panel = filterPanel({ subject: s, questions: s.questions, filters: f, onChange: () => { cfg.seed = null; update(); } });
@@ -106,22 +167,12 @@ export default async function builder(ctx) {
 
   const options = h('div', { class: 'builder-side' },
     layerCard({ tag: 'div', title: h('span', { class: 'kcard-title' }, icon('funnel'), 'Questões disponíveis'), class: 'count-card' }, h('div', { class: 'count-line' }, countEl, countLabel)),
-    layerCard({ tag: 'div', title: h('span', { class: 'kcard-title' }, icon('sliders-horizontal'), 'Teste'), class: 'options-card', bodyClass: 'flush' },
+    layerCard({ tag: 'div', title: h('span', { class: 'kcard-title' }, icon('sliders-horizontal'), 'Modo'), class: 'options-card' }, modeBox),
+    layerCard({ tag: 'div', title: h('span', { class: 'kcard-title' }, icon('timer'), 'Questões e tempo'), class: 'options-card', bodyClass: 'flush' },
       h('div', { class: 'options' },
-        h('div', { class: 'option-row' }, h('span', null, 'Número de questões'), nStepper),
+        h('div', { class: 'option-row' }, h('span', { class: 'opt-label' }, icon('list-checks'), 'Número de questões'), nStepper),
         quick,
-        h('div', { class: 'option-row' }, h('span', null, 'Modo'),
-          segmented({
-            label: 'Modo', value: cfg.mode, options: [['treino', 'Treino'], ['exame', 'Exame']],
-            onChange: (v) => {
-              cfg.mode = v; cfg.feedback = v === 'exame' ? 'fim' : 'imediato';
-              cfg.timer = v === 'exame' ? defaultTimer(Math.min(cfg.n, pool().length)) : 0;
-              drawFeedback(); update();
-            },
-          })),
-        h('div', { id: 'fb-row' }),
-        timerRow),
-      h('p', { class: 'options-help', id: 'mode-help' })),
+        timeBox)),
     h('div', { class: 'start-stack' },
       makeStart('block'),
       h('div', { class: 'btn-row' },
@@ -136,18 +187,6 @@ export default async function builder(ctx) {
           },
         }, 'Copiar ligação'))));
 
-  function drawFeedback() {
-    const row = options.querySelector('#fb-row');
-    row.replaceChildren(h('div', { class: 'option-row' }, h('span', null, 'Correção'),
-      segmented({ label: 'Correção', value: cfg.feedback, options: [['imediato', 'Imediata'], ['fim', 'No fim']], onChange: (v) => { cfg.feedback = v; help(); syncUrl(); } })));
-    help();
-  }
-  function help() {
-    options.querySelector('#mode-help').textContent = cfg.feedback === 'fim'
-      ? 'As respostas só são corrigidas quando terminar. Pode voltar atrás e mudar de ideias até lá.'
-      : 'Cada resposta é corrigida logo, com a explicação de cada opção.';
-  }
-
   const actionBar = h('div', { class: 'action-bar' }, makeStart('grow'));
   root.append(h('div', { class: 'builder' }, h('div', null, panel), h('aside', null, options)), actionBar);
   // Só um «Começar» no ecrã: a barra fixa em baixo some quando o botão do
@@ -161,7 +200,8 @@ export default async function builder(ctx) {
     io.observe(startBtns[0]);
     ctx.onLeave(() => io.disconnect());
   }
-  drawFeedback();
+  cfg.feedback = feedbackOf(cfg.mode);
+  drawMode();
   update();
   return root;
 }
@@ -181,7 +221,7 @@ function savePreset(s, f, cfg, onSaved) {
   const save = () => {
     const name = input.value.trim();
     if (!name) { error.textContent = 'Dê um nome à predefinição.'; input.focus(); return; }
-    store.addPreset({ subject: s.id, name, filters: structuredClone({ topic: f.topic, area: f.area, source: f.source, format: f.format, status: f.status }), n: cfg.n, mode: cfg.mode, feedback: cfg.feedback, timer: cfg.timer });
+    store.addPreset({ subject: s.id, name, filters: structuredClone({ topic: f.topic, area: f.area, source: f.source, format: f.format, status: f.status }), n: cfg.n, mode: cfg.mode, timer: cfg.timer });
     sh.close(); onSaved(name);
     toast(`«${name}» guardada. Aparece no início e na página da disciplina.`);
   };
@@ -189,7 +229,7 @@ function savePreset(s, f, cfg, onSaved) {
   input.addEventListener('input', () => { error.textContent = ''; });
   const sh = sheet({
     title: 'Guardar predefinição', grouped: true, closeLabel: 'Cancelar',
-    body: h('div', null, field({ label: 'Nome', control: input, description: 'Guarda os filtros, o número de questões e o modo.' }), error),
+    body: h('div', null, field({ label: 'Nome', control: input, description: 'Guarda os filtros, o número de questões, o modo e o tempo.' }), error),
     foot: button({ variant: 'primary', onclick: save }, 'Guardar'),
   });
   setTimeout(() => input.focus(), 50);

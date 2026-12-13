@@ -37,8 +37,8 @@ export default async function quiz(ctx) {
   const countEl = h('span', { class: 'count', 'aria-hidden': 'true' });
   s.times = s.times || {};
   const timerEl = h('span', { class: 'timer', role: 'timer', 'aria-live': 'off' });
-  const starBtn = button({ variant: 'ghost', square: true, class: 'star', onclick: () => toggleStar() }, icon('star'));
-  const discardBtn = button({ variant: 'ghost', icon: 'trash', class: 'discard', onclick: () => discard() }, h('span', { class: 'discard-label' }, 'Descartar teste'));
+  const starBtn = button({ variant: 'secondary', size: 'sm', class: 'star', onclick: () => toggleStar() }, icon('star'), h('span', { class: 'tool-label' }, 'Marcar'));
+  const discardBtn = button({ variant: 'secondary', size: 'sm', class: 'discard', onclick: () => discard() }, icon('trash'), h('span', { class: 'tool-label' }, 'Descartar'));
   const prevBtn = button({ variant: 'secondary', size: 'lg', icon: 'caret-left', 'aria-label': 'Questão anterior', onclick: () => go(s.cur - 1) }, h('span', { class: 'prev-label' }, 'Anterior'));
   let mainBtn = button({ variant: 'primary', size: 'lg', class: 'next' });
   const gridBtn = button({ variant: 'secondary', size: 'lg', square: true, icon: 'squares-four', 'aria-label': 'Mapa de questões', 'aria-haspopup': 'dialog', onclick: () => openNav() });
@@ -47,15 +47,15 @@ export default async function quiz(ctx) {
   if (s.config.timer) chips.unshift(badge('secondary', icon('timer'), `${s.config.timer} min`));
 
   root.append(...[
-    h('div', { class: 'runner-nav' },
-      button({ variant: 'ghost', size: 'sm', icon: 'caret-left', href: exitHref, class: 'backlink', onclick: () => { save(); toast('Progresso guardado. Pode continuar mais tarde.'); } }, 'Sair', h('span', { class: 'sr-only' }, ' do teste (o progresso fica guardado)')),
-      h('div', { class: 'tools' }, discardBtn, starBtn)),
     h('section', { class: `${K.layerCard.root} quiz-head`, 'aria-labelledby': 'quiz-title' },
+      h('div', { class: `${K.layerCard.secondary} kcard-head runner-nav` },
+        button({ variant: 'ghost', size: 'sm', icon: 'caret-left', href: exitHref, class: 'backlink', onclick: () => { save(); toast('Progresso guardado. Pode continuar mais tarde.'); } }, 'Sair', h('span', { class: 'sr-only' }, ' do teste (o progresso fica guardado)')),
+        h('div', { class: 'tools', role: 'toolbar', 'aria-label': 'Ações do teste' }, starBtn, discardBtn)),
       h('div', { class: `${K.layerCard.primary} quiz-head-in` },
         headTile,
         h('div', { class: 'quiz-head-text' }, h('div', { id: 'quiz-title' }, headTitle), headSub, h('div', { class: 'quiz-chips' }, chips)),
-        ring)),
-    h('div', { class: 'quiz-progress' }, track, countEl),
+        ring),
+      h('div', { class: 'quiz-progress' }, track, countEl)),
     missing.length ? kbanner({ variant: 'alert', icon: 'info', class: 'quiz-note' }, `${missing.length === 1 ? 'Uma questão foi removida' : `${missing.length} questões foram removidas`} do banco desde que este teste começou.`) : null,
     qBox,
     h('div', { class: 'runner-foot' }, h('div', { class: 'runner-foot-in' }, prevBtn, gridBtn, mainBtn))].filter(Boolean));
@@ -83,8 +83,8 @@ export default async function quiz(ctx) {
     headSub.textContent = s.subject ? s.title : `${s.title}, várias disciplinas`;
     const starred = store.isStarred(q.id);
     starBtn.setAttribute('aria-pressed', String(starred));
-    starBtn.replaceChildren(icon(starred ? 'star-fill' : 'star'));
-    starBtn.setAttribute('aria-label', starred ? 'Desmarcar questão' : 'Marcar questão para rever');
+    starBtn.replaceChildren(icon(starred ? 'star-fill' : 'star'), h('span', { class: 'tool-label' }, starred ? 'Marcada' : 'Marcar'));
+    starBtn.setAttribute('aria-label', 'Marcar questão para rever');
     prevBtn.disabled = s.cur === 0;
 
     const node = renderQuestion({
@@ -111,13 +111,26 @@ export default async function quiz(ctx) {
     if (hadFocus) mainBtn.focus({ preventScroll: true });
   }
 
+  // Depois de corrigir, se o veredito ficar abaixo do meio do ecrã, sobe-o até
+  // cerca de um terço da altura, para se ler logo o início da explicação.
+  // Espera pelo fim da animação de altura (smoothRedraw), senão a página ainda não cresceu.
+  function revealFeedback() {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setTimeout(() => {
+      const v = qBox.querySelector('.q-fb .verdict');
+      if (!v) return;
+      const top = v.getBoundingClientRect().top;
+      if (top > innerHeight * 0.55) scrollBy({ top: top - innerHeight * 0.33, behavior: reduce ? 'auto' : 'smooth' });
+    }, reduce ? 0 : 460);
+  }
+
   function onAnswer(q, a, { submit = false, keepView = false } = {}) {
     s.answers[q.id] = a;
     if (immediate && submit) {
       commit(s, q);
       save();
       smoothRedraw(() => draw({ keepFocus: true }));
-      qBox.querySelector('.verdict')?.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      revealFeedback();
       focusIfKeyboard(mainBtn);
       return;
     }

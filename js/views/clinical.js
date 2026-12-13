@@ -20,7 +20,7 @@ export default async function clinicalIndex(ctx) {
   for (const g of GROUPS) {
     const items = METRICS.filter((m) => m.group === g.id);
     root.append(h('section', { class: 'section', 'aria-labelledby': `h-${g.id}` },
-      sectionHead({ title: g.label, id: `h-${g.id}`, actions: badge('secondary', `${items.length} parâmetros`) }),
+      sectionHead({ title: g.label, id: `h-${g.id}`, icon: 'list-checks', actions: badge('secondary', `${items.length} parâmetros`) }),
       h('div', { class: 'metric-index' }, items.map((m) => {
         const ex = readExample(m, m.writes[0]) || { value: '–', unit: m.unit };
         return layerCard({ tag: 'article', class: 'metric-card', title: h('span', { class: 'kcard-title' }, icon(m.ic), m.label) },
@@ -34,7 +34,7 @@ export default async function clinicalIndex(ctx) {
   }
 
   root.append(h('section', { class: 'section', 'aria-labelledby': 'h-src' },
-    sectionHead({ title: 'Fontes', id: 'h-src', sub: 'As referências servem só para este índice. Nas análises, os intervalos dependem do laboratório: ponha-os no campo labs da questão.' }),
+    sectionHead({ title: 'Fontes', id: 'h-src', icon: 'book-open', sub: 'As referências servem só para este índice. Nas análises, os intervalos dependem do laboratório: ponha-os no campo labs da questão.' }),
     layerCard({ tag: 'div' }, h('ul', { class: 'source-list' }, Object.values(SOURCES).map((s) =>
       h('li', null, h('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title), icon('arrow-square-out', 'sm')))))));
   return root;

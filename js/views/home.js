@@ -3,7 +3,7 @@ import { K, badge, layerCard, meter, banner as kbanner } from '../kumo.js';
 import { accentStyle, BRAND, BRAND_PATTERN } from '../color.js';
 import { buildTree, termLabel, yearLabel } from '../curriculum.js';
 import { tabs } from '../kumo.js';
-import { pageHeader, sectionHead, statCard, list, listRow, iconTile } from '../components/blocks.js';
+import { pageHeader, sectionHead, list, listRow, iconTile, progressPanel } from '../components/blocks.js';
 import * as store from '../store.js';
 import { loadCatalog, loadAll, loadSubject, loadCurriculum } from '../data.js';
 import { createSession, pickIds, newSeed, subjectProgress, streakDays, sessionScore, filterQuestions, EMPTY_FILTERS } from '../engine.js';
@@ -24,7 +24,6 @@ export default async function home(ctx) {
   const seen = loaded.reduce((n, s) => n + s.questions.filter((q) => stats.has(q.id)).length, 0);
   const ok = attempts.filter((a) => a[2] >= 1).length;
   const active = store.activeSessions();
-  const randomTest = () => startMixed(ctx, 'Teste aleatório', pickIds(loaded.flatMap((s) => s.questions), Math.min(20, total), newSeed()));
   const root = h('div');
 
   /* cabeçalho */
@@ -37,63 +36,32 @@ export default async function home(ctx) {
     sub: 'Banco de questões da NOVA Medicina: casos clínicos, exames de anos anteriores e bancos temáticos.',
     actions: total ? [
       button({ variant: 'secondary', icon: 'magnifying-glass', href: '#/questoes' }, 'Explorar questões'),
-      button({ variant: 'primary', icon: 'plus', onclick: () => chooseSubject(ctx, loaded) }, 'Criar teste'),
+      button({ variant: 'primary', icon: 'plus', onclick: () => chooseSubject(ctx, loaded.filter((x) => x.questions.length)) }, 'Criar teste'),
     ] : null,
   }));
 
-  if (active.length) {
-    const s = active[0];
-    const subj = catalog.find((c) => c.id === s.subject);
-    const answered = s.ids.filter((id) => s.answers[id] != null).length;
+  // Testes em curso sem disciplina (revisões de erros): não têm cartão onde aparecer.
+  for (const a of active.filter((x) => !x.subject || !loaded.some((l) => l.id === x.subject))) {
     root.append(kbanner({ variant: 'default', icon: 'play', class: 'resume' },
-      h('div', { class: 'resume-text' },
-        h('b', null, `Teste em curso: ${s.title}`),
-        h('span', null, `${subj ? `${subj.name}, ` : ''}${answered} de ${s.ids.length} respondidas`)),
+      resumeNote(a),
       h('div', { class: 'resume-actions' },
-        button({
-          variant: 'ghost', icon: 'trash', class: 'discard', onclick: async () => {
-            if (await confirmDialog({ title: 'Descartar este teste?', message: 'As respostas já corrigidas continuam nas estatísticas.', confirm: 'Descartar', destructive: true })) {
-              store.deleteSession(s.id); ctx.navigate('#/', { replace: true });
-            }
-          },
-        }, 'Descartar'),
-        button({ variant: 'primary', icon: 'play', href: `#/teste/${s.id}` }, 'Continuar'))));
+        discardButton(ctx, a, '#/'),
+        button({ variant: 'primary', icon: 'play', href: `#/teste/${a.id}` }, 'Continuar'))));
   }
 
-  root.append(h('div', { class: 'stat-row' },
-    statCard({ label: 'Disciplinas', icon: 'stack', value: String(loaded.length) }),
-    statCard({ label: 'Questões', icon: 'file-text', value: total.toLocaleString('pt-PT') }),
-    statCard({ label: 'Respondidas', icon: 'target', value: seen.toLocaleString('pt-PT'), sub: total ? `${pct(seen / total)} do total` : null }),
-    statCard({ label: 'Certas', icon: 'check-circle', value: attempts.length ? pct(ok / attempts.length) : '–', sub: attempts.length ? plural(attempts.length, 'resposta', 'respostas') : 'Ainda sem respostas' })));
-
   /* coluna principal */
-  const mainCol = h('div');
+  const mainCol = h('div', { class: 'home-main' });
+  const presetBox = h('div');
   mainCol.append(loaded.length
-    ? courseSection(ctx, await loadCurriculum(), loaded, active)
-    : h('section', null, sectionHead({ title: 'O curso', id: 'h-subjects' }),
+    ? courseSection(ctx, await loadCurriculum(), loaded, active, (visible) => drawPresets(ctx, presetBox, visible))
+    : h('section', null, sectionHead({ title: 'O curso', id: 'h-subjects', icon: 'graduation-cap' }),
       kbanner({ variant: 'error', icon: 'warning' }, 'Não foi possível carregar as disciplinas. Verifique a ligação e recarregue a página.')));
   mainCol.append(dropzone(ctx));
 
-  const presets = [];
-  for (const s of loaded) for (const p of [...(s.presets || []), ...store.userPresets(s.id)]) presets.push({ s, p });
-  if (presets.length) {
-    mainCol.append(h('section', { class: 'section', 'aria-labelledby': 'h-presets' },
-      sectionHead({ title: 'Predefinições', id: 'h-presets', sub: 'Testes prontos a começar. Toque no nome para os ajustar antes.' }),
-      h('div', { class: 'preset-grid' }, presets.map(({ s, p }) => presetCard(ctx, s, p)))));
-  }
+  mainCol.append(presetBox);
 
   /* coluna lateral */
   const aside = h('aside', { class: 'side-col' });
-  aside.append(layerCard({ title: h('span', { class: 'kcard-title' }, icon('chart-bar'), 'O seu progresso'), class: 'side-card' },
-    attempts.length
-      ? h('dl', { class: 'mini-stats' },
-        h('div', null, h('dt', null, 'Dias seguidos'), h('dd', null, String(streakDays()))),
-        h('div', null, h('dt', null, 'Testes terminados'), h('dd', null, String(store.finishedSessions().length))))
-      : h('p', { class: K.text.secondary }, 'Ainda não respondeu a nenhuma questão. O progresso fica guardado neste browser.'),
-    button({ variant: 'secondary', class: 'block', href: '#/estatisticas', iconEnd: 'arrow-right' }, 'Ver estatísticas')));
-  aside.append(layerCard({ title: h('span', { class: 'kcard-title' }, icon('shuffle'), 'Teste aleatório'), class: 'side-card' },
-    h('p', { class: K.text.secondary }, 'Vinte questões de todas as disciplinas, com correção imediata.'),
-    button({ variant: 'secondary', class: 'block', onclick: randomTest, disabled: !total, iconEnd: 'arrow-right' }, 'Gerar teste')));
   const wrongIds = loaded.flatMap((s) => s.questions.filter((q) => store.statusOf(q.id) === 'wrong').map((q) => q.id));
   if (wrongIds.length) {
     aside.append(layerCard({ title: h('span', { class: 'kcard-title' }, icon('arrow-counter-clockwise'), 'Rever as que errei'), class: 'side-card' },
@@ -109,12 +77,34 @@ export default async function home(ctx) {
       }))));
   }
 
-  root.append(h('div', { class: 'layout-2 section' }, mainCol, aside));
+  const days = streakDays();
+  const finished = store.finishedSessions().length;
+  const progress = progressPanel({
+    seen, total,
+    cells: attempts.length ? [
+      ['target', pct(ok / attempts.length), 'certas'],
+      ['fire', String(days), days === 1 ? 'dia seguido' : 'dias seguidos'],
+      ['flag-checkered', String(finished), finished === 1 ? 'teste feito' : 'testes feitos'],
+    ] : [],
+    empty: 'Ainda sem respostas. O progresso fica guardado neste browser.',
+    link: button({ variant: 'ghost', size: 'sm', class: 'prog-link', href: '#/estatisticas', iconEnd: 'arrow-right' }, 'Ver estatísticas'),
+  });
+  root.append(h('div', { class: 'home-grid' }, progress, mainCol, aside));
   return root;
 }
 
+/* Predefinições só das disciplinas à vista: o ano escolhido e os semestres abertos. */
+function drawPresets(ctx, box, visible) {
+  const presets = [];
+  for (const s of visible) for (const p of [...(s.presets || []), ...store.userPresets(s.id)]) presets.push({ s, p });
+  if (!presets.length) { box.replaceChildren(); return; }
+  box.replaceChildren(h('section', { class: 'section', 'aria-labelledby': 'h-presets' },
+    sectionHead({ title: 'Predefinições', id: 'h-presets', icon: 'star', sub: 'Testes prontos a começar, das disciplinas abertas acima. Toque no nome para os ajustar antes.' }),
+    h('div', { class: 'preset-grid' }, presets.map(({ s, p }) => presetCard(ctx, s, p)))));
+}
+
 /* O curso arrumado em pastas: separadores por ano, um bloco por semestre. */
-function courseSection(ctx, curriculum, loaded, active) {
+function courseSection(ctx, curriculum, loaded, active, onVisible = () => {}) {
   const { years, extra } = buildTree(curriculum, loaded);
   const withSubjects = years.filter((y) => y.terms.some((t) => t.items.some((i) => i.subject)));
   const asked = Number(ctx.query.get('ano'));
@@ -122,17 +112,23 @@ function courseSection(ctx, curriculum, loaded, active) {
   let year = years.find((y) => y.year === asked)?.year || years.find((y) => y.year === saved)?.year || withSubjects[0]?.year || years[0]?.year;
   const body = h('div', { class: 'course-body' });
 
+  const visible = () => {
+    const out = [...extra];
+    for (const el of body.querySelectorAll('.term[open]')) out.push(...(el._subjects || []));
+    return out;
+  };
   const draw = () => {
     const y = years.find((x) => x.year === year);
-    if (!y) { body.replaceChildren(); return; }
+    if (!y) { body.replaceChildren(); onVisible(extra); return; }
     const empty = !y.terms.some((t) => t.items.some((i) => i.subject));
     body.replaceChildren(...[
-      empty ? h('p', { class: `${K.text.secondary} year-empty` }, `O ${y.label} ainda não tem questões. Abra um semestre para ver as unidades curriculares do plano de estudos.`) : null,
-      ...y.terms.map((t) => termFolder(y, t, active)),
+      empty ? h('p', { class: `${K.text.secondary} year-empty` }, `O ${y.label} ainda não tem disciplinas. Abra um semestre para ver as unidades curriculares do plano de estudos.`) : null,
+      ...y.terms.map((t) => termFolder(y, t, active, () => onVisible(visible()))),
     ].filter(Boolean));
+    onVisible(visible());
   };
   const head = sectionHead({
-    title: 'O curso', id: 'h-subjects', sub: 'As disciplinas arrumadas por ano e semestre, como no plano de estudos.',
+    title: 'O curso', id: 'h-subjects', icon: 'graduation-cap', sub: 'As disciplinas arrumadas por ano e semestre, como no plano de estudos.',
     actions: years.length > 1 ? tabs({
       label: 'Ano', value: year,
       options: years.map((y) => [y.year, yearLabel(y.year)]),
@@ -152,7 +148,9 @@ function courseSection(ctx, curriculum, loaded, active) {
   return section;
 }
 
-function termFolder(y, t, active) {
+const closedTerms = new Set();
+
+function termFolder(y, t, active, onToggle) {
   const ready = t.items.filter((i) => i.subject);
   const planned = t.items.filter((i) => !i.subject);
   const questions = ready.reduce((n, i) => n + i.subject.questions.length, 0);
@@ -162,24 +160,36 @@ function termFolder(y, t, active) {
     // Pasta vazia: fechada, abre-se para ver as unidades curriculares que faltam.
     return h('details', { class: 'term is-empty' },
       h('summary', { class: 'term-head' }, icon('folder-simple'), h('h3', null, t.label),
-        badge('outline', `${plural(planned.length, 'unidade', 'unidades')}, ainda sem questões`), icon('caret-down', 'chev')),
+        badge('outline', `${plural(planned.length, 'unidade', 'unidades')}, ainda sem disciplina`), icon('caret-down', 'chev')),
       plannedList);
   }
-  return h('div', { class: 'term' },
-    h('div', { class: 'term-head' }, icon('folder-open'), h('h3', null, t.label),
-      badge('secondary', `${plural(ready.length, 'disciplina', 'disciplinas')} · ${plural(questions, 'questão', 'questões')}`)),
+  // Semestre com disciplinas: aberto por defeito; fechá-lo esconde também as suas predefinições.
+  const key = `${y.year}-${t.semester}`;
+  const counts = questions ? `${plural(ready.length, 'disciplina', 'disciplinas')} · ${plural(questions, 'questão', 'questões')}` : `${plural(ready.length, 'disciplina', 'disciplinas')} em preparação`;
+  const el = h('details', { class: 'term', open: !closedTerms.has(key) },
+    h('summary', { class: 'term-head' }, icon('folder-open', 'ic-open'), icon('folder-simple', 'ic-closed'), h('h3', null, t.label),
+      badge('secondary', counts), icon('caret-down', 'chev')),
     h('div', { class: 'subject-list' }, ready.map((i) => subjectCard(i.subject, active.find((a) => a.subject === i.subject.id)))),
-    plannedList ? h('p', { class: 'planned-label' }, 'Ainda sem questões') : null,
+    plannedList ? h('p', { class: 'planned-label' }, 'Ainda sem disciplina no site') : null,
     plannedList);
+  el._subjects = ready.map((i) => i.subject);
+  el.addEventListener('toggle', () => {
+    if (el.open) closedTerms.delete(key); else closedTerms.add(key);
+    onToggle();
+  });
+  return el;
 }
 
 function subjectCard(s, activeSession) {
+  if (!s.questions.length && !s.local) return draftCard(s);
   const p = subjectProgress(s);
   const topics = s.taxonomy.facets.find((f) => f.id === 'topic')?.values.length || 0;
   const done = p.total ? p.seen / p.total : 0;
   const state = !p.seen ? ['secondary', 'Por começar'] : p.seen >= p.total ? ['primary', 'Concluída'] : ['outline', 'Em progresso'];
   const action = activeSession
-    ? button({ variant: 'primary', icon: 'play', href: `#/teste/${activeSession.id}` }, 'Continuar teste')
+    ? h('div', { class: 'resume-inline' },
+      button({ variant: 'primary', icon: 'play', href: `#/teste/${activeSession.id}` }, 'Continuar teste'),
+      resumeNote(activeSession))
     : button({ variant: 'primary', icon: 'play', href: `#/d/${s.id}/novo` }, p.seen ? 'Continuar' : 'Começar');
   return layerCard({
     tag: 'article', class: 'subject-card', style: accentStyle(s.color), 'aria-labelledby': `sc-${s.id}`,
@@ -197,6 +207,39 @@ function subjectCard(s, activeSession) {
     button({ variant: 'ghost', href: `#/d/${s.id}`, iconEnd: 'caret-right' }, 'Ver disciplina')));
 }
 
+/* Descartar um teste em curso: botão secundário com texto vermelho, sempre com confirmação. */
+export function discardButton(ctx, sess, back) {
+  return button({
+    variant: 'secondary', icon: 'trash', class: 'discard', onclick: async () => {
+      if (await confirmDialog({ title: 'Descartar este teste?', message: 'As respostas já corrigidas continuam nas estatísticas.', confirm: 'Descartar', destructive: true })) {
+        store.deleteSession(sess.id); toast('Teste descartado.'); ctx.navigate(back, { replace: true });
+      }
+    },
+  }, 'Descartar');
+}
+
+/* Descrição curta do teste em curso, ao lado do botão «Continuar». */
+export function resumeNote(sess) {
+  const answered = sess.ids.filter((id) => sess.answers[id] != null).length;
+  return h('span', { class: 'resume-note' },
+    h('b', null, sess.title),
+    h('span', null, `${answered} de ${sess.ids.length} respondidas${sess.config?.mode === 'exame' ? ' · exame' : ''}`));
+}
+
+/* Disciplina ainda sem questões: só a descrição e a identidade. */
+function draftCard(s) {
+  return layerCard({
+    tag: 'article', class: 'subject-card is-draft', style: accentStyle(s.color), 'aria-labelledby': `sc-${s.id}`,
+    title: h('div', { class: 'subject-card-head' },
+      subjectTile(s),
+      h('h3', { id: `sc-${s.id}` }, h('a', { href: `#/d/${s.id}` }, s.name)),
+      badge('outline', 'Em preparação')),
+  },
+  s.description ? h('p', { class: 'draft-desc' }, s.description) : null,
+  h('div', { class: 'card-actions' },
+    button({ variant: 'ghost', href: `#/d/${s.id}`, iconEnd: 'caret-right' }, 'Ver disciplina')));
+}
+
 export function presetCard(ctx, s, p) {
   const count = filterQuestions(s.questions, { ...EMPTY_FILTERS, ...p.filters }).length;
   const n = Math.min(p.n || 20, count);
@@ -205,7 +248,7 @@ export function presetCard(ctx, s, p) {
     const seed = newSeed();
     const sess = createSession({
       subject: s.id, title: p.name, ids: pickIds(filterQuestions(s.questions, { ...EMPTY_FILTERS, ...p.filters }), n, seed),
-      config: { filters: { ...EMPTY_FILTERS, ...p.filters }, n, mode: p.mode || 'treino', feedback: p.feedback || (p.mode === 'exame' ? 'fim' : 'imediato'), timer: p.timer || 0, seed },
+      config: { filters: { ...EMPTY_FILTERS, ...p.filters }, n, mode: p.mode || 'treino', feedback: p.mode === 'exame' ? 'fim' : 'imediato', timer: p.timer || 0, seed },
     });
     ctx.navigate(`#/teste/${sess.id}`);
   };

@@ -1,11 +1,11 @@
 import { h, icon, bar, plural, pct, confirmDialog, toast, button, subjectTile } from '../ui.js';
 import { K, badge, layerCard, banner as kbanner } from '../kumo.js';
-import { pageHeader, sectionHead, statCard, list, listRow } from '../components/blocks.js';
+import { pageHeader, sectionHead, list, listRow, progressPanel } from '../components/blocks.js';
 import { termLabel, yearLabel } from '../curriculum.js';
 import * as store from '../store.js';
 import { loadSubject, resetCatalog, forget } from '../data.js';
 import { createSession, pickIds, newSeed, subjectProgress, filterQuestions, EMPTY_FILTERS } from '../engine.js';
-import { presetCard } from './home.js';
+import { presetCard, resumeNote, discardButton } from './home.js';
 
 export default async function subjectView(ctx) {
   const [id] = ctx.params;
@@ -35,11 +35,17 @@ export default async function subjectView(ctx) {
     kicker: termLabel(s) || 'Disciplina',
     title: s.name,
     sub: s.description || null,
-    actions: [
+    actions: s.questions.length ? [
       button({ variant: 'secondary', icon: 'magnifying-glass', href: `#/questoes?d=${s.id}` }, 'Explorar questões'),
       button({ variant: 'primary', icon: 'sliders-horizontal', href: `#/d/${s.id}/novo` }, 'Criar teste'),
-    ],
+    ] : null,
   }));
+  if (!s.questions.length) {
+    // Disciplina em preparação: só a identidade e a descrição.
+    root.append(h('div', { class: 'section' }, layerCard({ title: h('span', { class: 'kcard-title' }, icon('folder-simple'), 'Em preparação') },
+      h('p', null, `${s.name} ainda não tem questões. Quando forem acrescentadas aparecem aqui os tópicos, as predefinições e o seu progresso.`))));
+    return root;
+  }
   root.append(h('div', { class: 'chip-line' },
     badge('secondary', icon('file-text'), plural(s.questions.length, 'questão', 'questões')),
     topicFacet ? badge('secondary', icon('stack'), plural(topicFacet.values.length, 'tópico principal', 'tópicos principais')) : null,
@@ -47,27 +53,25 @@ export default async function subjectView(ctx) {
 
   /* testes por acabar */
   for (const a of store.activeSessions().filter((x) => x.subject === s.id)) {
-    const answered = a.ids.filter((qid) => a.answers[qid] != null).length;
     root.append(kbanner({ variant: 'default', icon: 'play', class: 'resume' },
-      h('div', { class: 'resume-text' }, h('b', null, `Teste em curso: ${a.title}`), h('span', null, `${answered} de ${a.ids.length} respondidas`)),
+      resumeNote(a),
       h('div', { class: 'resume-actions' },
-        button({
-          variant: 'ghost', icon: 'trash', class: 'discard', onclick: async () => {
-            if (await confirmDialog({ title: 'Descartar este teste?', message: 'As respostas já corrigidas continuam nas estatísticas.', confirm: 'Descartar', destructive: true })) {
-              store.deleteSession(a.id); toast('Teste descartado.'); ctx.navigate(`#/d/${s.id}`, { replace: true });
-            }
-          },
-        }, 'Descartar'),
+        discardButton(ctx, a, `#/d/${s.id}`),
         button({ variant: 'primary', icon: 'play', href: `#/teste/${a.id}` }, 'Continuar'))));
   }
 
-  /* números */
-  root.append(h('div', { class: 'stat-row' },
-    statCard({ label: 'Respondidas', icon: 'check-circle', value: `${p.seen}`, sub: `de ${p.total} questões` }),
-    statCard({ label: 'Certas', icon: 'target', value: p.accuracy == null ? '–' : pct(p.accuracy), sub: p.attempts ? plural(p.attempts, 'resposta dada', 'respostas dadas') : 'Ainda sem respostas' }),
-    statCard({ label: 'Por rever', icon: 'arrow-counter-clockwise', value: `${wrong.length}`, sub: 'Erradas na última tentativa' })));
+  /* progresso */
+  const progress = progressPanel({
+    seen: p.seen, total: p.total,
+    cells: p.attempts ? [
+      ['target', pct(p.accuracy), 'certas'],
+      ['arrow-counter-clockwise', String(wrong.length), 'por rever', wrong.length ? 'warn' : null],
+      ['star', String(starred.length), starred.length === 1 ? 'marcada' : 'marcadas'],
+    ] : [],
+    empty: 'Ainda não respondeu a questões desta disciplina.',
+  });
 
-  const mainCol = h('div');
+  const mainCol = h('div', { class: 'home-main' });
   const aside = h('aside', { class: 'side-col' });
 
   /* começar já */
@@ -83,7 +87,7 @@ export default async function subjectView(ctx) {
   /* predefinições */
   if (presets.length) {
     mainCol.append(h('section', { 'aria-labelledby': 'h-presets' },
-      sectionHead({ title: 'Predefinições', id: 'h-presets', sub: `Testes prontos com foco nos principais assuntos de ${s.name}.` }),
+      sectionHead({ title: 'Predefinições', id: 'h-presets', icon: 'star', sub: `Testes prontos com foco nos principais assuntos de ${s.name}.` }),
       h('div', { class: 'preset-grid' }, presets.map((pr) => {
         const card = presetCard(ctx, s, pr);
         if (!pr.builtIn) {
@@ -101,7 +105,7 @@ export default async function subjectView(ctx) {
   /* tópicos */
   if (topicFacet) {
     mainCol.append(h('section', { class: presets.length ? 'section' : null, 'aria-labelledby': 'h-topics' },
-      sectionHead({ title: 'Tópicos', id: 'h-topics', sub: 'Toque num tópico para criar um teste só com ele.' }),
+      sectionHead({ title: 'Tópicos', id: 'h-topics', icon: 'stack', sub: 'Toque num tópico para criar um teste só com ele.' }),
       layerCard({ tag: 'div', bodyClass: 'flush' }, list(topicFacet.values.map((t, i) => {
         const qs = filterQuestions(s.questions, { ...EMPTY_FILTERS, topic: [t.id] });
         if (!qs.length) return null;
@@ -137,6 +141,6 @@ export default async function subjectView(ctx) {
         },
       }, 'Apagar banco importado')));
   }
-  root.append(h('div', { class: 'layout-2 section' }, mainCol, aside));
+  root.append(h('div', { class: 'home-grid section' }, progress, mainCol, aside));
   return root;
 }

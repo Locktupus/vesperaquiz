@@ -85,7 +85,7 @@ export default async function results(ctx) {
   if (byTopic.size > 1) {
     const rows = [...byTopic.values()].sort((a, b) => a.ok / a.n - b.ok / b.n);
     root.append(h('section', { class: 'section', 'aria-labelledby': 'h-topic' },
-      sectionHead({ title: 'Por tópico', id: 'h-topic', sub: 'Ordenado do tópico com mais erros para o com menos.' }),
+      sectionHead({ title: 'Por tópico', id: 'h-topic', icon: 'stack', sub: 'Ordenado do tópico com mais erros para o com menos.' }),
       layerCard({ tag: 'div', bodyClass: 'flush' }, klist(rows.map((r) => listRow({
         title: r.name, chevron: false, trail: h('span', { class: 'topic-trail' }, bar(r.ok / r.n, 'success'), badge('secondary', `${r.ok} de ${r.n}`)),
       }))))));
@@ -128,7 +128,7 @@ export default async function results(ctx) {
     }));
   };
   root.append(h('section', { class: 'section', 'aria-labelledby': 'h-qs' },
-    sectionHead({ title: 'Questões', id: 'h-qs' }),
+    sectionHead({ title: 'Questões', id: 'h-qs', icon: 'list-checks' }),
     h('div', { class: 'view-tabs' }, segmented({
       label: 'Mostrar', value: view,
       options: [['wrong', `Erradas (${wrongIds.length})`], ['right', `Certas (${sc.correct})`], ['all', `Todas (${ids.length})`]],

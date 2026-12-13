@@ -50,7 +50,7 @@ export default async function stats(ctx) {
     h('tbody', null, days.map((d) => h('tr', null, h('th', { scope: 'row' }, d.d.toLocaleDateString('pt-PT')), h('td', null, `${d.n} respostas, ${d.ok} certas`)))));
   const total14 = days.reduce((n, d) => n + d.n, 0);
   root.append(h('section', { class: 'section', 'aria-labelledby': 'h-act' },
-    sectionHead({ title: 'Últimas duas semanas', id: 'h-act', actions: badge('secondary', plural(total14, 'resposta', 'respostas')) }),
+    sectionHead({ title: 'Últimas duas semanas', id: 'h-act', icon: 'calendar-check', actions: badge('secondary', plural(total14, 'resposta', 'respostas')) }),
     layerCard({ tag: 'div' }, chart, axis, legend, table)));
 
   /* por ano e semestre, depois por disciplina e tópico */
@@ -89,7 +89,7 @@ export default async function stats(ctx) {
   const done = store.finishedSessions().slice(0, 10);
   if (done.length) {
     root.append(h('section', { class: 'section', 'aria-labelledby': 'h-hist' },
-      sectionHead({ title: 'Testes recentes', id: 'h-hist' }),
+      sectionHead({ title: 'Testes recentes', id: 'h-hist', icon: 'clock-counter-clockwise' }),
       layerCard({ tag: 'div', bodyClass: 'flush' }, list(done.map((s) => {
         const sc = sessionScore(s);
         return listRow({ href: `#/resultado/${s.id}`, title: s.title, sub: fmtDate(s.finished), trail: badge('secondary', `${sc.correct} de ${sc.total}`) });

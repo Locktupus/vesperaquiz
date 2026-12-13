@@ -19,7 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 
 TYPES = {"choice", "cloze", "open", "order"}
-COMMON = {"id", "type", "tags", "prompt", "explanation", "case", "labs", "reasoning", "ref"}
+COMMON = {"id", "type", "tags", "prompt", "explanation", "case", "labs", "image", "reasoning", "ref"}
 PER_TYPE = {
     "choice": {"choices", "shuffle"},
     "cloze": {"sentences", "decoys"},
@@ -124,6 +124,13 @@ def check_question(where, q, facets):
     if labs is not None:
         if not isinstance(labs, list) or any(not isinstance(r, dict) or not s(r.get("param")) for r in labs):
             err(tag, "'labs' tem de ser uma lista de {param, value, ref}")
+
+    image = q.get("image")
+    if image is not None:
+        if not isinstance(image, dict) or not s(image.get("src")):
+            err(tag, "'image' tem de ser {src, alt, caption?}")
+        elif not s(image.get("alt")):
+            err(tag, "'image' precisa de 'alt' (descrição da imagem para quem não a vê)")
 
     if qtype == "choice":
         choices = q.get("choices")

@@ -24,28 +24,51 @@ const LETTERS = 'ABCDEFGHIJ';
 export function renderQuestion(o) {
   const { q, subject } = o;
   const locked = !!o.result || !!o.reveal;
-  const wrap = h('article', { class: 'q', 'aria-labelledby': `p-${q.id}` });
-  const left = h('div', { class: 'q-left' });
-  const right = h('div', { class: 'q-right' });
+  const hasImage = !!q.image?.src;
+  const hasCaseText = !!q.case;
+  const hasLabs = !!q.labs?.length;
+  const hasCtx = hasImage || hasCaseText || hasLabs;
+  // Disposição conforme o conteúdo: o enunciado vai sempre em cima, a toda a
+  // largura; o contexto (imagem, caso, análises) e as respostas ficam lado a
+  // lado na horizontal e um a seguir ao outro na vertical.
+  const kind = !hasCtx ? 'stem' : hasImage && (hasCaseText || hasLabs) ? 'image-case' : hasImage ? 'image' : hasCaseText ? 'case' : 'labs';
+  const shortChoices = q.type === 'choice' && q.choices.length >= 4 && q.choices.every((c) => c.text.length <= 60);
+  const wrap = h('article', { class: `q layout-${kind}${shortChoices && !hasCtx ? ' short-choices' : ''}`, 'aria-labelledby': `p-${q.id}` });
 
-  if (o.number || o.topRight) {
-    left.append(h('div', { class: 'q-topline' },
-      o.number ? h('span', { class: 'q-pill' }, `Questão ${o.number}${o.total ? ` de ${o.total}` : ''}`) : h('span'),
+  /* enunciado */
+  const top = h('header', { class: 'q-top' });
+  if (o.number || o.topRight || o.showMeta !== false) {
+    top.append(h('div', { class: 'q-topline' },
+      o.number ? h('span', { class: 'q-pill' }, h('b', null, String(o.number)), o.total ? h('span', null, ` de ${o.total}`) : null) : null,
+      o.showMeta !== false ? h('div', { class: 'q-head' },
+        ...(q.tags?.topic || []).map((t) => badge('secondary', topicPath(subject, t))),
+        ...(q.tags?.source || []).map((x) => { const b = badge('outline', label(subject, 'source', x)); b.classList.add('q-src'); return b; }),
+        badge('outline', FORMATS[formatOf(q)])) : h('span', { class: 'q-head' }),
       o.topRight || null));
   }
-  if (o.showMeta !== false) {
-    left.append(h('div', { class: 'q-head' },
-      ...(q.tags?.topic || []).map((t) => badge('secondary', topicPath(subject, t))),
-      ...(q.tags?.source || []).map((x) => badge('outline', label(subject, 'source', x))),
-      badge('outline', FORMATS[formatOf(q)])));
-  }
-  if (q.case || q.labs?.length) left.append(caseCard(q));
-  left.append(h('div', { class: 'q-prompt md', id: `p-${q.id}`, html: md(q.prompt) }));
+  top.append(h('div', { class: 'q-prompt md', id: `p-${q.id}`, html: md(q.prompt) }));
+  wrap.append(top);
 
+  /* contexto */
+  if (hasCtx) {
+    const ctx = h('div', { class: 'q-ctx' });
+    if (hasImage) {
+      ctx.append(h('figure', { class: 'q-figure' },
+        h('a', { href: q.image.src, target: '_blank', rel: 'noopener', 'aria-label': `Abrir a imagem: ${q.image.alt || 'imagem da questão'}` },
+          h('img', { src: q.image.src, alt: q.image.alt || '', loading: 'lazy', decoding: 'async' })),
+        q.image.caption ? h('figcaption', null, q.image.caption) : null));
+    }
+    if (hasCaseText || hasLabs) ctx.append(caseCard(q));
+    wrap.append(ctx);
+  }
+
+  /* respostas e correção */
   const body = { choice: choiceBody, cloze: clozeBody, open: openBody, order: orderBody }[q.type];
-  right.append(body(o, locked));
-  if (locked) right.append(...explanation(o));
-  wrap.append(left, right);
+  wrap.append(h('div', { class: 'q-ans' }, body(o, locked)));
+  if (locked) {
+    const fb = feedback(o);
+    if (fb) wrap.append(fb);
+  }
   return wrap;
 }
 
@@ -244,23 +267,27 @@ function orderBody(o, locked) {
 }
 
 /* ---------- correção e explicação ---------- */
-function explanation(o) {
+/* Painel de correção: veredito em cima, explicação, raciocínio (abre-se) e fonte. */
+function feedback(o) {
   const { q, result } = o;
-  const out = [];
+  let cls = 'neutral', text = 'Resposta e explicação', ic = 'book-open';
   if (result) {
     const part = !result.correct && result.score > 0;
     const unanswered = result.detail?.unanswered;
-    const cls = result.correct ? 'ok' : part ? 'part' : 'bad';
-    const text = unanswered ? 'Sem resposta' : result.correct ? 'Certa' : part ? `Parcialmente certa (${Math.round(result.score * 100)}%)` : 'Errada';
-    out.push(h('p', { class: `verdict ${cls}`, role: 'status' }, icon(result.correct ? 'check-circle' : unanswered || part ? 'warning-circle' : 'x-circle'), text));
-  } else {
-    out.push(h('div', { style: { height: 'var(--s4)' } }));
+    cls = result.correct ? 'ok' : part ? 'part' : 'bad';
+    text = unanswered ? 'Sem resposta' : result.correct ? 'Certa' : part ? `Parcialmente certa (${Math.round(result.score * 100)}%)` : 'Errada';
+    ic = result.correct ? 'check-circle' : unanswered || part ? 'warning-circle' : 'x-circle';
   }
-  if (q.explanation) out.push(h('section', { class: 'explain' }, h('h3', null, icon('book-open', 'sm'), 'Explicação'), h('div', { class: 'md', html: md(q.explanation) })));
-  if (q.reasoning) out.push(h('section', { class: 'explain' }, h('h3', null, icon('arrows-down-up', 'sm'), 'Raciocínio'), h('div', { class: 'md', html: md(q.reasoning) })));
-  const refs = [q.ref].filter(Boolean);
-  if (refs.length) out.push(h('p', { class: 'ref muted small' }, `Fonte: ${refs.join('; ')}`));
-  return out;
+  if (!result && !q.explanation && !q.reasoning && !q.ref) return null;
+  return h('section', { class: `q-fb feedback ${cls}`, 'aria-label': 'Correção' },
+    h('header', { class: 'verdict', role: result ? 'status' : null }, icon(ic), h('span', null, text)),
+    q.explanation ? h('div', { class: 'fb-explain' },
+      h('h3', null, icon('lightbulb'), 'Explicação'),
+      h('div', { class: 'md', html: md(q.explanation) })) : null,
+    q.reasoning ? h('details', { class: 'fb-reasoning' },
+      h('summary', null, icon('arrows-down-up'), 'Raciocínio passo a passo', icon('caret-down', 'chev')),
+      h('div', { class: 'md', html: md(q.reasoning) })) : null,
+    q.ref ? h('p', { class: 'fb-ref' }, icon('book-open'), h('span', null, q.ref)) : null);
 }
 
 export { isAnswered, grade };
