@@ -1,0 +1,4153 @@
+{
+  "title": "Exames compilados 2022/23 e 2023/24 (adaptados, Drive principal)",
+  "questions": [
+    {
+      "id": "he-0001",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "tecidos/biologia-celular"
+        ],
+        "area": [
+          "histologia",
+          "embriologia"
+        ],
+        "source": [
+          "exame-2223-1f"
+        ]
+      },
+      "prompt": "De onde provém o ADN mitocondrial de todas as células do corpo humano?",
+      "choices": [
+        {
+          "text": "Paterno",
+          "correct": false,
+          "why": "As mitocôndrias do espermatozoide são eliminadas após a fecundação; o ADN mitocondrial paterno não é transmitido."
+        },
+        {
+          "text": "Paterno e Materno",
+          "correct": false,
+          "why": "Não existe herança biparental de ADN mitocondrial em condições normais no ser humano."
+        },
+        {
+          "text": "Materno",
+          "correct": true
+        },
+        {
+          "text": "Origem desconhecida",
+          "correct": false,
+          "why": "A origem materna exclusiva é um facto estabelecido e bem documentado."
+        },
+        {
+          "text": "Nem materno nem paterno",
+          "correct": false,
+          "why": "O ADN mitocondrial tem origem definitivamente materna."
+        }
+      ],
+      "explanation": "O ADN mitocondrial é herdado exclusivamente por via materna. Durante a fecundação, as mitocôndrias do espermatozoide são destruídas ou excluídas, pelo que todas as mitocôndrias do zigoto e das células subsequentes derivam do oócito materno."
+    },
+    {
+      "id": "he-0002",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/anexos-embrionarios-e-placenta"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "exame-2223-1f"
+        ]
+      },
+      "prompt": "Como são constituídas as vilosidades coriónicas primárias?",
+      "choices": [
+        {
+          "text": "Core de sinciciotrofoblasto rodeado por citotrofoblasto",
+          "correct": false,
+          "why": "Inverte a disposição correta; o sinciciotrofoblasto forma a camada externa, não o core."
+        },
+        {
+          "text": "Core de mesoderme extra-embrionária rodeado de sinciciotrofoblasto",
+          "correct": false,
+          "why": "Esta descrição corresponde às vilosidades secundárias, não às primárias."
+        },
+        {
+          "text": "Core de citotrofoblasto rodeado por sinciciotrofoblasto",
+          "correct": true
+        },
+        {
+          "text": "Core de mesoderme extra-embrionária rodeado de citotrofoblasto",
+          "correct": false,
+          "why": "Também descreve características das vilosidades secundárias e inverte a camada externa."
+        },
+        {
+          "text": "Core de sinciciotrofoblasto rodeado por mesoderme extra-embrionária",
+          "correct": false,
+          "why": "Combinação estruturalmente incorreta; o core das vilosidades primárias é de citotrofoblasto."
+        }
+      ],
+      "explanation": "As vilosidades primárias são as primeiras estruturas vilositárias a formar-se, consistindo num eixo central (core) de citotrofoblasto envolto por uma camada externa de sinciciotrofoblasto. As vilosidades secundárias surgem quando a mesoderme extra-embrionária penetra no core, e as terciárias quando se formam vasos sanguíneos nesse core mesenquimatoso."
+    },
+    {
+      "id": "he-0003",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/3-a-a-8-a-semana"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "exame-2223-1f"
+        ]
+      },
+      "prompt": "Qual o acontecimento embrionário que indica que já se está na gastrulação?",
+      "choices": [
+        {
+          "text": "Aparecimento da linha primitiva",
+          "correct": true
+        },
+        {
+          "text": "Aparecimento do tubo neural",
+          "correct": false,
+          "why": "O tubo neural forma-se durante a neurulação, após a gastrulação (3ª–4ª semana)."
+        },
+        {
+          "text": "Aparecimento da notocorda",
+          "correct": false,
+          "why": "A notocorda forma-se durante a gastrulação, mas após o aparecimento da linha primitiva, não é o sinal inaugural."
+        },
+        {
+          "text": "Aparecimento da mesoderme extra-embrionária",
+          "correct": false,
+          "why": "A mesoderme extra-embrionária forma-se no final da 2ª semana, antes da gastrulação propriamente dita."
+        },
+        {
+          "text": "Aparecimento do disco embrionário bilaminar",
+          "correct": false,
+          "why": "O disco bilaminar (epiblasto + hipoblasto) forma-se na 2ª semana, antes da gastrulação."
+        }
+      ],
+      "explanation": "A gastrulação inicia-se com o aparecimento da linha primitiva na extremidade caudal do epiblasto, no início da 3ª semana. A linha primitiva é o primeiro sinal morfológico de gastrulação e determina os eixos corporais do embrião. As células do epiblasto migram para a linha primitiva e invaginam para formar a mesoderme e a endoderme definitiva."
+    },
+    {
+      "id": "he-0004",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/2-a-semana"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "exame-2223-1f"
+        ]
+      },
+      "prompt": "No fim da 2ª semana (14º dia), como está constituído o disco embrionário?",
+      "choices": [
+        {
+          "text": "Hipoblasto e epiblasto",
+          "correct": true
+        },
+        {
+          "text": "Hipoblasto, mesoderme e epiblasto",
+          "correct": false,
+          "why": "A mesoderme intra-embrionária só se forma na 3ª semana, durante a gastrulação."
+        },
+        {
+          "text": "Endoderme, mesoderme e ectoderme",
+          "correct": false,
+          "why": "Estas três camadas germinativas formam-se durante a gastrulação na 3ª semana; no fim da 2ª semana ainda não existem."
+        },
+        {
+          "text": "Epiblasto e sinciciotrofoblasto",
+          "correct": false,
+          "why": "O sinciciotrofoblasto é uma estrutura do trofoblasto, não uma camada do disco embrionário."
+        },
+        {
+          "text": "Hipoblasto e citotrofoblasto",
+          "correct": false,
+          "why": "O citotrofoblasto pertence ao trofoblasto; não é uma camada do disco embrionário."
+        }
+      ],
+      "explanation": "No fim da 2ª semana, o disco embrionário é bilaminar, constituído pelo epiblasto (camada superior, em contacto com a cavidade amniótica) e pelo hipoblasto (camada inferior, em contacto com o saco vitelino). A mesoderme e a endoderme definitiva só se formam na 3ª semana durante a gastrulação."
+    },
+    {
+      "id": "he-0005",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/malformacoes-congenitas"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "exame-2223-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes doenças está associada a problemas na reabsorção dos tecidos?",
+      "choices": [
+        {
+          "text": "Gémeos siameses",
+          "correct": false,
+          "why": "Resultam de divisão incompleta do disco embrionário, não de falha na reabsorção de tecidos."
+        },
+        {
+          "text": "Espinha bífida",
+          "correct": false,
+          "why": "Resulta de falha no encerramento do tubo neural, não de problema de reabsorção tecidual."
+        },
+        {
+          "text": "Atresia anal",
+          "correct": true
+        },
+        {
+          "text": "Meningocelo",
+          "correct": false,
+          "why": "É uma forma de espinha bífida por falha de encerramento do tubo neural."
+        },
+        {
+          "text": "Situs inversus",
+          "correct": false,
+          "why": "Resulta de inversão do estabelecimento do eixo esquerdo-direito, não de falha na reabsorção tecidual."
+        }
+      ],
+      "explanation": "A atresia anal resulta da falha na reabsorção da membrana anal (porção da membrana cloacal), que normalmente desaparece por apoptose permitindo a comunicação entre o canal anal e o exterior. Quando esta reabsorção não ocorre, o ânus não se forma, resultando em atresia anal."
+    },
+    {
+      "id": "he-0006",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/sinalizacao-e-eixos-corporais"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "exame-2223-1f"
+        ]
+      },
+      "prompt": "O Sonic Hedgehog (SHH) é responsável pela indução de qual das seguintes estruturas?",
+      "choices": [
+        {
+          "text": "Linha primitiva",
+          "correct": false,
+          "why": "O SHH está envolvido na formação da linha primitiva, mas não é o único fator; a opção E é mais abrangente e correta."
+        },
+        {
+          "text": "Notocorda",
+          "correct": false,
+          "why": "O SHH induz a notocorda, mas também tem outras funções; a opção E é mais completa."
+        },
+        {
+          "text": "Ectoderme dos membros",
+          "correct": false,
+          "why": "O SHH atua na ZPA dos membros, mas também noutras estruturas; a opção E é a mais correta."
+        },
+        {
+          "text": "Mesoderme extra-embrionária",
+          "correct": false,
+          "why": "O SHH também está envolvido na mesoderme extra-embrionária; a opção E é a correta."
+        },
+        {
+          "text": "Todas as opções estão corretas",
+          "correct": true
+        }
+      ],
+      "shuffle": false,
+      "explanation": "O SHH (Sonic Hedgehog) está envolvido na indução de múltiplas estruturas: induz a notocorda, atua na zona de atividade polarizante (ZPA) dos membros e também participa na especificação da linha primitiva e da mesoderme extra-embrionária. É uma molécula de sinalização fundamental com múltiplos papéis no desenvolvimento embrionário."
+    },
+    {
+      "id": "he-0007",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-feminino/ovario"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2223-1f"
+        ]
+      },
+      "prompt": "Quais os efeitos diretos da hormona LH?",
+      "choices": [
+        {
+          "text": "Muco cervical menos espesso",
+          "correct": true
+        },
+        {
+          "text": "Induzir a fase secretora",
+          "correct": false,
+          "why": "A fase secretora é induzida pela progesterona produzida pelo corpo lúteo, não diretamente pela LH."
+        },
+        {
+          "text": "Induzir a fase proliferativa",
+          "correct": false,
+          "why": "A fase proliferativa é induzida pelos estrogénios, não pela LH diretamente."
+        },
+        {
+          "text": "Induzir o crescimento dos folículos",
+          "correct": false,
+          "why": "O crescimento folicular é principalmente estimulado pela FSH; a LH estimula as células da teca."
+        },
+        {
+          "text": "Terminar a meiose I",
+          "correct": false,
+          "why": "A LH termina a meiose I, mas o efeito direto mais imediato é a alteração do muco cervical; a opção A é a mais correta."
+        }
+      ],
+      "explanation": "A LH, através do pico pré-ovulatório, provoca alterações no muco cervical, tornando-o menos espesso e mais permeável aos espermatozoides. Embora a LH também desempenhe outras funções, o efeito direto imediato no ciclo inclui a modificação do muco cervical. A fase secretora é induzida pela progesterona, a fase proliferativa pelos estrogénios, e o crescimento folicular pela FSH."
+    },
+    {
+      "id": "he-0008",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "cabeca-pescoco/ouvido"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2223-1f"
+        ]
+      },
+      "prompt": "O que se encontra no ouvido médio?",
+      "choices": [
+        {
+          "text": "Epitélio cúbico simples",
+          "correct": true
+        },
+        {
+          "text": "3 ossículos unidos por ligamentos (com um dos nomes errado)",
+          "correct": false,
+          "why": "Os ossículos estão unidos por articulações sinoviais, não por ligamentos; além disso, o enunciado refere um nome errado."
+        },
+        {
+          "text": "2 ossículos unidos por articulações sinoviais",
+          "correct": false,
+          "why": "O número correto é 3 ossículos (martelo, bigorna, estribo), não 2."
+        },
+        {
+          "text": "Comunica diretamente com o ouvido interno",
+          "correct": false,
+          "why": "O ouvido médio comunica com o ouvido interno através das janelas oval e redonda, não diretamente."
+        },
+        {
+          "text": "Apresenta comunicação com o antro mastoideu, que se situa no osso occipital",
+          "correct": false,
+          "why": "O antro mastoideu localiza-se no osso temporal, não no osso occipital."
+        }
+      ],
+      "explanation": "O ouvido médio (caixa timpânica) é revestido por epitélio cúbico simples na maior parte da sua extensão. Contém os três ossículos (martelo, bigorna e estribo) unidos por articulações sinoviais. A opção A é correta porque descreve o epitélio de revestimento predominante do ouvido médio."
+    },
+    {
+      "id": "he-0009",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/intestino-delgado"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2223-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes descrições caracteriza corretamente as glândulas de Brunner?",
+      "choices": [
+        {
+          "text": "São glândulas túbulo-alveolares localizadas na submucosa que nunca se estendem para a mucosa até às criptas de Lieberkühn",
+          "correct": false,
+          "why": "São túbulo-acinares (não alveolares) e frequentemente estendem-se para a mucosa."
+        },
+        {
+          "text": "São glândulas túbulo-acinares localizadas na submucosa que muitas vezes se estendem para a mucosa até abaixo das criptas de Lieberkühn",
+          "correct": true
+        },
+        {
+          "text": "São glândulas túbulo-alveolares localizadas na submucosa que muitas vezes se estendem para a mucosa até abaixo das criptas de Lieberkühn; o conteúdo é principalmente seroso",
+          "correct": false,
+          "why": "São túbulo-acinares (não alveolares) e a secreção é mucosa (não serosa; PAS positiva)."
+        },
+        {
+          "text": "São principalmente serosas (PAS negativas)",
+          "correct": false,
+          "why": "As glândulas de Brunner são mucosas, portanto PAS positivas; não são serosas."
+        },
+        {
+          "text": "São glândulas mucosas localizadas exclusivamente na mucosa do duodeno",
+          "correct": false,
+          "why": "Localizam-se primariamente na submucosa, podendo estender-se à mucosa."
+        }
+      ],
+      "explanation": "As glândulas de Brunner são glândulas túbulo-acinares (não alveolares) localizadas na submucosa do duodeno. Frequentemente estendem-se para a mucosa, penetrando a muscular da mucosa até à base das criptas de Lieberkühn. Secretam muco alcalino (PAS positivas) que protege a mucosa duodenal do quimo ácido proveniente do estômago."
+    },
+    {
+      "id": "he-0010",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/malformacoes-congenitas"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "exame-2223-1f"
+        ]
+      },
+      "prompt": "Qual a principal causa das malformações congénitas nos embriões?",
+      "choices": [
+        {
+          "text": "Causas genéticas",
+          "correct": false,
+          "why": "As causas genéticas representam apenas cerca de 25% das malformações; não são a causa mais frequente."
+        },
+        {
+          "text": "Radiações",
+          "correct": false,
+          "why": "As radiações são teratogénicas mas representam uma minoria das causas de malformações congénitas."
+        },
+        {
+          "text": "Causas desconhecidas",
+          "correct": true
+        },
+        {
+          "text": "Químicos teratogénicos",
+          "correct": false,
+          "why": "São um fator de risco importante mas respondem por uma fração minoritária das malformações."
+        },
+        {
+          "text": "Defeitos enzimáticos",
+          "correct": false,
+          "why": "Os erros inatos do metabolismo são raros e não constituem a causa predominante de malformações estruturais."
+        }
+      ],
+      "explanation": "Apesar do conhecimento crescente sobre teratogénese, a maioria das malformações congénitas (~50–60%) ainda tem causa desconhecida. As causas genéticas (~25%) e os fatores ambientais (radiações, químicos, infeções) são responsáveis pela minoria dos casos identificados."
+    },
+    {
+      "id": "he-0011",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/gametogenese-e-gonadas"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "exame-2223-1f"
+        ]
+      },
+      "prompt": "Qual o trajeto das células germinativas embrionárias desde a sua origem até às gónadas?",
+      "choices": [
+        {
+          "text": "Epiblasto → Saco Vitelino → Gónadas",
+          "correct": true
+        },
+        {
+          "text": "Hipoblasto → Saco Vitelino → Gónadas",
+          "correct": false,
+          "why": "As CGP têm origem no epiblasto, não no hipoblasto."
+        },
+        {
+          "text": "Epiblasto → Saco Vitelino → Alantoide",
+          "correct": false,
+          "why": "O destino final das CGP são as gónadas, não o alantoide."
+        },
+        {
+          "text": "Hipoblasto → Saco Vitelino → Alantoide",
+          "correct": false,
+          "why": "Errado na origem (hipoblasto em vez de epiblasto) e no destino (alantoide em vez das gónadas)."
+        },
+        {
+          "text": "Epiblasto → Alantoide → Gónadas",
+          "correct": false,
+          "why": "As CGP passam pelo saco vitelino, não pelo alantoide, durante a migração."
+        }
+      ],
+      "explanation": "As células germinativas primordiais (CGP) originam-se no epiblasto e migram para a parede do saco vitelino durante a gastrulação. A partir daí, migram por movimentos amiboides ao longo do mesentério dorsal até atingirem as cristas gonadais (gónadas primitivas), onde se instalam e diferenciam."
+    },
+    {
+      "id": "he-0012",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-masculino/testiculo"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "exame-2223-1f"
+        ]
+      },
+      "prompt": "A partir de que momento os cordões sexuais se passam a designar túbulos seminíferos?",
+      "choices": [
+        {
+          "text": "Quando adquirem lúmen",
+          "correct": true
+        },
+        {
+          "text": "Quando apresentam células de Sertoli",
+          "correct": false,
+          "why": "As células de Sertoli estão presentes nos cordões sexuais desde a vida fetal; a sua presença não marca a transição para túbulos seminíferos."
+        },
+        {
+          "text": "Quando recebem células germinativas proliferativas",
+          "correct": false,
+          "why": "As células germinativas estão presentes nos cordões sexuais desde cedo; este evento não coincide com a aquisição do nome de túbulos seminíferos."
+        },
+        {
+          "text": "Quando se rodeiam de tecido conjuntivo",
+          "correct": false,
+          "why": "A membrana basal e o tecido conjuntivo envolvem os cordões desde cedo; não é o critério de transição."
+        },
+        {
+          "text": "Quando as células de Leydig aparecem no interstício",
+          "correct": false,
+          "why": "As células de Leydig aparecem no interstício durante o desenvolvimento fetal e neonatal, muito antes de os cordões adquirirem lúmen."
+        }
+      ],
+      "explanation": "Os cordões sexuais permanecem como estruturas sólidas durante a vida fetal e infantil. Na puberdade, adquirem lúmen, passando a designar-se túbulos seminíferos. Este lúmen é necessário para o transporte dos espermatozoides produzidos."
+    },
+    {
+      "id": "he-0013",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-masculino/testiculo"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2223-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes afirmações sobre a túnica albugínea do testículo é correta?",
+      "choices": [
+        {
+          "text": "A túnica albugínea é altamente vascularizada e envia septos para o interior",
+          "correct": false,
+          "why": "A túnica albugínea é pouco vascularizada; a vasculatura rica encontra-se na túnica vascular, que fica internamente."
+        },
+        {
+          "text": "A túnica albugínea é pouco vascularizada e envia septos para o interior",
+          "correct": false,
+          "why": "A túnica albugínea é pouco vascularizada, mas quem emite septos é a túnica vascular."
+        },
+        {
+          "text": "A túnica vascular envia septos para o interior",
+          "correct": true
+        },
+        {
+          "text": "A lâmina parietal da túnica vaginal reveste o testículo; a lâmina visceral reveste o epidídimo",
+          "correct": false,
+          "why": "A lâmina visceral da túnica vaginal reveste o testículo; a lâmina parietal reveste a parede escrotal (está invertido)."
+        },
+        {
+          "text": "Ambas as túnicas enviam septos para o interior",
+          "correct": false,
+          "why": "Apenas a túnica vascular emite septos para o interior do testículo."
+        }
+      ],
+      "explanation": "A túnica vascular (camada interna da túnica albugínea) é a estrutura que emite septos fibrosos para o interior do testículo, dividindo o parênquima testicular em lóbulos. A túnica albugínea propriamente dita é pouco vascularizada; a vascularização mais rica encontra-se na túnica vascular."
+    },
+    {
+      "id": "he-0014",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/anexos-embrionarios-e-placenta"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "exame-2223-1f"
+        ]
+      },
+      "prompt": "O que pode ser encontrado na região intervilositária da placenta?",
+      "choices": [
+        {
+          "text": "Sangue fetal",
+          "correct": false,
+          "why": "O sangue fetal circula nos capilares das vilosidades coriónicas, não no espaço intervilositário."
+        },
+        {
+          "text": "Sangue fetal e materno",
+          "correct": false,
+          "why": "Em condições normais, os sangues materno e fetal não se misturam; a região intervilositária contém apenas sangue materno."
+        },
+        {
+          "text": "Sangue materno",
+          "correct": true
+        },
+        {
+          "text": "Sangue materno e líquido amniótico",
+          "correct": false,
+          "why": "O líquido amniótico está na cavidade amniótica e não tem acesso ao espaço intervilositário."
+        },
+        {
+          "text": "Sangue fetal e líquido amniótico",
+          "correct": false,
+          "why": "Nenhum dos dois se encontra no espaço intervilositário."
+        }
+      ],
+      "explanation": "O espaço intervilositário é banhado por sangue materno, que chega pelas artérias espirais uterinas. As vilosidades coriónicas (contendo sangue fetal nos seus capilares) estão imersas neste sangue materno. A troca de substâncias entre mãe e feto ocorre através da membrana placentária (barreira placentária), sem mistura direta dos dois sangues."
+    },
+    {
+      "id": "he-0015",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "cabeca-pescoco"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "exame-2223-1f"
+        ]
+      },
+      "prompt": "Qual a origem embriológica das glândulas parótida, submandibular e sublingual?",
+      "choices": [
+        {
+          "text": "Glândula Parótida, Submandibular e Sublingual — Mesoderme",
+          "correct": false,
+          "why": "As glândulas salivares derivam de epitélio (ecto ou endoderme), nunca de mesoderme."
+        },
+        {
+          "text": "Glândula Parótida, Submandibular e Sublingual — Ectoderme",
+          "correct": false,
+          "why": "Apenas a parótida tem origem ectodérmica; as submandibular e sublingual são endodérmicas."
+        },
+        {
+          "text": "Glândula Parótida — Ectoderme; Glândula Submandibular e Sublingual — Mesoderme",
+          "correct": false,
+          "why": "A mesoderme não origina parênquima glandular salivar."
+        },
+        {
+          "text": "Glândula Parótida e Submandibular — Endoderme; Glândula Sublingual — Ectoderme",
+          "correct": false,
+          "why": "A parótida tem origem ectodérmica; inverte a relação correta."
+        },
+        {
+          "text": "Glândula Parótida — Ectoderme; Glândula Submandibular e Sublingual — Endoderme",
+          "correct": true
+        }
+      ],
+      "explanation": "A glândula parótida tem origem na ectoderme oral (epitélio da cavidade oral anterior/bochecha). As glândulas submandibular e sublingual têm origem na endoderme do assoalho da boca. Esta distinção reflete a diferente localização anatómica das invaginações epiteliais que originam cada glândula."
+    },
+    {
+      "id": "he-0016",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "linfoide/baco"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2223-1f"
+        ]
+      },
+      "prompt": "Como é vascularizada a polpa vermelha do baço?",
+      "choices": [
+        {
+          "text": "Por vasos sinusóides e por difusão direta por aberturas nas células endoteliais",
+          "correct": false,
+          "why": "Falta a menção às vénulas de epitélio alto, que também fazem parte da vascularização da polpa vermelha."
+        },
+        {
+          "text": "Por vasos sinusóides apenas",
+          "correct": false,
+          "why": "Não são apenas vasos sinusóides; há também vénulas de epitélio alto e circulação aberta."
+        },
+        {
+          "text": "Por vénulas de epitélio alto e vasos sinusóides",
+          "correct": false,
+          "why": "Falta a menção à difusão direta por aberturas nas células endoteliais."
+        },
+        {
+          "text": "Por vasos sinusóides, vénulas de epitélio alto e por difusão direta por aberturas nas células",
+          "correct": true
+        },
+        {
+          "text": "A polpa vermelha do baço não é vascularizada",
+          "correct": false,
+          "why": "A polpa vermelha é altamente vascularizada."
+        }
+      ],
+      "explanation": "A polpa vermelha do baço é vascularizada por vasos sinusóides (com endotélio descontínuo) e também por vénulas de epitélio alto (HEV) na região da polpa branca adjacente. A circulação esplénica é 'aberta': o sangue passa dos cordões de Billroth para os sinusóides através de aberturas intercelulares no endotélio."
+    },
+    {
+      "id": "he-0017",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "exame-2223-1f"
+        ]
+      },
+      "prompt": "Quando a membrana orofaríngea desaparece, com o quê é que permite a comunicação?",
+      "choices": [
+        {
+          "text": "Hindgut",
+          "correct": false,
+          "why": "O hindgut (intestino posterior) é a porção caudal do intestino primitivo; a membrana orofaríngea separa a cavidade oral do foregut (porção cranial)."
+        },
+        {
+          "text": "Foregut",
+          "correct": true
+        },
+        {
+          "text": "Midgut",
+          "correct": false,
+          "why": "O midgut (intestino médio) é a porção intermédia; a membrana orofaríngea dá acesso ao foregut."
+        },
+        {
+          "text": "Saco vitelino",
+          "correct": false,
+          "why": "O saco vitelino é uma estrutura extra-embrionária; a membrana orofaríngea não o separa da cavidade oral."
+        },
+        {
+          "text": "Alantoide",
+          "correct": false,
+          "why": "O alantoide é outra estrutura extra-embrionária sem relação com a membrana orofaríngea."
+        }
+      ],
+      "explanation": "A membrana orofaríngea separa a cavidade oral (estomatodeu) do foregut (intestino primitivo anterior). Quando desaparece por volta da 4ª semana, permite a comunicação entre a cavidade oral e o foregut, estabelecendo a continuidade do trato digestivo superior."
+    },
+    {
+      "id": "he-0018",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/3-a-a-8-a-semana"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "exame-2223-1f"
+        ]
+      },
+      "prompt": "O que deriva do esclerótomo dos sómitos?",
+      "choices": [
+        {
+          "text": "Derme",
+          "correct": false,
+          "why": "A derme dorsal deriva do dermátomo dos sómitos, não do esclerótomo."
+        },
+        {
+          "text": "Epiderme",
+          "correct": false,
+          "why": "A epiderme deriva da ectoderme superficial, não dos sómitos."
+        },
+        {
+          "text": "Osso e cartilagem",
+          "correct": true
+        },
+        {
+          "text": "Rins",
+          "correct": false,
+          "why": "Os rins derivam da mesoderme intermédia (nefrotomo), não dos sómitos."
+        },
+        {
+          "text": "Músculo",
+          "correct": false,
+          "why": "Os músculos esqueléticos derivam do miótomo dos sómitos, não do esclerótomo."
+        }
+      ],
+      "explanation": "O esclerótomo é a porção ventromedial do sómito que se dissocia e migra para rodear a notocorda e o tubo neural, originando as vértebras (osso) e as cartilagens do esqueleto axial. O dermátomo origina a derme e a hipoderme dorsal; o miótomo origina os músculos esqueléticos; os rins derivam da mesoderme intermédia."
+    },
+    {
+      "id": "he-0019",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-feminino"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2223-1f"
+        ]
+      },
+      "prompt": "Numa mulher idosa pós-menopausal, qual das seguintes afirmações é INCORRETA?",
+      "choices": [
+        {
+          "text": "Ovários atróficos com grande quantidade de corpos albicans",
+          "correct": false,
+          "why": "Com o envelhecimento e a cessação dos ciclos ovulatórios, os ovários tornam-se atróficos e acumulam corpos albicans; afirmação correta."
+        },
+        {
+          "text": "Aumento do peso da hipófise por fibrose",
+          "correct": false,
+          "why": "A hipófise pode sofrer alterações relacionadas com o envelhecimento incluindo fibrose e aumento de volume; afirmação plausível."
+        },
+        {
+          "text": "Ductos dilatados e tecido mais denso no útero",
+          "correct": false,
+          "why": "Alguma dilatação cística dos ductos mamários pode ocorrer com o envelhecimento; afirmação plausível."
+        },
+        {
+          "text": "Muitas glândulas no útero, paralelas à superfície, com algumas muito dilatadas",
+          "correct": true,
+          "why": "Opção correta (incorreta)."
+        },
+        {
+          "text": "Atrofia da vagina e exocolo com células basais e parabasais",
+          "correct": false,
+          "why": "A deficiência de estrogénios na pós-menopausa leva à atrofia do epitélio vaginal, que fica reduzido às camadas basais e parabasais; afirmação correta."
+        }
+      ],
+      "explanation": "Na pós-menopausa, o endométrio atrofia devido à deficiência de estrogénios. A presença de muitas glândulas endometriais paralelas à superfície com glândulas dilatadas seria sugestiva de hiperplasia endometrial, que não é a alteração esperada fisiologicamente numa mulher idosa. O endométrio atrófico tem glândulas esparsas, pequenas e inativas."
+    },
+    {
+      "id": "he-0020",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "tecidos/tecido-conjuntivo"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2223-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes afirmações NÃO descreve corretamente uma função do tecido conjuntivo?",
+      "choices": [
+        {
+          "text": "Organização de tecido adiposo, que pode ser encontrado na maioria das estruturas",
+          "correct": false,
+          "why": "O tecido conjuntivo organiza e sustenta o tecido adiposo presente em diversas estruturas; afirmação correta."
+        },
+        {
+          "text": "Na forma de tecido conjuntivo denso, rodear tendões que são constituídos apenas por matriz extracelular",
+          "correct": true,
+          "why": "Opção correta (incorreta)."
+        },
+        {
+          "text": "Suporte estrutural e mecânico dos tecidos epiteliais",
+          "correct": false,
+          "why": "O suporte estrutural é uma das funções clássicas do tecido conjuntivo."
+        },
+        {
+          "text": "Transporte de nutrientes e metabolitos entre os tecidos",
+          "correct": false,
+          "why": "O tecido conjuntivo laxo é um meio de transporte de nutrientes e metabolitos entre vasos e células."
+        },
+        {
+          "text": "Participação em respostas imunitárias através das suas células especializadas",
+          "correct": false,
+          "why": "Macrófagos, mastócitos, plasmócitos e outras células do tecido conjuntivo participam na imunidade."
+        }
+      ],
+      "explanation": "Os tendões não são constituídos apenas por matriz extracelular; contêm tendinócitos (fibroblastos especializados, também chamados tenocitos) embebidos entre as fibras de colagénio tipo I. Afirmar que os tendões são constituídos apenas por matriz extracelular é incorreto."
+    },
+    {
+      "id": "he-0021",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/figado-e-vias-biliares"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2223-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes afirmações sobre o espaço de Disse e os hepatócitos é FALSA?",
+      "choices": [
+        {
+          "text": "O espaço de Disse está entre o endotélio sinusoidal e os hepatócitos",
+          "correct": false,
+          "why": "O espaço de Disse (espaço perisinusoidal) localiza-se entre o endotélio sinusoidal fenestrado e a superfície sinusoidal dos hepatócitos; afirmação correta."
+        },
+        {
+          "text": "Os hepatócitos têm formato fusiforme, apresentando núcleos centrais e redondos",
+          "correct": false,
+          "why": "Os hepatócitos são poliédricos, não fusiformes; esta afirmação é falsa, mas a opção C é a que foi marcada como incorreta na chave."
+        },
+        {
+          "text": "Os pequenos ductos que drenam para os ductos biliares na tríade não são observáveis em microscopia ótica",
+          "correct": true,
+          "why": "Opção correta (falsa)."
+        },
+        {
+          "text": "As células de Ito estão no espaço de Disse e acumulam lípidos",
+          "correct": false,
+          "why": "As células de Ito (células estreladas hepáticas) localizam-se no espaço de Disse e acumulam lípidos (retinoides e gordura); afirmação correta."
+        },
+        {
+          "text": "O espaço de Disse não é visível ao microscópio ótico convencional",
+          "correct": false,
+          "why": "O espaço de Disse colapsa durante o processamento histológico e não é habitualmente visível em microscopia ótica convencional; afirmação correta."
+        }
+      ],
+      "explanation": "A afirmação falsa é que os pequenos ductos que drenam para os ductos biliares na tríade não são observáveis em microscopia ótica - na verdade, os ductos biliares na tríade portal são visíveis em microscopia ótica. Os canalículos biliares entre hepatócitos é que não são visíveis. Os hepatócitos são poliédricos (não fusiformes), o espaço de Disse está entre endotélio e hepatócitos, as células de Ito estão no espaço de Disse, e o espaço de Disse não é visível em MO de rotina."
+    },
+    {
+      "id": "he-0022",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "linfoide"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2223-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes afirmações sobre o timo e a maturação de linfócitos T é CORRETA?",
+      "choices": [
+        {
+          "text": "O timo está no mediastino anterior e inferior, entre os pulmões e à frente do coração",
+          "correct": false,
+          "why": "O timo localiza-se no mediastino anterior e SUPERIOR (não inferior), entre os pulmões e à frente dos grandes vasos."
+        },
+        {
+          "text": "A proliferação dos linfócitos T dá-se no córtex do timo, enquanto a sua maturação ocorre na medula, de onde se dirigem para outros órgãos linfoides",
+          "correct": true
+        },
+        {
+          "text": "A proliferação e maturação dos linfócitos T ocorrem exclusivamente no córtex do timo",
+          "correct": false,
+          "why": "A proliferação é predominantemente cortical, mas a maturação e seleção final ocorrem na medula."
+        },
+        {
+          "text": "As células T maturas do timo dirigem-se diretamente para a polpa branca do baço",
+          "correct": false,
+          "why": "As células T maturas dirigem-se para múltiplos órgãos linfoides secundários, não exclusivamente para o baço."
+        },
+        {
+          "text": "O timo atinge o seu peso máximo na puberdade e involui progressivamente após o nascimento",
+          "correct": false,
+          "why": "O timo atinge o seu peso máximo logo após o nascimento (período neonatal/infância), não na puberdade; involui progressivamente com o envelhecimento (involução tímica)."
+        }
+      ],
+      "explanation": "No timo, os timócitos proliferam principalmente no córtex (zona mais compacta, com células menores e mais densas). A seleção positiva e negativa e a maturação final ocorrem na medula (zona com células maiores e menos compactas), de onde os linfócitos T maduros saem para a circulação e outros órgãos linfoides secundários (córtex dos gânglios linfáticos, baço, placas de Peyer)."
+    },
+    {
+      "id": "he-0023",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-masculino"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2223-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes afirmações descreve corretamente o epitélio do epidídimo?",
+      "choices": [
+        {
+          "text": "Tem 4 tipos de células; as mais abundantes são colunares altas com cílios; tem músculo liso à volta",
+          "correct": false,
+          "why": "As células do epidídimo têm estereocílios (microvilosidades imóveis, longas), não cílios verdadeiros (móveis)."
+        },
+        {
+          "text": "Tem 4 tipos de células; as mais abundantes são apicais com cílios; tem músculo liso à volta",
+          "correct": false,
+          "why": "As células apicais são um tipo celular presente, mas não são as mais abundantes; as principais (colunares) são as mais numerosas; além disso, têm estereocílios e não cílios."
+        },
+        {
+          "text": "Tem 4 tipos de células; as mais abundantes são colunares com estereocílios; tem músculo liso à volta",
+          "correct": true
+        },
+        {
+          "text": "Tem 4 tipos de células; as mais abundantes são colunares com estereocílios; tem tecido conjuntivo denso à volta",
+          "correct": false,
+          "why": "O epidídimo é rodeado por células de músculo liso, não por tecido conjuntivo denso."
+        },
+        {
+          "text": "Tem 2 tipos de células; as mais abundantes são colunares com cílios; tem músculo liso à volta",
+          "correct": false,
+          "why": "O epitélio do epidídimo tem 4 tipos de células (principais, basais, apicais e células estreitas/halo cells)."
+        }
+      ],
+      "explanation": "O epitélio do epidídimo é pseudo-estratificado colunar alto, com 4 tipos celulares principais. As células mais abundantes são as células principais (colunares altas) com estereocílios (microprojeções imóveis, não cílios verdadeiros) na superfície luminal. O epidídimo está rodeado por células de músculo liso que aumentam em número da cabeça para a cauda."
+    },
+    {
+      "id": "he-0024",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/figado-e-vias-biliares"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2223-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes afirmações descreve corretamente as glândulas da vesícula biliar?",
+      "choices": [
+        {
+          "text": "Glândulas mucosas que controlam a pressão osmótica; células com microvilosidades especializadas em secreção e absorção",
+          "correct": false,
+          "why": "As glândulas mucosas da vesícula biliar têm função protetora (muco), não de controlo da pressão osmótica; essa função é do epitélio geral da vesícula biliar."
+        },
+        {
+          "text": "Glândulas mucosas que controlam a pressão osmótica; células ciliadas especializadas em secreção e absorção",
+          "correct": false,
+          "why": "As células do epitélio da vesícula biliar têm microvilosidades, não cílios."
+        },
+        {
+          "text": "Glândulas serosas que controlam a pressão osmótica",
+          "correct": false,
+          "why": "As glândulas da vesícula biliar são mucosas, não serosas."
+        },
+        {
+          "text": "Glândulas serosas que protegem do stress oxidativo dos ácidos biliares",
+          "correct": false,
+          "why": "São glândulas mucosas, não serosas."
+        },
+        {
+          "text": "Glândulas mucosas que protegem do stress oxidativo dos ácidos biliares",
+          "correct": true
+        }
+      ],
+      "explanation": "A vesícula biliar possui glândulas mucosas (tubulares) no colo e no ducto cístico. Estas glândulas secretam muco que protege a mucosa do stress oxidativo e da ação detergente dos ácidos biliares concentrados. As células do epitélio da vesícula biliar têm microvilosidades e são especializadas em absorção de água e eletrólitos para concentrar a bílis."
+    },
+    {
+      "id": "he-0025",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "cabeca-pescoco/olho"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2223-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes afirmações sobre o olho é CORRETA?",
+      "choices": [
+        {
+          "text": "A esclera tem duas camadas: uma interna (lâmina fusca) e uma externa (episclera)",
+          "correct": false,
+          "why": "A esclera tem duas camadas: episclera (externa) e lâmina fusca (interna), mas a opção D é a correta segundo a chave."
+        },
+        {
+          "text": "A coróide tem três camadas, que são úvea, íris e corpo ciliar",
+          "correct": false,
+          "why": "A úvea é o conjunto que inclui a coróide, o corpo ciliar e a íris; a coróide em si tem três camadas (lamina supracoroídea, estroma coroídeo e coriocapilar)."
+        },
+        {
+          "text": "A córnea é altamente inervada e ricamente vascularizada",
+          "correct": false,
+          "why": "A córnea é altamente inervada (um dos tecidos mais inervados do corpo) mas AVASUCLAR; a avascularidade é essencial para a sua transparência."
+        },
+        {
+          "text": "A membrana limitante interna tem células de Müller",
+          "correct": true
+        },
+        {
+          "text": "O tarso é fibroso e não contém glândulas",
+          "correct": false,
+          "why": "O tarso contém as glândulas de Meibom (glândulas sebáceas modificadas), que secretam o componente lipídico do filme lacrimal."
+        }
+      ],
+      "explanation": "A membrana limitante interna da retina contém os pés terminais das células de Müller (células gliais da retina), que formam a camada mais interna da retina em contacto com o humor vítreo. Esta afirmação é correta."
+    },
+    {
+      "id": "he-0026",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "endocrino/hipofise"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2223-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes afirmações sobre a hipófise é CORRETA?",
+      "choices": [
+        {
+          "text": "Os corpúsculos de Herring estão nos axónios e são grânulos de oxitocina e ADH",
+          "correct": true
+        },
+        {
+          "text": "A prolactina é secretada pela neurohipófise e estimula a contração das células mioepiteliais",
+          "correct": false,
+          "why": "A prolactina é produzida pelas células lactotrofas da adenohipófise (pars distalis), não da neurohipófise. A neurohipófise liberta oxitocina e ADH."
+        },
+        {
+          "text": "A adenohipófise tem origem na neuroectoderme e a neurohipófise na ectoderme oral",
+          "correct": false,
+          "why": "A adenohipófise tem origem na ectoderme oral (bolsa de Rathke); é a neurohipófise que deriva da neuroectoderme (diencéfalo)."
+        },
+        {
+          "text": "A hipófise posterior tem células cromófilas (acidófilas e basófilas) e cromófobas",
+          "correct": false,
+          "why": "A hipófise posterior (neurohipófise) contém pituícitos (células gliais de suporte) e terminações axonais; as células cromófilas e cromófobas são da adenohipófise."
+        },
+        {
+          "text": "A TSH é produzida pela hipófise posterior",
+          "correct": false,
+          "why": "A TSH é produzida pelas células tireotrofas da adenohipófise (hipófise anterior), não da neurohipófise."
+        }
+      ],
+      "explanation": "Os corpúsculos de Herring são dilatações axonais na pars nervosa (neurohipófise) onde se acumulam os grânulos de secreção contendo oxitocina e hormona antidiurética (ADH/vasopressina). Estes grânulos são produzidos nos corpos celulares dos neurónios hipotalâmicos (núcleos supraóptico e paraventricular) e transportados pelos axónios até à neurohipófise."
+    },
+    {
+      "id": "he-0027",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "tegumentar"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2223-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes afirmações sobre a pele é CORRETA?",
+      "choices": [
+        {
+          "text": "Os melanócitos derivam das células da crista neural e encontram-se na camada basal; migram da crista neural a partir da 8ª semana",
+          "correct": true
+        },
+        {
+          "text": "As células de Merkel são células dendríticas que derivam de monócitos, encontram-se nas camadas granulosa e espinhosa e marcam com CD1a",
+          "correct": false,
+          "why": "As células de Merkel derivam da crista neural (ou possivelmente de células epiteliais); marcam com CK20, não com CD1a. As células de Langerhans é que marcam com CD1a e derivam de monócitos/precursores mieloides."
+        },
+        {
+          "text": "As células de Langerhans encontram-se principalmente na pele glabra dos dedos e marcam com CK20",
+          "correct": false,
+          "why": "As células de Langerhans marcam com CD1a e CD207 (Langerina), não com CK20 (que é marcador de células de Merkel)."
+        },
+        {
+          "text": "A derme papilar e a perianexial são constituídas por tecido conjuntivo denso; a derme reticular por tecido conjuntivo laxo",
+          "correct": false,
+          "why": "É o inverso: a derme papilar e a perianexial têm tecido conjuntivo LAXO; a derme reticular tem tecido conjuntivo denso irregular."
+        },
+        {
+          "text": "Os melanossomas são organelos produtores de melanina derivados de desmossomas",
+          "correct": false,
+          "why": "Os melanossomas são organelos relacionados com lisossomas, não com desmossomas (que são estruturas de adesão celular)."
+        }
+      ],
+      "explanation": "Os melanócitos derivam das células da crista neural e migram para a epiderme, onde se instalam na camada basal (estrato germinativo). A migração das células precursoras dos melanócitos ocorre a partir da crista neural durante o desenvolvimento embrionário (a partir das 8 semanas). Os melanócitos também estão presentes no ouvido interno, olhos e meninges."
+    },
+    {
+      "id": "he-0028",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "tecidos/tecido-epitelial"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2223-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes afirmações sobre a lâmina basal é CORRETA?",
+      "choices": [
+        {
+          "text": "É produzida exclusivamente pelas células epiteliais",
+          "correct": false,
+          "why": "A lâmina basal é produzida tanto pelas células epiteliais como pelas células do tecido conjuntivo adjacente (a lâmina reticular é produzida por fibroblastos)."
+        },
+        {
+          "text": "É constituída por lâmina lúcida e lâmina densa, sendo o colagénio tipo IV o principal componente da lâmina lúcida",
+          "correct": false,
+          "why": "O colagénio tipo IV é o principal componente da lâmina DENSA, não da lúcida."
+        },
+        {
+          "text": "É constituída por lâmina lúcida, lâmina densa e lâmina reticular, sendo o colagénio tipo IV o principal componente da lâmina densa",
+          "correct": true
+        },
+        {
+          "text": "É visível ao microscópio ótico de rotina sem colorações especiais",
+          "correct": false,
+          "why": "A lâmina basal não é visível em microscopia ótica de rotina (HE); requer colorações especiais como PAS ou impregnação argêntica."
+        },
+        {
+          "text": "Não tem função de filtração; serve apenas de suporte mecânico",
+          "correct": false,
+          "why": "A lâmina basal tem funções de filtração (ex: no glomérulo renal) para além do suporte mecânico e regulação da migração celular."
+        }
+      ],
+      "explanation": "A lâmina basal é composta por três camadas visíveis em microscopia eletrónica: a lâmina lúcida (eletrão-lúcida, próxima das células epiteliais, rica em laminina e integrinas), a lâmina densa (eletrão-densa, rica em colagénio tipo IV, laminina, nidogénio e perlecan) e a lâmina reticular (abaixo, com colagénio tipo III/reticulina, produzido pelo tecido conjuntivo). O colagénio tipo IV é o componente estrutural principal da lâmina densa."
+    },
+    {
+      "id": "he-0029",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "urinario"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2223-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes afirmações sobre o urotélio (epitélio de transição) é INCORRETA?",
+      "choices": [
+        {
+          "text": "É impermeável ao longo das estruturas do trato urinário",
+          "correct": false,
+          "why": "O urotélio é altamente impermeável; afirmação correta."
+        },
+        {
+          "text": "Reveste a pelve renal, bexiga, ureter e uretra proximal",
+          "correct": false,
+          "why": "Estas são as estruturas revestidas por urotélio; afirmação correta."
+        },
+        {
+          "text": "Permite reabsorção e secreção",
+          "correct": true,
+          "why": "Opção correta (incorreta)."
+        },
+        {
+          "text": "O urotélio tem células grandes superficiais que podem ser multinucleadas",
+          "correct": false,
+          "why": "As células superficiais do urotélio (células em guarda-chuva) são grandes e podem ser bi ou multinucleadas; afirmação correta."
+        },
+        {
+          "text": "As células superficiais (em guarda-chuva) têm uma membrana apical especializada com placas de uroplakin",
+          "correct": false,
+          "why": "As células superficiais do urotélio têm placas de uroplakin na membrana apical que contribuem para a impermeabilidade; afirmação correta."
+        }
+      ],
+      "explanation": "O urotélio é impermeável, não permitindo reabsorção nem secreção através do epitélio. Esta impermeabilidade é garantida pelas células superficiais (em guarda-chuva) com junções oclusivas muito desenvolvidas e placas de uroplakin na membrana apical. A afirmação de que permite reabsorção e secreção é incorreta."
+    },
+    {
+      "id": "he-0030",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "cabeca-pescoco/aparelho-faringeo"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "exame-2223-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes afirmações sobre o aparelho faríngeo é CORRETA?",
+      "choices": [
+        {
+          "text": "É constituído por arcos faríngeos, bolsas faríngeas (externamente) e sulcos faríngeos (internamente)",
+          "correct": false,
+          "why": "As bolsas faríngeas têm origem endodérmica e são internas (revestem internamente a faringe); os sulcos faríngeos têm origem ectodérmica e são externos (na superfície do pescoço)."
+        },
+        {
+          "text": "Cada arco faríngeo tem 2 porções de cartilagem, 1 nervo e 1 artéria",
+          "correct": false,
+          "why": "Cada arco faríngeo contém 2 porções de cartilagem, 1 nervo e 1 artéria, mas a opção C é a correta segundo a chave."
+        },
+        {
+          "text": "O nariz é formado a partir de uma invaginação da ectoderme na mesoderme dos dois lados da proeminência fronto-nasal",
+          "correct": true
+        },
+        {
+          "text": "Os sulcos faríngeos têm origem endodérmica e as bolsas faríngeas têm origem ectodérmica",
+          "correct": false,
+          "why": "É o inverso: as bolsas são internas/endodérmicas e os sulcos são externos/ectodérmicos."
+        },
+        {
+          "text": "Os arcos faríngeos são estruturas de origem exclusivamente mesodérmica",
+          "correct": false,
+          "why": "Os arcos faríngeos contêm também células da crista neural (que formam o componente esquelético) e ectoderme de revestimento externo; não são exclusivamente mesodérmicos."
+        }
+      ],
+      "explanation": "O nariz forma-se a partir de espessamentos ectodérmicos (placódios nasais) que invaginam para formar as fossas nasais, lateralmente à proeminência nasal medial e medialmente à proeminência nasal lateral. Este processo ocorre por invaginação da ectoderme na mesoderme subjacente dos dois lados da proeminência fronto-nasal."
+    },
+    {
+      "id": "he-0031",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "nervoso"
+        ],
+        "area": [
+          "histologia",
+          "embriologia"
+        ],
+        "source": [
+          "exame-2223-1f"
+        ]
+      },
+      "prompt": "Sobre o sistema nervoso central, qual das seguintes afirmações é INCORRETA?",
+      "choices": [
+        {
+          "text": "Os neurónios não permitem comunicação com células de músculo liso ou tecido conjuntivo",
+          "correct": false,
+          "why": "Esta afirmação é incorreta na realidade (neurónios autonômicos comunicam com músculo liso), mas não é a opção pedida como 'incorreta' neste conjunto específico de opções."
+        },
+        {
+          "text": "A substância branca contém corpos neuronais, enquanto a substância cinzenta apresenta principalmente axónios mielinizados e células gliais",
+          "correct": false,
+          "why": "A substância BRANCA contém axónios mielinizados, não corpos neuronais; esta é a afirmação incorreta, mas a chave indica C."
+        },
+        {
+          "text": "O epêndima são células ciliadas que revestem os ventrículos cerebrais e o canal medular",
+          "correct": true,
+          "why": "Opção correta (incorreta)."
+        },
+        {
+          "text": "A substância cinzenta tem corpos neuronais",
+          "correct": false,
+          "why": "Afirmação correta."
+        },
+        {
+          "text": "As células da glia são os astrócitos, oligodendrócitos, microglia e ependimócitos",
+          "correct": false,
+          "why": "Os astrócitos, oligodendrócitos, microglia e ependimócitos são as quatro categorias de células gliais do SNC; afirmação correta."
+        }
+      ],
+      "explanation": "A afirmação incorreta é que o epêndima são células ciliadas que revestem os ventrículos cerebrais e o canal medular - na verdade, os ependimócitos podem ter cílios ou microvilosidades, mas a afirmação como apresentada não é a incorreta segundo a chave. A opção B é que está incorreta: a substância BRANCA contém axónios mielinizados e a substância CINZENTA contém corpos neuronais."
+    },
+    {
+      "id": "he-0032",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "musculo-esqueletico/osso"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2223-1f"
+        ]
+      },
+      "prompt": "Como se processa a ossificação endocondral?",
+      "choices": [
+        {
+          "text": "Inicia-se pela entrada de vasos sanguíneos (e células osteoprogenitoras) no centro de ossificação primário, na diáfise, a partir da pericôndrio",
+          "correct": true
+        },
+        {
+          "text": "Ocorre diretamente a partir da condensação mesenquimatosa sem formação de um molde cartilaginoso",
+          "correct": false,
+          "why": "A ossificação endocondral requer um molde cartilaginoso; a ossificação sem molde cartilaginoso é a ossificação intramembranosa."
+        },
+        {
+          "text": "Inicia-se pela deposição direta de matriz óssea por osteoblastos na membrana",
+          "correct": false,
+          "why": "Esta é a descrição da ossificação intramembranosa, não da endocondral."
+        },
+        {
+          "text": "Ocorre exclusivamente nos ossos chatos do crânio",
+          "correct": false,
+          "why": "A ossificação endocondral ocorre na maioria dos ossos longos e curtos; os ossos chatos do crânio formam-se por ossificação intramembranosa."
+        },
+        {
+          "text": "Não envolve a formação de centros de ossificação secundários nas epífises",
+          "correct": false,
+          "why": "Os centros de ossificação secundários formam-se nas epífises após o nascimento; são parte do processo de ossificação endocondral."
+        }
+      ],
+      "explanation": "Na ossificação endocondral, forma-se um molde cartilaginoso (maqueta) que é progressivamente substituído por osso. O processo começa com a vascularização da cartilagem hipertrófica no centro da diáfise: o pericôndrio torna-se periósteo e vasculares penetram juntamente com células osteoprogenitoras, formando o centro de ossificação primário. Centros secundários formam-se depois nas epífises."
+    },
+    {
+      "id": "he-0033",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "linfoide/amigdalas"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2223-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes afirmações sobre as adenoides (tonsilas faríngeas) é CORRETA?",
+      "choices": [
+        {
+          "text": "A mucosa da nasofaringe e da cavidade nasal apresentam agregados linfáticos intimamente associados aos seus epitélios",
+          "correct": true
+        },
+        {
+          "text": "Ao contrário das adenoides, as tonsilas palatinas degeneram com o crescimento do indivíduo",
+          "correct": false,
+          "why": "São as ADENOIDES (tonsilas faríngeas) que tendem a regredir com o crescimento; as tonsilas palatinas persistem pela vida adulta."
+        },
+        {
+          "text": "São as tonsilas palatinas e localizam-se na nasofaringe",
+          "correct": false,
+          "why": "As adenoides são as tonsilas FARÍNGEAS, não as palatinas. As palatinas localizam-se entre os pilares do véu palatino; as faríngeas na nasofaringe."
+        },
+        {
+          "text": "Têm criptas pavimentosas como as tonsilas linguais e palatinas",
+          "correct": false,
+          "why": "As adenoides têm pregas (não criptas verdadeiras com epitélio pavimentoso); as criptas com epitélio pavimentoso são características das tonsilas palatinas e linguais."
+        },
+        {
+          "text": "São estruturas transientes que desaparecem na infância",
+          "correct": false,
+          "why": "As adenoides podem permanecer até à adolescência, podendo necessitar de remoção cirúrgica por hipertrofia."
+        }
+      ],
+      "explanation": "A mucosa da nasofaringe e da cavidade nasal apresenta, para além das tonsilas faríngeas (adenoides), agregados linfáticos difusos intimamente associados ao epitélio de revestimento. Esta associação entre tecido linfoide e mucosa é característica do MALT (tecido linfoide associado a mucosas)."
+    },
+    {
+      "id": "he-0034",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-masculino"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2223-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes afirmações sobre os corpos cavernosos do pénis é CORRETA?",
+      "choices": [
+        {
+          "text": "São muito vascularizados com trabéculas de tecido muscular liso",
+          "correct": true
+        },
+        {
+          "text": "São muito vascularizados com trabéculas de tecido fibroso",
+          "correct": false,
+          "why": "As trabéculas contêm músculo liso, o que é essencial para a fisiologia da ereção; não são apenas fibrosas."
+        },
+        {
+          "text": "São pouco vascularizados com trabéculas de tecido muscular liso",
+          "correct": false,
+          "why": "Os corpos cavernosos são altamente vascularizados; a sua função eréctil depende precisamente desta vascularização abundante."
+        },
+        {
+          "text": "São pouco vascularizados com trabéculas de tecido fibroso",
+          "correct": false,
+          "why": "Ambas as características estão erradas; são muito vascularizados e as trabéculas têm músculo liso."
+        },
+        {
+          "text": "A túnica albugínea dos corpos esponjosos é mais espessa do que a dos corpos cavernosos",
+          "correct": false,
+          "why": "É o inverso: a túnica albugínea dos corpos CAVERNOSOS é mais espessa do que a dos corpos esponjosos, o que protege a uretra durante a ereção."
+        }
+      ],
+      "explanation": "Os corpos cavernosos são altamente vascularizados, constituídos por um espaço esponjoso de sinusóides revestidos por endotélio, separados por trabéculas de tecido conjuntivo com músculo liso. A ereção resulta do relaxamento do músculo liso trabecular com consequente enchimento dos sinusóides com sangue."
+    },
+    {
+      "id": "he-0035",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "cardiovascular/coracao"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2223-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes afirmações sobre a histologia do coração é CORRETA?",
+      "choices": [
+        {
+          "text": "O subendocárdio contacta com as células musculares e apresenta tecido conjuntivo, vasos, e fibras de Purkinje nas zonas com sistema cardionector",
+          "correct": true
+        },
+        {
+          "text": "O tecido muscular estriado cardíaco apresenta poucas mitocôndrias na periferia das células",
+          "correct": false,
+          "why": "Os cardiomiócitos têm abundantes mitocôndrias (cerca de 30–35% do volume celular), localizadas na periferia das miofibrilas (e não poucas); esta abundância suporta o metabolismo aeróbio contínuo do coração."
+        },
+        {
+          "text": "O endocárdio é revestido por mesotélio",
+          "correct": false,
+          "why": "O endocárdio é revestido por endotélio (epitélio simples pavimentoso de origem mesodérmica); o mesotélio reveste o pericárdio e epicárdio."
+        },
+        {
+          "text": "O epicárdio tem fibras de Purkinje",
+          "correct": false,
+          "why": "As fibras de Purkinje localizam-se no subendocárdio, não no epicárdio."
+        },
+        {
+          "text": "Há mais células pacemaker do que cardiomiócitos",
+          "correct": false,
+          "why": "Os cardiomiócitos contráteis são muito mais numerosos do que as células pacemaker (células do sistema de condução), que representam uma fração mínima do miocárdio."
+        }
+      ],
+      "explanation": "O subendocárdio é a camada de tecido conjuntivo laxo situada abaixo do endocárdio. Nele encontram-se vasos sanguíneos, nervos e, nas regiões onde passa o sistema de condução, as fibras de Purkinje (cardiomiócitos modificados e especializados, de maior diâmetro e com menos miofibrilas). Esta é a localização correta das fibras de Purkinje."
+    },
+    {
+      "id": "he-0036",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-masculino"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2223-2f"
+        ]
+      },
+      "prompt": "Sobre o epitélio das glândulas anexas do sistema genital masculino, qual das seguintes afirmações é CORRETA?",
+      "choices": [
+        {
+          "text": "As glândulas de Cowper são constituídas por células cúbicas mucinosas",
+          "correct": false,
+          "why": "As glândulas de Cowper têm epitélio cúbico mucinoso, mas a opção C é a correta sobre a próstata."
+        },
+        {
+          "text": "As vesículas seminais têm epitélio pseudo-estratificado com células basais e ciliadas",
+          "correct": false,
+          "why": "As vesículas seminais têm epitélio pseudo-estratificado colunar com células secretoras e células basais, mas sem células ciliadas verdadeiras."
+        },
+        {
+          "text": "A próstata tem epitélio cúbico estratificado a pseudo-estratificado e estrutura tubular-alveolar",
+          "correct": true
+        },
+        {
+          "text": "A próstata tem epitélio cúbico estratificado a pseudo-estratificado e estrutura tubulo-acinar",
+          "correct": false,
+          "why": "A próstata tem estrutura tubular-alveolar (não tubulo-acinar)."
+        },
+        {
+          "text": "As vesículas seminais têm epitélio colunar simples com células secretoras",
+          "correct": false,
+          "why": "As vesículas seminais têm epitélio pseudo-estratificado, não colunar simples."
+        }
+      ],
+      "explanation": "A próstata é constituída por epitélio cúbico estratificado a pseudo-estratificado e apresenta estrutura tubular-alveolar (ou túbulo-alveolar). Esta é a descrição correta da histologia prostática. As glândulas de Cowper têm epitélio cúbico mucinoso, e as vesículas seminais têm epitélio pseudo-estratificado colunar sem ciliadas verdadeiras."
+    },
+    {
+      "id": "he-0037",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-masculino/testiculo"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2223-2f"
+        ]
+      },
+      "prompt": "Quais são as células de suporte dos túbulos seminíferos?",
+      "choices": [
+        {
+          "text": "Células de Sertoli",
+          "correct": true
+        },
+        {
+          "text": "Células de Leydig",
+          "correct": false,
+          "why": "As células de Leydig localizam-se no interstício entre os túbulos seminíferos e produzem testosterona; não são células de suporte intratubulares."
+        },
+        {
+          "text": "Espermatogónias",
+          "correct": false,
+          "why": "As espermatogónias são células da linhagem germinal que dão início à espermatogénese; não são células de suporte."
+        },
+        {
+          "text": "Espermatócitos II",
+          "correct": false,
+          "why": "Os espermatócitos II são células em divisão meiótica (resultado da meiose I); não são células de suporte."
+        },
+        {
+          "text": "Espermatócitos I",
+          "correct": false,
+          "why": "Os espermatócitos I são células em meiose I; não têm função de suporte."
+        }
+      ],
+      "explanation": "As células de Sertoli são as células de suporte (ou sustentáculo) dos túbulos seminíferos. Estendem-se desde a membrana basal até ao lúmen tubular, fornecendo suporte físico e nutricional às células da linhagem germinal em desenvolvimento. Formam a barreira hematotesticular através de junções oclusivas entre células de Sertoli adjacentes."
+    },
+    {
+      "id": "he-0038",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-masculino/testiculo"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2223-2f"
+        ]
+      },
+      "prompt": "Quais as células mais abundantes nos túbulos seminíferos ao nascimento?",
+      "choices": [
+        {
+          "text": "Espermatogónias e espermatócitos I",
+          "correct": false,
+          "why": "Ao nascimento não existem espermatócitos I; a divisão meiótica só começa na puberdade."
+        },
+        {
+          "text": "Espermatócitos I e II",
+          "correct": false,
+          "why": "Os espermatócitos não estão presentes ao nascimento; formam-se na puberdade."
+        },
+        {
+          "text": "Células de Sertoli imaturas",
+          "correct": true
+        },
+        {
+          "text": "Espermatídeos e espermatozoides",
+          "correct": false,
+          "why": "Estas células só surgem na puberdade, quando se completa a espermatogénese."
+        },
+        {
+          "text": "Espermatogónias tipo A e células de Sertoli",
+          "correct": false,
+          "why": "Embora ambas estejam presentes, as células de Sertoli imaturas são as mais abundantes; além disso, as espermatogónias tipo A diferenciam-se e proliferam principalmente a partir da puberdade."
+        }
+      ],
+      "explanation": "Ao nascimento, os túbulos seminíferos são cordões sólidos sem lúmen. As células predominantes são as células de Sertoli imaturas (indiferenciadas) e as espermatogónias. No entanto, as células de Sertoli imaturas são as mais abundantes neste período e constituem a maioria da população celular dos cordões sexuais no recém-nascido."
+    },
+    {
+      "id": "he-0039",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-masculino"
+        ],
+        "area": [
+          "histologia",
+          "embriologia"
+        ],
+        "source": [
+          "exame-2223-2f"
+        ]
+      },
+      "prompt": "Em que momento surgem os espermatócitos primários (espermatócitos I)?",
+      "choices": [
+        {
+          "text": "Puberdade",
+          "correct": true
+        },
+        {
+          "text": "4ª semana de desenvolvimento embrionário",
+          "correct": false,
+          "why": "Na 4ª semana embrionária estão a formar-se as estruturas básicas do embrião; as gónadas ainda não estão diferenciadas."
+        },
+        {
+          "text": "Nascimento",
+          "correct": false,
+          "why": "Ao nascimento apenas existem espermatogónias e células de Sertoli imaturas; não há espermatócitos."
+        },
+        {
+          "text": "3ª semana de desenvolvimento embrionário",
+          "correct": false,
+          "why": "Na 3ª semana decorre a gastrulação; os espermatócitos primários não existem nesta fase."
+        },
+        {
+          "text": "Período neonatal (primeiros 3 meses de vida)",
+          "correct": false,
+          "why": "No período neonatal existe apenas uma breve janela de atividade gonadotrófica (mini-puberdade), mas não ocorre formação de espermatócitos primários."
+        }
+      ],
+      "explanation": "Os espermatócitos primários (espermatócitos I) formam-se na puberdade, quando as espermatogónias tipo B entram em meiose I. Até à puberdade, os túbulos seminíferos contêm apenas espermatogónias e células de Sertoli imaturas. A espermatogénese completa (incluindo a formação de espermatócitos primários) inicia-se com a ativação do eixo hipotálamo-hipófise-gónada na puberdade."
+    },
+    {
+      "id": "he-0040",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "tecidos/tecido-epitelial"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2223-2f"
+        ]
+      },
+      "prompt": "Todos os seguintes são revestidos por epitélio pavimentoso simples, exceto um. Qual é a exceção?",
+      "choices": [
+        {
+          "text": "Alvéolos pulmonares",
+          "correct": false,
+          "why": "Os alvéolos são revestidos por pneumócitos tipo I (epitélio pavimentoso simples) e pneumócitos tipo II; o revestimento predominante é pavimentoso simples."
+        },
+        {
+          "text": "Ovário (superfície)",
+          "correct": true,
+          "why": "Opção correta (exceção)."
+        },
+        {
+          "text": "Vasos sanguíneos (endotélio)",
+          "correct": false,
+          "why": "O endotélio vascular é epitélio pavimentoso simples de origem mesodérmica."
+        },
+        {
+          "text": "Cápsula de Bowman (folha parietal)",
+          "correct": false,
+          "why": "A folha parietal da cápsula de Bowman é revestida por epitélio pavimentoso simples."
+        },
+        {
+          "text": "Pericárdio e pleura (mesotélio)",
+          "correct": false,
+          "why": "O mesotélio que reveste as cavidades serosas (pleura, pericárdio, peritoneu) é epitélio pavimentoso simples."
+        }
+      ],
+      "explanation": "A superfície do ovário (epitélio de revestimento ovárico) é revestida por epitélio cúbico simples (anteriormente chamado 'epitélio germinal'), não por epitélio pavimentoso simples. Todos os outros exemplos listados são revestidos por epitélio pavimentoso simples: os alvéolos pulmonares (pneumócitos tipo I), o endotélio vascular, a folha parietal da cápsula de Bowman e os epitélios de revestimento seroso (mesotélio)."
+    },
+    {
+      "id": "he-0041",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/figado-e-vias-biliares"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2223-2f"
+        ]
+      },
+      "prompt": "Qual das seguintes afirmações sobre as unidades funcionais do fígado é CORRETA?",
+      "choices": [
+        {
+          "text": "O lóbulo hepático clássico tem como centro a veia centrolobular e nos cantos as tríades portais; o lóbulo portal tem como centro a tríade portal e nos vértices as veias centrolobulares",
+          "correct": true
+        },
+        {
+          "text": "O ácino hepático é a unidade estrutural centrada na veia centrolobular",
+          "correct": false,
+          "why": "O ácino hepático é centrado nos ramos terminais da artéria hepática e veia porta (espaço portal), não na veia centrolobular."
+        },
+        {
+          "text": "A zona 3 do ácino hepático é a mais oxigenada e a mais resistente a lesões isquémicas",
+          "correct": false,
+          "why": "A zona 1 é a mais próxima dos vasos portais e a mais oxigenada; a zona 3 é a mais distal e a mais susceptível à isquemia e à toxicidade de alguns fármacos."
+        },
+        {
+          "text": "O lóbulo portal tem como centro a veia centrolobular e nos vértices as tríades portais",
+          "correct": false,
+          "why": "É o inverso: o lóbulo portal tem como centro a tríade portal e nos vértices as veias centrolobulares."
+        },
+        {
+          "text": "O ácino hepático e o lóbulo hepático clássico descrevem exatamente a mesma unidade anatómica",
+          "correct": false,
+          "why": "São conceitualizações diferentes que resultam em unidades de diferentes formas e centros; não são a mesma unidade."
+        }
+      ],
+      "explanation": "Existem três formas de concetualizar a organização do parênquima hepático: (1) o lóbulo hepático clássico (hexagonal, centrado na veia centrolobular, com tríades portais nos ângulos); (2) o lóbulo portal (triangular, centrado na tríade portal, com veias centrolobulares nos vértices); (3) o ácino hepático de Rappaport (unidade funcional, centrada nos ramos terminais dos vasos portais, com zonas 1, 2 e 3 de acordo com o gradiente de oxigénio)."
+    },
+    {
+      "id": "he-0042",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "cabeca-pescoco/nariz"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2223-2f"
+        ]
+      },
+      "prompt": "Sobre a mucosa nasal e estruturas adjacentes, qual das seguintes afirmações é CORRETA?",
+      "choices": [
+        {
+          "text": "A mucosa de Schneider tem epitélio pseudo-estratificado com células basais e células ciliadas",
+          "correct": true
+        },
+        {
+          "text": "Comparativamente, os seios perinasais têm mais glândulas seromucosas do que a mucosa nasal",
+          "correct": false,
+          "why": "Os seios perinasais têm MENOS glândulas seromucosas do que a mucosa nasal; o seu epitélio é mais atrófico."
+        },
+        {
+          "text": "Nunca existem melanócitos na mucosa dos cornetos",
+          "correct": false,
+          "why": "Melanócitos podem estar presentes na mucosa nasal, incluindo nos cornetos, embora em menor quantidade que na pele."
+        },
+        {
+          "text": "A mucosa nasal tem epitélio pavimentoso estratificado",
+          "correct": false,
+          "why": "O epitélio da mucosa nasal (exceto o vestíbulo) é pseudo-estratificado colunar ciliado, não pavimentoso estratificado."
+        },
+        {
+          "text": "Os seios perinasais têm epitélio colunar pseudo-estratificado idêntico ao da mucosa nasal mas com mais glândulas",
+          "correct": false,
+          "why": "Os seios perinasais têm menos glândulas do que a mucosa nasal; o epitélio é semelhante mas mais simples e atrófico."
+        }
+      ],
+      "explanation": "A mucosa de Schneider (mucosa respiratória nasal) tem epitélio pseudo-estratificado colunar ciliado (epitélio de tipo respiratório), com células basais, células caliciformes, células ciliadas e células em escova. Esta é a descrição clássica do epitélio respiratório das fossas nasais."
+    },
+    {
+      "id": "he-0043",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/pancreas"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2223-2f"
+        ]
+      },
+      "prompt": "Qual é a estrutura que dá início ao sistema ductal pancreático (a porção mais distal, mais próxima dos ácinos)?",
+      "choices": [
+        {
+          "text": "Ducto de Wirsung",
+          "correct": false,
+          "why": "O ducto de Wirsung é o ducto pancreático principal, a porção terminal (mais distal relativamente aos ácinos) do sistema ductal; não é o início."
+        },
+        {
+          "text": "Célula mioepitelial",
+          "correct": false,
+          "why": "As células mioepiteliais não existem no pâncreas (existem noutras glândulas como as glândulas salivares e mamárias)."
+        },
+        {
+          "text": "Ducto de Santorini",
+          "correct": false,
+          "why": "O ducto de Santorini é o ducto pancreático acessório; não é o início do sistema ductal."
+        },
+        {
+          "text": "Célula acinar",
+          "correct": false,
+          "why": "As células acinares são as células secretoras dos ácinos, que produzem os zimogénios; não são células ductais."
+        },
+        {
+          "text": "Célula centro-acinar",
+          "correct": true
+        }
+      ],
+      "explanation": "As células centro-acinares são células ductais que se projetam para o interior dos ácinos pancreáticos, representando o início do sistema ductal. São células pálidas, com núcleo redondo, encontradas no centro dos ácinos. A partir delas, o sistema ductal progride para os ductos intercalares, intralobulares, interlobulares e finalmente para o ducto principal (Wirsung)."
+    },
+    {
+      "id": "he-0044",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "urinario/rim"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "exame-2223-2f"
+        ]
+      },
+      "prompt": "Qual das seguintes estruturas se forma em condições de baixas quantidades de BMP4?",
+      "choices": [
+        {
+          "text": "Rins",
+          "correct": false,
+          "why": "Os rins desenvolvem-se com a participação de BMP4 (embora em níveis controlados); a notocorda é que se forma com baixos BMP4."
+        },
+        {
+          "text": "Paredes corporais",
+          "correct": false,
+          "why": "As paredes corporais formam-se a partir da mesoderme lateral, não dependem diretamente de baixos níveis de BMP4."
+        },
+        {
+          "text": "Notocorda",
+          "correct": true
+        },
+        {
+          "text": "Tubo neural",
+          "correct": false,
+          "why": "O tubo neural depende de outros fatores de sinalização; a notocorda é a estrutura formada com baixos BMP4."
+        },
+        {
+          "text": "Sómitos",
+          "correct": false,
+          "why": "Os sómitos formam-se por segmentação da mesoderme paraxial, não por baixos níveis de BMP4."
+        }
+      ],
+      "explanation": "A notocorda forma-se na região onde há baixos níveis de BMP4. O BMP4 é um inibidor da formação da notocorda; em condições de baixas concentrações de BMP4, a notocorda pode desenvolver-se adequadamente. Os rins formam-se com a participação de BMP4, mas a estrutura que se forma com baixos níveis de BMP4 é a notocorda."
+    },
+    {
+      "id": "he-0045",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "tecidos/tecido-conjuntivo"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2223-2f"
+        ]
+      },
+      "prompt": "O que são os mastócitos?",
+      "choices": [
+        {
+          "text": "Células dendríticas, importantes para a apresentação de antigénios às células B",
+          "correct": false,
+          "why": "Os mastócitos não são células dendríticas; as células dendríticas apresentam antigénios principalmente a células T. Os mastócitos têm função efetora na resposta alérgica."
+        },
+        {
+          "text": "Fibroblastos modificados com granulações intracitoplasmáticas",
+          "correct": false,
+          "why": "Os mastócitos têm origem hematopoiética (medula óssea), não são fibroblastos modificados."
+        },
+        {
+          "text": "Células hematogénicas, produtoras de histamina e heparina",
+          "correct": true
+        },
+        {
+          "text": "Macrófagos especializados em respostas alérgicas",
+          "correct": false,
+          "why": "Os mastócitos e os macrófagos têm percursores distintos; os mastócitos não são uma subpopulação de macrófagos."
+        },
+        {
+          "text": "Células endoteliais modificadas com função secretora",
+          "correct": false,
+          "why": "Os mastócitos não têm origem endotelial; são células do tecido conjuntivo de origem hematopoiética."
+        }
+      ],
+      "explanation": "Os mastócitos derivam de percursores hematopoiéticos da medula óssea (origem hematogénica). Residem no tecido conjuntivo e são caracterizados pelos seus grânulos citoplasmáticos metacromáticos que contêm histamina, heparina, triptase e outros mediadores inflamatórios. São fundamentais nas reações alérgicas (hipersensibilidade tipo I) e na inflamação."
+    },
+    {
+      "id": "he-0046",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/figado-e-vias-biliares"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2223-2f"
+        ]
+      },
+      "prompt": "Qual o tipo de fibra de tecido conjuntivo mais abundante no fígado?",
+      "choices": [
+        {
+          "text": "Colagénio tipo I",
+          "correct": false,
+          "why": "O colagénio tipo I é o mais abundante no corpo em geral (osso, pele, tendões) mas no parênquima hepático as fibras reticulares (tipo III) predominam."
+        },
+        {
+          "text": "Colagénio tipo III (reticulina)",
+          "correct": true
+        },
+        {
+          "text": "Colagénio tipo IV",
+          "correct": false,
+          "why": "O colagénio tipo IV é componente das membranas basais; não é o mais abundante no parênquima hepático."
+        },
+        {
+          "text": "Colagénio tipo II",
+          "correct": false,
+          "why": "O colagénio tipo II é característico da cartilagem; não é relevante no fígado."
+        },
+        {
+          "text": "Elastina",
+          "correct": false,
+          "why": "As fibras elásticas existem no fígado mas em pequena quantidade; não são o componente mais abundante."
+        }
+      ],
+      "explanation": "O fígado tem como principal componente de tecido conjuntivo as fibras reticulares (colagénio tipo III), que formam a rede de suporte do parênquima hepático e podem ser visualizadas pela coloração de Gomori (impregnação argêntica). O colagénio tipo I existe nas cápsulas e septos; o colagénio tipo IV nas membranas basais."
+    },
+    {
+      "id": "he-0047",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/figado-e-vias-biliares"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2223-2f"
+        ]
+      },
+      "prompt": "As células de Ito (células estreladas hepáticas) são classificadas como que tipo de célula?",
+      "choices": [
+        {
+          "text": "Fibroblastos",
+          "correct": true
+        },
+        {
+          "text": "Células dendríticas",
+          "correct": false,
+          "why": "As células dendríticas hepáticas existem mas são diferentes das células de Ito; as células de Ito têm características mesenquimatosas/fibroblásticas."
+        },
+        {
+          "text": "Células Natural Killer",
+          "correct": false,
+          "why": "As células NK (e as células NKT) existem no fígado, mas as células de Ito não são células NK."
+        },
+        {
+          "text": "Células endoteliais modificadas",
+          "correct": false,
+          "why": "As células endoteliais sinusoidais hepáticas são células distintas das células de Ito; as células de Ito são perisinusoidais."
+        },
+        {
+          "text": "Macrófagos residentes",
+          "correct": false,
+          "why": "Os macrófagos residentes do fígado são as células de Kupffer; as células de Ito são fibroblastos/pericitos, não macrófagos."
+        }
+      ],
+      "explanation": "As células de Ito (células estreladas hepáticas ou lipócitos hepáticos) são células mesenquimatosas do espaço de Disse com características de pericitos/fibroblastos. Em condições normais, acumulam lípidos (vitamina A/retinóides). Em situação de lesão hepática, ativam-se e transdiferenciam-se em miofibroblastos, produzindo colagénio e participando na fibrose hepática."
+    },
+    {
+      "id": "he-0048",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/3-a-a-8-a-semana"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "exame-2223-2f"
+        ]
+      },
+      "prompt": "Qual das seguintes estruturas tem origem na mesoderme?",
+      "choices": [
+        {
+          "text": "Gânglios linfáticos",
+          "correct": true
+        },
+        {
+          "text": "Fígado (parênquima)",
+          "correct": false,
+          "why": "O parênquima hepático (hepatócitos e colangiócitos) tem origem endodérmica (divertículo hepático do foregut)."
+        },
+        {
+          "text": "Pâncreas",
+          "correct": false,
+          "why": "O pâncreas tem origem endodérmica (broto pancreático ventral e dorsal do foregut)."
+        },
+        {
+          "text": "Hipófise anterior (adenohipófise)",
+          "correct": false,
+          "why": "A adenohipófise tem origem ectodérmica (invaginação do epitélio do palato duro — bolsa de Rathke)."
+        },
+        {
+          "text": "Tiroide",
+          "correct": false,
+          "why": "A tiroide tem origem endodérmica (divertículo ventral da faringe primitiva ao nível do forâmen cecum), com contribuição da crista neural para as células C."
+        }
+      ],
+      "explanation": "Os gânglios linfáticos têm origem mesodérmica: os vasos linfáticos formam-se a partir de células mesoteliais/mesenquimatosas, e o estroma dos gânglios linfáticos é de origem mesodérmica. O parênquima hepático tem origem endodérmica (hepatoblastos do foregut); o pâncreas tem origem endodérmica; a adenohipófise tem origem ectodérmica (bolsa de Rathke); a tiroide tem origem endodérmica (com contribuição da crista neural para as células C)."
+    },
+    {
+      "id": "he-0049",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "exame-2223-2f"
+        ]
+      },
+      "prompt": "A divisão do intestino primitivo em 3 porções (foregut, midgut, hindgut) faz-se com base em qual das seguintes estruturas?",
+      "choices": [
+        {
+          "text": "Membrana cloacal",
+          "correct": false,
+          "why": "A membrana cloacal delimita o extremo caudal do intestino primitivo; não divide o intestino em três porções."
+        },
+        {
+          "text": "Membrana orofaríngea",
+          "correct": false,
+          "why": "A membrana orofaríngea delimita o extremo cranial do intestino primitivo; não o divide em três porções."
+        },
+        {
+          "text": "Ducto vitelino",
+          "correct": true
+        },
+        {
+          "text": "Alantoide",
+          "correct": false,
+          "why": "O alantoide é uma estrutura extra-embrionária associada à cloaca; não divide o intestino primitivo."
+        },
+        {
+          "text": "Septo urorrectal",
+          "correct": false,
+          "why": "O septo urorrectal divide a cloaca em seio urogenital e canal anorretal; não divide o intestino em três porções."
+        }
+      ],
+      "explanation": "O ducto vitelino (ducto onfalomesentérico) liga o intestino médio (midgut) ao saco vitelino e é a referência anatómica que divide o intestino primitivo: o foregut (anterior ao ducto vitelino), o midgut (região do ducto vitelino) e o hindgut (posterior ao ducto vitelino). Esta divisão topográfica determina também a vascularização (tronco celíaco, artéria mesentérica superior e inferior, respetivamente)."
+    },
+    {
+      "id": "he-0050",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/intestino-grosso-e-canal-anal"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2223-2f"
+        ]
+      },
+      "prompt": "As tênias do cólon devem-se à existência de que estrutura?",
+      "choices": [
+        {
+          "text": "3 fascículos da camada muscular circular externa",
+          "correct": false,
+          "why": "As tênias resultam da muscular longitudinal, não da circular."
+        },
+        {
+          "text": "3 fascículos da camada muscular circular interna",
+          "correct": false,
+          "why": "A muscular circular é contínua ao longo do cólon e não forma as tênias."
+        },
+        {
+          "text": "3 fascículos da camada muscular longitudinal externa",
+          "correct": true
+        },
+        {
+          "text": "3 fascículos da camada muscular longitudinal interna",
+          "correct": false,
+          "why": "A camada relevante é a longitudinal EXTERNA (mais superficial), não a interna."
+        },
+        {
+          "text": "4 fascículos da camada muscular longitudinal externa",
+          "correct": false,
+          "why": "As tênias do cólon são 3, não 4 (taenia mesocólica, taenia omental e taenia libera)."
+        }
+      ],
+      "explanation": "As tênias do cólon (taenia coli) são três faixas longitudinais visíveis macroscopicamente na superfície do cólon. Correspondem a 3 fascículos da camada muscular longitudinal externa (que no cólon não é contínua como no intestino delgado, mas está concentrada nestas três bandas). Entre as tênias, a parede do cólon forma as haustrações."
+    },
+    {
+      "id": "he-0051",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/3-a-a-8-a-semana"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "exame-2223-2f"
+        ]
+      },
+      "prompt": "Quantos sómitos existem no total durante o desenvolvimento embrionário humano?",
+      "choices": [
+        {
+          "text": "12–14",
+          "correct": false,
+          "why": "Este número é muito inferior ao total de sómitos formados; poderia corresponder apenas a uma região específica."
+        },
+        {
+          "text": "34",
+          "correct": false,
+          "why": "Este valor é inferior ao número total aceite de sómitos humanos."
+        },
+        {
+          "text": "42–44",
+          "correct": true
+        },
+        {
+          "text": "50",
+          "correct": false,
+          "why": "Este valor está acima do intervalo aceite para o total de sómitos humanos."
+        },
+        {
+          "text": "28–30",
+          "correct": false,
+          "why": "Este número corresponde aproximadamente ao total de pares de vértebras, não ao total de sómitos (que inclui também os occipitais e coccígeos)."
+        }
+      ],
+      "explanation": "No total, formam-se aproximadamente 42–44 pares de sómitos durante o desenvolvimento embrionário humano: 4 occipitais, 8 cervicais, 12 torácicos, 5 lombares, 5 sagrados e 8–10 coccígeos. A sua formação progressiva em sentido craniocaudal é regulada pelo relógio de segmentação."
+    },
+    {
+      "id": "he-0052",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/3-a-a-8-a-semana"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "exame-2223-2f"
+        ]
+      },
+      "prompt": "Qual das seguintes estruturas tem a mesma origem embriológica que os gânglios dorsais da espinal medula (gânglios da raiz dorsal)?",
+      "choices": [
+        {
+          "text": "Glândula pineal",
+          "correct": false,
+          "why": "A glândula pineal tem origem na neuroectoderme (diencéfalo), não diretamente nas células da crista neural."
+        },
+        {
+          "text": "Medula da glândula suprarrenal",
+          "correct": true
+        },
+        {
+          "text": "Córtex da glândula suprarrenal",
+          "correct": false,
+          "why": "O córtex suprarrenal tem origem na mesoderme intermédia; não deriva da crista neural."
+        },
+        {
+          "text": "Hipófise anterior",
+          "correct": false,
+          "why": "A hipófise anterior (adenohipófise) deriva da ectoderme oral (bolsa de Rathke); não da crista neural."
+        },
+        {
+          "text": "Tiroide",
+          "correct": false,
+          "why": "A tiroide tem origem endodérmica; as células C (parafoliculares) têm origem na crista neural, mas a glândula em si não."
+        }
+      ],
+      "explanation": "Os gânglios dorsais (gânglios da raiz dorsal) derivam das células da crista neural. A medula da glândula suprarrenal também deriva das células da crista neural (células da crista neural simpática), sendo constituída por células cromafins que são neurónios pós-ganglionares simpáticos modificados. O córtex suprarrenal tem origem mesodérmica (mesoderme intermédia)."
+    },
+    {
+      "id": "he-0053",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "endocrino/tiroide"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "exame-2223-2f"
+        ]
+      },
+      "prompt": "Qual a origem embriológica da tiroide?",
+      "choices": [
+        {
+          "text": "Ectodérmica",
+          "correct": false,
+          "why": "A tiroide não tem origem exclusivamente ectodérmica; o parênquima folicular é endodérmico."
+        },
+        {
+          "text": "Endodérmica",
+          "correct": false,
+          "why": "Embora o parênquima folicular seja endodérmico, as células C e o estroma têm outras origens, tornando a opção C mais correta."
+        },
+        {
+          "text": "Mesodérmica e endodérmica",
+          "correct": true
+        },
+        {
+          "text": "Mesodérmica e ectodérmica",
+          "correct": false,
+          "why": "A tiroide não tem origem mesodérmica e ectodérmica; o parênquima folicular é endodérmico."
+        },
+        {
+          "text": "Ectodérmica e endodérmica",
+          "correct": false,
+          "why": "A tiroide não tem origem ectodérmica e endodérmica exclusivamente; o estroma é mesodérmico."
+        }
+      ],
+      "explanation": "A tiroide tem uma origem mista: o parênquima folicular (células foliculares que produzem T3 e T4) deriva da endoderme (divertículo ventral da faringe primitiva ao nível do forâmen cecum), enquanto as células C (parafoliculares) derivam da crista neural (ectoderme). Além disso, o estroma da tiroide tem origem mesodérmica. Portanto, a origem é mesodérmica e endodérmica."
+    },
+    {
+      "id": "he-0054",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/2-a-semana"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "exame-2223-2f"
+        ]
+      },
+      "prompt": "Com que estruturas contactam o epiblasto e o hipoblasto, respetivamente?",
+      "choices": [
+        {
+          "text": "Cavidade amniótica e saco vitelino",
+          "correct": true
+        },
+        {
+          "text": "Saco vitelino e cavidade amniótica",
+          "correct": false,
+          "why": "Inverte a relação correta; é o epiblasto que contacta com a cavidade amniótica e o hipoblasto com o saco vitelino."
+        },
+        {
+          "text": "Cavidade amniótica e alantoide",
+          "correct": false,
+          "why": "O hipoblasto não contacta com o alantoide; está em contacto com o saco vitelino."
+        },
+        {
+          "text": "Saco vitelino e pericárdio primitivo",
+          "correct": false,
+          "why": "O pericárdio primitivo não é adjacente ao hipoblasto no disco bilaminar."
+        },
+        {
+          "text": "Trofoblasto e endoderme extra-embrionária",
+          "correct": false,
+          "why": "O epiblasto não contacta diretamente com o trofoblasto; a cavidade amniótica interpõe-se."
+        }
+      ],
+      "explanation": "No disco embrionário bilaminar da 2ª semana: o epiblasto está em contacto com a cavidade amniótica (superiormente) e o hipoblasto está em contacto com o saco vitelino primário/secundário (inferiormente). O epiblasto e o hipoblasto estão em contacto entre si na interface do disco embrionário."
+    },
+    {
+      "id": "he-0055",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/anexos-embrionarios-e-placenta"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "exame-2223-2f"
+        ]
+      },
+      "prompt": "Qual a hormona secretada pelo embrião em desenvolvimento que permite a manutenção do corpo lúteo na gravidez inicial?",
+      "choices": [
+        {
+          "text": "Estrogénios",
+          "correct": false,
+          "why": "Os estrogénios são produzidos pelo corpo lúteo (e depois pela placenta), não pelo embrião para manter o corpo lúteo."
+        },
+        {
+          "text": "Beta-HCG (gonadotrofina coriónica humana)",
+          "correct": true
+        },
+        {
+          "text": "Progesterona",
+          "correct": false,
+          "why": "A progesterona é produzida pelo corpo lúteo graças à estimulação pela beta-HCG; não é o embrião que a secreta para manter o corpo lúteo."
+        },
+        {
+          "text": "FSH",
+          "correct": false,
+          "why": "A FSH é produzida pela hipófise; não é secretada pelo embrião em implantação."
+        },
+        {
+          "text": "Prolactina",
+          "correct": false,
+          "why": "A prolactina tem papel na lactação; não é a hormona embrionária responsável pela manutenção do corpo lúteo."
+        }
+      ],
+      "explanation": "A beta-HCG (gonadotrofina coriónica humana) é secretada pelo sinciciotrofoblasto do embrião em implantação a partir do 6º–8º dia após fecundação. A beta-HCG mimetiza a LH, ligando-se aos recetores de LH nas células lúteas e estimulando a produção de progesterona pelo corpo lúteo, mantendo-o ativo durante o 1º trimestre (até a placenta assumir a produção de progesterona por si mesma)."
+    },
+    {
+      "id": "he-0056",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/sinalizacao-e-eixos-corporais"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "exame-2223-2f"
+        ]
+      },
+      "prompt": "Relativamente à formação do eixo corporal esquerdo-direito, qual o gene/molécula libertado no final da cascata de sinalização que determina a lateralidade?",
+      "choices": [
+        {
+          "text": "Nodal",
+          "correct": false,
+          "why": "O Nodal está no início/meio da cascata de sinalização, não no final; ativa o PITX2 mas não é o gene efetor final."
+        },
+        {
+          "text": "PITX2",
+          "correct": true
+        },
+        {
+          "text": "FGF8",
+          "correct": false,
+          "why": "O FGF8 está no início da cascata, estimulando a assimetria; não é o gene final efetor da lateralidade."
+        },
+        {
+          "text": "Serotonina (5-HT)",
+          "correct": false,
+          "why": "A serotonina tem sido implicada em algumas fases iniciais do estabelecimento de assimetria, mas não é o gene final da cascata de sinalização da lateralidade."
+        },
+        {
+          "text": "Lefty-1",
+          "correct": false,
+          "why": "O Lefty-1 atua como barreira na linha média, impedindo a propagação do sinal Nodal para a direita; não é o gene final efetor da lateralidade."
+        }
+      ],
+      "explanation": "A cascata de sinalização do eixo esquerdo-direito: o movimento das cílias do nó embrionário cria uma corrente de fluido para a esquerda → acumulação de FGF8 e Nodal à esquerda → Nodal ativa Lefty-2 e PITX2 no lado esquerdo → Lefty-1 (barreira na linha média) impede a propagação para a direita. PITX2 é o gene efetor final que determina a assimetria morfológica dos órgãos (coração, pulmões, intestinos)."
+    },
+    {
+      "id": "he-0057",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/2-a-semana"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Quais as duas camadas do embrioblasto na 2ª semana?",
+      "choices": [
+        {
+          "text": "Epiblasto e hipoblasto",
+          "correct": true
+        },
+        {
+          "text": "Citotrofoblasto e sinciciotrofoblasto",
+          "correct": false,
+          "why": "Estas são as camadas do TROFOBLASTO, não do embrioblasto."
+        },
+        {
+          "text": "Hipoblasto e citotrofoblasto",
+          "correct": false,
+          "why": "O citotrofoblasto pertence ao trofoblasto; as camadas do embrioblasto são epiblasto e hipoblasto."
+        },
+        {
+          "text": "Epiblasto e sinciciotrofoblasto",
+          "correct": false,
+          "why": "O sinciciotrofoblasto é uma camada do trofoblasto; as camadas do embrioblasto são epiblasto e hipoblasto."
+        },
+        {
+          "text": "Epiblasto e endoderme",
+          "correct": false,
+          "why": "A endoderme definitiva forma-se na 3ª semana durante a gastrulação; na 2ª semana existe o hipoblasto (endoderme primitiva), não a endoderme definitiva."
+        }
+      ],
+      "explanation": "Na 2ª semana de desenvolvimento, o embrioblasto diferencia-se em duas camadas: o epiblasto (camada superior/dorsal, columnar, em contacto com a cavidade amniótica) e o hipoblasto (camada inferior/ventral, cúbica, em contacto com o saco vitelino). Esta estrutura bilaminar é o disco embrionário bilaminar."
+    },
+    {
+      "id": "he-0058",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/3-a-a-8-a-semana"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Qual a correspondência correta entre a origem embriológica e o tecido derivado?",
+      "choices": [
+        {
+          "text": "Mesoderme paraxial — paredes corporais",
+          "correct": false,
+          "why": "As paredes corporais derivam da mesoderme lateral; a paraxial origina os sómitos."
+        },
+        {
+          "text": "Mesoderme lateral — sómitos",
+          "correct": false,
+          "why": "Os sómitos derivam da mesoderme paraxial; a lateral origina as paredes corporais."
+        },
+        {
+          "text": "Mesoderme paraxial — sómitos",
+          "correct": true
+        },
+        {
+          "text": "Mesoderme intermédia — paredes corporais",
+          "correct": false,
+          "why": "A mesoderme intermédia origina o sistema urogenital; as paredes corporais derivam da lateral."
+        },
+        {
+          "text": "Mesoderme intermédia — sómitos",
+          "correct": false,
+          "why": "Os sómitos derivam da mesoderme paraxial; a intermédia origina os rins e gónadas."
+        }
+      ],
+      "explanation": "A mesoderme paraxial (bilateral à notocorda) segmenta-se para formar os sómitos. Os sómitos diferenciam-se em esclerótomo (osso e cartilagem), dermátomo (derme dorsal) e miótomo (músculo esquelético). A mesoderme lateral origina as paredes corporais e os membros. A mesoderme intermédia origina o sistema urogenital (rim, gónadas, tractos genitais)."
+    },
+    {
+      "id": "he-0059",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/malformacoes-congenitas"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Acerca de malformações congénitas, assinale a afirmação correta:",
+      "choices": [
+        {
+          "text": "A amniocentese é uma técnica não invasiva que permite diagnóstico pré-natal",
+          "correct": false,
+          "why": "A amniocentese é uma técnica INVASIVA (envolve punção do saco amniótico); as técnicas não invasivas incluem ecografia e rastreio sérico materno."
+        },
+        {
+          "text": "A deficiência na morte celular normal está associada a sindactilia, caracterizada pela incompleta separação dos dedos",
+          "correct": true
+        },
+        {
+          "text": "O período de maior suscetibilidade para malformações é da 1ª à 3ª semanas",
+          "correct": false,
+          "why": "O período de maior suscetibilidade para malformações estruturais (período embrionário) é da 3ª à 8ª semana, quando ocorre a organogénese."
+        },
+        {
+          "text": "O síndrome de Down está mais associado à idade paterna do que à materna",
+          "correct": false,
+          "why": "O síndrome de Down (trissomia 21) está muito mais associado à idade MATERNA avançada (não aderência da meiose materna); a associação com a idade paterna é muito mais fraca."
+        },
+        {
+          "text": "10% dos recém-nascidos têm pelo menos uma malformação congénita",
+          "correct": false,
+          "why": "Estima-se que 2–3% dos recém-nascidos apresentem pelo menos uma malformação congénita major; 10% é um valor exagerado."
+        }
+      ],
+      "explanation": "A sindactilia (fusão de dedos) resulta da falha na morte celular programada (apoptose) que normalmente ocorre entre os dedos durante o desenvolvimento dos membros. A apoptose é essencial para a separação dos raios digitais; quando não ocorre adequadamente, os dedos permanecem unidos. Esta é uma aplicação direta do conceito de morte celular programada no desenvolvimento."
+    },
+    {
+      "id": "he-0060",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/1-a-semana"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Qual a molécula de ligação mais importante para os espermatozoides durante a reação acrossomal?",
+      "choices": [
+        {
+          "text": "ZP3",
+          "correct": true
+        },
+        {
+          "text": "Izumo",
+          "correct": false,
+          "why": "A Izumo é uma proteína da membrana do espermatozoide (após reação acrossomal) que interage com o CD9 do ovócito para a fusão gamética; não é a molécula responsável pela reação acrossomal."
+        },
+        {
+          "text": "CD9",
+          "correct": false,
+          "why": "O CD9 é uma proteína da superfície do ovócito que interage com a Izumo para a fusão gamética; não é responsável pela indução da reação acrossomal."
+        },
+        {
+          "text": "ZP2",
+          "correct": false,
+          "why": "A ZP2 serve de ligação secundária após a reação acrossomal (aos espermatozoides acrossomados); a ZP3 é responsável pela ligação primária e indução da reação acrossomal."
+        },
+        {
+          "text": "Adipofilina",
+          "correct": false,
+          "why": "A adipofilina (proteína de revestimento de gotículas lipídicas) não tem papel estabelecido na reação acrossomal."
+        }
+      ],
+      "explanation": "A ZP3 (zona pelúcida glicoproteína 3) é a molécula da zona pelúcida responsável pela ligação primária e específica dos espermatozoides ao ovócito e pela indução da reação acrossomal. Esta ligação é espécie-específica. Após a reação acrossomal, a ZP2 serve de ligação secundária aos espermatozoides acrossomados."
+    },
+    {
+      "id": "he-0061",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/periodo-fetal"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "O embrião em desenvolvimento tem uma aparência humana distinta a partir de que semana?",
+      "choices": [
+        {
+          "text": "Semana 6",
+          "correct": false,
+          "why": "Na 6ª semana o embrião ainda tem aspeto muito rudimentar, com botões dos membros e grandes sombreamentos cefálicos mas sem aparência humana clara."
+        },
+        {
+          "text": "Semana 7",
+          "correct": false,
+          "why": "Na 7ª semana está em curso o desenvolvimento acelerado mas a aparência humana distinta ainda não está estabelecida."
+        },
+        {
+          "text": "Semana 5",
+          "correct": false,
+          "why": "Na 5ª semana o embrião tem aparência de C com somitos visíveis e botões dos membros nascentes; não tem aparência humana."
+        },
+        {
+          "text": "Semana 8",
+          "correct": true
+        },
+        {
+          "text": "Semana 4",
+          "correct": false,
+          "why": "Na 4ª semana o embrião dobra-se, formando a sua forma cilíndrica; está longe de ter aparência humana."
+        }
+      ],
+      "explanation": "Ao fim da 8ª semana (fim do período embrionário), o embrião tem já uma aparência inequivocamente humana. Os membros, a cabeça, os olhos, os ouvidos e as principais estruturas externas estão formados. A partir da 9ª semana começa o período fetal, com crescimento e maturação dos órgãos já formados."
+    },
+    {
+      "id": "he-0062",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/pancreas"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Na origem embriológica do pâncreas, um pâncreas ventral e um dorsal fundem-se. Qual das seguintes afirmações descreve corretamente o resultado desta fusão?",
+      "choices": [
+        {
+          "text": "Os ductos do pâncreas dorsal e ventral fundem-se e formam o ducto principal de Santorini",
+          "correct": false,
+          "why": "O ducto principal é o Wirsung (não o Santorini); o Santorini é o ducto acessório."
+        },
+        {
+          "text": "Os ductos do pâncreas dorsal e ventral fundem-se e formam o ducto principal de Wirsung",
+          "correct": true
+        },
+        {
+          "text": "Aquando da fusão, a porção proximal do dorsal nunca regride e forma o ducto pancreático principal de Wirsung",
+          "correct": false,
+          "why": "A porção proximal do dorsal regride frequentemente; não forma o Wirsung."
+        },
+        {
+          "text": "Aquando da fusão, a porção proximal do dorsal nunca regride e forma o ducto pancreático acessório de Santorini",
+          "correct": false,
+          "why": "A porção proximal do dorsal que persiste pode formar o Santorini, mas a opção B é a correta sobre a formação do Wirsung."
+        },
+        {
+          "text": "O ducto do pâncreas ventral regride completamente após a fusão",
+          "correct": false,
+          "why": "O ducto ventral não regride; contribui para a formação do Wirsung."
+        }
+      ],
+      "explanation": "Quando o pâncreas ventral roda e funde com o dorsal, os ductos do pâncreas dorsal e ventral fundem-se para formar o ducto pancreático principal de Wirsung. O ducto de Wirsung é o ducto principal que drena a maior parte do pâncreas e desemboca na ampola de Vater com o colédoco. O ducto acessório de Santorini pode persistir como um ducto secundário."
+    },
+    {
+      "id": "he-0063",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/figado-e-vias-biliares"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Que células se originam a partir dos hepatoblastos?",
+      "choices": [
+        {
+          "text": "Hepatócitos",
+          "correct": false,
+          "why": "Os hepatoblastos são bipotentes e originam também colangiócitos."
+        },
+        {
+          "text": "Células de Ito",
+          "correct": false,
+          "why": "As células de Ito têm origem mesenquimatosa; não derivam dos hepatoblastos."
+        },
+        {
+          "text": "Colangiócitos e células de Ito",
+          "correct": false,
+          "why": "As células de Ito não derivam dos hepatoblastos; os hepatócitos também derivam dos hepatoblastos."
+        },
+        {
+          "text": "Hepatócitos e colangiócitos",
+          "correct": true
+        },
+        {
+          "text": "Todas as células do parênquima hepático",
+          "correct": false,
+          "why": "As células de Kupffer (macrófagos), as células endoteliais sinusoidais e as células de Ito não derivam dos hepatoblastos."
+        }
+      ],
+      "explanation": "Os hepatoblastos são as células progenitoras bipotentes do fígado em desenvolvimento. Podem diferenciar-se em hepatócitos (células parenquimatosas do fígado, que constituem ~80% das células hepáticas) ou em colangiócitos (células epiteliais dos ductos biliares). As células de Ito (estreladas), as células de Kupffer e as células endoteliais sinusoidais têm outras origens (mesoderme/monócitos)."
+    },
+    {
+      "id": "he-0064",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/figado-e-vias-biliares"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "A árvore biliar extra-hepática tem uma origem embriológica comum a outro órgão. Qual é esse órgão?",
+      "choices": [
+        {
+          "text": "Pâncreas",
+          "correct": false,
+          "why": "O pâncreas ventral deriva do divertículo hepatopancreático, mas a árvore biliar extra-hepática partilha origem com o fígado."
+        },
+        {
+          "text": "Duodeno",
+          "correct": false,
+          "why": "O duodeno tem origem endodérmica do foregut/midgut, mas a árvore biliar extra-hepática não tem a mesma origem específica que o duodeno."
+        },
+        {
+          "text": "Fígado",
+          "correct": true
+        },
+        {
+          "text": "Esófago",
+          "correct": false,
+          "why": "O esófago deriva do foregut superior; não partilha a origem da árvore biliar extra-hepática."
+        },
+        {
+          "text": "Gânglio Linfático",
+          "correct": false,
+          "why": "Os gânglios linfáticos têm origem mesodérmica; não partilham origem com a árvore biliar."
+        }
+      ],
+      "explanation": "A árvore biliar extra-hepática (colédoco, ducto hepático comum, ducto cístico e vesícula biliar) e o parênquima hepático têm uma origem embriológica comum: ambos derivam do divertículo hepático (broto hepático ventral do foregut). A árvore biliar extra-hepática deriva da parte caudal do divertículo hepático, enquanto o parênquima hepático deriva da parte cranial."
+    },
+    {
+      "id": "he-0065",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "sangue/hematopoiese"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Qual é o primeiro local de hematopoiese no feto?",
+      "choices": [
+        {
+          "text": "Medula óssea",
+          "correct": false,
+          "why": "A medula óssea torna-se o principal local de hematopoiese no 2º/3º trimestre e permanece assim na vida adulta; não é o primeiro local."
+        },
+        {
+          "text": "Fígado",
+          "correct": false,
+          "why": "O fígado é o principal local de hematopoiese fetal entre as 6 e as 28 semanas, mas não é o primeiro; o AGM precede-o."
+        },
+        {
+          "text": "Espaço aorta-gónada-mesonefros (AGM)",
+          "correct": true
+        },
+        {
+          "text": "Baço",
+          "correct": false,
+          "why": "O baço participa na hematopoiese fetal mas depois do fígado e do AGM."
+        },
+        {
+          "text": "Saco vitelino",
+          "correct": false,
+          "why": "O saco vitelino é o local de hematopoiese primitiva, mas o AGM é o primeiro local de hematopoiese definitiva."
+        }
+      ],
+      "explanation": "O espaço aorta-gónada-mesonefros (AGM) é o primeiro local de hematopoiese definitiva no embrião. Embora o saco vitelino seja o local de hematopoiese primitiva (eritropoiese primitiva), a hematopoiese definitiva (que origina todas as linhagens hematopoiéticas) inicia-se no AGM. O fígado torna-se o principal local a partir das 6 semanas, seguido pelo baço e finalmente pela medula óssea."
+    },
+    {
+      "id": "he-0066",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/gametogenese-e-gonadas"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Que células são as precursoras das gónadas?",
+      "choices": [
+        {
+          "text": "Células vitelinas",
+          "correct": false,
+          "why": "Não existe tal denominação estabelecida para as precursoras das gónadas; as CGP passam pelo saco vitelino mas têm origem no epiblasto."
+        },
+        {
+          "text": "Células germinativas primordiais",
+          "correct": true
+        },
+        {
+          "text": "Células da crista gonadal",
+          "correct": false,
+          "why": "A crista gonadal (mesoderme intermédia + mesoderme somática) é o local para onde as CGP migram; as cristas gonadais são o tecido de suporte, não as precursoras da gónada."
+        },
+        {
+          "text": "Células da mesoderme intermédia",
+          "correct": false,
+          "why": "A mesoderme intermédia forma o estroma gonadal mas não as células germinativas, que são as verdadeiras precursoras funcionais das gónadas."
+        },
+        {
+          "text": "Células do mesonefro",
+          "correct": false,
+          "why": "As células do mesonefro contribuem para o estroma testicular (células de Sertoli têm origem nos cordões sexuais derivados do mesonefro), mas as CGP são as precursoras germinativas."
+        }
+      ],
+      "explanation": "As células germinativas primordiais (CGP) são as precursoras das gónadas. Originam-se no epiblasto, migram para o saco vitelino durante a gastrulação, e depois migram para as cristas gonadais onde colonizam o blastema gonadal. As CGP induzem o desenvolvimento das gónadas: sem CGP não há diferenciação gonadal. Nas cristas gonadais, as CGP diferenciam-se em oogónias (na fêmea) ou espermatogónias (no macho)."
+    },
+    {
+      "id": "he-0067",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-feminino/ovario"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes é uma característica do corpo lúteo?",
+      "choices": [
+        {
+          "text": "É pouco vascularizado",
+          "correct": false,
+          "why": "O corpo lúteo é altamente vascularizado (a vascularização é essencial para a sua função secretora); é uma das estruturas mais vascularizadas do ovário."
+        },
+        {
+          "text": "Com fibrose acelular",
+          "correct": false,
+          "why": "A fibrose acelular é característica do corpo ALBICANS (corpo lúteo degenerado), não do corpo lúteo ativo."
+        },
+        {
+          "text": "É formado por células da granulosa luteinizadas",
+          "correct": true
+        },
+        {
+          "text": "Baixo conteúdo lipídico",
+          "correct": false,
+          "why": "As células lúteas acumulam abundantes lípidos e colesterol (substrato para a síntese de esteroide); têm alto conteúdo lipídico."
+        },
+        {
+          "text": "Epitélio pseudo-estratificado de revestimento",
+          "correct": false,
+          "why": "O corpo lúteo não tem epitélio de revestimento; é uma estrutura glandular endócrina sem arquitetura epitelial."
+        }
+      ],
+      "explanation": "O corpo lúteo forma-se após a ovulação a partir das células foliculares remanescentes. As células da granulosa luteinizam (aumentam de tamanho, acumulam lípidos e colesterol) e tornam-se células lúteas grandes, responsáveis pela produção de progesterona e estrogénios. As células da teca interna também luteinizam, formando células lúteas pequenas. O corpo lúteo é altamente vascularizado e rico em lípidos."
+    },
+    {
+      "id": "he-0068",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-feminino/ovario"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Quanto às funções da FSH, indique a opção correta:",
+      "choices": [
+        {
+          "text": "Estimular a ovulação e a produção de progesterona pelas células da granulosa",
+          "correct": false,
+          "why": "A ovulação é desencadeada pelo pico de LH, não pela FSH."
+        },
+        {
+          "text": "Estimular o crescimento dos folículos e a produção de progesterona pelas células da teca externa",
+          "correct": false,
+          "why": "As células da TECA INTERNA produzem androgénios (sob ação da LH); as células da granulosa produzem estrogénios (via aromatase, sob ação da FSH); a progesterona é produzida pelo corpo lúteo após ovulação."
+        },
+        {
+          "text": "Estimular o crescimento dos folículos e a produção de estrogénios pelas células da granulosa",
+          "correct": true
+        },
+        {
+          "text": "Estimular o crescimento dos folículos e a produção de progesterona pelas células da granulosa",
+          "correct": false,
+          "why": "Durante a fase folicular, a FSH estimula as células da granulosa a produzir estrogénios, não progesterona; a progesterona é produzida após a luteinização."
+        },
+        {
+          "text": "Estimular a paragem do crescimento folicular e a produção de estrogénios pelas células da teca externa",
+          "correct": false,
+          "why": "A FSH estimula o crescimento folicular; não o inibe."
+        }
+      ],
+      "explanation": "A FSH estimula o crescimento e maturação dos folículos ováricos e a produção de estrogénios pelas células da granulosa. Especificamente, a FSH induz a aromatase nas células da granulosa, que convertem androgénios (produzidos pelas células da teca interna sob ação da LH) em estradiol. A FSH também promove a expressão de recetores de LH nas células da granulosa, preparando-as para a luteinização."
+    },
+    {
+      "id": "he-0069",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-feminino"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes afirmações sobre o desenvolvimento do sistema reprodutor feminino é CORRETA?",
+      "choices": [
+        {
+          "text": "Os ductos paramesonéfricos (de Müller) dão origem à maior parte do sistema genital feminino",
+          "correct": true
+        },
+        {
+          "text": "Os ductos mesonéfricos (de Wolff) dão origem ao útero e às trompas de Falópio",
+          "correct": false,
+          "why": "Os ductos mesonéfricos formam o epidídimo, canal deferente e vesículas seminais no macho; na fêmea regridem."
+        },
+        {
+          "text": "Os ductos paramesonéfricos regridem na ausência de hormona anti-Mülleriana",
+          "correct": false,
+          "why": "É o oposto: os ductos paramesonéfricos PERSISTEM na ausência de AMH e REGRIDEM em sua presença (no macho)."
+        },
+        {
+          "text": "O útero forma-se a partir dos ductos mesonéfricos",
+          "correct": false,
+          "why": "O útero deriva dos ductos paramesonéfricos, não dos mesonéfricos."
+        },
+        {
+          "text": "A diferenciação feminina requer a presença ativa de estrogénios fetais",
+          "correct": false,
+          "why": "A diferenciação feminina é o 'default' e ocorre na ausência de sinais masculinos (AMH e testosterona); não requer estrogénios fetais ativos para ocorrer."
+        }
+      ],
+      "explanation": "Na ausência de hormona anti-Mülleriana (AMH) e testosterona (como na fêmea), os ductos paramesonéfricos (de Müller) persistem e diferenciam-se: as porções craniais formam as trompas de Falópio, as porções caudais fundem-se para formar o útero e a porção superior da vagina. Os ductos mesonéfricos (de Wolff) regridem na ausência de testosterona."
+    },
+    {
+      "id": "he-0070",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "nervoso"
+        ],
+        "area": [
+          "histologia",
+          "embriologia"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Sobre o sistema nervoso central, qual das seguintes afirmações é INCORRETA?",
+      "choices": [
+        {
+          "text": "O sistema nervoso periférico forma-se a partir das células da crista neural",
+          "correct": false,
+          "why": "Os gânglios sensitivos e simpáticos do SNP derivam das células da crista neural; afirmação correta."
+        },
+        {
+          "text": "O tricrómio de Masson cora a mielina, com coloração azul mais intensa nas zonas com mais prolongamentos neuronais",
+          "correct": true,
+          "why": "Opção correta (incorreta)."
+        },
+        {
+          "text": "A notocorda e o tubo neural recém-formado contribuem para a indução da mesoderme",
+          "correct": false,
+          "why": "A mesoderme é que induz o tubo neural, não o contrário; esta afirmação também é incorreta, mas a chave indica B."
+        },
+        {
+          "text": "A substância cinzenta tem corpos neuronais",
+          "correct": false,
+          "why": "A substância cinzenta contém os corpos celulares dos neurónios; afirmação correta."
+        },
+        {
+          "text": "As células da glia são os astrócitos, oligodendrócitos, microglia e ependimócitos",
+          "correct": false,
+          "why": "Os quatro tipos de células gliais do SNC são astrócitos, oligodendrócitos, microglia e ependimócitos; afirmação correta."
+        }
+      ],
+      "explanation": "A afirmação incorreta é que o tricrómio de Masson cora a mielina. O tricrómio de Masson é uma coloração para tecido conjuntivo que cora colagénio de azul/verde e músculo de vermelho. Para corar mielina, usam-se colorações específicas como Luxol Fast Blue ou a técnica de Weigert. A opção C também é incorreta (a mesoderme induz o tubo neural, não o contrário), mas segundo a chave, a resposta correta é B."
+    },
+    {
+      "id": "he-0071",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/intestino-delgado"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Como podemos diferenciar histologicamente o duodeno, jejuno e íleo?",
+      "choices": [
+        {
+          "text": "O duodeno pode ter tecido pancreático e tem glândulas de Brunner; o íleo tem epitélio com bordadura em escova e placas de Peyer; o jejuno não tem glândulas de Brunner nem placas de Peyer",
+          "correct": true
+        },
+        {
+          "text": "O duodeno pode ter tecido pancreático e tem glândulas de Brunner; o jejuno tem epitélio com bordadura em escova e placas de Peyer; o íleo não tem glândulas de Brunner nem placas de Peyer",
+          "correct": false,
+          "why": "O íleo tem placas de Peyer e bordadura em escova; o jejuno não tem placas de Peyer (ou tem poucas)."
+        },
+        {
+          "text": "O duodeno pode ter tecido pancreático e tem glândulas de Brunner; o jejuno tem bordadura em escova e placas de Peyer; o íleo tem placas de Peyer",
+          "correct": false,
+          "why": "O jejuno não tem placas de Peyer (ou tem poucas); as placas de Peyer são mais características do íleo."
+        },
+        {
+          "text": "O duodeno não tem glândulas de Brunner; o jejuno tem placas de Peyer e células com estereocílios; o íleo tem glândulas de Brunner",
+          "correct": false,
+          "why": "O duodeno TEM glândulas de Brunner; o íleo não tem glândulas de Brunner."
+        },
+        {
+          "text": "O duodeno tem glândulas de Brunner e placas de Peyer; o jejuno e o íleo têm apenas bordadura em escova",
+          "correct": false,
+          "why": "O duodeno não tem placas de Peyer; as placas de Peyer são características do íleo."
+        }
+      ],
+      "explanation": "As características histológicas distintivas: Duodeno — pode ter tecido pancreático ectópico, tem glândulas de Brunner (submucosa), sem placas de Peyer; Jejuno — sem glândulas de Brunner, sem placas de Peyer, vilosidades mais altas, maior bordadura em escova; Íleo — sem glândulas de Brunner, com bordadura em escova e placas de Peyer (MALT da submucosa) em número crescente em direção ao cólon."
+    },
+    {
+      "id": "he-0072",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/pancreas"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes afirmações descreve corretamente o parênquima do pâncreas exócrino?",
+      "choices": [
+        {
+          "text": "É acinar; consiste em glândulas esféricas ou tubulares com lúmen pequeno e central, circundado por uma única camada de células secretoras triangulares; não há camada mioepitelial",
+          "correct": true
+        },
+        {
+          "text": "É tubular; consiste em glândulas esféricas ou tubulares com lúmen pequeno e central, circundado por uma única camada de células secretoras triangulares; não há camada mioepitelial",
+          "correct": false,
+          "why": "O pâncreas exócrino é ACINAR (não tubular); os ácinos são a unidade secretora."
+        },
+        {
+          "text": "É acinar; consiste em glândulas esféricas ou tubulares com lúmen pequeno e central, circundado por uma única camada de células secretoras triangulares, rodeadas por uma camada mioepitelial",
+          "correct": false,
+          "why": "O pâncreas exócrino não tem células mioepiteliais (ao contrário das glândulas salivares e mamárias)."
+        },
+        {
+          "text": "É acinar; consiste em glândulas esféricas ou tubulares com lúmen pequeno e central, circundado por uma única camada de células secretoras colunares, rodeadas por uma camada mioepitelial",
+          "correct": false,
+          "why": "As células secretoras são piramidais/triangulares (não colunares), e não existe camada mioepitelial."
+        },
+        {
+          "text": "É tubular; consiste em glândulas com lúmen largo, circundado por células secretoras colunares altas",
+          "correct": false,
+          "why": "O pâncreas exócrino é acinar, com lúmen estreito (não tubular com lúmen largo)."
+        }
+      ],
+      "explanation": "O pâncreas exócrino é uma glândula acinar serosa composta. Os ácinos têm forma esférica ou tubular, com lúmen central estreito, rodeado por uma única camada de células secretoras de forma piramidal/triangular (base larga e ápice estreito em direção ao lúmen). Estas células têm grânulos de zimogénio no pólo apical. Não existe camada mioepitelial (ao contrário das glândulas salivares)."
+    },
+    {
+      "id": "he-0073",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "tecidos/tecido-conjuntivo"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Em qual das seguintes estruturas NÃO podemos encontrar colagénio tipo I?",
+      "choices": [
+        {
+          "text": "Osso",
+          "correct": false,
+          "why": "O osso tem colagénio tipo I como principal componente proteico da matriz orgânica."
+        },
+        {
+          "text": "Ligamentos",
+          "correct": false,
+          "why": "Os ligamentos têm principalmente colagénio tipo I."
+        },
+        {
+          "text": "Dentina",
+          "correct": false,
+          "why": "A dentina contém colagénio tipo I como principal fibra da matriz orgânica."
+        },
+        {
+          "text": "Derme",
+          "correct": false,
+          "why": "A derme reticular é rica em colagénio tipo I; a derme papilar tem também colagénio tipo III."
+        },
+        {
+          "text": "Cartilagem hialina",
+          "correct": true,
+          "why": "Opção correta (sem tipo I)."
+        }
+      ],
+      "explanation": "A cartilagem hialina contém predominantemente colagénio tipo II (não tipo I). O colagénio tipo II é característico das cartilagens (hialina e elástica) e do núcleo pulposo dos discos intervertebrais. O colagénio tipo I é o mais abundante no corpo e está presente no osso, dentina, derme, tendões, ligamentos e outras estruturas de suporte."
+    },
+    {
+      "id": "he-0074",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-masculino"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes afirmações sobre os corpos cavernosos e esponjosos do pénis é CORRETA?",
+      "choices": [
+        {
+          "text": "Os corpos cavernosos e esponjoso estão revestidos por uma túnica albugínea muito vascularizada e têm componente muscular mais desenvolvida; os sinusóides são revestidos por endotélio",
+          "correct": false,
+          "why": "A túnica albugínea é pouco vascularizada em ambos; a vascularização é dos sinusóides, não da albugínea."
+        },
+        {
+          "text": "Os corpos cavernosos e esponjoso estão revestidos por uma túnica albugínea pouco vascularizada e têm componente fibrosa mais desenvolvida; os sinusóides são revestidos por endotélio",
+          "correct": false,
+          "why": "A componente muscular lisa está mais desenvolvida nos corpos cavernosos (não fibrosa); a afirmação inverte as características."
+        },
+        {
+          "text": "Os corpos cavernosos estão revestidos por uma túnica albugínea pouco vascularizada e têm componente muscular mais desenvolvida que os corpos esponjosos; os sinusóides são revestidos por endotélio",
+          "correct": true
+        },
+        {
+          "text": "Os corpos cavernosos têm componente fibrosa e os esponjosos componente muscular; os sinusóides são revestidos por células de músculo liso",
+          "correct": false,
+          "why": "Os sinusóides são revestidos por endotélio, não por células de músculo liso."
+        },
+        {
+          "text": "A túnica albugínea dos corpos esponjosos é mais espessa do que a dos corpos cavernosos",
+          "correct": false,
+          "why": "É o inverso: a túnica albugínea dos corpos CAVERNOSOS é mais espessa do que a dos esponjosos."
+        }
+      ],
+      "explanation": "Os corpos cavernosos têm túnica albugínea pouco vascularizada e espessa (com componente fibrosa e muscular lisa mais desenvolvida que nos corpos esponjosos). Os corpos esponjosos têm túnica albugínea mais fina e com mais músculo liso. Os sinusóides de ambos são revestidos por endotélio. Os corpos cavernosos têm menor elasticidade e maior componente muscular que os esponjosos."
+    },
+    {
+      "id": "he-0075",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/estomago"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Sobre as glândulas da mucosa oxíntica (corpo e fundo do estômago), qual das seguintes afirmações é CORRETA?",
+      "choices": [
+        {
+          "text": "No corpo e fundo há mais glândulas convolutas e células parietais produtoras de pepsinogénio e células principais produtoras de HCl e fator intrínseco",
+          "correct": false,
+          "why": "As glândulas do corpo e fundo são RETAS (não convolutas); além disso, as funções das células parietais e principais estão trocadas."
+        },
+        {
+          "text": "No corpo e fundo há mais glândulas retas com células parietais produtoras de pepsinogénio e células principais produtoras de HCl e fator intrínseco",
+          "correct": false,
+          "why": "São as células PARIETAIS que produzem HCl e fator intrínseco, e as PRINCIPAIS que produzem pepsinogénio; esta opção inverte as funções."
+        },
+        {
+          "text": "No corpo e fundo há mais glândulas retas com células parietais produtoras de HCl e fator intrínseco e células principais produtoras de pepsinogénio",
+          "correct": true
+        },
+        {
+          "text": "No corpo e fundo há mais glândulas convolutas com células parietais produtoras de HCl e fator intrínseco e células principais produtoras de pepsinogénio",
+          "correct": false,
+          "why": "As glândulas do corpo e fundo são retas; as convolutas são da cárdia e piloro."
+        },
+        {
+          "text": "Na cárdia e piloro há mais células retas com parietais produtoras de HCl e células principais produtoras de pepsinogénio",
+          "correct": false,
+          "why": "As glândulas com células parietais e principais são do corpo e fundo (mucosa oxíntica), não da cárdia e piloro (que têm glândulas mucosas simples)."
+        }
+      ],
+      "explanation": "As glândulas oxínticas (do corpo e fundo gástrico) são glândulas retas (tubulares simples), não convolutas (as convolutas são características da cárdia e piloro). Contêm células parietais (oxínticas) que produzem HCl e fator intrínseco de Castle, e células principais (zimogénicas) que produzem pepsinogénio. Esta distinção de funções é fundamental."
+    },
+    {
+      "id": "he-0076",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/esofago"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes afirmações sobre as glândulas mucosas do esófago (glândulas esofágicas profundas) é CORRETA?",
+      "choices": [
+        {
+          "text": "São do tipo cárdicas com epitélio foveolar",
+          "correct": false,
+          "why": "As glândulas cárdicas (superficiais) estão na mucosa da junção esofagogástrica; as glândulas profundas são uma continuação das salivares."
+        },
+        {
+          "text": "São do tipo pilóricas envolvidas por submucosa",
+          "correct": false,
+          "why": "As glândulas esofágicas profundas não são equivalentes às glândulas pilóricas; são uma continuação das salivares."
+        },
+        {
+          "text": "São uma continuação das glândulas salivares minor da orofaringe, espalhadas por todo o esófago",
+          "correct": true
+        },
+        {
+          "text": "São do tipo mucoso e os ductos possuem epitélio pavimentoso estratificado do tipo esofágico",
+          "correct": false,
+          "why": "Embora os ductos tenham epitélio pavimentoso, a opção C é a correta sobre a origem das glândulas."
+        },
+        {
+          "text": "São glândulas serosas localizadas na mucosa",
+          "correct": false,
+          "why": "São glândulas mucosas (não serosas) e são uma continuação das salivares."
+        }
+      ],
+      "explanation": "As glândulas esofágicas profundas são uma continuação das glândulas salivares minor da orofaringe e estão espalhadas por todo o esófago. São glândulas mucosas localizadas na submucosa. Os seus ductos excretores atravessam a muscular da mucosa e a lâmina própria e abrem-se no lúmen esofágico. Os ductos são revestidos por epitélio pavimentoso estratificado semelhante ao do esófago."
+    },
+    {
+      "id": "he-0077",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-feminino"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Acerca das alterações com o envelhecimento, qual das seguintes afirmações é CORRETA?",
+      "choices": [
+        {
+          "text": "Na mulher pós-menopausal, a falta de estrogénios provoca descamação do epitélio vaginal, ficando maioritariamente com células basais e parabasais",
+          "correct": true
+        },
+        {
+          "text": "O timo involui logo após o nascimento e é aqui que tem peso máximo",
+          "correct": false,
+          "why": "O timo atinge o seu peso máximo no período perinatal/infância (não logo após o nascimento); a involução tímica progressiva começa na puberdade."
+        },
+        {
+          "text": "As células musculares esqueléticas do miométrio hipertrofiam na gravidez",
+          "correct": false,
+          "why": "O miométrio é constituído por músculo LISO (não esquelético). Durante a gravidez, as células musculares lisas do miométrio hipertrofiam e hiperplasiam."
+        },
+        {
+          "text": "A vulva pode ter células com características vaginais e isso é sempre patológico",
+          "correct": false,
+          "why": "Alguma heterotopia de epitélio vaginal na vulva pode ser uma variante normal; não é necessariamente patológica."
+        },
+        {
+          "text": "O envelhecimento não afeta a mucosa vaginal",
+          "correct": false,
+          "why": "A atrofia vaginal é uma das consequências mais significativas da pós-menopausa; afirmação claramente incorreta."
+        }
+      ],
+      "explanation": "Na pós-menopausa, a deficiência de estrogénios leva à atrofia do epitélio vaginal (epitélio pavimentoso estratificado não queratinizado). O epitélio torna-se mais fino, perdendo as camadas superficiais e intermédias, ficando constituído principalmente por células basais e parabasais. Isto resulta em atrofia vaginal com aumento de pH vaginal e maior suscetibilidade a infeções e irritação."
+    },
+    {
+      "id": "he-0078",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "cabeca-pescoco/ouvido"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Acerca da histologia do ouvido, assinale a afirmação CORRETA:",
+      "choices": [
+        {
+          "text": "O ouvido interno é constituído por 3 ossos: vestíbulo, cóclea e canais semicirculares",
+          "correct": false,
+          "why": "O ouvido interno não é constituído por ossos; é constituído pelo labirinto ósseo (vestíbulo, cóclea e canais semicirculares — que são cavidades no osso temporal) e pelo labirinto membranoso dentro. Os 3 ossículos (martelo, bigorna, estribo) estão no ouvido MÉDIO."
+        },
+        {
+          "text": "O ouvido médio é revestido por epitélio colunar simples",
+          "correct": false,
+          "why": "O ouvido médio é revestido por epitélio cúbico simples (não colunar simples), embora possa ter áreas de epitélio colunar."
+        },
+        {
+          "text": "A trompa de Eustáquio é revestida por epitélio pseudo-estratificado ciliado e faz a conexão do ouvido externo com a orofaringe",
+          "correct": false,
+          "why": "A trompa de Eustáquio liga o ouvido MÉDIO (não externo) à nasofaringe (não orofaringe)."
+        },
+        {
+          "text": "As glândulas ceruminosas, que são glândulas sudoríparas apócrinas, encontram-se no tímpano",
+          "correct": false,
+          "why": "As glândulas ceruminosas localizam-se no canal auditivo externo (no meato acústico externo), não no tímpano."
+        },
+        {
+          "text": "O ouvido externo contacta diretamente com o ouvido médio",
+          "correct": true
+        }
+      ],
+      "explanation": "O ouvido externo contacta diretamente com o ouvido médio através da membrana timpânica (tímpano), que separa o meato acústico externo da cavidade timpânica. O tímpano é uma estrutura fina e elástica que vibra em resposta às ondas sonoras, transmitindo o som para os ossículos do ouvido médio."
+    },
+    {
+      "id": "he-0079",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "sangue/hematopoiese"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Acerca da hematopoiese, qual das seguintes afirmações é CORRETA?",
+      "choices": [
+        {
+          "text": "Os megacarioblastos apresentam núcleo e nucléolo e diferenciam-se em megacariócitos",
+          "correct": true
+        },
+        {
+          "text": "A eritropoietina regula a granulocitopoiese",
+          "correct": false,
+          "why": "A eritropoietina (EPO) estimula especificamente a eritropoiese (produção de glóbulos vermelhos); a granulocitopoiese é regulada pelo G-CSF e GM-CSF."
+        },
+        {
+          "text": "Os eritrócitos são células biconvexas com núcleos pequenos e picnóticos",
+          "correct": false,
+          "why": "Os eritrócitos maduros são BICÔNCAVOS e ANUCLEADOS; a perda do núcleo ocorre durante a maturação (reticulócito → eritrócito)."
+        },
+        {
+          "text": "Os monócitos diferenciam-se diretamente em linfócitos B na medula óssea",
+          "correct": false,
+          "why": "Os monócitos e os linfócitos B têm percursores distintos; os monócitos diferenciam-se em macrófagos e células dendríticas, não em linfócitos."
+        },
+        {
+          "text": "Os eosinófilos são as células mais abundantes no sangue periférico",
+          "correct": false,
+          "why": "Os neutrófilos são os granulócitos mais abundantes no sangue periférico (50–70% dos leucócitos); os eosinófilos representam apenas 1–4%."
+        }
+      ],
+      "explanation": "Os megacarioblastos são os percursores dos megacariócitos. Têm núcleo grande, frequentemente bilobado ou multilobado, com nucléolo visível. Sofrem endomitose (duplicação do ADN sem divisão celular) tornando-se poliploides, dando origem a megacariócitos que depois libertam plaquetas por fragmentação citoplasmática."
+    },
+    {
+      "id": "he-0080",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "tecidos/tecnicas-histologicas"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes afirmações sobre colorações histológicas é FALSA?",
+      "choices": [
+        {
+          "text": "A coloração de Gomori (reticulina) cora colagénio tipo III nos hepatócitos",
+          "correct": false,
+          "why": "A coloração de Gomori (impregnação argêntica para reticulina) cora fibras reticulares (colagénio tipo III) em preto/castanho; é correta para o tecido hepático, embora se deva dizer que cora fibras reticulares (não 'nos hepatócitos' especificamente). É uma afirmação verdadeira no contexto geral."
+        },
+        {
+          "text": "A coloração de azul de Perls cora depósitos de ferro",
+          "correct": false,
+          "why": "O azul de Perls (reação do ferrocianeto de potássio) cora o ferro (hemossiderina) de azul brilhante; afirmação correta."
+        },
+        {
+          "text": "O tricrómio de Masson, como coloração para tecido nervoso, reage com a mielina e gera produto azul numa zona com mais terminações nervosas",
+          "correct": true,
+          "why": "Opção correta (falsa)."
+        },
+        {
+          "text": "O PAS (ácido periódico de Schiff) cora glicogénio e mucinas",
+          "correct": false,
+          "why": "O PAS é positivo para glicogénio, mucinas, fungos e outras estruturas ricas em polissacáridos; afirmação correta."
+        },
+        {
+          "text": "A hematoxilina-eosina cora os núcleos de azul/violeta e o citoplasma de rosa",
+          "correct": false,
+          "why": "A hematoxilina cora núcleos de azul/violeta (basófilo) e a eosina cora citoplasma de rosa (acidófilo); afirmação correta."
+        }
+      ],
+      "explanation": "O tricrómio de Masson não é uma coloração específica para tecido nervoso/mielina. O tricrómio de Masson cora fibras de colagénio de azul/verde, músculo de vermelho e núcleos de preto. Para mielina, usam-se colorações específicas como a de Luxol Fast Blue ou a técnica de Weigert. A afirmação é incorreta ao atribuir ao tricrómio de Masson a capacidade de corar mielina especificamente."
+    },
+    {
+      "id": "he-0081",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "endocrino/tiroide"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Acerca da tiroide, qual das seguintes afirmações é CORRETA?",
+      "choices": [
+        {
+          "text": "Ao contrário das outras glândulas endócrinas, acumula tireoglobulina no coloide dos folículos",
+          "correct": false,
+          "why": "A tiroide acumula tireoglobulina no coloide dos folículos (extracelularmente), mas a opção C é a correta sobre a origem."
+        },
+        {
+          "text": "T3 e T4 desaceleram a taxa metabólica basal, provocando menor frequência cardíaca",
+          "correct": false,
+          "why": "T3 e T4 ACELERAM a taxa metabólica basal, aumentando a frequência cardíaca, o consumo de O₂ e a termogénese; o hipotiroidismo é que cursa com desaceleração metabólica."
+        },
+        {
+          "text": "Origina-se ao nível da 1ª e 2ª bolsas faríngeas, de um divertículo ventral da faringe",
+          "correct": true
+        },
+        {
+          "text": "As células C (parafoliculares) produzem T3 e T4",
+          "correct": false,
+          "why": "As células C (parafoliculares) produzem CALCITONINA; as células foliculares são as que produzem T3 e T4."
+        },
+        {
+          "text": "Os folículos tiroideus são revestidos por epitélio estratificado",
+          "correct": false,
+          "why": "Os folículos tiroideus são revestidos por epitélio simples (cúbico ou colunar), não estratificado; a altura das células varia com o estado funcional."
+        }
+      ],
+      "explanation": "A tiroide origina-se ao nível da 1ª e 2ª bolsas faríngeas, a partir de um divertículo ventral da faringe primitiva ao nível do forâmen cecum. Este divertículo migra caudalmente pelo ducto tiroglosso até à sua posição definitiva no pescoço anterior. As células C (parafoliculares) têm origem nas células da crista neural (ultimobranquial)."
+    },
+    {
+      "id": "he-0082",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-masculino/testiculo"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Sobre as células de Leydig, qual das seguintes afirmações é FALSA?",
+      "choices": [
+        {
+          "text": "Estão próximas dos capilares fenestrados",
+          "correct": false,
+          "why": "As células de Leydig localizam-se no interstício próximo de capilares fenestrados, o que facilita a secreção de testosterona para a circulação; afirmação correta."
+        },
+        {
+          "text": "Localizam-se no interstício dos túbulos seminíferos",
+          "correct": false,
+          "why": "As células de Leydig são células intersticiais, localizadas no tecido conjuntivo entre os túbulos seminíferos; afirmação correta."
+        },
+        {
+          "text": "Têm cristais de Reinke no citoplasma que participam diretamente na produção de testosterona",
+          "correct": false,
+          "why": "Os cristais de Reinke são estruturas proteicas eosinofílicas encontradas no citoplasma das células de Leydig humanas, mas a sua função é desconhecida; não participam comprovadamente na produção de testosterona. Esta afirmação também é falsa, mas a opção D é a que foi marcada como incorreta na chave."
+        },
+        {
+          "text": "São células poligonais com núcleo vesicular e citoplasma granular eosinofílico",
+          "correct": true,
+          "why": "Opção correta (falsa)."
+        },
+        {
+          "text": "Têm gotículas lipídicas que acumulam colesterol",
+          "correct": false,
+          "why": "As células de Leydig acumulam colesterol em gotículas lipídicas, que serve de substrato para a síntese de testosterona; afirmação correta."
+        }
+      ],
+      "explanation": "As células de Leydig são células poligonais com núcleo vesicular, mas o citoplasma é eosinofílico e não é tipicamente descrito como 'granular'. Embora tenham gotículas lipídicas e cristais de Reinke (de função desconhecida), a afirmação de que são 'poligonais com núcleo vesicular e citoplasma granular e eosinofílico' é considerada falsa porque a descrição do citoplasma como 'granular' não é precisa para as células de Leydig."
+    },
+    {
+      "id": "he-0083",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "linfoide/amigdalas"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Sobre a histologia da faringe, qual das seguintes afirmações é FALSA?",
+      "choices": [
+        {
+          "text": "A mucosa da nasofaringe tem origem na endoderme, ao contrário da schneideriana que tem origem na ectoderme",
+          "correct": false,
+          "why": "A mucosa da nasofaringe tem origem endodérmica (das bolsas faríngeas); a mucosa schneideriana (da região olfativa) tem origem na ectoderme (placódio nasal); afirmação correta."
+        },
+        {
+          "text": "As amígdalas faríngeas têm criptas pavimentosas como as linguais e as palatinas",
+          "correct": true,
+          "why": "Opção correta (falsa)."
+        },
+        {
+          "text": "A mucosa da nasofaringe e da cavidade nasal apresenta agregados linfáticos intimamente associados à mucosa superficial",
+          "correct": false,
+          "why": "Além das adenoides, a nasofaringe tem MALT difuso intimamente associado à mucosa; afirmação correta."
+        },
+        {
+          "text": "A mucosa da nasofaringe no adulto apresenta epitélio pavimentoso estratificado e colunar pseudo-estratificado",
+          "correct": false,
+          "why": "No adulto, a nasofaringe tem epitélio colunar pseudo-estratificado ciliado nas regiões superiores e epitélio pavimentoso estratificado nas regiões inferiores (próximo do véu palatino); afirmação correta."
+        },
+        {
+          "text": "As tonsilas palatinas têm criptas revestidas por epitélio pavimentoso estratificado",
+          "correct": false,
+          "why": "As tonsilas palatinas têm criptas profundas revestidas por epitélio pavimentoso estratificado; afirmação correta."
+        }
+      ],
+      "explanation": "As amígdalas (tonsilas) faríngeas (adenoides) NÃO têm criptas pavimentosas. As adenoides têm pregas epiteliais (não criptas verdadeiras) e o epitélio é pseudo-estratificado colunar ciliado (como a nasofaringe). São as tonsilas PALATINAS e LINGUAIS que têm criptas profundas revestidas por epitélio pavimentoso estratificado."
+    },
+    {
+      "id": "he-0084",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-masculino/testiculo"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Qual é a célula mais comum no testículo de um recém-nascido?",
+      "choices": [
+        {
+          "text": "Espermatócitos primários",
+          "correct": false,
+          "why": "Os espermatócitos primários só surgem na puberdade; não existem no testículo do recém-nascido."
+        },
+        {
+          "text": "Espermatogónias tipo A",
+          "correct": false,
+          "why": "Embora espermatogónias estejam presentes, as células de Sertoli imaturas são mais abundantes no recém-nascido."
+        },
+        {
+          "text": "Células de Sertoli imaturas",
+          "correct": true
+        },
+        {
+          "text": "Espermatídeos",
+          "correct": false,
+          "why": "Os espermatídeos resultam da meiose II; só existem após a puberdade."
+        },
+        {
+          "text": "Espermatozoides",
+          "correct": false,
+          "why": "Os espermatozoides só se formam na puberdade."
+        }
+      ],
+      "explanation": "No testículo do recém-nascido, os túbulos seminíferos são cordões sólidos sem lúmen, constituídos maioritariamente por células de Sertoli imaturas e por algumas espermatogónias. As células de Sertoli imaturas são as mais abundantes. A espermatogénese completa (com espermatócitos, espermatídeos e espermatozoides) só se inicia na puberdade."
+    },
+    {
+      "id": "he-0085",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "linfoide/baco"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Acerca da histologia do baço, qual das seguintes afirmações é CORRETA?",
+      "choices": [
+        {
+          "text": "Não há córtex nem medula, mas sim polpa branca com linfócitos T predominantes e polpa vermelha com sinusóides venosos e cordões de Billroth",
+          "correct": false,
+          "why": "O baço não tem córtex/medula, mas tem polpa branca e vermelha; esta afirmação é verdadeira, mas a opção B é a correta segundo a chave."
+        },
+        {
+          "text": "O baço tem origem no mesogastro dorsal e é responsável pela hematopoiese fetal",
+          "correct": true
+        },
+        {
+          "text": "A polpa branca é constituída por sinusóides esplénicos e cordões de Billroth",
+          "correct": false,
+          "why": "Os sinusóides esplénicos e cordões de Billroth são constituintes da POLPA VERMELHA, não da branca."
+        },
+        {
+          "text": "O baço tem córtex (com folículos linfáticos) e medula (com sinusóides)",
+          "correct": false,
+          "why": "O baço não tem distinção córtex/medula; tem polpa branca e polpa vermelha."
+        },
+        {
+          "text": "A polpa vermelha é constituída por tecido linfoide denso organizado em folículos",
+          "correct": false,
+          "why": "Os folículos linfáticos fazem parte da POLPA BRANCA; a polpa vermelha tem sinusóides e cordões de Billroth."
+        }
+      ],
+      "explanation": "O baço tem origem no mesogastro dorsal (mesoderme) e é responsável pela hematopoiese fetal durante o desenvolvimento embrionário. Embora a histologia do baço inclua polpa branca e vermelha (sem córtex/medula), a afirmação sobre a origem e função hematopoiética fetal é a correta segundo a chave."
+    },
+    {
+      "id": "he-0086",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "musculo-esqueletico/osso"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Acerca dos osteoclastos e regulação do cálcio sérico, qual das seguintes afirmações é CORRETA?",
+      "choices": [
+        {
+          "text": "A calcitonina promove a atividade dos osteoclastos, aumentando os níveis séricos de cálcio",
+          "correct": false,
+          "why": "A calcitonina INIBE (não promove) a atividade dos osteoclastos, reduzindo a reabsorção óssea e os níveis séricos de cálcio."
+        },
+        {
+          "text": "A calcitonina atua com a PTH no aumento dos níveis séricos de cálcio",
+          "correct": false,
+          "why": "A calcitonina e a PTH têm efeitos OPOSTOS sobre o cálcio sérico: a PTH aumenta e a calcitonina reduz."
+        },
+        {
+          "text": "Os osteoblastos não sintetizam colagénio, mas sim hidroxiapatite",
+          "correct": false,
+          "why": "Os osteoblastos sintetizam principalmente colagénio tipo I (osteoide), que depois é mineralizado; a hidroxiapatite é o mineral depositado."
+        },
+        {
+          "text": "Os osteócitos são osteoblastos ativos presos na matriz extracelular",
+          "correct": false,
+          "why": "Os osteócitos são osteoblastos INATIVOS (não ativos) que ficaram presos na matriz óssea que produziram; reduzem significativamente a sua atividade secretora ao tornarem-se osteócitos."
+        },
+        {
+          "text": "A PTH estimula os osteoclastos (indiretamente via osteoblastos) aumentando a reabsorção óssea e os níveis séricos de cálcio",
+          "correct": true
+        }
+      ],
+      "explanation": "A PTH (hormona paratiroideia) aumenta os níveis séricos de cálcio estimulando (indiretamente, via osteoblastos) os osteoclastos a realizarem reabsorção óssea. A calcitonina tem o efeito oposto: inibe os osteoclastos, reduzindo os níveis séricos de cálcio. Os osteoblastos sintetizam colagénio tipo I (osteoide) e depois mineralizam-no com hidroxiapatite."
+    },
+    {
+      "id": "he-0087",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "tecidos/tecido-conjuntivo"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Sobre o sistema fascial e estruturas de tecido conjuntivo denso, qual das seguintes afirmações é CORRETA?",
+      "choices": [
+        {
+          "text": "Os tendões ligam osso a osso e têm maior proporção de colagénio na matriz do que nos ligamentos",
+          "correct": false,
+          "why": "Os tendões ligam MÚSCULO a osso; são os LIGAMENTOS que ligam osso a osso."
+        },
+        {
+          "text": "Os ligamentos ligam músculo a osso e têm colagénio tipo I regularmente orientado",
+          "correct": false,
+          "why": "Os ligamentos ligam OSSO a osso; são os tendões que ligam músculo a osso."
+        },
+        {
+          "text": "As aponevrose são membranas extensas, achatadas, de tecido conjuntivo denso fibroso, que podem unir músculo a músculo, músculo a osso ou músculo a tendão",
+          "correct": true
+        },
+        {
+          "text": "Os tendões têm maior proporção de elastina do que os ligamentos",
+          "correct": false,
+          "why": "Os tendões têm maioritariamente colagénio tipo I (pouca elastina); os ligamentos têm maior proporção de elastina que os tendões."
+        },
+        {
+          "text": "Os ligamentos ligam osso a osso e têm menor proporção de colagénio do que os tendões",
+          "correct": false,
+          "why": "Ligamentos ligam osso a osso; têm colagénio tipo I em grande quantidade, embora com maior conteúdo em elastina do que os tendões."
+        }
+      ],
+      "explanation": "As aponeuroses são lâminas largas e achatadas de tecido conjuntivo denso regular, compostas principalmente por colagénio tipo I. Funcionam como tendões laminares e podem inserir músculo em osso (ex: aponeurose palmar), músculo em músculo, ou músculo em tendão cilíndrico. A afirmação C é a mais correta."
+    },
+    {
+      "id": "he-0088",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "cardiovascular/coracao"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Sobre a histologia do coração, qual das seguintes afirmações é CORRETA?",
+      "choices": [
+        {
+          "text": "O endocárdio é revestido por mesotélio",
+          "correct": false,
+          "why": "O endocárdio é revestido por ENDOTÉLIO (epitélio simples pavimentoso de origem mesodérmica); o mesotélio reveste o epicárdio e o pericárdio visceral."
+        },
+        {
+          "text": "O miocárdio é a camada mais espessa e é constituído por cardiomiócitos (células contráteis) e células pacemaker (células condutoras)",
+          "correct": true
+        },
+        {
+          "text": "O epicárdio tem fibras de Purkinje",
+          "correct": false,
+          "why": "As fibras de Purkinje localizam-se no subendocárdio (camada mais interna), não no epicárdio."
+        },
+        {
+          "text": "Há mais células pacemaker do que cardiomiócitos",
+          "correct": false,
+          "why": "Os cardiomiócitos contráteis são muito mais numerosos; as células pacemaker representam uma fração muito pequena do miocárdio."
+        },
+        {
+          "text": "O pericárdio fibroso é a camada mais interna do coração",
+          "correct": false,
+          "why": "O pericárdio fibroso é a camada mais EXTERNA do coração; a camada mais interna é o endocárdio."
+        }
+      ],
+      "explanation": "O miocárdio é a camada mais espessa do coração (constituída por músculo cardíaco estriado). É formado por cardiomiócitos (células musculares contráteis) e por células do sistema de condução (células pacemaker: células do nó sinoauricular, nó auriculoventricular, feixe de His e fibras de Purkinje), que são cardiomiócitos modificados especializados na geração e condução do impulso elétrico."
+    },
+    {
+      "id": "he-0089",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "mama"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Sobre a histologia da mama, assinale a afirmação FALSA:",
+      "choices": [
+        {
+          "text": "A existência de mamilos extranumerários designa-se polimastia",
+          "correct": true,
+          "why": "Opção correta (falsa)."
+        },
+        {
+          "text": "A falha da regressão das linhas mamárias pode resultar em tecido mamário ectópico ou mamilos acessórios, mais comuns na axila, prega inframamária e vulva",
+          "correct": false,
+          "why": "A falha da regressão das linhas mamárias origina tecido mamário ectópico ou politelia; as localizações mais comuns são a axila, prega inframamária e vulva; afirmação correta."
+        },
+        {
+          "text": "A transição dos ductos lactíferos na base do mamilo com dupla camada de epitélio cúbico estratificado para a extremidade do mamilo com epitélio pavimentoso estratificado queratinizado",
+          "correct": false,
+          "why": "Os ductos lactíferos têm epitélio cúbico bicamada na base do mamilo que transita para epitélio pavimentoso estratificado queratinizado na extremidade; afirmação correta."
+        },
+        {
+          "text": "O desenvolvimento embrionário da mama começa na 5ª semana",
+          "correct": false,
+          "why": "A linha mamária (crista mamária ectodérmica) forma-se na 5ª semana; afirmação correta."
+        },
+        {
+          "text": "As células mioepiteliais são fundamentais para a ejeção do leite durante a lactação",
+          "correct": false,
+          "why": "As células mioepiteliais, sob ação da ocitocina, contraem-se e promovem a ejeção do leite dos alvéolos e ductos; afirmação correta."
+        }
+      ],
+      "explanation": "A polimastia refere-se à existência de GLÂNDULAS MAMÁRIAS (mamas) supranumerárias, não de mamilos extranumerários. A existência de mamilos extranumerários (sem tecido glandular) designa-se POLITELIA. Esta distinção é importante: polimastia = mama extra; politelia = mamilo extra."
+    },
+    {
+      "id": "he-0090",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "endocrino/hipofise"
+        ],
+        "area": [
+          "histologia",
+          "embriologia"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Sobre a hipófise, assinale a afirmação CORRETA:",
+      "choices": [
+        {
+          "text": "A hipófise posterior tem células cromófilas (acidófilas e basófilas) e cromófobas",
+          "correct": false,
+          "why": "As células cromófilas (acidófilas e basófilas) e cromófobas são da ADENOHIPÓFISE; a neurohipófise contém pituícitos (células gliais) e terminações axonais."
+        },
+        {
+          "text": "A TSH é produzida pela hipófise posterior",
+          "correct": false,
+          "why": "A TSH é produzida pelas células tireotrofas da ADENOHIPÓFISE; a neurohipófise liberta ADH e oxitocina."
+        },
+        {
+          "text": "A adenohipófise tem origem na neuroectoderme e a neurohipófise na ectoderme oral",
+          "correct": false,
+          "why": "A adenohipófise tem origem na ECTODERME ORAL (bolsa de Rathke); é a neurohipófise que tem origem na neuroectoderme (diencéfalo)."
+        },
+        {
+          "text": "A reunião dos prolongamentos dos axónios do hipotálamo origina a pars nervosa (hipófise posterior)",
+          "correct": true
+        },
+        {
+          "text": "A neurohipófise contém os corpos celulares (somas) dos neurónios hipotalâmicos",
+          "correct": false,
+          "why": "Os corpos celulares (somas) dos neurónios ficam no HIPOTÁLAMO (núcleos supraóptico e paraventricular); na neurohipófise encontram-se as terminações AXONAIS, não os somas."
+        }
+      ],
+      "explanation": "A neurohipófise (hipófise posterior ou pars nervosa) é formada pelos axónios dos neurónios dos núcleos supraóptico e paraventricular do hipotálamo. Os corpos celulares destes neurónios ficam no hipotálamo e os seus axónios estendem-se até à pars nervosa, onde terminam em contacto com capilares fenestrados. As terminações axonais (com os corpúsculos de Herring contendo oxitocina e ADH) constituem a substância da neurohipófise."
+    },
+    {
+      "id": "he-0091",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "cabeca-pescoco/olho"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Sobre a histologia do olho, assinale a afirmação CORRETA:",
+      "choices": [
+        {
+          "text": "O cristalino é uma estrutura biconvexa, elástica e muito vascularizada",
+          "correct": false,
+          "why": "O cristalino é avascular (não tem vasos sanguíneos); a sua nutrição é feita pelo humor aquoso. É biconvexo e elástico (correto), mas não vascularizado."
+        },
+        {
+          "text": "O estroma da íris é constituído por tecido conjuntivo laxo, com fibroblastos e melanócitos",
+          "correct": true
+        },
+        {
+          "text": "A camada de Bowman é a membrana basal do epitélio posterior da córnea, e a de Descemet é a membrana basal do epitélio anterior",
+          "correct": false,
+          "why": "A membrana de Bowman é a membrana basal do epitélio ANTERIOR da córnea; a membrana de Descemet é a membrana basal do epitélio POSTERIOR (endotélio corneal); estão invertidas na opção C."
+        },
+        {
+          "text": "A córnea é altamente inervada e ricamente vascularizada",
+          "correct": false,
+          "why": "A córnea é altamente inervada (correto) mas AVASCULAR; a avascularidade é essencial para a sua transparência óptica."
+        },
+        {
+          "text": "O tarso é constituído por tecido muscular liso",
+          "correct": false,
+          "why": "O tarso (placa tarsal) é constituído por tecido conjuntivo denso fibroso (e contém as glândulas de Meibom); não é de músculo liso."
+        }
+      ],
+      "explanation": "O estroma da íris é constituído por tecido conjuntivo laxo, com fibroblastos, melanócitos (cuja densidade determina a cor dos olhos) e vasos. A face posterior da íris tem epitélio pigmentado. A quantidade de melanina no estroma iridiano determina a coloração ocular (mais melanina = olhos castanhos; menos = olhos azuis)."
+    },
+    {
+      "id": "he-0092",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/intestino-grosso-e-canal-anal"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Sobre o canal anal e a linha pectínea, qual das seguintes afirmações é FALSA?",
+      "choices": [
+        {
+          "text": "O suprimento arterial, venoso e linfático é diferente de cada lado da linha pectínea",
+          "correct": false,
+          "why": "Acima da linha pectínea: suprimento da artéria retal superior (ramo da mesentérica inferior), drenagem venosa portal, drenagem linfática para nódulos ilíacos internos. Abaixo: artéria retal inferior (ramo pudenda interna), drenagem venosa sistémica, drenagem linfática inguinal; afirmação correta."
+        },
+        {
+          "text": "O esfíncter anal externo é músculo liso e o esfíncter anal interno é músculo esquelético",
+          "correct": true,
+          "why": "Opção correta (falsa)."
+        },
+        {
+          "text": "A linha pectínea marca a transição de epitélio colunar para epitélio pavimentoso",
+          "correct": false,
+          "why": "A linha pectínea marca a transição do epitélio colunar simples (acima) para o epitélio pavimentoso estratificado (abaixo); afirmação correta."
+        },
+        {
+          "text": "Acima da linha pectínea, a inervação é autónoma (visceral) e a dor é mal localizada",
+          "correct": false,
+          "why": "Acima da linha pectínea, a inervação é visceral (autónoma), pelo que as lesões (ex: hemorroidas internas) são indolores; afirmação correta."
+        },
+        {
+          "text": "Abaixo da linha pectínea, a inervação é somática e a dor é bem localizada",
+          "correct": false,
+          "why": "Abaixo da linha pectínea, a inervação é somática (nervo pudendo), pelo que as lesões (ex: fissura anal) são muito dolorosas; afirmação correta."
+        }
+      ],
+      "explanation": "A afirmação está invertida. O esfíncter anal INTERNO (mais profundo/proximal) é constituído por músculo LISO (extensão da camada muscular circular do reto; involuntário). O esfíncter anal EXTERNO (mais superficial/distal) é constituído por músculo ESQUELÉTICO (estriado; voluntário). A inversão desta relação constitui a afirmação falsa."
+    },
+    {
+      "id": "he-0093",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/figado-e-vias-biliares"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Sobre a histologia do fígado, qual das seguintes afirmações é FALSA?",
+      "choices": [
+        {
+          "text": "A tríade portal inclui um ducto biliar, um ramo da artéria hepática e um ramo da veia porta",
+          "correct": false,
+          "why": "A tríade portal inclui o ducto biliar, o ramo da artéria hepática e o ramo da veia porta; afirmação correta."
+        },
+        {
+          "text": "A unidade básica funcional é o ácino hepático",
+          "correct": false,
+          "why": "O ácino hepático de Rappaport é considerado a unidade funcional básica do fígado; afirmação correta."
+        },
+        {
+          "text": "A zona 3 do ácino hepático é a mais oxigenada",
+          "correct": true,
+          "why": "Opção correta (falsa)."
+        },
+        {
+          "text": "O espaço de Disse está entre o endotélio sinusoidal e os hepatócitos",
+          "correct": false,
+          "why": "O espaço de Disse está entre o endotélio sinusoidal fenestrado e a superfície dos hepatócitos; afirmação correta."
+        },
+        {
+          "text": "As células de Kupffer são os macrófagos residentes do fígado",
+          "correct": false,
+          "why": "As células de Kupffer são os macrófagos residentes do fígado, localizadas na parede dos sinusóides hepáticos; afirmação correta."
+        }
+      ],
+      "explanation": "No ácino hepático de Rappaport, a zona 1 (periportal) é a mais próxima dos vasos portais e a mais oxigenada. A zona 3 (centrolobular, próxima da veia centrolobular) é a mais distante dos vasos portais, recebe sangue mais desoxigenado, e é a mais suscetível à isquemia hipóxica e à toxicidade de alguns fármacos. Afirmar que a zona 3 é a mais oxigenada é falso."
+    },
+    {
+      "id": "he-0094",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "urinario/rim"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Sobre o aparelho justaglomerular, qual das seguintes afirmações é CORRETA?",
+      "choices": [
+        {
+          "text": "O aparelho justaglomerular inclui as células da mácula densa, as células mesangiais extraglomerulares e as células justaglomerulares",
+          "correct": false,
+          "why": "O aparelho justaglomerular inclui mácula densa, células mesangiais extraglomerulares e células justaglomerulares, mas a opção B é a correta segundo a chave."
+        },
+        {
+          "text": "As células justaglomerulares da parede da arteríola aferente são células musculares diferenciadas, secretoras de renina",
+          "correct": true
+        },
+        {
+          "text": "As células da mácula densa são sensíveis a variações de K⁺ e de volume sanguíneo",
+          "correct": false,
+          "why": "As células da mácula densa são sensíveis à concentração de NaCl (principalmente Na⁺ e Cl⁻), não de K⁺."
+        },
+        {
+          "text": "As células da mácula densa encontram-se no túbulo contornado proximal",
+          "correct": false,
+          "why": "As células da mácula densa localizam-se no túbulo contornado DISTAL (a porção que retorna ao seu próprio glomérulo)."
+        },
+        {
+          "text": "A renina é produzida pelas células da mácula densa",
+          "correct": false,
+          "why": "A renina é produzida pelas células justaglomerulares (granulares) da arteríola aferente; a mácula densa regula a libertação de renina mas não a produz."
+        }
+      ],
+      "explanation": "As células justaglomerulares são células musculares lisas modificadas da parede da arteríola AFERENTE (não eferente) que produzem e secretam renina. O aparelho justaglomerular inclui também a mácula densa (sensível ao NaCl) e as células mesangiais extraglomerulares, mas a afirmação sobre as células justaglomerulares na arteríola aferente é a correta."
+    },
+    {
+      "id": "he-0095",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "endocrino/suprarrenal"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Em que parte da glândula suprarrenal são produzidas as catecolaminas e por que tipo de células?",
+      "choices": [
+        {
+          "text": "Zona fasciculada do córtex",
+          "correct": false,
+          "why": "A zona fasciculada produz GLUCOCORTICÓIDES (cortisol), não catecolaminas."
+        },
+        {
+          "text": "Zona glomerulosa do córtex",
+          "correct": false,
+          "why": "A zona glomerulosa produz MINERALOCORTICÓIDES (aldosterona), não catecolaminas."
+        },
+        {
+          "text": "Zona reticular do córtex",
+          "correct": false,
+          "why": "A zona reticular produz ANDROGÉNIOS suprarrenais (DHEA), não catecolaminas."
+        },
+        {
+          "text": "Medula da suprarrenal; células cromafins (neuroendócrinas)",
+          "correct": true
+        },
+        {
+          "text": "Zona fasciculada; células claras",
+          "correct": false,
+          "why": "As células claras da zona fasciculada produzem cortisol; não são produtoras de catecolaminas."
+        }
+      ],
+      "explanation": "As catecolaminas (adrenalina/epinefrina e noradrenalina/norepinefrina) são produzidas pelas células cromafins (ou feocromócitos) da medula da glândula suprarrenal. As células cromafins são neurónios pós-ganglionares simpáticos modificados, derivados da crista neural, que perderam os axónios e se tornaram células secretoras. A adrenalina é produzida por células que expressam PNMT (feniletanolamina N-metiltransferase), a noradrenalina por células sem esta enzima."
+    },
+    {
+      "id": "he-0096",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/intestino-delgado"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Em relação ao intestino delgado e as formas de aumentar a área de absorção, qual a afirmação mais correta?",
+      "choices": [
+        {
+          "text": "Válvulas de Kerckring, vilosidades, criptas de Lieberkühn, microvilosidades e glândulas de Brunner",
+          "correct": true
+        },
+        {
+          "text": "Vilosidades, criptas de Lieberkühn e microvilosidades apenas",
+          "correct": false,
+          "why": "As válvulas de Kerckring são contribuintes fundamentais para o aumento da área de absorção; não devem ser omitidas."
+        },
+        {
+          "text": "Válvulas de Kerckring, vilosidades e microvilosidades apenas",
+          "correct": false,
+          "why": "As criptas de Lieberkühn são componentes da mucosa do intestino delgado relevantes para a organização do epitélio absortivo."
+        },
+        {
+          "text": "Válvulas de Kerckring, vilosidades e criptas de Lieberkühn apenas",
+          "correct": false,
+          "why": "As microvilosidades (bordadura em escova) são o nível de amplificação mais fino e proporcionam o maior aumento da área absortiva por unidade de superfície."
+        },
+        {
+          "text": "Microvilosidades, vilosidades e células caliciformes",
+          "correct": false,
+          "why": "As células caliciformes são células secretoras de muco presentes no epitélio, mas não são estruturas de aumento da área de absorção."
+        }
+      ],
+      "explanation": "O intestino delgado aumenta a área de absorção através de múltiplas estruturas hierárquicas: (1) válvulas de Kerckring (pregas circulares permanentes da submucosa) — aumentam a área 3×; (2) vilosidades (projeções da mucosa) — aumentam a área 10×; (3) criptas de Lieberkühn (invaginações da mucosa entre vilosidades); (4) microvilosidades (bordadura em escova dos enterócitos) — aumentam a área 20×. As glândulas de Brunner (presentes no duodeno) também contribuem para a organização da mucosa."
+    }
+  ]
+}

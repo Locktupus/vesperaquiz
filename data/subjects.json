@@ -1,0 +1,366 @@
+{
+  "version": 2,
+  "curriculum": {
+    "source": "NOVA Medical School, plano curricular do Mestrado Integrado em Medicina, brochura 2025/2026",
+    "years": [
+      {
+        "year": 1,
+        "terms": [
+          {
+            "semester": 1,
+            "units": [
+              "Anatomia 1",
+              "Biologia Celular e Molecular",
+              "Fisiologia 1",
+              "Suporte Básico de Vida",
+              "Introdução à Medicina"
+            ]
+          },
+          {
+            "semester": 2,
+            "units": [
+              "Histologia e Embriologia",
+              "Anatomia 2",
+              "Bioquímica Nutricional",
+              "Fisiologia 2"
+            ]
+          }
+        ]
+      },
+      {
+        "year": 2,
+        "terms": [
+          {
+            "semester": 1,
+            "units": [
+              "Genética",
+              "Anatomia Patológica 1",
+              "Farmacologia 1",
+              "Fisiopatologia 1",
+              "Fundamentos de Neurociências"
+            ]
+          },
+          {
+            "semester": 2,
+            "units": [
+              "Anatomia Patológica 2",
+              "Fisiopatologia 2",
+              "Introdução à Prática Clínica",
+              "Farmacologia 2",
+              "Microbiologia Básica"
+            ]
+          }
+        ]
+      },
+      {
+        "year": 3,
+        "terms": [
+          {
+            "semester": 1,
+            "units": [
+              "Ética, Medicina e Sociedade"
+            ]
+          },
+          {
+            "semester": 2,
+            "units": [
+              "Imagiologia"
+            ]
+          },
+          {
+            "semester": null,
+            "units": [
+              "Infeção: do diagnóstico laboratorial à clínica",
+              "Imunologia",
+              "Cirurgia Geral",
+              "Saúde Pública e Epidemiologia",
+              "Bioestatística",
+              "Medicina Interna",
+              "Medicina Laboratorial"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "subjects": [
+    {
+      "id": "histologia-embriologia",
+      "name": "Histologia e Embriologia",
+      "description": "Tecidos, órgãos e sistemas ao microscópio, e o desenvolvimento embrionário de cada um. Inclui exames de anos anteriores e questões do manual Muito Convenientemente H&E.",
+      "prefix": "he",
+      "year": 1,
+      "semester": 2,
+      "unit": "Histologia e Embriologia",
+      "icon": "microscope",
+      "color": "#D3125B",
+      "pattern": "seda",
+      "count": 400,
+      "shards": [
+        "exames.json",
+        "embriologia-sistemas.json",
+        "gastro-genital-urinario.json",
+        "endocrino-a-linfoide.json",
+        "pele-musculo-mama-nervoso.json",
+        "novos-formatos.json"
+      ],
+      "presets": [
+        {
+          "id": "exames",
+          "name": "Simulação com exames anteriores",
+          "filters": {
+            "source": [
+              "exame-2223-1f",
+              "exame-2223-2f",
+              "exame-2324-1f"
+            ]
+          },
+          "n": 40,
+          "mode": "exame",
+          "timer": 60
+        },
+        {
+          "id": "embriologia",
+          "name": "Só embriologia",
+          "filters": {
+            "area": [
+              "embriologia"
+            ]
+          },
+          "n": 20,
+          "mode": "treino"
+        },
+        {
+          "id": "histologia",
+          "name": "Só histologia",
+          "filters": {
+            "area": [
+              "histologia"
+            ]
+          },
+          "n": 20,
+          "mode": "treino"
+        }
+      ]
+    },
+    {
+      "id": "bioquimica-nutricional",
+      "name": "Bioquímica Nutricional",
+      "description": "Metabolismo dos glícidos, lípidos e compostos azotados, e vitaminas, a partir da compilação de exames de Luisa Pinto.",
+      "prefix": "bq",
+      "year": 1,
+      "semester": 2,
+      "unit": "Bioquímica Nutricional",
+      "icon": "bowl-food",
+      "color": "#2E7D32",
+      "pattern": "feixes",
+      "count": 147,
+      "shards": [
+        "compilacao-luisa-pinto.json",
+        "novos-formatos.json"
+      ],
+      "presets": [
+        {
+          "id": "exame",
+          "name": "Simulação de exame",
+          "filters": {},
+          "n": 40,
+          "mode": "exame",
+          "timer": 60
+        },
+        {
+          "id": "glicidos",
+          "name": "Glícidos",
+          "filters": {
+            "topic": [
+              "glicidos"
+            ]
+          },
+          "n": 20,
+          "mode": "treino"
+        },
+        {
+          "id": "lipidos",
+          "name": "Lípidos",
+          "filters": {
+            "topic": [
+              "lipidos"
+            ]
+          },
+          "n": 20,
+          "mode": "treino"
+        }
+      ]
+    },
+    {
+      "id": "fisiologia",
+      "name": "Fisiologia",
+      "description": "Fisiologia renal em casos clínicos, com análises, baseada no capítulo 6 do Costanzo.",
+      "prefix": "fi",
+      "year": 1,
+      "semester": 2,
+      "unit": "Fisiologia 2",
+      "icon": "heartbeat",
+      "color": "#A8102E",
+      "pattern": "nevoa",
+      "count": 22,
+      "shards": [
+        "renal-casos-clinicos.json",
+        "novos-formatos.json"
+      ],
+      "presets": [
+        {
+          "id": "casos",
+          "name": "Casos clínicos renais",
+          "filters": {
+            "source": [
+              "costanzo-cap6"
+            ]
+          },
+          "n": 20,
+          "mode": "treino"
+        }
+      ]
+    },
+    {
+      "id": "genetica",
+      "name": "Genética",
+      "description": "Hereditariedade mendeliana e não mendeliana, alterações cromossómicas e génicas, e como se estudam e aconselham as doenças genéticas.",
+      "prefix": "gen",
+      "year": 2,
+      "semester": 1,
+      "icon": "dna",
+      "color": "#0E7C86",
+      "pattern": "colinas",
+      "count": 0,
+      "shards": [],
+      "presets": []
+    },
+    {
+      "id": "anatomia-patologica-1",
+      "name": "Anatomia Patológica 1",
+      "description": "Lesão e morte celular, inflamação, reparação, alterações hemodinâmicas e neoplasia: o que a doença faz aos tecidos, visto ao microscópio.",
+      "prefix": "apa",
+      "year": 2,
+      "semester": 1,
+      "icon": "magnifying-glass-plus",
+      "color": "#7C4A2D",
+      "pattern": "relevo",
+      "count": 0,
+      "shards": [],
+      "presets": []
+    },
+    {
+      "id": "farmacologia-1",
+      "name": "Farmacologia 1",
+      "description": "Farmacocinética e farmacodinâmica, e os fármacos que atuam no sistema nervoso autónomo e na dor e inflamação.",
+      "prefix": "fma",
+      "year": 2,
+      "semester": 1,
+      "icon": "pill",
+      "color": "#C2410C",
+      "pattern": "veus",
+      "count": 0,
+      "shards": [],
+      "presets": []
+    },
+    {
+      "id": "fisiopatologia-1",
+      "name": "Fisiopatologia 1",
+      "description": "Como a função normal se altera na doença: mecanismos que ligam a lesão aos sinais, sintomas e alterações analíticas.",
+      "prefix": "fpa",
+      "year": 2,
+      "semester": 1,
+      "icon": "pulse",
+      "color": "#4D7C0F",
+      "pattern": "riscas",
+      "count": 0,
+      "shards": [],
+      "presets": []
+    },
+    {
+      "id": "neurociencias",
+      "name": "Fundamentos de Neurociências",
+      "description": "Organização do sistema nervoso, neuroanatomia funcional e as bases celulares da sinalização neuronal, da perceção e do movimento.",
+      "prefix": "neu",
+      "year": 2,
+      "semester": 1,
+      "icon": "brain",
+      "color": "#A3127F",
+      "pattern": "arcos",
+      "count": 0,
+      "shards": [],
+      "presets": []
+    },
+    {
+      "id": "anatomia-patologica-2",
+      "name": "Anatomia Patológica 2",
+      "description": "Patologia dos órgãos e sistemas: as lesões mais frequentes de cada aparelho e a sua correlação com a clínica.",
+      "prefix": "apb",
+      "year": 2,
+      "semester": 2,
+      "icon": "magnifying-glass-plus",
+      "color": "#5E3A23",
+      "pattern": "relevo",
+      "count": 0,
+      "shards": [],
+      "presets": []
+    },
+    {
+      "id": "fisiopatologia-2",
+      "name": "Fisiopatologia 2",
+      "description": "Continuação da Fisiopatologia, aplicada a mais aparelhos e sistemas, com casos clínicos e análises.",
+      "prefix": "fpb",
+      "year": 2,
+      "semester": 2,
+      "icon": "pulse",
+      "color": "#3F6212",
+      "pattern": "riscas",
+      "count": 0,
+      "shards": [],
+      "presets": []
+    },
+    {
+      "id": "pratica-clinica",
+      "name": "Introdução à Prática Clínica",
+      "description": "Primeiro contacto com o doente: história clínica, exame objetivo, comunicação e raciocínio clínico.",
+      "prefix": "ipc",
+      "year": 2,
+      "semester": 2,
+      "icon": "stethoscope",
+      "color": "#047857",
+      "pattern": "colinas",
+      "count": 0,
+      "shards": [],
+      "presets": []
+    },
+    {
+      "id": "farmacologia-2",
+      "name": "Farmacologia 2",
+      "description": "Fármacos por aparelhos e sistemas: cardiovascular, respiratório, endócrino, antimicrobianos e antineoplásicos.",
+      "prefix": "fmb",
+      "year": 2,
+      "semester": 2,
+      "icon": "pill",
+      "color": "#9A3412",
+      "pattern": "veus",
+      "count": 0,
+      "shards": [],
+      "presets": []
+    },
+    {
+      "id": "microbiologia",
+      "name": "Microbiologia Básica",
+      "description": "Bactérias, vírus, fungos e parasitas: estrutura, patogénese, diagnóstico laboratorial e princípios da terapêutica anti-infeciosa.",
+      "prefix": "mic",
+      "year": 2,
+      "semester": 2,
+      "icon": "virus",
+      "color": "#A16207",
+      "pattern": "arcos",
+      "count": 0,
+      "shards": [],
+      "presets": []
+    }
+  ]
+}

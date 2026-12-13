@@ -1,0 +1,316 @@
+import { h, icon, sheet, confirmDialog, toast, fmtClock, focusIfKeyboard, button, subjectTile } from '../ui.js';
+import { K, badge, empty as kempty, banner as kbanner } from '../kumo.js';
+import * as store from '../store.js';
+import { questionsByIds, subjectMeta } from '../data.js';
+import { commit, grade, isAnswered, choiceOrder } from '../engine.js';
+import { renderQuestion } from '../components/question.js';
+
+export default async function quiz(ctx) {
+  const [sid] = ctx.params;
+  const s = store.getSession(sid);
+  if (!s) {
+    ctx.setTitle('Teste não encontrado');
+    return kempty({ icon: 'question', heading: 'h1', title: 'Este teste já não existe', text: 'Pode ter sido descartado ou criado noutro browser.', action: button({ variant: 'secondary', href: '#/' }, 'Ir para o início') });
+  }
+  if (s.finished) { ctx.navigate(`#/resultado/${s.id}`, { replace: true }); return h('div'); }
+
+  const map = await questionsByIds(s.ids);
+  const missing = s.ids.filter((id) => !map.has(id));
+  if (missing.length) { s.ids = s.ids.filter((id) => map.has(id)); s.cur = Math.min(s.cur, s.ids.length - 1); store.saveSession(s); }
+  if (!s.ids.length) throw new Error('As questões deste teste já não existem.');
+
+  const meta = s.subject ? await subjectMeta(s.subject) : null;
+  const exitHref = meta ? `#/d/${meta.id}` : '#/';
+  const immediate = s.config.feedback !== 'fim';
+  ctx.setTitle(s.title);
+  ctx.focusMode(true);
+
+  const root = h('div');
+  const qBox = h('div', { class: 'q-wrap' });
+  const modeTxt = immediate ? 'Correção imediata' : 'Correção no fim';
+  const headTile = h('span', { class: 'quiz-tile' });
+  const headTitle = h('h1', { class: K.text.heading3 });
+  const headSub = h('p', { class: `${K.text.secondary} sub` });
+  const ring = h('div', { class: 'ring-mini', role: 'img' }, h('b'));
+  const progressFill = h('div', { class: K.meter.fill, style: { width: '0%' } });
+  const track = h('div', { class: `${K.meter.track} track`, role: 'progressbar', 'aria-label': 'Questões respondidas', 'aria-valuemin': '0', 'aria-valuemax': String(s.ids.length) }, progressFill);
+  const countEl = h('span', { class: 'count', 'aria-hidden': 'true' });
+  s.times = s.times || {};
+  const timerEl = h('span', { class: 'timer', role: 'timer', 'aria-live': 'off' });
+  const starBtn = button({ variant: 'secondary', size: 'sm', class: 'star', onclick: () => toggleStar() }, icon('star'), h('span', { class: 'tool-label' }, 'Marcar'));
+  const discardBtn = button({ variant: 'secondary', size: 'sm', class: 'discard', onclick: () => discard() }, icon('trash'), h('span', { class: 'tool-label' }, 'Descartar'));
+  const prevBtn = button({ variant: 'secondary', size: 'lg', icon: 'caret-left', 'aria-label': 'Questão anterior', onclick: () => go(s.cur - 1) }, h('span', { class: 'prev-label' }, 'Anterior'));
+  let mainBtn = button({ variant: 'primary', size: 'lg', class: 'next' });
+  const gridBtn = button({ variant: 'secondary', size: 'lg', square: true, icon: 'squares-four', 'aria-label': 'Mapa de questões', 'aria-haspopup': 'dialog', onclick: () => openNav() });
+
+  const chips = [badge('secondary', icon('list-checks'), `${s.ids.length} questões`), badge('secondary', icon(immediate ? 'check-circle' : 'clipboard-text'), modeTxt)];
+  if (s.config.timer) chips.unshift(badge('secondary', icon('timer'), `${s.config.timer} min`));
+
+  root.append(...[
+    h('section', { class: `${K.layerCard.root} quiz-head`, 'aria-labelledby': 'quiz-title' },
+      h('div', { class: `${K.layerCard.secondary} kcard-head runner-nav` },
+        button({ variant: 'ghost', size: 'sm', icon: 'caret-left', href: exitHref, class: 'backlink', onclick: () => { save(); toast('Progresso guardado. Pode continuar mais tarde.'); } }, 'Sair', h('span', { class: 'sr-only' }, ' do teste (o progresso fica guardado)')),
+        h('div', { class: 'tools', role: 'toolbar', 'aria-label': 'Ações do teste' }, starBtn, discardBtn)),
+      h('div', { class: `${K.layerCard.primary} quiz-head-in` },
+        headTile,
+        h('div', { class: 'quiz-head-text' }, h('div', { id: 'quiz-title' }, headTitle), headSub, h('div', { class: 'quiz-chips' }, chips)),
+        ring),
+      h('div', { class: 'quiz-progress' }, track, countEl)),
+    missing.length ? kbanner({ variant: 'alert', icon: 'info', class: 'quiz-note' }, `${missing.length === 1 ? 'Uma questão foi removida' : `${missing.length} questões foram removidas`} do banco desde que este teste começou.`) : null,
+    qBox,
+    h('div', { class: 'runner-foot' }, h('div', { class: 'runner-foot-in' }, prevBtn, gridBtn, mainBtn))].filter(Boolean));
+
+  const current = () => map.get(s.ids[s.cur]);
+  const setProgress = (n) => {
+    progressFill.style.width = `${(n / s.ids.length) * 100}%`;
+    track.setAttribute('aria-valuenow', String(n));
+    countEl.textContent = `${n} / ${s.ids.length}`;
+    const p = Math.round((n / s.ids.length) * 100);
+    ring.style.setProperty('--p', p);
+    ring.firstChild.textContent = `${p}%`;
+    ring.setAttribute('aria-label', `${p}% respondido`);
+  };
+  const save = () => store.saveSession(s);
+
+  function draw({ keepFocus = false } = {}) {
+    const { q, subject } = current();
+    const result = immediate ? s.results[q.id] : undefined;
+    const answered = s.ids.filter((id) => (immediate ? s.results[id] : isAnswered(map.get(id).q, s.answers[id]))).length;
+    setProgress(answered);
+    ctx.setAccent(subject.color);
+    headTile.replaceChildren(subjectTile(subject));
+    headTitle.textContent = subject.name;
+    headSub.textContent = s.subject ? s.title : `${s.title}, várias disciplinas`;
+    const starred = store.isStarred(q.id);
+    starBtn.setAttribute('aria-pressed', String(starred));
+    starBtn.replaceChildren(icon(starred ? 'star-fill' : 'star'), h('span', { class: 'tool-label' }, starred ? 'Marcada' : 'Marcar'));
+    starBtn.setAttribute('aria-label', 'Marcar questão para rever');
+    prevBtn.disabled = s.cur === 0;
+
+    const node = renderQuestion({
+      q, subject, seed: s.seed, answer: s.answers[q.id], result, immediate, number: s.cur + 1, total: s.ids.length, topRight: timerEl,
+      onAnswer: (a, opts = {}) => onAnswer(q, a, opts),
+      onOverride: () => override(q),
+    });
+    qBox.replaceChildren(node);
+
+    setMain(immediate ? !!result : isAnswered(q, s.answers[q.id]));
+    if (!keepFocus) focusIfKeyboard(qBox.querySelector('.choice:not([disabled]), .blank, input.open-input, .order button:not([disabled])'));
+  }
+
+  /* botão principal: cheio quando já há resposta, discreto quando é para saltar */
+  function setMain(done) {
+    const last = s.cur === s.ids.length - 1;
+    const hadFocus = document.activeElement === mainBtn;
+    const next = button({
+      variant: done ? 'primary' : 'secondary', size: 'lg', class: 'next', iconEnd: last ? null : 'caret-right',
+      onclick: () => (last ? finish() : go(s.cur + 1)),
+    }, last ? (done ? 'Ver resultado' : 'Terminar') : done ? 'Seguinte' : 'Saltar');
+    mainBtn.replaceWith(next);
+    mainBtn = next;
+    if (hadFocus) mainBtn.focus({ preventScroll: true });
+  }
+
+  // Depois de corrigir, se o veredito ficar abaixo do meio do ecrã, sobe-o até
+  // cerca de um terço da altura, para se ler logo o início da explicação.
+  // Espera pelo fim da animação de altura (smoothRedraw), senão a página ainda não cresceu.
+  function revealFeedback() {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setTimeout(() => {
+      const v = qBox.querySelector('.q-fb .verdict');
+      if (!v) return;
+      const top = v.getBoundingClientRect().top;
+      if (top > innerHeight * 0.55) scrollBy({ top: top - innerHeight * 0.33, behavior: reduce ? 'auto' : 'smooth' });
+    }, reduce ? 0 : 460);
+  }
+
+  function onAnswer(q, a, { submit = false, keepView = false } = {}) {
+    s.answers[q.id] = a;
+    if (immediate && submit) {
+      commit(s, q);
+      save();
+      smoothRedraw(() => draw({ keepFocus: true }));
+      revealFeedback();
+      focusIfKeyboard(mainBtn);
+      return;
+    }
+    save();
+    if (!keepView) smoothRedraw(() => draw({ keepFocus: true }), 'just-changed');
+    else {
+      setProgress(s.ids.filter((id) => (immediate ? s.results[id] : isAnswered(map.get(id).q, s.answers[id]))).length);
+      setMain(!immediate && isAnswered(q, a));
+    }
+  }
+
+  /* Redesenho suave: a altura acompanha a mudança e o que aparece entra com
+     um desvanecer curto, em vez de saltar. */
+  let revealTimer;
+  function smoothRedraw(fn, cls = 'just-graded') {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { fn(); return; }
+    const before = qBox.offsetHeight;
+    fn();
+    qBox.classList.remove('just-graded', 'just-changed');
+    void qBox.offsetWidth;
+    qBox.classList.add(cls);
+    clearTimeout(revealTimer);
+    revealTimer = setTimeout(() => qBox.classList.remove(cls), 1400);
+    const after = qBox.offsetHeight;
+    if (Math.abs(after - before) < 6) return;
+    qBox.style.height = `${before}px`;
+    qBox.style.overflow = 'clip';
+    qBox.style.overflowClipMargin = '0.5rem';
+    requestAnimationFrame(() => {
+      qBox.style.transition = 'height 0.42s cubic-bezier(0.2, 0.8, 0.2, 1)';
+      qBox.style.height = `${after}px`;
+    });
+    const done = (e) => {
+      if (e && e.target !== qBox) return;
+      qBox.style.height = ''; qBox.style.overflow = ''; qBox.style.transition = ''; qBox.style.overflowClipMargin = '';
+      qBox.removeEventListener('transitionend', done);
+    };
+    qBox.addEventListener('transitionend', done);
+    setTimeout(done, 700);
+  }
+
+  let discarded = false;
+  async function discard() {
+    const answered = s.ids.filter((id) => s.answers[id] != null).length;
+    const ok = await confirmDialog({
+      title: 'Descartar este teste?',
+      message: answered ? `Tem ${answered} de ${s.ids.length} respondidas. As respostas já corrigidas continuam nas estatísticas.` : 'Ainda não respondeu a nenhuma questão.',
+      confirm: 'Descartar', destructive: true,
+    });
+    if (!ok) return;
+    discarded = true;
+    tick.stop();
+    store.deleteSession(s.id);
+    toast('Teste descartado.');
+    ctx.navigate(exitHref, { replace: true });
+  }
+
+  function override(q) {
+    s.answers[q.id] = { ...s.answers[q.id], override: true };
+    s.results[q.id] = grade(q, s.answers[q.id]);
+    store.amendLastAttempt(q.id, 1);
+    save(); draw({ keepFocus: true });
+    toast('Contada como certa.');
+  }
+
+  function go(i) {
+    if (i < 0 || i >= s.ids.length) return;
+    s.cur = i; save(); draw();
+    window.scrollTo({ top: 0 });
+  }
+
+  function toggleStar() {
+    const on = store.toggleStar(current().q.id);
+    draw({ keepFocus: true });
+    toast(on ? 'Marcada. Encontra-a em «Questões marcadas».' : 'Desmarcada.');
+  }
+
+  function openNav() {
+    const cells = s.ids.map((id, i) => {
+      const { q } = map.get(id);
+      const r = s.results[id];
+      let cls = 'navcell', state = 'por responder';
+      if (immediate && r && !r.detail?.unanswered) { cls += r.correct ? ' ok' : ' bad'; state = r.correct ? 'certa' : 'errada'; }
+      else if (isAnswered(q, s.answers[id])) { cls += ' answered'; state = 'respondida'; }
+      if (i === s.cur) cls += ' current';
+      const starred = store.isStarred(id);
+      return h('button', { class: cls, type: 'button', 'aria-label': `Questão ${i + 1}, ${state}${starred ? ', marcada' : ''}${i === s.cur ? ', atual' : ''}`, onclick: () => { sh.close(); go(i); } },
+        String(i + 1), starred ? icon('star-fill', 'badge star') : null);
+    });
+    const unanswered = s.ids.filter((id) => !(immediate ? s.results[id] : isAnswered(map.get(id).q, s.answers[id]))).length;
+    const sh = sheet({
+      title: 'Questões', wide: true,
+      body: h('div', null,
+        h('div', { class: 'navgrid' }, cells),
+        h('div', { class: 'legend' },
+          immediate ? [
+            h('span', null, h('i', { class: 'lg-ok' }), 'Certa'),
+            h('span', null, h('i', { class: 'lg-bad' }), 'Errada'),
+          ] : h('span', null, h('i', { class: 'lg-answered' }), 'Respondida'),
+          h('span', null, h('i', { class: 'lg-none' }), 'Por responder'),
+          h('span', null, icon('star-fill', 'lg-star'), 'Marcada')),
+        unanswered ? h('p', { class: `${K.text.secondary} nav-left` }, `Faltam ${unanswered} por responder.`) : null),
+      foot: [
+        button({ variant: 'ghost', icon: 'trash', class: 'discard', onclick: () => { sh.close(); discard(); } }, 'Descartar teste'),
+        button({ variant: 'primary', onclick: () => { sh.close(); finish(); } }, 'Terminar teste'),
+      ],
+    });
+  }
+
+  async function finish({ timeUp = false } = {}) {
+    const pending = s.ids.filter((id) => !(immediate ? s.results[id] : isAnswered(map.get(id).q, s.answers[id])));
+    if (!timeUp && pending.length) {
+      const ok = await confirmDialog({
+        title: 'Terminar o teste?',
+        message: pending.length === 1 ? 'Falta uma questão por responder. Conta como errada.' : `Faltam ${pending.length} questões por responder. Contam como erradas.`,
+        confirm: 'Terminar', cancel: 'Continuar',
+      });
+      if (!ok) return;
+    }
+    for (const id of s.ids) if (!s.results[id] || !immediate) commit(s, map.get(id).q);
+    s.finished = Date.now();
+    tick.stop();
+    save();
+    if (timeUp) toast('O tempo acabou. As respostas foram corrigidas.');
+    ctx.navigate(`#/resultado/${s.id}`, { replace: true });
+  }
+
+  /* temporizador: só conta enquanto o teste está aberto e visível */
+  const tick = (() => {
+    let last = performance.now(), saveAt = 0, handle = null;
+    const step = () => {
+      const now = performance.now();
+      if (!document.hidden) {
+        const dt = (now - last) / 1000;
+        s.elapsed += dt;
+        // tempo por questão: conta enquanto a questão está aberta e ainda não foi corrigida
+        const qid = s.ids[s.cur];
+        if (!(immediate && s.results[qid])) s.times[qid] = (s.times[qid] || 0) + dt;
+      }
+      last = now;
+      const limit = s.config.timer * 60;
+      if (limit) {
+        const left = limit - s.elapsed;
+        timerEl.replaceChildren(icon('timer', 'sm'), fmtClock(left));
+        timerEl.classList.toggle('low', left < 60);
+        timerEl.setAttribute('aria-label', `Faltam ${fmtClock(left)}`);
+        if (left <= 0) { stop(); finish({ timeUp: true }); return; }
+      } else {
+        timerEl.replaceChildren(icon('timer', 'sm'), fmtClock(s.elapsed));
+        timerEl.setAttribute('aria-label', `Tempo decorrido ${fmtClock(s.elapsed)}`);
+      }
+      if (now - saveAt > 5000) { saveAt = now; save(); }
+    };
+    const vis = () => { last = performance.now(); };
+    document.addEventListener('visibilitychange', vis);
+    handle = setInterval(step, 1000);
+    step();
+    function stop() { clearInterval(handle); document.removeEventListener('visibilitychange', vis); }
+    return { stop };
+  })();
+  ctx.onLeave(() => { tick.stop(); if (!s.finished && !discarded) save(); });
+
+  ctx.setKeys((e) => {
+    const { q } = current();
+    const key = e.key.toLowerCase();
+    if (q.type === 'choice' && !(immediate && s.results[q.id])) {
+      const order = choiceOrder(q, s.seed);
+      const idx = /^[1-9]$/.test(key) ? +key - 1 : 'abcdefghij'.indexOf(key);
+      if (idx >= 0 && idx < order.length && key.length === 1) { qBox.querySelectorAll('.choice')[idx]?.click(); e.preventDefault(); return; }
+    }
+    if (e.key === 'ArrowRight') { go(s.cur + 1); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft') { go(s.cur - 1); e.preventDefault(); }
+    else if (e.key === 'Enter') {
+      const confirm = qBox.querySelector('[data-confirm]:not([disabled])');
+      if (confirm && !e.target.closest('button')) { confirm.click(); e.preventDefault(); }
+      else if (!e.target.closest('button, a')) { mainBtn.click(); e.preventDefault(); }
+    } else if (key === 's') { toggleStar(); e.preventDefault(); }
+    else if (key === 'm') { openNav(); e.preventDefault(); }
+  });
+
+  draw();
+  return root;
+}

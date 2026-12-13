@@ -1,0 +1,2645 @@
+{
+  "title": "Embriologia, revisão transversal (Muito Convenientemente H&E)",
+  "questions": [
+    {
+      "id": "he-0097",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/gametogenese-e-gonadas"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "As células germinativas primordiais (PGCs), que têm origem no epiblasto durante a 2ª semana, migram para as gónadas em desenvolvimento através de:",
+      "choices": [
+        {
+          "text": "Do mesentério dorsal, durante a 4ª semana",
+          "correct": true
+        },
+        {
+          "text": "Diretamente pela corrente sanguínea materna",
+          "correct": false,
+          "why": "A migração das PGCs não ocorre diretamente pela corrente sanguínea materna, mas sim através de estruturas embrionárias."
+        },
+        {
+          "text": "Através do alantoide",
+          "correct": false,
+          "why": "O alantoide não é a via de migração das PGCs descrita no texto."
+        },
+        {
+          "text": "Pela membrana cloacal",
+          "correct": false,
+          "why": "A membrana cloacal não é a via de migração das PGCs."
+        },
+        {
+          "text": "Pelo ducto vitelino exclusivamente",
+          "correct": false,
+          "why": "O ducto vitelino não é a via de migração final das PGCs até às gónadas; a migração final ocorre pelo mesentério dorsal."
+        }
+      ],
+      "explanation": "As PGCs originam-se no epiblasto na 2ª semana, movem-se pela linha primitiva até à parede do saco vitelino, e durante a 4ª semana migram até às gónadas através do mesentério dorsal.",
+      "reasoning": "1. Rever o trajeto de migração das PGCs descrito no texto. 2. B, C, D e E não correspondem à via de migração descrita - eliminar todas. 3. A é a correta."
+    },
+    {
+      "id": "he-0098",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/gametogenese-e-gonadas"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Na oogénese, a maturação antes do nascimento culmina na formação do folículo primordial, no qual o oócito primário fica retido em que fase da meiose?",
+      "choices": [
+        {
+          "text": "Metáfase II",
+          "correct": false,
+          "why": "A retenção em metáfase II ocorre numa fase muito mais tardia, próximo da ovulação, não no folículo primordial."
+        },
+        {
+          "text": "Profase I (estado diplopeno)",
+          "correct": true
+        },
+        {
+          "text": "Anáfase I",
+          "correct": false,
+          "why": "A anáfase I não é a fase de retenção descrita para o oócito primário."
+        },
+        {
+          "text": "Telófase II",
+          "correct": false,
+          "why": "A telófase II não é a fase de retenção descrita para o oócito primário."
+        },
+        {
+          "text": "Interfase, antes de iniciar a meiose",
+          "correct": false,
+          "why": "O oócito primário já entrou na primeira meiose antes de ficar retido, não estando em interfase pré-meiótica."
+        }
+      ],
+      "explanation": "O oócito primário, no folículo primordial, fica retido na profase I (estado diplopeno), sendo esta pausa causada pelo inibidor da maturação oocitária (OMI).",
+      "reasoning": "1. Rever a fase meiótica específica em que fica retido o oócito primário. 2. A corresponde à pausa que ocorre próximo da ovulação (3h antes), não na fase de folículo primordial - eliminar. 3. C, D e E não correspondem à fase descrita - eliminar. 4. B é a correta."
+    },
+    {
+      "id": "he-0099",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/gametogenese-e-gonadas"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Relativamente à espermatogénese, a fase espermatocítica corresponde a:",
+      "choices": [
+        {
+          "text": "Divisão mitótica das espermatogónias",
+          "correct": false,
+          "why": "A divisão mitótica das espermatogónias corresponde à fase espermatogónica, não à espermatocítica."
+        },
+        {
+          "text": "Meiose, com formação de espermatócitos primários (2n) → secundários (n) → espermatídio",
+          "correct": true
+        },
+        {
+          "text": "Formação do acrossoma e condensação nuclear",
+          "correct": false,
+          "why": "A formação do acrossoma e condensação nuclear correspondem à fase espermatídica (espermiogénese)."
+        },
+        {
+          "text": "Diferenciação das células de Sertoli",
+          "correct": false,
+          "why": "A diferenciação das células de Sertoli não é uma fase da espermatogénese propriamente dita."
+        },
+        {
+          "text": "Produção de testosterona pelas células de Leydig",
+          "correct": false,
+          "why": "A produção de testosterona pelas células de Leydig é um processo endócrino de suporte, não uma fase da espermatogénese."
+        }
+      ],
+      "explanation": "A fase espermatocítica corresponde à meiose, com a sequência: espermatócitos primários (2n) → espermatócitos secundários (n) → espermatídio.",
+      "reasoning": "1. Distinguir as três fases da espermatogénese: espermatogónica, espermatocítica e espermatídica. 2. A descreve a fase espermatogónica - eliminar. 3. C descreve a fase espermatídica (espermiogénese) - eliminar. 4. D e E não são fases da espermatogénese - eliminar. 5. B é a correta."
+    },
+    {
+      "id": "he-0100",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/1-a-semana"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A ovulação, além do pico de LH, requer a ação de que substâncias para permitir a saída do oócito envolto pelo cumulus oophorus?",
+      "choices": [
+        {
+          "text": "Prostaglandinas (contrações) e colagenases (degradação do colagénio do estroma)",
+          "correct": true
+        },
+        {
+          "text": "Apenas estrogénios",
+          "correct": false,
+          "why": "Os estrogénios têm outras funções no ciclo (proliferação endometrial), não sendo as substâncias diretamente responsáveis pela rutura folicular."
+        },
+        {
+          "text": "Insulina e glucagon",
+          "correct": false,
+          "why": "A insulina e o glucagon não são referidos como necessários para a ovulação."
+        },
+        {
+          "text": "Apenas FSH",
+          "correct": false,
+          "why": "O FSH atua principalmente no crescimento folicular, não sendo a substância diretamente responsável pela rutura folicular nesta fase final."
+        },
+        {
+          "text": "Testosterona",
+          "correct": false,
+          "why": "A testosterona não é referida como necessária para o processo de ovulação."
+        }
+      ],
+      "explanation": "Para que ocorra efetivamente a ovulação, é necessária a ação das prostaglandinas, que permitem contrações ao redor do folículo, e de colagenases que degradam o colagénio no estroma, permitindo a saída do oócito.",
+      "reasoning": "1. Rever os mecanismos adicionais necessários para a ovulação, além do pico de LH. 2. B, C, D e E não correspondem às substâncias especificamente descritas para este processo - eliminar todas. 3. A é a correta."
+    },
+    {
+      "id": "he-0101",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/1-a-semana"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A fertilização ocorre em três fases sequenciais. Qual a correta ordenação?",
+      "choices": [
+        {
+          "text": "Fusão das membranas, capacitação, reação acrossomal",
+          "correct": false,
+          "why": "Esta ordem está incorreta; a fusão das membranas é a última fase, não a primeira."
+        },
+        {
+          "text": "Capacitação, reação acrossomal, fusão das membranas celulares",
+          "correct": true
+        },
+        {
+          "text": "Reação acrossomal, fusão das membranas, capacitação",
+          "correct": false,
+          "why": "Esta ordem está incorreta; a capacitação é a primeira fase, não a última."
+        },
+        {
+          "text": "Capacitação, fusão das membranas, reação acrossomal",
+          "correct": false,
+          "why": "Esta ordem está incorreta; a reação acrossomal ocorre antes da fusão das membranas, não depois."
+        },
+        {
+          "text": "Todas ocorrem simultaneamente, sem sequência definida",
+          "correct": false,
+          "why": "Existe, sim, uma sequência definida e cronológica claramente descrita para estas três fases."
+        }
+      ],
+      "explanation": "A fertilização ocorre em três fases: capacitação (penetração na corona radiata), reação acrossomal (penetração na zona pelúcida), e fusão das membranas celulares.",
+      "reasoning": "1. Rever a sequência cronológica das três fases da fertilização. 2. A, C e D apresentam ordens incorretas - eliminar. 3. E contraria a existência de uma sequência definida claramente descrita - eliminar. 4. B é a correta."
+    },
+    {
+      "id": "he-0102",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/1-a-semana"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A prevenção da poliespermia, após a entrada do espermatozoide no oócito, é mediada por:",
+      "choices": [
+        {
+          "text": "Libertação de grânulos corticais que tornam a zona pelúcida impermeável a outros espermatozoides",
+          "correct": true
+        },
+        {
+          "text": "Degradação completa da zona pelúcida",
+          "correct": false,
+          "why": "É o oposto: a zona pelúcida torna-se impermeável, não é degradada completamente, para prevenir a poliespermia."
+        },
+        {
+          "text": "Ação exclusiva da progesterona",
+          "correct": false,
+          "why": "A progesterona não é o mecanismo direto de prevenção da poliespermia descrito."
+        },
+        {
+          "text": "Formação imediata do blastocisto",
+          "correct": false,
+          "why": "A formação do blastocisto ocorre numa fase muito posterior, após várias divisões mitóticas, não sendo o mecanismo de prevenção da poliespermia."
+        },
+        {
+          "text": "Inativação do cromossoma X",
+          "correct": false,
+          "why": "A inativação do cromossoma X ocorre numa fase posterior (clivagem), sem relação com a prevenção da poliespermia."
+        }
+      ],
+      "explanation": "A reação cortical e zonal, com libertação de grânulos corticais que atuam na zona pelúcida tornando-a impermeável à entrada de outros espermatozoides, previne a poliespermia.",
+      "reasoning": "1. Rever o mecanismo específico de prevenção da poliespermia. 2. B contraria o mecanismo descrito (a zona pelúcida torna-se impermeável, não degradada) - eliminar. 3. C, D e E não correspondem a este mecanismo específico - eliminar. 4. A é a correta."
+    },
+    {
+      "id": "he-0103",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/1-a-semana"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A implantação do blastocisto na parede uterina ocorre em três fases. Qual a sequência correta?",
+      "choices": [
+        {
+          "text": "Invasão, aposição, adesão",
+          "correct": false,
+          "why": "Esta ordem está incorreta; a invasão é a última fase, não a primeira."
+        },
+        {
+          "text": "Aposição (L-selectinas), adesão (lamininas e fibronectinas), invasão",
+          "correct": true
+        },
+        {
+          "text": "Adesão, invasão, aposição",
+          "correct": false,
+          "why": "Esta ordem está incorreta; a aposição é a primeira fase, não a adesão."
+        },
+        {
+          "text": "Apenas duas fases: aposição e invasão",
+          "correct": false,
+          "why": "A implantação ocorre em três fases distintas, não apenas duas."
+        },
+        {
+          "text": "Compactação, polarização, invasão",
+          "correct": false,
+          "why": "Compactação e polarização são processos da fase de clivagem, não da implantação propriamente dita."
+        }
+      ],
+      "explanation": "A implantação ocorre em três fases: aposição (mediada por L-selectinas), adesão (mediada por lamininas e fibronectinas) e invasão.",
+      "reasoning": "1. Rever a sequência e os mediadores moleculares de cada fase da implantação. 2. A e C apresentam ordens incorretas - eliminar. 3. D subestima o número de fases - eliminar. 4. E descreve fases da clivagem, não da implantação - eliminar. 5. B é a correta."
+    },
+    {
+      "id": "he-0104",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/2-a-semana"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Na 2ª semana de desenvolvimento, o trofoblasto e o embrioblasto dividem-se, cada um, em duas camadas. Relativamente ao embrioblasto, é correto afirmar que:",
+      "choices": [
+        {
+          "text": "Divide-se em citotrofoblasto e sinciciotrofoblasto",
+          "correct": false,
+          "why": "Esta é a divisão do trofoblasto (citotrofoblasto e sinciciotrofoblasto), não do embrioblasto."
+        },
+        {
+          "text": "Divide-se em hipoblasto (ventral) e epiblasto (dorsal, adjacente à cavidade amniótica)",
+          "correct": true
+        },
+        {
+          "text": "Divide-se em mesoderme somática e esplâncnica",
+          "correct": false,
+          "why": "Esta divisão da mesoderme em camadas somática e esplâncnica ocorre também na 2ª semana, mas refere-se à mesoderme, não ao embrioblasto diretamente."
+        },
+        {
+          "text": "Não sofre qualquer divisão nesta fase",
+          "correct": false,
+          "why": "O embrioblasto divide-se, sim, em duas camadas distintas nesta fase."
+        },
+        {
+          "text": "Divide-se em endoderme e ectoderme extraembrionárias exclusivamente",
+          "correct": false,
+          "why": "A nomenclatura correta para esta divisão é hipoblasto e epiblasto, não endoderme/ectoderme extraembrionárias."
+        }
+      ],
+      "explanation": "O embrioblasto divide-se em hipoblasto (ventral, adjacente à cavidade do blastocisto) e epiblasto (dorsal, adjacente à cavidade amniótica).",
+      "reasoning": "1. Distinguir a divisão do trofoblasto da divisão do embrioblasto na 2ª semana. 2. A descreve a divisão do trofoblasto, não do embrioblasto - eliminar. 3. C descreve uma divisão posterior da mesoderme (3ª semana) - eliminar. 4. D contraria diretamente a divisão descrita - eliminar. 5. E não corresponde à nomenclatura usada para esta divisão específica - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0105",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/2-a-semana"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A membrana exocelómica de Heuser, formada a partir das células do hipoblasto entre os dias 9 e 10, tem como função:",
+      "choices": [
+        {
+          "text": "Revestir o citotrofoblasto e delimitar a cavidade exocelómica (saco vitelino primitivo)",
+          "correct": true
+        },
+        {
+          "text": "Formar a placa neural",
+          "correct": false,
+          "why": "A formação da placa neural ocorre na 3ª semana, por ação da notocorda, sem relação direta com a membrana de Heuser."
+        },
+        {
+          "text": "Originar a notocorda",
+          "correct": false,
+          "why": "A notocorda forma-se a partir das células pré-cordais na 3ª semana, não da membrana de Heuser."
+        },
+        {
+          "text": "Formar o âmnio definitivo",
+          "correct": false,
+          "why": "O âmnio deriva do epiblasto/ectoderme, não da membrana exocelómica de Heuser."
+        },
+        {
+          "text": "Estabelecer diretamente a circulação útero-placentária",
+          "correct": false,
+          "why": "O estabelecimento da circulação útero-placentária ocorre pela ação do sinciciotrofoblasto nos dias 11-12, um processo distinto."
+        }
+      ],
+      "explanation": "A membrana exocelómica de Heuser, a partir das células do hipoblasto, reveste o citotrofoblasto e a cavidade exocelómica (saco vitelino primitivo).",
+      "reasoning": "1. Rever a função específica da membrana de Heuser. 2. B e C descrevem processos da 3ª semana, não da membrana de Heuser - eliminar. 3. D não corresponde à sua função (o âmnio deriva do epiblasto/ectoderme) - eliminar. 4. E é atribuído a um evento posterior (11º-12º dias, sinciciotrofoblasto) - eliminar. 5. A é a correta."
+    },
+    {
+      "id": "he-0106",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/3-a-a-8-a-semana"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A gastrulação, processo que estabelece as três camadas germinativas a partir do epiblasto, é iniciada por estímulos celulares de:",
+      "choices": [
+        {
+          "text": "Nodal e Wnt",
+          "correct": true
+        },
+        {
+          "text": "BMP4 exclusivamente",
+          "correct": false,
+          "why": "O BMP4 está envolvido na ventralização da mesoderme numa fase posterior, não é o estímulo inicial da gastrulação."
+        },
+        {
+          "text": "Shh exclusivamente",
+          "correct": false,
+          "why": "O Shh é secretado pela notocorda numa fase posterior à gastrulação, não é o estímulo inicial desta."
+        },
+        {
+          "text": "FGF-4 exclusivamente",
+          "correct": false,
+          "why": "O FGF-4 está associado à padronização posterior do intestino, não ao início da gastrulação."
+        },
+        {
+          "text": "Notch e Delta",
+          "correct": false,
+          "why": "A via Notch/Delta não é referida como o estímulo inicial da gastrulação no texto."
+        }
+      ],
+      "explanation": "A gastrulação, que estabelece as três camadas germinativas (ectoderme, mesoderme e endoderme) a partir do epiblasto, é iniciada pelos estímulos celulares Nodal e Wnt.",
+      "reasoning": "1. Identificar os estímulos celulares específicos que iniciam a gastrulação. 2. B, C, D e E não correspondem aos estímulos iniciais descritos para a gastrulação - eliminar todas. 3. A é a correta."
+    },
+    {
+      "id": "he-0107",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/3-a-a-8-a-semana"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A extremidade cefálica da linha primitiva, ponto de convergência das células migratórias durante a gastrulação, corresponde a:",
+      "choices": [
+        {
+          "text": "A fosseta primitiva",
+          "correct": false,
+          "why": "A fosseta primitiva é o sulco contínuo com o nó primitivo, uma estrutura relacionada mas distinta da extremidade cefálica em si."
+        },
+        {
+          "text": "O nó primitivo de Hensen",
+          "correct": true
+        },
+        {
+          "text": "A placa pré-cordal",
+          "correct": false,
+          "why": "A placa pré-cordal é o destino da migração das células pré-cordais a partir do nó primitivo, não a própria extremidade da linha primitiva."
+        },
+        {
+          "text": "O prato coriónico",
+          "correct": false,
+          "why": "O prato coriónico deriva da mesoderme extraembrionária, sem relação com a extremidade da linha primitiva."
+        },
+        {
+          "text": "A membrana cloacal",
+          "correct": false,
+          "why": "A membrana cloacal é uma estrutura distinta, formada pela junção de ectoderme e endoderme sem mesoderme interposta."
+        }
+      ],
+      "explanation": "A extremidade cefálica da linha primitiva corresponde ao nó primitivo de Hensen, ponto para onde migram as células que aumentam ao longo da linha primitiva.",
+      "reasoning": "1. Rever a estrutura correspondente à extremidade cefálica da linha primitiva. 2. A é o sulco contínuo com o nó primitivo, uma estrutura relacionada mas distinta - eliminar. 3. C é o destino da migração das células pré-cordais, não a extremidade da linha primitiva em si - eliminar. 4. D e E não correspondem a esta estrutura - eliminar. 5. B é a correta."
+    },
+    {
+      "id": "he-0108",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/3-a-a-8-a-semana"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Consoante a região da linha primitiva por onde as células gastrulam, de posterior/caudal para anterior/cefálico, a mesoderme dá origem sucessivamente a:",
+      "choices": [
+        {
+          "text": "Mesoderme extraembrionária, lateral, intermédia, paraxial e estruturas da linha média",
+          "correct": true
+        },
+        {
+          "text": "Estruturas da linha média, paraxial, intermédia, lateral e extraembrionária",
+          "correct": false,
+          "why": "Esta ordem está invertida relativamente à sequência posterior-anterior correta."
+        },
+        {
+          "text": "Apenas mesoderme paraxial em toda a extensão da linha primitiva",
+          "correct": false,
+          "why": "Existem várias regiões distintas de mesoderme ao longo da linha primitiva, não apenas a paraxial."
+        },
+        {
+          "text": "Mesoderme lateral seguida diretamente de estruturas da linha média, sem outras regiões",
+          "correct": false,
+          "why": "Existem várias regiões intermédias (intermédia, paraxial) entre a mesoderme lateral e as estruturas da linha média."
+        },
+        {
+          "text": "Ordem aleatória, sem relação com a posição na linha primitiva",
+          "correct": false,
+          "why": "Existe, sim, uma relação clara e organizada entre a posição na linha primitiva e o destino da mesoderme."
+        }
+      ],
+      "explanation": "De posterior/caudal para anterior/cefálico: mesoderme extraembrionária (córion), mesoderme lateral (paredes corporais), mesoderme intermédia (sistema urogenital), mesoderme paraxial (sómitos) e estruturas da linha média (notocorda, nó primitivo).",
+      "reasoning": "1. Rever a ordem espacial descrita na linha primitiva e os respetivos destinos da mesoderme. 2. B inverte completamente a ordem correta - eliminar. 3. C, D e E contrariam a organização espacial detalhada descrita - eliminar. 4. A é a correta."
+    },
+    {
+      "id": "he-0109",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/3-a-a-8-a-semana"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A neurulação, processo de formação do tubo neural, é induzida pela notocorda através da:",
+      "choices": [
+        {
+          "text": "Estimulação da via Wnt na ectoderme suprajacente",
+          "correct": false,
+          "why": "A estimulação da via Wnt não é o mecanismo descrito para a neurulação; trata-se da inibição da BMP4."
+        },
+        {
+          "text": "Inibição da BMP4, transformando a ectoderme em placa neural",
+          "correct": true
+        },
+        {
+          "text": "Ativação direta do gene Sry",
+          "correct": false,
+          "why": "A ativação do gene Sry está relacionada com a diferenciação testicular, sem relação com a neurulação."
+        },
+        {
+          "text": "Secreção de eritropoietina",
+          "correct": false,
+          "why": "A secreção de eritropoietina não tem relação com a neurulação."
+        },
+        {
+          "text": "Formação do nó primitivo de Hensen",
+          "correct": false,
+          "why": "O nó primitivo de Hensen é formado numa fase anterior da gastrulação, não é o mecanismo de indução da neurulação em si."
+        }
+      ],
+      "explanation": "A neurulação é induzida pela notocorda através da inibição da BMP4, o que transforma a ectoderme suprajacente em placa neural.",
+      "reasoning": "1. Rever o mecanismo molecular específico da neurulação. 2. A não corresponde ao mecanismo descrito para a neurulação - eliminar. 3. C, D e E não têm relação com a neurulação - eliminar. 4. B é a correta."
+    },
+    {
+      "id": "he-0110",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/3-a-a-8-a-semana"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Os neuroporos anterior e posterior, através dos quais o tubo neural comunica com a cavidade amniótica até ao seu encerramento, fecham respetivamente:",
+      "choices": [
+        {
+          "text": "Ao 20º e 22º dias",
+          "correct": false,
+          "why": "Estes valores não correspondem aos dias descritos no texto para o encerramento dos neuroporos."
+        },
+        {
+          "text": "Ao 25º e 28º dias",
+          "correct": true
+        },
+        {
+          "text": "Ao 35º e 40º dias",
+          "correct": false,
+          "why": "Estes valores não correspondem aos dias descritos no texto para o encerramento dos neuroporos."
+        },
+        {
+          "text": "Ambos ao mesmo tempo, ao 30º dia",
+          "correct": false,
+          "why": "Os dois neuroporos encerram em dias distintos (25º e 28º), não simultaneamente."
+        },
+        {
+          "text": "Não encerram antes do nascimento",
+          "correct": false,
+          "why": "Os neuroporos encerram, sim, durante a vida embrionária precoce, muito antes do nascimento."
+        }
+      ],
+      "explanation": "Os neuroporos anterior e posterior encerram, respetivamente, ao 25º e ao 28º dias.",
+      "reasoning": "1. Rever os dias específicos de encerramento de cada neuroporo. 2. A, C e D não correspondem aos valores descritos no texto - eliminar. 3. E contraria diretamente o encerramento pré-natal descrito - eliminar. 4. B é a correta."
+    },
+    {
+      "id": "he-0111",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/3-a-a-8-a-semana"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "As células da crista neural, formadas com o processo de neurulação, migram por duas vias, dorsal e ventral. A via ventral origina, entre outras estruturas:",
+      "choices": [
+        {
+          "text": "Exclusivamente os melanócitos",
+          "correct": false,
+          "why": "Os melanócitos correspondem ao destino da via dorsal de migração, não da via ventral."
+        },
+        {
+          "text": "Gânglios sensoriais, neurónios entéricos e simpáticos, células de Schwann e medula da suprarrenal",
+          "correct": true
+        },
+        {
+          "text": "Apenas a epiderme",
+          "correct": false,
+          "why": "A epiderme deriva da ectoderme de superfície, não das células da crista neural."
+        },
+        {
+          "text": "O endoderma do intestino anterior",
+          "correct": false,
+          "why": "O endoderma do intestino anterior tem origem germinativa distinta, sem relação com a crista neural."
+        },
+        {
+          "text": "O sinciciotrofoblasto",
+          "correct": false,
+          "why": "O sinciciotrofoblasto deriva do trofoblasto, sem relação com a crista neural."
+        }
+      ],
+      "explanation": "A via ventral de migração das células da crista neural origina gânglios sensoriais, neurónios entéricos e simpáticos, células de Schwann e a medula da suprarrenal.",
+      "reasoning": "1. Distinguir a via dorsal (melanócitos) da via ventral (estruturas neuronais e medula suprarrenal). 2. A descreve o destino da via dorsal, não da ventral - eliminar. 3. C, D e E não correspondem a derivados da crista neural - eliminar. 4. B é a correta."
+    },
+    {
+      "id": "he-0112",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/anexos-embrionarios-e-placenta"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Relativamente à origem germinativa dos diferentes anexos embrionários, é correto afirmar que:",
+      "choices": [
+        {
+          "text": "O âmnio deriva da endoderme e o saco vitelino da ectoderme",
+          "correct": false,
+          "why": "As origens estão trocadas: o âmnio deriva da ectoderme e o saco vitelino da endoderme."
+        },
+        {
+          "text": "O âmnio deriva da ectoderme, e o saco vitelino e o alantoide derivam da endoderme",
+          "correct": true
+        },
+        {
+          "text": "Todos os anexos embrionários derivam exclusivamente do trofoblasto",
+          "correct": false,
+          "why": "Os anexos embrionários têm origens distintas: trofoblasto (córion), ectoderme (âmnio) e endoderme (saco vitelino e alantoide)."
+        },
+        {
+          "text": "O córion deriva da endoderme",
+          "correct": false,
+          "why": "O córion deriva do trofoblasto, não da endoderme."
+        },
+        {
+          "text": "O alantoide deriva da mesoderme extraembrionária exclusivamente",
+          "correct": false,
+          "why": "O alantoide é descrito como tendo origem endodérmica, não mesodérmica extraembrionária exclusivamente."
+        }
+      ],
+      "explanation": "O âmnio deriva da ectoderme; o saco vitelino e o alantoide (que depois formam o cordão umbilical) derivam da endoderme; o córion e as vilosidades placentares derivam do trofoblasto.",
+      "reasoning": "1. Rever a origem germinativa específica de cada anexo embrionário. 2. A inverte as origens corretas - eliminar. 3. C contraria as origens distintas descritas (ectoderme, endoderme, trofoblasto) - eliminar. 4. D contraria a origem trofoblástica do córion - eliminar. 5. E não corresponde à origem endodérmica descrita para o alantoide - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0113",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/anexos-embrionarios-e-placenta"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Antes das 20 semanas de gestação, o líquido amniótico é semelhante aos fluidos fetais, com trocas diretas por difusão através da pele do embrião. Após as 20 semanas, o líquido amniótico passa a derivar sobretudo de:",
+      "choices": [
+        {
+          "text": "Secreções salivares fetais",
+          "correct": false,
+          "why": "As secreções salivares fetais não são referidas como a fonte principal do líquido amniótico nesta fase."
+        },
+        {
+          "text": "Urina fetal (3/4 do volume) e secreções pulmonares",
+          "correct": true
+        },
+        {
+          "text": "Sangue materno diretamente",
+          "correct": false,
+          "why": "O sangue materno não constitui diretamente o líquido amniótico; existem trocas através da placenta, mas não é a fonte direta descrita."
+        },
+        {
+          "text": "Líquido cefalorraquidiano fetal",
+          "correct": false,
+          "why": "O líquido cefalorraquidiano fetal não é referido como fonte do líquido amniótico."
+        },
+        {
+          "text": "Secreções sudoríparas fetais",
+          "correct": false,
+          "why": "As secreções sudoríparas fetais não são referidas como a fonte principal do líquido amniótico nesta fase."
+        }
+      ],
+      "explanation": "Após as 20 semanas, a pele do feto queratiniza e deixa de haver trocas diretas; o líquido amniótico passa a ser derivado sobretudo da urina fetal (3/4 do volume) e das secreções pulmonares.",
+      "reasoning": "1. Rever a fonte principal do líquido amniótico após as 20 semanas. 2. A, C, D e E não correspondem à fonte descrita no texto - eliminar todas. 3. B é a correta."
+    },
+    {
+      "id": "he-0114",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/anexos-embrionarios-e-placenta"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Relativamente ao desenvolvimento das vilosidades coriónicas, a sequência correta de maturação é:",
+      "choices": [
+        {
+          "text": "Terciária, secundária, primária",
+          "correct": false,
+          "why": "Esta ordem está completamente invertida relativamente à sequência correta de maturação."
+        },
+        {
+          "text": "Primária (core de citotrofoblasto), secundária (penetração por mesoderme), terciária (formação de capilares fetais)",
+          "correct": true
+        },
+        {
+          "text": "Apenas duas fases: primária e terciária",
+          "correct": false,
+          "why": "Existem três fases distintas de maturação das vilosidades coriónicas, não apenas duas."
+        },
+        {
+          "text": "Secundária, primária, terciária",
+          "correct": false,
+          "why": "Esta ordem não corresponde à sequência cronológica correta."
+        },
+        {
+          "text": "Todas as fases ocorrem simultaneamente desde o início",
+          "correct": false,
+          "why": "Existe, sim, uma sequência cronológica claramente definida para a maturação das vilosidades."
+        }
+      ],
+      "explanation": "As vilosidades coriónicas maturam sequencialmente: primária (core de citotrofoblasto revestido por sinciciotrofoblasto), secundária (penetração do core por células mesodérmicas), terciária (formação do sistema capilar vilositário/invasão por capilares fetais).",
+      "reasoning": "1. Rever a sequência cronológica de maturação das vilosidades coriónicas. 2. A inverte completamente a ordem - eliminar. 3. C subestima o número de fases (são três) - eliminar. 4. D apresenta uma ordem incorreta - eliminar. 5. E contraria a sequência claramente descrita - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0115",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/anexos-embrionarios-e-placenta"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "As células de Hofbauer, encontradas nas vilosidades coriónicas, têm como principal função:",
+      "choices": [
+        {
+          "text": "Produção de hormonas esteroides placentárias",
+          "correct": false,
+          "why": "A produção de hormonas esteroides é função geral da placenta (sinciciotrofoblasto), não especificamente das células de Hofbauer."
+        },
+        {
+          "text": "Secreção de citocinas importantes para o crescimento e diferenciação dos tecidos envolventes, sendo células fagocíticas especializadas",
+          "correct": true
+        },
+        {
+          "text": "Formação da barreira hematoplacentária exclusivamente por adesão",
+          "correct": false,
+          "why": "A barreira placentária é composta por várias camadas estruturais, não sendo esta a função específica das células de Hofbauer."
+        },
+        {
+          "text": "Transporte ativo de oxigénio",
+          "correct": false,
+          "why": "O transporte de oxigénio ocorre por difusão através da barreira placentária, não sendo função direta das células de Hofbauer."
+        },
+        {
+          "text": "Produção de anticorpos maternos",
+          "correct": false,
+          "why": "A transmissão de anticorpos maternos é uma função geral da placenta, não especificamente das células de Hofbauer."
+        }
+      ],
+      "explanation": "As células de Hofbauer, nas vilosidades coriónicas, desempenham um papel fundamental na secreção de citocinas importantes para o crescimento e diferenciação dos tecidos envolventes, sendo células fagocíticas especializadas, grandes, com citoplasma claro e núcleo excêntrico.",
+      "reasoning": "1. Rever a função específica das células de Hofbauer. 2. A é função do sinciciotrofoblasto/placenta em geral (produção hormonal), não especificamente das células de Hofbauer - eliminar. 3. C, D e E não correspondem à função descrita - eliminar. 4. B é a correta."
+    },
+    {
+      "id": "he-0116",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/malformacoes-congenitas"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Relativamente aos períodos críticos de suscetibilidade a agressões durante a gravidez, é correto afirmar que:",
+      "choices": [
+        {
+          "text": "As primeiras 3 semanas correspondem ao período de maior suscetibilidade a malformações",
+          "correct": false,
+          "why": "Nas primeiras 3 semanas, as agressões não causam defeitos porque levam à morte ou compensação total do defeito, não sendo o período de maior suscetibilidade a malformações."
+        },
+        {
+          "text": "O período de 3 a 8 semanas (organogénese) corresponde ao período de suscetibilidade máxima",
+          "correct": true
+        },
+        {
+          "text": "Após as 8 semanas não existe qualquer risco de dano fetal",
+          "correct": false,
+          "why": "Após as 8 semanas, os insultos ainda podem causar défices minor, não estando ausente todo o risco."
+        },
+        {
+          "text": "A suscetibilidade é igual em todos os períodos da gestação",
+          "correct": false,
+          "why": "A suscetibilidade varia claramente entre os diferentes períodos descritos."
+        },
+        {
+          "text": "O período fetal (após 8 semanas) é o de maior risco de malformações major",
+          "correct": false,
+          "why": "É o oposto: o período fetal (após 8 semanas) é o de menor risco de malformações major, causando apenas défices minor."
+        }
+      ],
+      "explanation": "O período de 3 a 8 semanas (organogénese) corresponde ao período de suscetibilidade máxima a agressões, já que nas primeiras 3 semanas as agressões tendem a causar morte ou compensação total, e após as 8 semanas os insultos causam défices minor.",
+      "reasoning": "1. Rever os três períodos de suscetibilidade descritos e as suas características. 2. A contraria a descrição (nas primeiras 3 semanas as agressões não causam defeitos, levando à morte ou compensação total) - eliminar. 3. C contraria a existência de défices minor pós-8 semanas - eliminar. 4. D contraria a existência de diferentes níveis de suscetibilidade - eliminar. 5. E é o oposto (o período fetal tem menor risco de malformações major) - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0117",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/malformacoes-congenitas"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A síndrome de Kartagener, que associa situs inversus a sintomatologia respiratória, é explicada por:",
+      "choices": [
+        {
+          "text": "Uma mutação no gene Sry",
+          "correct": false,
+          "why": "O gene Sry está relacionado com a diferenciação testicular, sem relação com a síndrome de Kartagener."
+        },
+        {
+          "text": "Imotilidade dos cílios, que impede a correta organização das correntes moleculares durante a embriogénese precoce",
+          "correct": true
+        },
+        {
+          "text": "Falha na fusão dos ductos mullerianos",
+          "correct": false,
+          "why": "A falha na fusão dos ductos mullerianos relaciona-se com malformações do sistema genital feminino, não com esta síndrome."
+        },
+        {
+          "text": "Ausência de células da crista neural",
+          "correct": false,
+          "why": "A ausência de células da crista neural não é o mecanismo descrito para a síndrome de Kartagener."
+        },
+        {
+          "text": "Excesso de BMP4 na linha média",
+          "correct": false,
+          "why": "O excesso de BMP4 na linha média não é o mecanismo descrito para esta síndrome específica."
+        }
+      ],
+      "explanation": "A síndrome de Kartagener é explicada pela imotilidade dos cílios, que impede uma correta organização das correntes moleculares durante a embriogénese precoce, associando o situs inversus à sintomatologia respiratória.",
+      "reasoning": "1. Rever o mecanismo explicativo específico da síndrome de Kartagener. 2. A, C, D e E não correspondem ao mecanismo descrito para esta síndrome - eliminar todas. 3. B é a correta."
+    },
+    {
+      "id": "he-0118",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/diagnostico-pre-natal"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Relativamente à datação da gestação por ecografia, é correto afirmar que:",
+      "choices": [
+        {
+          "text": "A idade gestacional cronológica é definida pelo comprimento crânio-caudal",
+          "correct": false,
+          "why": "A idade gestacional cronológica é definida pela data da última menstruação, não pelo comprimento crânio-caudal."
+        },
+        {
+          "text": "A idade gestacional definitiva é definida pelo comprimento crânio-caudal na ecografia do 1º trimestre",
+          "correct": true
+        },
+        {
+          "text": "Ambas as idades gestacionais (cronológica e definitiva) são sempre idênticas",
+          "correct": false,
+          "why": "Estas são duas medidas distintas, calculadas por métodos diferentes, podendo divergir."
+        },
+        {
+          "text": "A ecografia transabdominal é mais invasiva que a transvaginal",
+          "correct": false,
+          "why": "É o oposto: a abordagem transabdominal é não invasiva e a transvaginal é minimamente invasiva."
+        },
+        {
+          "text": "A datação da gestação não tem qualquer utilidade clínica",
+          "correct": false,
+          "why": "A datação da gestação é descrita como fundamental para o planeamento da gravidez, tendo clara utilidade clínica."
+        }
+      ],
+      "explanation": "A idade gestacional definitiva é definida pelo comprimento crânio-caudal na ecografia do 1º trimestre, enquanto a idade gestacional cronológica é definida a partir da data da última menstruação.",
+      "reasoning": "1. Distinguir idade gestacional cronológica (última menstruação) de idade gestacional definitiva (comprimento crânio-caudal). 2. A inverte as definições corretas - eliminar. 3. C contraria a existência de dois métodos distintos de datação - eliminar. 4. D é o oposto (a transvaginal é minimamente invasiva, a transabdominal não invasiva) - eliminar. 5. E contraria a importância explícita da datação para o planeamento da gravidez - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0119",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "tegumentar"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Relativamente à origem embriológica das células da epiderme, é correto afirmar que:",
+      "choices": [
+        {
+          "text": "Os queratinócitos derivam da ectoderme e os melanócitos derivam de células da crista neural (a partir da 8ª semana)",
+          "correct": true
+        },
+        {
+          "text": "Os melanócitos derivam da endoderme",
+          "correct": false,
+          "why": "Os melanócitos derivam de células da crista neural, não da endoderme."
+        },
+        {
+          "text": "Os queratinócitos derivam da crista neural",
+          "correct": false,
+          "why": "Os queratinócitos derivam da ectoderme, não da crista neural."
+        },
+        {
+          "text": "As células de Langerhans derivam da ectoderme, tal como os queratinócitos",
+          "correct": false,
+          "why": "As células de Langerhans derivam de monócitos (origem na medula óssea), não da ectoderme como os queratinócitos."
+        },
+        {
+          "text": "Nenhuma célula epidérmica tem origem na crista neural",
+          "correct": false,
+          "why": "Os melanócitos são precisamente um exemplo de célula epidérmica com origem na crista neural."
+        }
+      ],
+      "explanation": "Os queratinócitos derivam da ectoderme; os melanócitos derivam de células da crista neural (a partir da 8ª semana); as células de Langerhans derivam de monócitos, sendo observáveis na pele a partir da 7ª semana.",
+      "reasoning": "1. Rever a origem germinativa específica de cada tipo celular epidérmico. 2. B e C invertem as origens corretas - eliminar. 3. D contraria a origem monocítica das células de Langerhans (derivadas da medula óssea) - eliminar. 4. E contraria diretamente a origem dos melanócitos - eliminar. 5. A é a correta."
+    },
+    {
+      "id": "he-0120",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "tegumentar"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "As glândulas sudoríparas, que aparecem na 14ª-15ª semana como botões da camada basal da epiderme, dão origem, nas suas células periféricas, a:",
+      "choices": [
+        {
+          "text": "Apenas células secretoras",
+          "correct": false,
+          "why": "A diferenciação inclui também células mioepiteliais, não apenas células secretoras."
+        },
+        {
+          "text": "Células secretoras e células mioepiteliais",
+          "correct": true
+        },
+        {
+          "text": "Apenas melanócitos",
+          "correct": false,
+          "why": "Os melanócitos têm origem distinta (crista neural), não derivam da diferenciação dos botões das glândulas sudoríparas."
+        },
+        {
+          "text": "Células de Langerhans",
+          "correct": false,
+          "why": "As células de Langerhans têm origem monocítica, sem relação com a diferenciação dos botões sudoríparos."
+        },
+        {
+          "text": "Queratinócitos do estrato córneo",
+          "correct": false,
+          "why": "Os queratinócitos do estrato córneo resultam da diferenciação epidérmica geral, não especificamente da diferenciação das células periféricas dos botões sudoríparos."
+        }
+      ],
+      "explanation": "As células periféricas dos botões das glândulas sudoríparas diferenciam-se em células secretoras e células mioepiteliais externamente.",
+      "reasoning": "1. Rever a diferenciação das células periféricas dos botões glandulares sudoríparos. 2. A subestima a diferenciação (falta as mioepiteliais) - eliminar. 3. C, D e E não correspondem à diferenciação descrita para estas glândulas - eliminar. 4. B é a correta."
+    },
+    {
+      "id": "he-0121",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "musculo-esqueletico/musculo-esqueletico"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Na embriologia do músculo esquelético, de origem mesodérmica, a formação dos miotubos, com alongamento e incorporação de mioblastos, ocorre em que semana?",
+      "choices": [
+        {
+          "text": "4ª semana",
+          "correct": false,
+          "why": "Na 4ª semana ocorre a proliferação das células mesenquimais e diferenciação em mioblastos, não ainda a formação de miotubos."
+        },
+        {
+          "text": "5ª semana",
+          "correct": true
+        },
+        {
+          "text": "9ª semana",
+          "correct": false,
+          "why": "Na 9ª semana os miotubos já sintetizam miofilamentos, mas os núcleos ainda são centrais; a formação inicial dos miotubos ocorre antes."
+        },
+        {
+          "text": "20ª semana",
+          "correct": false,
+          "why": "Na 20ª semana os núcleos já se tornam periféricos, uma fase mais avançada que a formação inicial dos miotubos."
+        },
+        {
+          "text": "À nascença",
+          "correct": false,
+          "why": "À nascença os músculos já estão formados e capazes de contrair, uma fase muito mais avançada."
+        }
+      ],
+      "explanation": "Na 5ª semana formam-se os miotubos, que se alongam incorporando mais mioblastos; alguns mioblastos proliferam e tornam-se futuras células satélite.",
+      "reasoning": "1. Rever a cronologia da miogénese descrita no texto. 2. A corresponde à fase anterior (proliferação e diferenciação em mioblastos) - eliminar. 3. C corresponde à síntese de miofilamentos com núcleos ainda centrais - eliminar. 4. D corresponde ao aumento de miofilamentos com núcleos já periféricos - eliminar. 5. E corresponde à fase final, com músculos já formados e inervados - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0122",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "musculo-esqueletico/musculo-esqueletico"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Relativamente à embriologia do músculo esquelético, é correto afirmar que, à 9ª semana:",
+      "choices": [
+        {
+          "text": "Os núcleos já se tornaram periféricos",
+          "correct": false,
+          "why": "Os núcleos tornam-se periféricos apenas na 20ª semana, permanecendo centrais na 9ª semana."
+        },
+        {
+          "text": "Os miotubos sintetizam 2 conjuntos de miofilamentos longitudinalmente orientados, mas os núcleos permanecem centrais",
+          "correct": true
+        },
+        {
+          "text": "O músculo já está totalmente formado e inervado",
+          "correct": false,
+          "why": "O músculo só está totalmente formado e capaz de contrair à nascença, não já na 9ª semana."
+        },
+        {
+          "text": "Ainda não se formaram mioblastos",
+          "correct": false,
+          "why": "Os mioblastos já se formaram na 4ª semana, muito antes da 9ª semana."
+        },
+        {
+          "text": "Ocorre a proliferação inicial das células mesenquimais",
+          "correct": false,
+          "why": "A proliferação inicial das células mesenquimais ocorre na 4ª semana, não na 9ª."
+        }
+      ],
+      "explanation": "À 9ª semana, os miotubos sintetizam 2 conjuntos de miofilamentos longitudinalmente orientados, mas os núcleos continuam centrais; só à 20ª semana os núcleos se tornam periféricos.",
+      "reasoning": "1. Rever especificamente o estado descrito para a 9ª semana. 2. A descreve a fase da 20ª semana, não da 9ª - eliminar. 3. C descreve a fase da nascença - eliminar. 4. D contraria a formação de mioblastos já na 4ª semana - eliminar. 5. E descreve a fase da 4ª semana - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0123",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "musculo-esqueletico/osso"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Relativamente à ossificação óssea durante o desenvolvimento, é correto afirmar que:",
+      "choices": [
+        {
+          "text": "A ossificação endocondral não utiliza a cartilagem como modelo precursor",
+          "correct": false,
+          "why": "É precisamente o oposto: a ossificação endocondral tem a cartilagem como modelo precursor."
+        },
+        {
+          "text": "A ossificação intramembranosa ocorre nos ossos planos do crânio e da face, com diferenciação direta de osteoblastos a partir do tecido conjuntivo mesenquimal",
+          "correct": true
+        },
+        {
+          "text": "Ambos os tipos de ossificação produzem diretamente osso compacto, sem fase de osso esponjoso",
+          "correct": false,
+          "why": "Ambos os tipos de osteogénese têm o mesmo mecanismo inicial de deposição da matriz óssea, produzindo primeiro osso esponjoso."
+        },
+        {
+          "text": "A ossificação endocondral ocorre exclusivamente nos ossos do crânio",
+          "correct": false,
+          "why": "É o oposto: a ossificação endocondral ocorre nos membros e partes do esqueleto responsáveis pela sustentação do peso; a intramembranosa ocorre nos ossos do crânio."
+        },
+        {
+          "text": "A coleira óssea em torno da diáfise forma-se por ossificação endocondral",
+          "correct": false,
+          "why": "A coleira óssea forma-se por ossificação intramembranosa em torno da diáfise do modelo de cartilagem, não por ossificação endocondral."
+        }
+      ],
+      "explanation": "A ossificação intramembranosa ocorre nos ossos planos do crânio e da face, em parte da mandíbula e na clavícula, com os osteoblastos a diferenciarem-se diretamente do tecido conjuntivo mesenquimal.",
+      "reasoning": "1. Distinguir ossificação endocondral (com precursor cartilagíneo) de intramembranosa (sem precursor cartilagíneo). 2. A contraria diretamente a definição de ossificação endocondral - eliminar. 3. C contraria a produção inicial de osso esponjoso em ambos os tipos - eliminar. 4. D é o oposto (a endocondral ocorre nos membros e ossos de sustentação de peso, a intramembranosa nos ossos do crânio) - eliminar. 5. E é o oposto (a coleira óssea forma-se por ossificação intramembranosa em torno do modelo cartilagíneo) - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0124",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "mama"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "O desenvolvimento embrionário da mama inicia-se com a formação das linhas mamárias/cristas lácteas, seguida do início do desenvolvimento do botão mamário, respetivamente às:",
+      "choices": [
+        {
+          "text": "3ª e 4ª semanas",
+          "correct": false,
+          "why": "Estas semanas são demasiado precoces relativamente à cronologia descrita."
+        },
+        {
+          "text": "5ª e 6ª semanas",
+          "correct": true
+        },
+        {
+          "text": "10ª e 12ª semanas",
+          "correct": false,
+          "why": "Estas semanas não correspondem à cronologia descrita para o início deste processo."
+        },
+        {
+          "text": "20ª e 25ª semanas",
+          "correct": false,
+          "why": "Estas semanas são demasiado tardias relativamente à cronologia descrita para o início deste processo."
+        },
+        {
+          "text": "Apenas após o nascimento",
+          "correct": false,
+          "why": "O desenvolvimento mamário inicia-se, sim, durante a vida embrionária, muito antes do nascimento."
+        }
+      ],
+      "explanation": "As linhas mamárias/cristas lácteas formam-se na 5ª semana, e o desenvolvimento do botão mamário (remanescente da crista láctea) inicia-se na 6ª semana.",
+      "reasoning": "1. Rever a cronologia específica do desenvolvimento mamário inicial. 2. A, C e D não correspondem às semanas descritas - eliminar. 3. E contraria diretamente o início pré-natal deste processo - eliminar. 4. B é a correta."
+    },
+    {
+      "id": "he-0125",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "mama"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A falha de regressão de porções das linhas mamárias durante o desenvolvimento pode resultar em:",
+      "choices": [
+        {
+          "text": "Ausência completa de tecido mamário",
+          "correct": false,
+          "why": "É o oposto: a falha de regressão causa excesso (tecido/mamilos acessórios), não ausência de tecido mamário."
+        },
+        {
+          "text": "Aparecimento de tecido mamário ou mamilos acessórios",
+          "correct": true
+        },
+        {
+          "text": "Hipertrofia mamária bilateral simétrica exclusivamente na puberdade",
+          "correct": false,
+          "why": "A hipertrofia mamária bilateral simétrica na puberdade não é a consequência descrita para este mecanismo específico."
+        },
+        {
+          "text": "Formação de quistos de Naboth",
+          "correct": false,
+          "why": "Os quistos de Naboth são uma estrutura do colo uterino, sem qualquer relação com o desenvolvimento mamário."
+        },
+        {
+          "text": "Malformação exclusivamente do complexo areolo-mamilar",
+          "correct": false,
+          "why": "A consequência descrita não se restringe ao complexo areolo-mamilar, podendo ocorrer ao longo de toda a linha mamária."
+        }
+      ],
+      "explanation": "A falha de regressão de porções das linhas mamárias pode resultar no aparecimento de tecido mamário ou mamilos acessórios.",
+      "reasoning": "1. Rever a consequência específica da falha de regressão das linhas mamárias. 2. A é o oposto do descrito (excesso, não ausência, de tecido) - eliminar. 3. C não corresponde a este mecanismo - eliminar. 4. D refere-se a uma estrutura do colo uterino, sem relação com a mama - eliminar. 5. E restringe incorretamente a consequência - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0126",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "nervoso"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A neurulação, processo de formação do sistema nervoso, é induzida pela notocorda através da secreção de vários fatores tróficos, entre os quais se destaca:",
+      "choices": [
+        {
+          "text": "A proteína resultante do gene sonic hedgehog (Shh)",
+          "correct": true
+        },
+        {
+          "text": "A eritropoietina",
+          "correct": false,
+          "why": "A eritropoietina está relacionada com a hematopoiese renal, sem relação com a neurulação."
+        },
+        {
+          "text": "O PSA",
+          "correct": false,
+          "why": "O PSA é um marcador prostático, sem relação com a neurulação."
+        },
+        {
+          "text": "A calcitonina",
+          "correct": false,
+          "why": "A calcitonina está relacionada com a regulação do cálcio, sem relação com a neurulação."
+        },
+        {
+          "text": "A inibina mülleriana",
+          "correct": false,
+          "why": "A inibina mülleriana está relacionada com a regressão dos ductos genitais femininos, sem relação com a neurulação."
+        }
+      ],
+      "explanation": "A notocorda secreta vários fatores tróficos e de proliferação, destacando-se a proteína resultante da tradução do gene sonic hedgehog (Shh), que atua na ectoderme suprajacente.",
+      "reasoning": "1. Identificar o fator específico destacado no texto para este processo. 2. B, C, D e E não têm relação com a indução da neurulação pela notocorda - eliminar todas. 3. A é a correta."
+    },
+    {
+      "id": "he-0127",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "nervoso"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Entre as estruturas com origem na crista neural, incluem-se:",
+      "choices": [
+        {
+          "text": "Neurónios sensoriais, neurónios do SNA simpático, células de Schwann, meninges, melanócitos, odontoblastos e mesênquima dos arcos faríngeos",
+          "correct": true
+        },
+        {
+          "text": "Apenas os componentes do SNC",
+          "correct": false,
+          "why": "A crista neural origina principalmente componentes do SNP (sistema nervoso periférico), não do SNC."
+        },
+        {
+          "text": "Exclusivamente os melanócitos",
+          "correct": false,
+          "why": "Os melanócitos são apenas um dos vários derivados da crista neural, existindo uma lista mais extensa."
+        },
+        {
+          "text": "O endotélio dos capilares sanguíneos",
+          "correct": false,
+          "why": "O endotélio dos capilares sanguíneos não é referido como derivado da crista neural."
+        },
+        {
+          "text": "Os hepatócitos",
+          "correct": false,
+          "why": "Os hepatócitos derivam da endoderme, sem relação com a crista neural."
+        }
+      ],
+      "explanation": "As estruturas com origem na crista neural incluem componentes do SNP (neurónios sensoriais, neurónios do SNA simpático, células de Schwann), meninges, melanócitos, odontoblastos e mesênquima dos arcos faríngeos.",
+      "reasoning": "1. Rever a lista completa de estruturas derivadas da crista neural. 2. B contraria a natureza periférica, não central, destas estruturas - eliminar. 3. C subestima a lista completa de derivados - eliminar. 4. D e E não são derivados da crista neural referidos no texto - eliminar. 5. A é a correta."
+    },
+    {
+      "id": "he-0128",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "nervoso"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A diferenciação do tubo neural no eixo dorso-ventral, com neurónios motores mais ventrais e neurónios sensitivos mais dorsais, é induzida pela ação conjunta de:",
+      "choices": [
+        {
+          "text": "Notocorda (Shh) e ectoderme não neural (BMPs)",
+          "correct": true
+        },
+        {
+          "text": "Apenas pela mesoderme intermédia",
+          "correct": false,
+          "why": "A mesoderme intermédia está relacionada com o desenvolvimento urogenital, sem relação com este processo específico."
+        },
+        {
+          "text": "Exclusivamente pelo endoderma",
+          "correct": false,
+          "why": "O endoderma não é referido como responsável por esta diferenciação dorso-ventral do tubo neural."
+        },
+        {
+          "text": "Pelas células de Hofbauer",
+          "correct": false,
+          "why": "As células de Hofbauer estão relacionadas com as vilosidades coriónicas, sem relação com este processo."
+        },
+        {
+          "text": "Pela crista neural exclusivamente, sem contribuição da notocorda",
+          "correct": false,
+          "why": "A notocorda contribui, sim, de forma essencial para este processo, em conjunto com a ectoderme não neural."
+        }
+      ],
+      "explanation": "A notocorda (via Shh) e a ectoderme não neural (via BMPs) 'ventralizam' o tubo neural, resultando em neurónios motores mais ventrais e neurónios sensitivos mais dorsais.",
+      "reasoning": "1. Rever os dois sinais moleculares conjuntos responsáveis pela diferenciação dorso-ventral do tubo neural. 2. B, C e D não correspondem aos sinais descritos - eliminar. 3. E contraria a contribuição essencial da notocorda descrita - eliminar. 4. A é a correta."
+    },
+    {
+      "id": "he-0129",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "endocrino/hipofise"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Relativamente à origem embriológica da hipófise, é correto afirmar que:",
+      "choices": [
+        {
+          "text": "A adeno-hipófise deriva da ectoderme oral e a neuro-hipófise deriva da ectoderme neural",
+          "correct": true
+        },
+        {
+          "text": "Ambos os lobos derivam da endoderme",
+          "correct": false,
+          "why": "Nenhum dos lobos hipofisários deriva da endoderme."
+        },
+        {
+          "text": "A neuro-hipófise deriva da ectoderme oral",
+          "correct": false,
+          "why": "A ectoderme oral é a origem da adeno-hipófise, não da neuro-hipófise."
+        },
+        {
+          "text": "A adeno-hipófise deriva da crista neural",
+          "correct": false,
+          "why": "A adeno-hipófise deriva da ectoderme oral, não da crista neural."
+        },
+        {
+          "text": "Ambos os lobos derivam do mesoderme",
+          "correct": false,
+          "why": "Nenhum dos lobos hipofisários deriva do mesoderme."
+        }
+      ],
+      "explanation": "A adeno-hipófise deriva da ectoderme oral e a neuro-hipófise deriva da ectoderme neural.",
+      "reasoning": "1. Rever a origem germinativa distinta de cada lobo hipofisário. 2. B e E atribuem a mesma origem a ambos os lobos, contrariando a distinção descrita - eliminar. 3. C inverte a origem correta - eliminar. 4. D não corresponde à origem descrita para a adeno-hipófise - eliminar. 5. A é a correta."
+    },
+    {
+      "id": "he-0130",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "endocrino/tiroide"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "No embrião de 4 semanas, a tiroide desenvolve-se ao nível de que bolsas faríngeas, a partir de um divertículo ventral da faringe?",
+      "choices": [
+        {
+          "text": "1ª e 2ª bolsas faríngeas",
+          "correct": true
+        },
+        {
+          "text": "3ª e 4ª bolsas faríngeas",
+          "correct": false,
+          "why": "A 3ª e 4ª bolsas faríngeas estão associadas ao desenvolvimento da paratiroide e timo, não ao início do desenvolvimento tiroideu."
+        },
+        {
+          "text": "Apenas a 1ª bolsa",
+          "correct": false,
+          "why": "O desenvolvimento inicial da tiroide envolve tanto a 1ª como a 2ª bolsa, não apenas a 1ª."
+        },
+        {
+          "text": "Apenas a 4ª bolsa",
+          "correct": false,
+          "why": "A 4ª bolsa não é a bolsa associada ao início do desenvolvimento tiroideu."
+        },
+        {
+          "text": "Nenhuma bolsa faríngea - tem origem exclusivamente mesodérmica",
+          "correct": false,
+          "why": "A tiroide tem origem endodérmica associada às bolsas faríngeas, não exclusivamente mesodérmica."
+        }
+      ],
+      "explanation": "No embrião de 4 semanas, a tiroide desenvolve-se ao nível da 1ª e 2ª bolsas faríngeas, a partir de um divertículo ventral da faringe.",
+      "reasoning": "1. Rever as bolsas faríngeas específicas associadas ao desenvolvimento inicial da tiroide. 2. B, C e D não correspondem às bolsas descritas - eliminar. 3. E contraria a origem faríngea descrita - eliminar. 4. A é a correta."
+    },
+    {
+      "id": "he-0131",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "endocrino/tiroide"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A tiroide encontra-se inicialmente ligada ao pavimento da faringe (futura base da língua) por qual estrutura?",
+      "choices": [
+        {
+          "text": "Ducto tireoglosso",
+          "correct": true
+        },
+        {
+          "text": "Ducto vitelino",
+          "correct": false,
+          "why": "O ducto vitelino está relacionado com a conexão do intestino médio ao saco vitelino, sem relação com a tiroide."
+        },
+        {
+          "text": "Alantoide",
+          "correct": false,
+          "why": "O alantoide está relacionado com o desenvolvimento urinário/cordão umbilical, sem relação com a tiroide."
+        },
+        {
+          "text": "Ducto de Wharton",
+          "correct": false,
+          "why": "O ducto de Wharton é o ducto excretor da glândula submandibular, sem relação com a origem embriológica da tiroide."
+        },
+        {
+          "text": "Ducto colédoco",
+          "correct": false,
+          "why": "O ducto colédoco está relacionado com o sistema biliar, sem relação com a origem embriológica da tiroide."
+        }
+      ],
+      "explanation": "A tiroide encontra-se inicialmente ligada ao pavimento da faringe/futura base da língua pelo ducto tireoglosso.",
+      "reasoning": "1. Rever a estrutura embriológica de ligação da tiroide à base da língua. 2. B, C, D e E não correspondem a esta estrutura específica - eliminar todas. 3. A é a correta."
+    },
+    {
+      "id": "he-0132",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "endocrino/suprarrenal"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Relativamente à origem embriológica da glândula suprarrenal, é correto afirmar que:",
+      "choices": [
+        {
+          "text": "O córtex e a medula têm a mesma origem, mesodérmica",
+          "correct": false,
+          "why": "O córtex e a medula têm origens distintas, não a mesma origem mesodérmica."
+        },
+        {
+          "text": "O córtex tem origem mesodérmica e a medula tem origem na ectoderme da crista neural",
+          "correct": true
+        },
+        {
+          "text": "O córtex tem origem na crista neural e a medula tem origem mesodérmica",
+          "correct": false,
+          "why": "As origens estão trocadas: o córtex é mesodérmico e a medula é da crista neural."
+        },
+        {
+          "text": "Ambos têm origem endodérmica",
+          "correct": false,
+          "why": "Nem o córtex nem a medula têm origem endodérmica."
+        },
+        {
+          "text": "Ambos têm origem na ectoderme oral",
+          "correct": false,
+          "why": "Nem o córtex nem a medula têm origem na ectoderme oral (esta é a origem da adeno-hipófise)."
+        }
+      ],
+      "explanation": "O córtex da suprarrenal tem origem mesodérmica e a medula tem origem na ectoderme da crista neural.",
+      "reasoning": "1. Rever a distinção de origem entre córtex e medula suprarrenal. 2. A contraria a distinção clara descrita - eliminar. 3. C inverte as origens corretas - eliminar. 4. D e E não correspondem a nenhuma das origens descritas - eliminar. 5. B é a correta."
+    },
+    {
+      "id": "he-0133",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "endocrino/pancreas-endocrino"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Relativamente à embriologia do pâncreas, as células precursoras do pâncreas ventral e da árvore biliar extra-hepática expressam inicialmente que dois marcadores, sendo bipotenciais?",
+      "choices": [
+        {
+          "text": "Sox-17 e Pdx-1",
+          "correct": true
+        },
+        {
+          "text": "Sry e Sox-9",
+          "correct": false,
+          "why": "O Sry e o Sox-9 estão relacionados com a diferenciação testicular, sem relação com a bipotencialidade pancreático-biliar."
+        },
+        {
+          "text": "Cdx-2 e Hox",
+          "correct": false,
+          "why": "O Cdx-2 regula genes Hox na padronização geral do tubo digestivo, não sendo os marcadores específicos desta bipotencialidade."
+        },
+        {
+          "text": "WT-1 e SF-1",
+          "correct": false,
+          "why": "O WT-1 e o SF-1 estão relacionados com a diferenciação gonadal e renal, sem relação com este contexto."
+        },
+        {
+          "text": "Shh e Gli",
+          "correct": false,
+          "why": "O Shh e o Gli estão relacionados com outras vias de sinalização (ex. papilas gustativas, arcos faríngeos), não especificamente com estes marcadores bipotenciais."
+        }
+      ],
+      "explanation": "As células precursoras do pâncreas ventral e da árvore biliar extra-hepática são bipotenciais, expressando inicialmente Sox-17 e Pdx-1; as células do pâncreas ventral deixam de expressar Sox-17 e mantêm a Pdx-1, e as da árvore biliar deixam de expressar Pdx-1 e mantêm a Sox-17.",
+      "reasoning": "1. Rever os marcadores específicos das células precursoras pancreático-biliares. 2. B corresponde à diferenciação testicular, sem relação com o pâncreas - eliminar. 3. C está relacionado com a padronização geral do tubo digestivo, não especificamente com esta bipotencialidade - eliminar. 4. D está relacionado com a diferenciação gonadal/renal - eliminar. 5. E está relacionado com a via de sinalização Shh noutros contextos - eliminar. 6. A é a correta."
+    },
+    {
+      "id": "he-0134",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "cabeca-pescoco/olho"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "O gene regulador chave do desenvolvimento ocular é:",
+      "choices": [
+        {
+          "text": "PAX6",
+          "correct": true
+        },
+        {
+          "text": "Sry",
+          "correct": false,
+          "why": "O Sry está relacionado com a diferenciação testicular, sem relação com o desenvolvimento ocular."
+        },
+        {
+          "text": "Cdx-2",
+          "correct": false,
+          "why": "O Cdx-2 está relacionado com a diferenciação do sistema digestivo, sem relação com o desenvolvimento ocular."
+        },
+        {
+          "text": "WT-1",
+          "correct": false,
+          "why": "O WT-1 está relacionado com a diferenciação renal e gonadal, sem relação com o desenvolvimento ocular."
+        },
+        {
+          "text": "Hoxa-10",
+          "correct": false,
+          "why": "O Hoxa-10 está relacionado com a diferenciação do trato genital masculino, sem relação com o desenvolvimento ocular."
+        }
+      ],
+      "explanation": "O PAX6 é o gene regulador chave para o desenvolvimento ocular.",
+      "reasoning": "1. Identificar o gene explicitamente referido no texto para o desenvolvimento ocular. 2. B, C, D e E são genes referidos noutros contextos embriológicos - eliminar todas. 3. A é a correta."
+    },
+    {
+      "id": "he-0135",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "cabeca-pescoco/ouvido"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A membrana timpânica forma-se pela fusão entre:",
+      "choices": [
+        {
+          "text": "A ectoderme da primeira fenda faríngea e a endoderme da 1ª bolsa faríngea",
+          "correct": true
+        },
+        {
+          "text": "A endoderme da 2ª bolsa faríngea e a ectoderme da 3ª fenda",
+          "correct": false,
+          "why": "Estas estruturas não correspondem às descritas para a formação da membrana timpânica."
+        },
+        {
+          "text": "A mesoderme da crista genital e a endoderme cloacal",
+          "correct": false,
+          "why": "Estas estruturas estão relacionadas com o desenvolvimento gonadal e urinário, sem relação com a membrana timpânica."
+        },
+        {
+          "text": "A ectoderme neural e a endoderme do intestino anterior",
+          "correct": false,
+          "why": "Estas estruturas não correspondem às descritas para a formação da membrana timpânica."
+        },
+        {
+          "text": "O epitélio celómico e a crista mesonéfrica",
+          "correct": false,
+          "why": "Estas estruturas estão relacionadas com o desenvolvimento gonadal, sem relação com a membrana timpânica."
+        }
+      ],
+      "explanation": "A membrana timpânica forma-se pela fusão entre a ectoderme da primeira fenda faríngea, que cresce para dentro, e a endoderme da 1ª bolsa faríngea.",
+      "reasoning": "1. Rever as estruturas específicas envolvidas na formação da membrana timpânica. 2. B, C, D e E não correspondem às estruturas descritas para este processo específico - eliminar todas. 3. A é a correta."
+    },
+    {
+      "id": "he-0136",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "cabeca-pescoco/aparelho-faringeo"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A formação dos arcos faríngeos, através da migração de células da crista neural na 4ª semana, é influenciada de forma importante pela sinalização de:",
+      "choices": [
+        {
+          "text": "Shh (Sonic hedgehog)",
+          "correct": true
+        },
+        {
+          "text": "Insl-3",
+          "correct": false,
+          "why": "O Insl-3 está relacionado com a descida testicular, sem relação com a formação dos arcos faríngeos."
+        },
+        {
+          "text": "Pax5",
+          "correct": false,
+          "why": "O Pax5 está relacionado com a diferenciação de linfócitos B, sem relação com a formação dos arcos faríngeos."
+        },
+        {
+          "text": "HGF",
+          "correct": false,
+          "why": "O HGF está relacionado com o desenvolvimento hepático, sem relação com a formação dos arcos faríngeos."
+        },
+        {
+          "text": "Hhex",
+          "correct": false,
+          "why": "O Hhex está relacionado com o desenvolvimento hepático, sem relação com a formação dos arcos faríngeos."
+        }
+      ],
+      "explanation": "A sinalização Shh desempenha um papel importante na migração das células da crista neural que formam os arcos faríngeos na 4ª semana de gestação.",
+      "reasoning": "1. Identificar a via de sinalização referida para este processo específico. 2. B, C, D e E são fatores referidos noutros contextos embriológicos - eliminar todas. 3. A é a correta."
+    },
+    {
+      "id": "he-0137",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "cabeca-pescoco/nariz"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "O nariz forma-se por invaginação de qual camada germinativa na mesoderme, a partir da proeminência fronto-nasal?",
+      "choices": [
+        {
+          "text": "Ectoderme",
+          "correct": true
+        },
+        {
+          "text": "Endoderme",
+          "correct": false,
+          "why": "A endoderme não é a camada germinativa referida na invaginação inicial que forma as fossas nasais."
+        },
+        {
+          "text": "Mesoderme intermédia",
+          "correct": false,
+          "why": "A mesoderme intermédia está relacionada com o desenvolvimento urogenital, sem relação com a formação nasal."
+        },
+        {
+          "text": "Crista neural exclusivamente",
+          "correct": false,
+          "why": "A crista neural não é a camada germinativa referida para esta invaginação específica."
+        },
+        {
+          "text": "Neuroectoderme",
+          "correct": false,
+          "why": "A neuroectoderme não é a camada referida para esta invaginação específica."
+        }
+      ],
+      "explanation": "O nariz forma-se por invaginação da ectoderme na mesoderme, a partir da proeminência fronto-nasal, formando as fossas nasais.",
+      "reasoning": "1. Rever a origem germinativa específica descrita para a formação nasal. 2. B, C, D e E não correspondem à camada descrita - eliminar todas. 3. A é a correta."
+    },
+    {
+      "id": "he-0138",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "respiratorio/pulmao-e-pleura"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "As quatro fases de maturação pulmonar ao longo da gestação, pela ordem correta, são:",
+      "choices": [
+        {
+          "text": "Pseudoglandular, canalicular, sacular, alveolar",
+          "correct": true
+        },
+        {
+          "text": "Alveolar, sacular, canalicular, pseudoglandular",
+          "correct": false,
+          "why": "Esta ordem está invertida relativamente à sequência correta."
+        },
+        {
+          "text": "Canalicular, alveolar, pseudoglandular, sacular",
+          "correct": false,
+          "why": "Esta ordem não corresponde à sequência cronológica correta."
+        },
+        {
+          "text": "Sacular, pseudoglandular, alveolar, canalicular",
+          "correct": false,
+          "why": "Esta ordem não corresponde à sequência cronológica correta."
+        },
+        {
+          "text": "Alveolar, canalicular, sacular, pseudoglandular",
+          "correct": false,
+          "why": "Esta ordem não corresponde à sequência cronológica correta."
+        }
+      ],
+      "explanation": "As 4 fases de maturação pulmonar, pela ordem correta, são: pseudoglandular, canalicular, sacular e alveolar.",
+      "reasoning": "1. Rever a sequência cronológica das fases de maturação pulmonar. 2. B, C, D e E apresentam ordens incorretas - eliminar todas. 3. A corresponde à ordem correta descrita no texto."
+    },
+    {
+      "id": "he-0139",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "cardiovascular/coracao"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "O tubo cardíaco primitivo tem origem em qual folheto embrionário?",
+      "choices": [
+        {
+          "text": "Mesoderme esplâncnica",
+          "correct": true
+        },
+        {
+          "text": "Ectoderme de superfície",
+          "correct": false,
+          "why": "A ectoderme de superfície não é a origem do tubo cardíaco."
+        },
+        {
+          "text": "Endoderme do intestino anterior",
+          "correct": false,
+          "why": "A endoderme do intestino anterior não é a origem do tubo cardíaco, apesar da proximidade anatómica."
+        },
+        {
+          "text": "Neuroectoderme",
+          "correct": false,
+          "why": "A neuroectoderme não é a origem do tubo cardíaco."
+        },
+        {
+          "text": "Crista neural exclusivamente",
+          "correct": false,
+          "why": "Apenas parte das estruturas cardíacas (via de saída) tem contribuição da crista neural; o tubo cardíaco em si é mesodérmico."
+        }
+      ],
+      "explanation": "O tubo cardíaco tem origem na mesoderme esplâncnica.",
+      "reasoning": "1. Rever a origem germinativa do tubo cardíaco. 2. B, C, D e E não correspondem à origem descrita - eliminar todas. 3. A é a correta."
+    },
+    {
+      "id": "he-0140",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "cardiovascular/coracao"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Durante a formação da ansa cardíaca, o coração tubular sofre rotação para a direita, resultando numa ansa em U com o ápex voltado para:",
+      "choices": [
+        {
+          "text": "A esquerda",
+          "correct": true
+        },
+        {
+          "text": "A direita",
+          "correct": false,
+          "why": "O ápex fica voltado para a esquerda, apesar da rotação ser para a direita, não para a direita."
+        },
+        {
+          "text": "Posteriormente",
+          "correct": false,
+          "why": "A orientação final do ápex não é descrita como posterior."
+        },
+        {
+          "text": "Superiormente",
+          "correct": false,
+          "why": "A orientação final do ápex não é descrita como superior."
+        },
+        {
+          "text": "Sem qualquer orientação definida",
+          "correct": false,
+          "why": "Existe, sim, uma orientação final clara e definida, com o ápex voltado para a esquerda."
+        }
+      ],
+      "explanation": "O coração tubular sofre rotação para a direita, formando a ansa cardíaca em U, com o ápex voltado para a esquerda.",
+      "reasoning": "1. Rever o resultado da rotação da ansa cardíaca. 2. B inverte o resultado correto - eliminar. 3. C e D não correspondem à orientação descrita - eliminar. 4. E contraria a existência de uma orientação clara e definida - eliminar. 5. A é a correta."
+    },
+    {
+      "id": "he-0141",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "cardiovascular/coracao"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "O ostium primum, comunicação inicial entre os átrios em desenvolvimento, forma-se em direção a que estrutura, antes da fusão completa do septum primum?",
+      "choices": [
+        {
+          "text": "Os coxins endocárdicos",
+          "correct": true
+        },
+        {
+          "text": "O septo aorticopulmonar",
+          "correct": false,
+          "why": "O septo aorticopulmonar pertence à septação das vias de saída, não à formação do ostium primum."
+        },
+        {
+          "text": "O foramen interventricular",
+          "correct": false,
+          "why": "O foramen interventricular pertence à septação ventricular, não à formação do ostium primum."
+        },
+        {
+          "text": "A cavidade pericárdica",
+          "correct": false,
+          "why": "A cavidade pericárdica não é a estrutura-alvo da formação do ostium primum."
+        },
+        {
+          "text": "O mesocárdio dorsal",
+          "correct": false,
+          "why": "O mesocárdio dorsal degenera numa fase anterior, sem relação direta com a formação do ostium primum."
+        }
+      ],
+      "explanation": "O ostium primum é a comunicação inicial entre os átrios, formada em direção aos coxins endocárdicos em fusão, antes da fusão completa do septum primum.",
+      "reasoning": "1. Rever a estrutura-alvo da formação do ostium primum. 2. B pertence à septação das vias de saída - eliminar. 3. C pertence à septação ventricular - eliminar. 4. D e E não correspondem a esta estrutura específica - eliminar. 5. A é a correta."
+    },
+    {
+      "id": "he-0142",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "cardiovascular/coracao"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "O septo aorticopulmonar, que divide o bulbo cardíaco e o tronco arterial em aorta e tronco pulmonar, forma-se por:",
+      "choices": [
+        {
+          "text": "Espiralização de 180º e união das cristas bulbares e do tronco",
+          "correct": true
+        },
+        {
+          "text": "Fusão simples sem qualquer rotação",
+          "correct": false,
+          "why": "O texto descreve explicitamente uma espiralização de 180º, não uma fusão simples sem rotação."
+        },
+        {
+          "text": "Degeneração do mesocárdio dorsal",
+          "correct": false,
+          "why": "A degeneração do mesocárdio dorsal ocorre numa fase anterior, sem relação com o septo aorticopulmonar."
+        },
+        {
+          "text": "Perfuração apoptótica do septum primum",
+          "correct": false,
+          "why": "A perfuração apoptótica pertence à degeneração cranial do septum primum, na septação atrial."
+        },
+        {
+          "text": "Fusão dos coxins endocárdicos dorsal e ventral apenas",
+          "correct": false,
+          "why": "A fusão dos coxins endocárdicos pertence à septação atrioventricular, não à septação das vias de saída."
+        }
+      ],
+      "explanation": "O septo aorticopulmonar forma-se pela espiralização de 180º e união das cristas bulbares (do bulbo cardíaco) e das cristas do tronco (do tronco arterial).",
+      "reasoning": "1. Rever o mecanismo específico de formação do septo aorticopulmonar. 2. B contraria a espiralização descrita - eliminar. 3. C, D e E descrevem processos de outras fases embriológicas - eliminar. 4. A é a correta."
+    },
+    {
+      "id": "he-0143",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "linfoide"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Relativamente à origem embriológica dos órgãos linfóides, é correto afirmar que:",
+      "choices": [
+        {
+          "text": "Todos derivam da mesoderme, exceto o timo, que deriva da mesoderme e da endoderme",
+          "correct": true
+        },
+        {
+          "text": "Todos derivam exclusivamente da endoderme",
+          "correct": false,
+          "why": "A origem predominante descrita é mesodérmica, não endodérmica."
+        },
+        {
+          "text": "O timo deriva exclusivamente da ectoderme",
+          "correct": false,
+          "why": "O timo deriva da mesoderme e da endoderme, não exclusivamente da ectoderme."
+        },
+        {
+          "text": "Todos derivam da crista neural",
+          "correct": false,
+          "why": "A origem predominante descrita é mesodérmica, não da crista neural."
+        },
+        {
+          "text": "O baço deriva da endoderme",
+          "correct": false,
+          "why": "O baço deriva do mesênquima (mesoderme), não da endoderme."
+        }
+      ],
+      "explanation": "Todos os órgãos linfóides derivam da mesoderme, exceto o timo, que deriva da mesoderme e da endoderme.",
+      "reasoning": "1. Rever a origem embriológica geral dos órgãos linfóides. 2. B, C, D e E não correspondem à origem predominantemente mesodérmica descrita - eliminar todas. 3. A é a correta."
+    },
+    {
+      "id": "he-0144",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A padronização inicial da endoderme intestinal, na gastrulação tardia, é regulada nos domínios anterior e posterior, respetivamente, por:",
+      "choices": [
+        {
+          "text": "Nodal e FGF-4",
+          "correct": true
+        },
+        {
+          "text": "Shh e BMP4",
+          "correct": false,
+          "why": "O Shh e o BMP4 estão envolvidos na organização radial do esófago, não na padronização inicial anterior/posterior."
+        },
+        {
+          "text": "Sox-9 e NKX2.5",
+          "correct": false,
+          "why": "O Sox-9 e o NKX2.5 estão relacionados com a formação do esfíncter pilórico, não com a padronização inicial."
+        },
+        {
+          "text": "HNF-4 e FoxA",
+          "correct": false,
+          "why": "O HNF-4 e o FoxA regulam a diferenciação em hepatócitos, não a padronização inicial da endoderme intestinal."
+        },
+        {
+          "text": "Wnt e Notch exclusivamente",
+          "correct": false,
+          "why": "O Wnt está envolvido noutros contextos de diferenciação, e o Notch está relacionado com a diferenciação de colangiócitos, não sendo os reguladores desta padronização inicial."
+        }
+      ],
+      "explanation": "O domínio anterior é regulado pelo Nodal e o domínio posterior pelo FGF-4.",
+      "reasoning": "1. Identificar os reguladores específicos de cada domínio referidos no texto. 2. B, C, D e E não correspondem à regulação anterior/posterior descrita neste contexto específico - eliminar. 3. A é a correta."
+    },
+    {
+      "id": "he-0145",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/figado-e-vias-biliares"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "O fígado, de origem endodérmica, é induzido a partir de que estruturas?",
+      "choices": [
+        {
+          "text": "Mesoderme cardíaca (via FGF) e septo transverso (via BMP)",
+          "correct": true
+        },
+        {
+          "text": "Exclusivamente a notocorda",
+          "correct": false,
+          "why": "A notocorda não é referida como a estrutura indutora do desenvolvimento hepático."
+        },
+        {
+          "text": "Crista neural",
+          "correct": false,
+          "why": "A crista neural não é referida como estrutura indutora do desenvolvimento hepático."
+        },
+        {
+          "text": "Mesonefro",
+          "correct": false,
+          "why": "O mesonefro não é referido como estrutura indutora do desenvolvimento hepático."
+        },
+        {
+          "text": "Ectoderme oral",
+          "correct": false,
+          "why": "A ectoderme oral está relacionada com a origem da adeno-hipófise, sem relação com a indução hepática."
+        }
+      ],
+      "explanation": "A endoderme hepática, formada a partir da endoderme do intestino, é induzida a partir da mesoderme cardíaca (via FGF) e do septo transverso (via BMP).",
+      "reasoning": "1. Rever as estruturas indutoras específicas do desenvolvimento hepático. 2. B, C, D e E não correspondem às estruturas indutoras descritas - eliminar todas. 3. A é a correta."
+    },
+    {
+      "id": "he-0146",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/figado-e-vias-biliares"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Relativamente à diferenciação dos hepatoblastos bipotenciais, é correto afirmar que:",
+      "choices": [
+        {
+          "text": "Os hepatócitos são regulados por HNF-4 e FoxA, e os colangiócitos por TGF-β e Notch",
+          "correct": true
+        },
+        {
+          "text": "Ambos os tipos celulares são regulados exclusivamente por Sox-17",
+          "correct": false,
+          "why": "O Sox-17 está relacionado com as células precursoras da árvore biliar extra-hepática e pâncreas ventral, não com a diferenciação geral dos hepatoblastos."
+        },
+        {
+          "text": "Os colangiócitos formam-se antes dos hepatoblastos",
+          "correct": false,
+          "why": "Os colangiócitos diferenciam-se a partir dos hepatoblastos, que se formam primeiro, não o contrário."
+        },
+        {
+          "text": "Apenas os hepatócitos derivam da endoderme",
+          "correct": false,
+          "why": "Tanto os hepatócitos como os colangiócitos derivam dos hepatoblastos, de origem endodérmica comum."
+        },
+        {
+          "text": "A diferenciação não depende de qualquer fator de transcrição",
+          "correct": false,
+          "why": "A diferenciação depende, sim, de fatores de transcrição específicos claramente identificados (HNF-4, FoxA, TGF-β, Notch)."
+        }
+      ],
+      "explanation": "Os hepatoblastos, bipotenciais, diferenciam-se em hepatócitos (regulados por HNF-4 e FoxA) ou colangiócitos (regulados por TGF-β e Notch).",
+      "reasoning": "1. Rever os reguladores específicos de cada linhagem hepática. 2. B atribui um regulador incorreto (Sox-17 é do contexto pancreático-biliar extra-hepático) - eliminar. 3. C inverte a sequência temporal correta (os hepatoblastos formam-se antes de se diferenciarem em colangiócitos) - eliminar. 4. D contraria a origem comum endodérmica de ambos - eliminar. 5. E contraria a existência de reguladores específicos claramente descritos - eliminar. 6. A é a correta."
+    },
+    {
+      "id": "he-0147",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/pancreas"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "O pâncreas dorsal forma-se a partir da endoderme mais dorsal, sendo induzido por:",
+      "choices": [
+        {
+          "text": "Ativinas e FGF da notocorda, com repressão do Shh",
+          "correct": true
+        },
+        {
+          "text": "Testosterona",
+          "correct": false,
+          "why": "A testosterona está relacionada com a diferenciação sexual masculina, sem relação com a indução do pâncreas dorsal."
+        },
+        {
+          "text": "Inibina mülleriana",
+          "correct": false,
+          "why": "A inibina mülleriana está relacionada com a regressão dos ductos genitais femininos, sem relação com o pâncreas."
+        },
+        {
+          "text": "PTH",
+          "correct": false,
+          "why": "A PTH está relacionada com a regulação do cálcio, sem relação com a indução do pâncreas dorsal."
+        },
+        {
+          "text": "Renina",
+          "correct": false,
+          "why": "A renina está relacionada com a regulação da pressão sanguínea renal, sem relação com o pâncreas."
+        }
+      ],
+      "explanation": "O pâncreas dorsal forma-se a partir da endoderme mais dorsal, induzido por ativinas e FGF da notocorda, com repressão do Shh.",
+      "reasoning": "1. Rever os fatores indutores específicos do pâncreas dorsal. 2. B, C, D e E são hormonas de sistemas completamente distintos, sem relação com este processo - eliminar todas. 3. A é a correta."
+    },
+    {
+      "id": "he-0148",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-feminino"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "O sistema de ductos que dá origem à maior parte do sistema genital feminino denomina-se:",
+      "choices": [
+        {
+          "text": "Ductos paramesonéfricos (mullerianos)",
+          "correct": true
+        },
+        {
+          "text": "Ductos mesonéfricos (wolffianos)",
+          "correct": false,
+          "why": "Os ductos mesonéfricos (wolffianos) dão origem ao sistema de ductos masculino, não ao feminino."
+        },
+        {
+          "text": "Ducto pronéfrico",
+          "correct": false,
+          "why": "O ducto pronéfrico é vestigial e não é responsável pela origem do sistema genital feminino."
+        },
+        {
+          "text": "Botão uretérico",
+          "correct": false,
+          "why": "O botão uretérico está relacionado com o desenvolvimento renal, sem relação com o sistema genital feminino."
+        },
+        {
+          "text": "Alantoide",
+          "correct": false,
+          "why": "O alantoide está relacionado com o cordão umbilical, sem relação com o sistema genital feminino."
+        }
+      ],
+      "explanation": "Os ductos paramesonéfricos (mullerianos) dão origem à maior parte do sistema genital feminino - trompa de falópio, útero e epitélio da superfície do ovário.",
+      "reasoning": "1. Identificar o sistema de ductos responsável pela genitália feminina. 2. B é responsável pela diferenciação masculina - eliminar. 3. C, D e E pertencem ao desenvolvimento urinário ou a outras estruturas, sem relação direta - eliminar. 4. A é a correta."
+    },
+    {
+      "id": "he-0149",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-feminino"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Os ductos mullerianos aparecem, como aberturas em forma de funil do epitélio celómico, por volta de que dia pós-concepção?",
+      "choices": [
+        {
+          "text": "37º dia (5 semanas)",
+          "correct": true
+        },
+        {
+          "text": "10º dia",
+          "correct": false,
+          "why": "Este dia é demasiado precoce relativamente ao valor descrito no texto."
+        },
+        {
+          "text": "60º dia (8,5 semanas)",
+          "correct": false,
+          "why": "Este dia não corresponde ao aparecimento inicial, mas sim a um evento posterior (fusão dos ductos e contacto com o tubérculo mulleriano ocorre por volta do dia 54)."
+        },
+        {
+          "text": "100º dia",
+          "correct": false,
+          "why": "Este dia é demasiado tardio relativamente ao aparecimento inicial descrito."
+        },
+        {
+          "text": "Ao nascimento",
+          "correct": false,
+          "why": "Os ductos mullerianos aparecem muito antes do nascimento, na fase embrionária precoce."
+        }
+      ],
+      "explanation": "Os ductos mullerianos (paramesonéfricos) aparecem por volta do 37º dia (5 semanas) pós-concepção, como aberturas em forma de funil do epitélio celómico.",
+      "reasoning": "1. Rever o dia específico do aparecimento dos ductos mullerianos. 2. B, C, D e E não correspondem ao dia descrito - eliminar todas. 3. A é a correta."
+    },
+    {
+      "id": "he-0150",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-feminino"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Por volta do dia 54 (8 semanas), os ductos mullerianos fundem-se, formando:",
+      "choices": [
+        {
+          "text": "Um canal uterovaginal reto, revestido por epitélio colunar simples imaturo",
+          "correct": true
+        },
+        {
+          "text": "Diretamente o ovário definitivo",
+          "correct": false,
+          "why": "O ovário tem origem distinta (crista genital), não resultando diretamente da fusão dos ductos mullerianos."
+        },
+        {
+          "text": "A rede testicular",
+          "correct": false,
+          "why": "A rede testicular pertence ao desenvolvimento do sistema genital masculino, sem relação com este evento."
+        },
+        {
+          "text": "O botão uretérico",
+          "correct": false,
+          "why": "O botão uretérico pertence ao desenvolvimento renal, sem relação com a fusão dos ductos mullerianos."
+        },
+        {
+          "text": "A cloaca",
+          "correct": false,
+          "why": "A cloaca é uma estrutura anterior e mais geral, formada numa fase distinta do desenvolvimento."
+        }
+      ],
+      "explanation": "Por volta do dia 54, os ductos mullerianos fundem-se, formando um canal uterovaginal reto (primórdio do corpo uterino, colo e vagina), revestido por epitélio colunar simples mulleriano imaturo.",
+      "reasoning": "1. Rever a estrutura formada pela fusão dos ductos mullerianos. 2. B contraria a origem distinta do ovário (epitélio celómico/crista genital) - eliminar. 3. C pertence ao desenvolvimento testicular masculino, sem relação - eliminar. 4. D pertence ao desenvolvimento renal - eliminar. 5. E é uma estrutura anterior e mais geral, sem relação direta com este evento específico - eliminar. 6. A é a correta."
+    },
+    {
+      "id": "he-0151",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-masculino"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "O fator determinante do testículo (Sry) estimula a expressão de:",
+      "choices": [
+        {
+          "text": "Sox-9, iniciando a diferenciação em células de Sertoli",
+          "correct": true
+        },
+        {
+          "text": "Pax5",
+          "correct": false,
+          "why": "O Pax5 está relacionado com a diferenciação de linfócitos B, sem relação com a ação do Sry."
+        },
+        {
+          "text": "Cdx-2",
+          "correct": false,
+          "why": "O Cdx-2 está relacionado com a diferenciação do sistema digestivo, sem relação com a ação do Sry."
+        },
+        {
+          "text": "Hhex",
+          "correct": false,
+          "why": "O Hhex está relacionado com o desenvolvimento hepático, sem relação com a ação do Sry."
+        },
+        {
+          "text": "HNF-4",
+          "correct": false,
+          "why": "O HNF-4 está relacionado com a diferenciação de hepatócitos, sem relação com a ação do Sry."
+        }
+      ],
+      "explanation": "O Sry estimula a expressão de Sox-9, que inicia a via de diferenciação de células estromais indiferenciadas em células de Sertoli.",
+      "reasoning": "1. Rever o mecanismo de ação do Sry na diferenciação gonadal. 2. B, C, D e E não correspondem ao alvo direto de ativação do Sry descrito - eliminar todas. 3. A é a correta."
+    },
+    {
+      "id": "he-0152",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-masculino"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A inibina mülleriana, produzida pelas células de Sertoli a partir da 8ª semana, tem como função:",
+      "choices": [
+        {
+          "text": "Induzir a regressão dos ductos paramesonéfricos (precursores dos ductos genitais femininos)",
+          "correct": true
+        },
+        {
+          "text": "Estimular a diferenciação dos ductos mesonéfricos",
+          "correct": false,
+          "why": "A estimulação dos ductos mesonéfricos é função da testosterona, produzida pelas células de Leydig, não da inibina mülleriana."
+        },
+        {
+          "text": "Promover diretamente a descida testicular",
+          "correct": false,
+          "why": "A descida testicular é regulada por outros fatores (androgénios, Insl-3, testosterona), não pela inibina mülleriana."
+        },
+        {
+          "text": "Inibir a produção de testosterona",
+          "correct": false,
+          "why": "A inibina mülleriana não tem a função de inibir a produção de testosterona."
+        },
+        {
+          "text": "Estimular a espermatogénese fetal",
+          "correct": false,
+          "why": "A espermatogénese é estimulada pelas células de Leydig na puberdade, não diretamente pela inibina mülleriana fetal."
+        }
+      ],
+      "explanation": "A inibina mülleriana, produzida pelas células de Sertoli, induz a involução dos precursores dos ductos genitais femininos (regressão dos ductos paramesonéfricos).",
+      "reasoning": "1. Rever a função específica da inibina mülleriana. 2. B é função da testosterona, não da inibina mülleriana - eliminar. 3. C, D e E não correspondem à função descrita - eliminar. 4. A é a correta."
+    },
+    {
+      "id": "he-0153",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-masculino"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A testosterona, produzida pelas células de Leydig fetais, estimula a diferenciação dos ductos mesonéfricos em:",
+      "choices": [
+        {
+          "text": "Ductos eferentes, epidídimo, canais deferentes e ducto ejaculatório",
+          "correct": true
+        },
+        {
+          "text": "Trompas uterinas",
+          "correct": false,
+          "why": "As trompas uterinas derivam dos ductos paramesonéfricos (mullerianos), que regridem no sexo masculino."
+        },
+        {
+          "text": "Útero e vagina",
+          "correct": false,
+          "why": "O útero e a vagina também derivam de estruturas femininas que regridem no sexo masculino."
+        },
+        {
+          "text": "Ovários",
+          "correct": false,
+          "why": "Os ovários não derivam dos ductos mesonéfricos."
+        },
+        {
+          "text": "Bexiga",
+          "correct": false,
+          "why": "A bexiga tem origem embriológica distinta (sistema urinário), não resultando da diferenciação dos ductos mesonéfricos genitais."
+        }
+      ],
+      "explanation": "A testosterona estimula a diferenciação dos ductos mesonéfricos em ductos eferentes, epidídimo, canais deferentes e ducto ejaculatório.",
+      "reasoning": "1. Rever as estruturas derivadas dos ductos mesonéfricos sob ação da testosterona. 2. B e C pertencem ao sistema mulleriano/genital feminino, regredido no sexo masculino - eliminar. 3. D não deriva dos ductos mesonéfricos - eliminar. 4. E pertence ao sistema urinário, com origem distinta - eliminar. 5. A é a correta."
+    },
+    {
+      "id": "he-0154",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-masculino"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A segunda fase da descida testicular (transabdominal) é comandada por:",
+      "choices": [
+        {
+          "text": "Insl-3, produzido pelas células de Leydig",
+          "correct": true
+        },
+        {
+          "text": "Testosterona exclusivamente",
+          "correct": false,
+          "why": "A testosterona comanda a terceira fase (descida transinguinal), não a segunda fase."
+        },
+        {
+          "text": "Inibina mülleriana",
+          "correct": false,
+          "why": "A inibina mülleriana não é o regulador descrito para a descida testicular."
+        },
+        {
+          "text": "Estrogénio",
+          "correct": false,
+          "why": "O estrogénio não é referido como regulador da descida testicular."
+        },
+        {
+          "text": "PTH",
+          "correct": false,
+          "why": "A PTH não tem relação com a descida testicular."
+        }
+      ],
+      "explanation": "A segunda fase da descida testicular (descida transabdominal), que leva os testículos até o nível do anel inguinal, é comandada pelo Insl-3, produzido pelas células de Leydig.",
+      "reasoning": "1. Rever os reguladores de cada uma das três fases da descida testicular. 2. B comanda a terceira fase (transinguinal), não a segunda - eliminar. 3. C, D e E não são os reguladores desta fase específica - eliminar. 4. A é a correta."
+    },
+    {
+      "id": "he-0155",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "urinario/rim"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "O botão uretérico, que emerge do ducto metanéfrico, induz na mesoderme circundante a formação de:",
+      "choices": [
+        {
+          "text": "O blastema metanéfrico, que originará os nefrónios",
+          "correct": true
+        },
+        {
+          "text": "O ducto pronéfrico",
+          "correct": false,
+          "why": "O ducto pronéfrico é uma estrutura vestigial de uma fase muito anterior, não induzida pelo botão uretérico."
+        },
+        {
+          "text": "O ducto mesonéfrico",
+          "correct": false,
+          "why": "O ducto mesonéfrico é uma estrutura de fase anterior à formação do botão uretérico, não induzida por este."
+        },
+        {
+          "text": "A membrana cloacal",
+          "correct": false,
+          "why": "A membrana cloacal não é a estrutura induzida pelo botão uretérico na mesoderme circundante."
+        },
+        {
+          "text": "O epitélio celómico gonadal",
+          "correct": false,
+          "why": "O epitélio celómico gonadal está relacionado com o desenvolvimento das gónadas, não com esta indução renal específica."
+        }
+      ],
+      "explanation": "O botão uretérico induz, na mesoderme do cordão nefrogénico circundante, a formação do blastema metanéfrico, que por sua vez, induzido pelos túbulos coletores, dará origem aos nefrónios (nefrogénese).",
+      "reasoning": "1. Rever o processo de indução mesenquimal pelo botão uretérico. 2. B e C são ductos de fases embriológicas anteriores, não induzidos pelo botão uretérico - eliminar. 3. D e E não correspondem a este processo específico - eliminar. 4. A é a correta."
+    },
+    {
+      "id": "he-0156",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "urinario/rim"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Relativamente aos três pares de rins que se formam sucessivamente durante o desenvolvimento embrionário, é correto afirmar que:",
+      "choices": [
+        {
+          "text": "O pronefro é a estrutura mais cranial e vestigial, o mesonefro é capaz de filtração até às 12 semanas, e o metanefro origina o rim definitivo",
+          "correct": true
+        },
+        {
+          "text": "O metanefro é vestigial e o pronefro origina o rim definitivo",
+          "correct": false,
+          "why": "É o oposto: o metanefro origina o rim definitivo, e o pronefro é a estrutura vestigial."
+        },
+        {
+          "text": "Todos os três pares são funcionais simultaneamente ao longo de toda a gestação",
+          "correct": false,
+          "why": "Os três pares formam-se e regridem sucessivamente, não sendo todos funcionais simultaneamente ao longo de toda a gestação."
+        },
+        {
+          "text": "Apenas o pronefro é funcional",
+          "correct": false,
+          "why": "O mesonefro é também funcional (capaz de filtração até às 12 semanas), não apenas o pronefro."
+        },
+        {
+          "text": "O mesonefro não tem qualquer função de filtração",
+          "correct": false,
+          "why": "O mesonefro tem, sim, capacidade de filtração, sendo capaz de funcionar como rim mesonéfrico até às 12 semanas."
+        }
+      ],
+      "explanation": "O pronefro (4 semanas, região mais cranial) é vestigial; o mesonefro, com túbulos associados a capilares, é capaz de filtração até às 12 semanas, degenerando depois no sentido crânio-caudal; o metanefro (5ª semana, região mais caudal) origina, através do botão uretérico, o rim definitivo.",
+      "reasoning": "1. Rever a cronologia e função de cada um dos três pares renais embrionários. 2. B inverte as funções corretas - eliminar. 3. C contraria a sucessão descrita, em que cada par regride antes do seguinte se tornar funcional - eliminar. 4. D contraria a capacidade filtrativa do mesonefro - eliminar. 5. E contraria diretamente a capacidade filtrativa descrita para o mesonefro - eliminar. 6. A é a correta."
+    }
+  ]
+}

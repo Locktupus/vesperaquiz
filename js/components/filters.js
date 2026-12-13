@@ -1,0 +1,157 @@
+// Painel de filtros partilhado pelo construtor de testes e pelo explorador.
+import { h, icon, segmented, button } from '../ui.js';
+import { K, layerCard, badge } from '../kumo.js';
+import { FORMATS, formatOf } from '../data.js';
+import { matches, EMPTY_FILTERS } from '../engine.js';
+
+/**
+ * @param o.subject  disciplina carregada (ou null no explorador com várias disciplinas)
+ * @param o.questions conjunto de questões a filtrar
+ * @param o.filters  estado atual (mutado)
+ * @param o.onChange chamado depois de cada alteração
+ * @param o.showStatus mostrar o filtro de estado (novas, erradas, marcadas)
+ */
+export function filterPanel(o) {
+  const root = h('div', { class: 'filters' });
+  const expanded = new Set();
+  const f = o.filters;
+
+  const countWith = (patch) => {
+    const probe = { ...f, ...patch };
+    let n = 0;
+    for (const q of o.questions) if (matches(q, probe)) n++;
+    return n;
+  };
+
+  const draw = () => {
+    const scroller = root.closest('aside, .kdialog-body');
+    const top = scroller?.scrollTop;
+    root.replaceChildren();
+    const facets = o.subject?.taxonomy?.facets || [];
+
+    /* tópicos em árvore */
+    const topic = facets.find((x) => x.id === 'topic');
+    if (topic) root.append(group('Tópicos', topicTree(topic)));
+
+    /* área e origem */
+    for (const facet of facets.filter((x) => x.id !== 'topic')) {
+      const vals = facet.values.map((v) => ({ v, n: countWith({ [facet.id]: [v.id] }) })).filter((x) => x.n > 0 || f[facet.id]?.includes(x.v.id));
+      if (vals.length < 2 && !f[facet.id]?.length) continue;
+      if (facet.id === 'area') {
+        root.append(group(facet.label, h('div', { class: 'chips' }, vals.map(({ v, n }) => chip(v.label, n, f.area.includes(v.id), () => toggle('area', v.id))))));
+      } else {
+        root.append(group(facet.label, vals.map(({ v, n }) => h('div', { class: 'row-wrap' }, checkRow(v.label, n, f[facet.id].includes(v.id) ? 'true' : 'false', () => toggle(facet.id, v.id))))));
+      }
+    }
+
+    /* formato */
+    const present = new Set(o.questions.map(formatOf));
+    if (o.questions.some((q) => q.case)) present.add('case');
+    const formats = Object.entries(FORMATS).filter(([k]) => present.has(k));
+    if (formats.length > 1) {
+      root.append(group('Formato', h('div', { class: 'chips' },
+        formats.map(([k, text]) => ({ k, text, n: countWith({ format: [k] }) })).filter((x) => x.n > 0 || f.format.includes(x.k))
+          .map(({ k, text, n }) => chip(text, n, f.format.includes(k), () => toggle('format', k))))));
+    }
+
+    /* estado */
+    if (o.showStatus !== false) {
+      root.append(h('div', { class: 'filter-group' },
+        h('p', { class: 'filter-label', id: 'lbl-status' }, 'Estado'),
+        segmented({
+          label: 'Estado', value: f.status || 'all',
+          options: [['all', 'Todas'], ['new', 'Novas'], ['wrong', 'Erradas'], ['starred', 'Marcadas']],
+          onChange: (v) => { f.status = v; changed(); },
+        })));
+    }
+
+    const any = ['topic', 'area', 'source', 'format'].some((k) => f[k]?.length) || (f.status && f.status !== 'all');
+    if (any) root.append(button({ variant: 'ghost', icon: 'x', class: 'clear-filters', onclick: () => { Object.assign(f, structuredClone({ ...EMPTY_FILTERS, q: f.q })); changed(); } }, 'Limpar filtros'));
+    if (scroller && top != null) scroller.scrollTop = top;
+  };
+
+  const changed = () => { o.onChange(); draw(); };
+  const toggle = (key, v) => {
+    const arr = f[key];
+    const i = arr.indexOf(v);
+    i >= 0 ? arr.splice(i, 1) : arr.push(v);
+    changed();
+  };
+
+  function topicTree(facet) {
+    const sel = new Set(f.topic);
+    const rows = [];
+    for (const node of facet.values) {
+      const kids = (node.children || []).slice();
+      const exactKey = `${node.id}=`;
+      const nOwn = countWith({ topic: [exactKey] });
+      if (kids.length && nOwn) kids.push({ id: exactKey, label: `Outras de ${node.label.toLowerCase()}` });
+      const n = countWith({ topic: [node.id] });
+      if (!n && !sel.has(node.id) && !kids.some((k) => sel.has(k.id))) continue;
+      const state = sel.has(node.id) ? 'true' : kids.some((k) => sel.has(k.id)) ? 'mixed' : 'false';
+      const isOpen = expanded.has(node.id) ? true : expanded.has(`closed:${node.id}`) ? false : state === 'mixed';
+      const parentRow = checkRow(node.label, n, state, () => {
+        if (state === 'false') { kids.forEach((k) => sel.delete(k.id)); sel.add(node.id); }
+        else { sel.delete(node.id); kids.forEach((k) => sel.delete(k.id)); }
+        f.topic = [...sel]; changed();
+      });
+      if (!kids.length) { rows.push(h('div', { class: 'row-wrap' }, parentRow)); continue; }
+      const kidsId = `kids-${node.id}`;
+      const exp = button({
+        variant: 'ghost', square: true, size: 'sm', class: 'expander', icon: 'caret-down', 'aria-expanded': String(isOpen), 'aria-controls': kidsId,
+        'aria-label': `${isOpen ? 'Esconder' : 'Mostrar'} subtópicos de ${node.label}`,
+        onclick: () => {
+          if (isOpen) { expanded.delete(node.id); expanded.add(`closed:${node.id}`); }
+          else { expanded.add(node.id); expanded.delete(`closed:${node.id}`); }
+          draw();
+        },
+      });
+      rows.push(h('div', { class: 'row-wrap tree-row' }, parentRow, exp));
+      if (isOpen) {
+        rows.push(h('div', { class: 'tree-kids', id: kidsId }, kids.map((k) => {
+          const kn = countWith({ topic: [k.id] });
+          const kState = sel.has(node.id) || sel.has(k.id) ? 'true' : 'false';
+          return h('div', { class: 'row-wrap' }, checkRow(k.label, kn, kState, () => {
+            if (sel.has(node.id)) { sel.delete(node.id); kids.forEach((x) => { if (x.id !== k.id) sel.add(x.id); }); }
+            else if (sel.has(k.id)) sel.delete(k.id);
+            else {
+              sel.add(k.id);
+              if (kids.every((x) => sel.has(x.id))) { kids.forEach((x) => sel.delete(x.id)); sel.add(node.id); }
+            }
+            f.topic = [...sel]; changed();
+          }));
+        })));
+      }
+    }
+    return rows;
+  }
+
+  draw();
+  return root;
+}
+
+function group(title, content) {
+  const id = `g-${Math.random().toString(36).slice(2, 7)}`;
+  return layerCard({ tag: 'div', class: 'filter-card', bodyClass: 'flush', title: h('span', { id }, title), role: 'group', 'aria-labelledby': id }, content);
+}
+
+/** Aspeto da caixa de verificação do Kumo; o papel de checkbox fica na linha inteira. */
+function checkVisual(state) {
+  const on = state === 'true', mixed = state === 'mixed';
+  const box = h('span', { class: K.checkbox.box, 'aria-hidden': 'true', 'data-kumo-component': 'Checkbox' },
+    h('span', { class: K.checkbox.indicator, dataset: on || mixed ? { checked: '' } : { unchecked: '' } }, icon(mixed ? 'minus' : 'check')));
+  if (on) box.dataset.checked = ''; else if (mixed) box.dataset.indeterminate = ''; else box.dataset.unchecked = '';
+  return box;
+}
+
+function checkRow(text, n, state, onclick) {
+  return h('button', { type: 'button', class: 'klist-row check-row', role: 'checkbox', 'aria-checked': state, onclick },
+    checkVisual(state),
+    h('span', { class: 'grow' }, text),
+    h('span', { class: 'count' }, n));
+}
+
+function chip(text, n, on, onclick) {
+  return button({ variant: 'secondary', size: 'sm', class: 'toggle', 'aria-pressed': String(on), onclick },
+    text, h('span', { class: 'count' }, n));
+}

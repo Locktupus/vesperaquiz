@@ -1,0 +1,117 @@
+// Carregamento das disciplinas, taxonomias e questões.
+import * as store from './store.js';
+
+let catalog = null;
+const subjects = new Map();   // id -> { ...meta, taxonomy, questions, byId, labels }
+const loading = new Map();
+
+export const FORMATS = {
+  single: 'Escolha múltipla',
+  multi: 'Várias corretas',
+  cloze: 'Completar frases',
+  open: 'Resposta curta',
+  order: 'Ordenar',
+  case: 'Caso clínico',
+};
+
+export function formatOf(q) {
+  if (q.type === 'choice') return q.choices.filter((c) => c.correct).length > 1 ? 'multi' : 'single';
+  return q.type;
+}
+
+async function getJSON(url) {
+  const res = await fetch(url, { cache: 'no-cache' });
+  if (!res.ok) throw new Error(`${url} respondeu ${res.status}`);
+  return res.json();
+}
+
+export async function loadCatalog() {
+  if (!catalog) catalog = await getJSON('data/subjects.json');
+  const local = store.imports().map((b) => ({
+    id: b.id, name: b.name, prefix: b.prefix, icon: 'folder-open', color: '#5E5E63',
+    count: b.questions.length, presets: [], local: true,
+  }));
+  return [...catalog.subjects, ...local];
+}
+
+/** Estrutura do curso (anos, semestres e unidades curriculares), de subjects.json. */
+export async function loadCurriculum() {
+  await loadCatalog();
+  return catalog.curriculum || { years: [] };
+}
+
+export async function subjectMeta(id) {
+  return (await loadCatalog()).find((s) => s.id === id) || null;
+}
+
+function index(meta, taxonomy, questions) {
+  const labels = {};
+  const facetLabels = {};
+  for (const f of taxonomy.facets || []) {
+    facetLabels[f.id] = f.label;
+    const walk = (nodes, parent) => nodes.forEach((n) => { labels[`${f.id}:${n.id}`] = { label: n.label, parent }; walk(n.children || [], n.id); });
+    walk(f.values || [], null);
+  }
+  const byId = new Map(questions.map((q) => [q.id, q]));
+  return { ...meta, taxonomy, questions, byId, labels, facetLabels };
+}
+
+export async function loadSubject(id) {
+  if (subjects.has(id)) return subjects.get(id);
+  if (loading.has(id)) return loading.get(id);
+  const p = (async () => {
+    const meta = await subjectMeta(id);
+    if (!meta) throw new Error('Esta disciplina não existe.');
+    let taxonomy, questions;
+    if (meta.local) {
+      const bank = store.imports().find((b) => b.id === id);
+      taxonomy = bank.taxonomy; questions = bank.questions;
+    } else {
+      const [tx, ...shards] = await Promise.all([
+        getJSON(`data/${id}/taxonomy.json`),
+        ...meta.shards.map((s) => getJSON(`data/${id}/${s}`)),
+      ]);
+      taxonomy = tx; questions = shards.flatMap((s) => s.questions);
+    }
+    const subj = index(meta, taxonomy, questions);
+    subjects.set(id, subj);
+    return subj;
+  })();
+  loading.set(id, p);
+  try { return await p; } finally { loading.delete(id); }
+}
+
+export async function loadAll() {
+  const list = await loadCatalog();
+  return Promise.all(list.map((s) => loadSubject(s.id)));
+}
+
+export function forget(id) { subjects.delete(id); }
+export function resetCatalog() { catalog = null; for (const [id, s] of subjects) if (s.local) subjects.delete(id); }
+
+/** Encontra a disciplina de uma questão pelo prefixo do ID (he-0001 -> he). */
+export async function subjectOfQuestion(qid) {
+  const prefix = qid.split('-')[0];
+  return (await loadCatalog()).find((s) => s.prefix === prefix) || null;
+}
+
+export async function questionsByIds(ids) {
+  const prefixes = [...new Set(ids.map((i) => i.split('-')[0]))];
+  const list = await loadCatalog();
+  const subs = await Promise.all(prefixes.map((p) => list.find((s) => s.prefix === p)).filter(Boolean).map((s) => loadSubject(s.id)));
+  const map = new Map();
+  for (const s of subs) for (const id of ids) { const q = s.byId.get(id); if (q) map.set(id, { q, subject: s }); }
+  return map;
+}
+
+export function label(subject, facet, value) {
+  return subject.labels[`${facet}:${value}`]?.label || value;
+}
+
+/** "Sistema endócrino, Tiroide" para um tópico hierárquico. */
+export function topicPath(subject, value) {
+  const node = subject.labels[`topic:${value}`];
+  if (!node) return value;
+  if (!node.parent) return node.label;
+  return `${label(subject, 'topic', node.parent)}, ${node.label}`;
+}

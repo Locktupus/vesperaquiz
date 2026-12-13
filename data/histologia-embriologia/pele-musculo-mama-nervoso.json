@@ -1,0 +1,2645 @@
+{
+  "title": "Pele, músculo-esquelético, mama e nervoso (MCHE pp. 40-72)",
+  "questions": [
+    {
+      "id": "he-0337",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "tegumentar"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Relativamente aos dois tipos de pele, é correto afirmar que a pele espessa, encontrada nas palmas das mãos e plantas dos pés, se caracteriza por:",
+      "choices": [
+        {
+          "text": "Ter epiderme fina e ausência de estrato córneo",
+          "correct": false,
+          "why": "A pele espessa tem, precisamente, epiderme muito espessa e estrato córneo proeminente."
+        },
+        {
+          "text": "Ter epiderme muito espessa, estrato córneo proeminente, muitas glândulas sudoríparas écrinas (sem sebáceas nem apócrinas) e ausência de folículos pilosos",
+          "correct": true
+        },
+        {
+          "text": "Conter todos os tipos de glândulas e folículos pilosos abundantes",
+          "correct": false,
+          "why": "Esta descrição corresponde à pele fina, que contém todos os tipos de glândulas e folículos pilosos."
+        },
+        {
+          "text": "Ser desprovida de qualquer glândula sudorípara",
+          "correct": false,
+          "why": "A pele espessa tem, sim, muitas glândulas sudoríparas écrinas."
+        },
+        {
+          "text": "Ter um estrato lúcido ausente, ao contrário da pele fina",
+          "correct": false,
+          "why": "É o oposto: o estrato lúcido está presente apenas na pele espessa, ausente na pele fina."
+        }
+      ],
+      "explanation": "A pele espessa tem epiderme muito espessa com estrato córneo proeminente, muitas glândulas sudoríparas écrinas (sem sebáceas nem apócrinas) e não tem folículos pilosos.",
+      "reasoning": "1. Rever as características descritas para a pele espessa. 2. A contraria diretamente a espessura e presença de estrato córneo descritas - eliminar. 3. C descreve a pele fina, não a espessa - eliminar. 4. D contraria a presença de glândulas écrinas - eliminar. 5. E é o oposto (a pele espessa tem estrato lúcido, a fina não) - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0338",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "tegumentar/epiderme"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Na epiderme, a camada responsável pela divisão ativa das células-tronco que dão origem aos restantes estratos denomina-se:",
+      "choices": [
+        {
+          "text": "Estrato córneo",
+          "correct": false,
+          "why": "O estrato córneo é composto por células mortas, sem núcleo, sem capacidade de divisão."
+        },
+        {
+          "text": "Estrato basal",
+          "correct": true
+        },
+        {
+          "text": "Estrato lúcido",
+          "correct": false,
+          "why": "O estrato lúcido é uma camada fina e diferenciada, sem função proliferativa."
+        },
+        {
+          "text": "Estrato granuloso",
+          "correct": false,
+          "why": "O estrato granuloso é uma camada de queratinócitos já em diferenciação avançada, não a camada proliferativa."
+        },
+        {
+          "text": "Estrato espinhoso",
+          "correct": false,
+          "why": "O estrato espinhoso contém queratinócitos em diferenciação, não as células-tronco basais proliferativas."
+        }
+      ],
+      "explanation": "O estrato basal é uma camada única de células cúbicas que assenta na membrana basal, possuindo células-tronco que se dividem ativamente dando origem aos restantes estratos.",
+      "reasoning": "1. Rever a camada epidérmica responsável pela proliferação celular. 2. A é composto por células mortas, sem divisão - eliminar. 3. C e D são camadas mais superficiais e diferenciadas, sem função proliferativa - eliminar. 4. E é composto por queratinócitos já em diferenciação, não as células-tronco proliferativas - eliminar. 5. B é a correta."
+    },
+    {
+      "id": "he-0339",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "tegumentar/epiderme"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "O estrato lúcido, camada fina de células pavimentosas com núcleos picnóticos, está presente exclusivamente em:",
+      "choices": [
+        {
+          "text": "Pele fina",
+          "correct": false,
+          "why": "A pele fina apresenta ausência de estrato lúcido, sendo esta uma das suas características distintivas."
+        },
+        {
+          "text": "Pele espessa",
+          "correct": true
+        },
+        {
+          "text": "Ambos os tipos de pele igualmente",
+          "correct": false,
+          "why": "O estrato lúcido está presente exclusivamente na pele espessa, não em ambos os tipos."
+        },
+        {
+          "text": "Mucosa oral",
+          "correct": false,
+          "why": "O estrato lúcido não é descrito como presente na mucosa oral."
+        },
+        {
+          "text": "Derme papilar",
+          "correct": false,
+          "why": "A derme papilar é uma camada da derme, distinta da epiderme onde se localiza o estrato lúcido."
+        }
+      ],
+      "explanation": "O estrato lúcido está presente apenas na pele espessa (palmas das mãos e plantas dos pés).",
+      "reasoning": "1. Rever a distribuição do estrato lúcido pelos tipos de pele. 2. A e C contrariam diretamente a exclusividade descrita - eliminar. 3. D não é o local descrito para o estrato lúcido - eliminar. 4. E é uma camada da derme, não da epiderme - eliminar. 5. B é a correta."
+    },
+    {
+      "id": "he-0340",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "tegumentar/epiderme"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Os melanócitos, células dendríticas do estrato basal responsáveis pela produção de melanina, apresentam qual proporção relativamente aos queratinócitos?",
+      "choices": [
+        {
+          "text": "1:4 a 1:40",
+          "correct": true
+        },
+        {
+          "text": "1:1",
+          "correct": false,
+          "why": "Esta proporção não corresponde à descrita; os melanócitos são bem menos numerosos que os queratinócitos."
+        },
+        {
+          "text": "1:100 a 1:200",
+          "correct": false,
+          "why": "Esta proporção não corresponde à descrita no texto para os melanócitos."
+        },
+        {
+          "text": "1:1000",
+          "correct": false,
+          "why": "Esta proporção não corresponde à descrita no texto para os melanócitos."
+        },
+        {
+          "text": "Não existe uma proporção descrita",
+          "correct": false,
+          "why": "Existe, sim, uma proporção claramente descrita no texto (1:4 a 1:40)."
+        }
+      ],
+      "explanation": "Os melanócitos, dispersos entre as células basais, estão numa proporção de aproximadamente 1:4 a 1:40 queratinócitos.",
+      "reasoning": "1. Rever a proporção específica descrita entre melanócitos e queratinócitos. 2. B, C e D não correspondem à proporção descrita - eliminar. 3. E contraria a existência de uma proporção claramente descrita - eliminar. 4. A é a correta."
+    },
+    {
+      "id": "he-0341",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "tegumentar/epiderme"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "As células de Langerhans, apresentadoras de antigénio, localizam-se predominantemente em qual estrato epidérmico, e expressam qual marcador característico?",
+      "choices": [
+        {
+          "text": "Estrato basal; CK20",
+          "correct": false,
+          "why": "O CK20 é o marcador mais específico das células de Merkel, não das células de Langerhans, que se localizam no estrato espinhoso, não no basal."
+        },
+        {
+          "text": "Estrato espinhoso; CD1a",
+          "correct": true
+        },
+        {
+          "text": "Estrato córneo; CD68",
+          "correct": false,
+          "why": "Esta localização e marcador não correspondem às células de Langerhans."
+        },
+        {
+          "text": "Estrato granuloso; S100 exclusivamente",
+          "correct": false,
+          "why": "Esta localização não corresponde à predominante para as células de Langerhans."
+        },
+        {
+          "text": "Estrato lúcido; CD3",
+          "correct": false,
+          "why": "O CD3 é um marcador de linfócitos T, não das células de Langerhans."
+        }
+      ],
+      "explanation": "As células de Langerhans localizam-se predominantemente no estrato espinhoso (proporção aproximada de 1:53 queratinócitos) e expressam CD1a.",
+      "reasoning": "1. Rever a localização e o marcador específico das células de Langerhans. 2. A atribui localização e marcador errados (CK20 é específico das células de Merkel) - eliminar. 3. C e D não correspondem à localização/marcador corretos - eliminar. 4. E não corresponde ao marcador descrito - eliminar. 5. B é a correta."
+    },
+    {
+      "id": "he-0342",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "tegumentar/epiderme"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "As células de Merkel, mecanorreceptoras localizadas no estrato basal, são mais específicas para qual marcador de queratina, por não ser expressa nos queratinócitos adjacentes?",
+      "choices": [
+        {
+          "text": "CK20",
+          "correct": true
+        },
+        {
+          "text": "CK7",
+          "correct": false,
+          "why": "O CK7 é referido noutro contexto (células de Toker na mama), não como marcador específico das células de Merkel."
+        },
+        {
+          "text": "CK5",
+          "correct": false,
+          "why": "O CK5 não é o marcador específico descrito para as células de Merkel."
+        },
+        {
+          "text": "CK14",
+          "correct": false,
+          "why": "O CK14 é referido noutro contexto (células luminais mamárias), não como marcador específico das células de Merkel."
+        },
+        {
+          "text": "CK8",
+          "correct": false,
+          "why": "O CK8 não é o marcador específico descrito para as células de Merkel."
+        }
+      ],
+      "explanation": "A queratina mais específica para as células de Merkel é a CK20, porque não é expressa nos queratinócitos adjacentes.",
+      "reasoning": "1. Rever o marcador de queratina específico descrito para as células de Merkel. 2. B, C, D e E não correspondem ao marcador descrito para estas células - eliminar todas. 3. A é a correta."
+    },
+    {
+      "id": "he-0343",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "tegumentar/derme-e-hipoderme"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A derme divide-se em duas camadas. A camada papilar, mais fina e com papilas dérmicas, é composta predominantemente por:",
+      "choices": [
+        {
+          "text": "Tecido conjuntivo denso com colagénio tipo I organizado regularmente",
+          "correct": false,
+          "why": "Esta descrição corresponde à camada reticular (colagénio tipo I organizado regularmente), não à camada papilar."
+        },
+        {
+          "text": "Tecido conjuntivo laxo com colagénio tipo III predominante, algum colagénio tipo I, fibras elásticas finas e GAGs",
+          "correct": true
+        },
+        {
+          "text": "Tecido adiposo exclusivamente",
+          "correct": false,
+          "why": "O tecido adiposo é característico da hipoderme, não da camada papilar da derme."
+        },
+        {
+          "text": "Cartilagem elástica",
+          "correct": false,
+          "why": "A cartilagem elástica não é um componente descrito para nenhuma camada da derme."
+        },
+        {
+          "text": "Epitélio pavimentoso estratificado",
+          "correct": false,
+          "why": "O epitélio pavimentoso estratificado corresponde à epiderme, não à derme."
+        }
+      ],
+      "explanation": "A camada papilar da derme é composta por tecido conjuntivo laxo, essencialmente com colagénio tipo III e algum colagénio tipo I, fibras elásticas irregulares e finas, e GAGs.",
+      "reasoning": "1. Rever a composição específica da camada papilar. 2. A descreve a camada reticular, não a papilar - eliminar. 3. C descreve a hipoderme - eliminar. 4. D não corresponde a nenhuma camada da derme - eliminar. 5. E descreve a epiderme, não a derme - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0344",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "tegumentar/derme-e-hipoderme"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Os corpos glómicos, anastomoses arteriovenosas especializadas envolvidas na termorregulação, localizam-se predominantemente:",
+      "choices": [
+        {
+          "text": "Na epiderme",
+          "correct": false,
+          "why": "A epiderme é avascular, não podendo conter estas estruturas vasculares."
+        },
+        {
+          "text": "Na camada reticular da derme, em maior número nos dedos, palmas das mãos e plantas dos pés",
+          "correct": true
+        },
+        {
+          "text": "Na hipoderme exclusivamente",
+          "correct": false,
+          "why": "A hipoderme não é a localização descrita para os corpos glómicos, mas sim a camada reticular da derme."
+        },
+        {
+          "text": "No estrato córneo",
+          "correct": false,
+          "why": "O estrato córneo é composto por células mortas, sem vascularização."
+        },
+        {
+          "text": "Na membrana basal",
+          "correct": false,
+          "why": "A membrana basal não é a localização descrita para os corpos glómicos."
+        }
+      ],
+      "explanation": "Os corpos glómicos estão localizados na camada reticular da derme, em maior número nos dedos, nas palmas das mãos e plantas dos pés.",
+      "reasoning": "1. Rever a localização específica dos corpos glómicos. 2. A, C, D e E não correspondem à localização descrita - eliminar todas. 3. B é a correta."
+    },
+    {
+      "id": "he-0345",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "tegumentar/derme-e-hipoderme"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A hipoderme (tecido subcutâneo), situada por baixo da derme, tem como funções principais:",
+      "choices": [
+        {
+          "text": "Barreira imunológica exclusivamente",
+          "correct": false,
+          "why": "A barreira imunológica não é a função principal descrita para a hipoderme."
+        },
+        {
+          "text": "Isolamento térmico, armazenamento de energia e amortecimento de choques mecânicos",
+          "correct": true
+        },
+        {
+          "text": "Produção de queratina",
+          "correct": false,
+          "why": "A produção de queratina é função da epiderme, não da hipoderme."
+        },
+        {
+          "text": "Secreção de sebo",
+          "correct": false,
+          "why": "A secreção de sebo é função das glândulas sebáceas, não da hipoderme em geral."
+        },
+        {
+          "text": "Perceção sensorial exclusiva",
+          "correct": false,
+          "why": "A perceção sensorial não é a função principal descrita para a hipoderme."
+        }
+      ],
+      "explanation": "A hipoderme, composta por tecido adiposo com septos de colagénio, atua como isolante térmico, armazena energia e amortece choques mecânicos.",
+      "reasoning": "1. Rever as funções específicas atribuídas à hipoderme. 2. A, C, D e E não correspondem às funções principais descritas - eliminar todas. 3. B é a correta."
+    },
+    {
+      "id": "he-0346",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "tegumentar/derme-e-hipoderme"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Os corpúsculos de Pacini, com aparência em camadas de cebola, são responsáveis pela deteção de:",
+      "choices": [
+        {
+          "text": "Sensibilidade ao tato fino exclusivamente",
+          "correct": false,
+          "why": "A sensibilidade ao tato fino é função do corpúsculo de Meissner, não do de Pacini."
+        },
+        {
+          "text": "Mudanças de pressão e vibrações",
+          "correct": true
+        },
+        {
+          "text": "Sensibilidade ao frio exclusivamente",
+          "correct": false,
+          "why": "A sensibilidade ao frio é função do bulbo terminal de Krause, não do corpúsculo de Pacini."
+        },
+        {
+          "text": "Dor exclusivamente",
+          "correct": false,
+          "why": "A dor é detetada por terminações nervosas livres, não pelo corpúsculo de Pacini."
+        },
+        {
+          "text": "Estiramento e torção da pele",
+          "correct": false,
+          "why": "O estiramento e torção da pele são detetados pelo corpúsculo de Ruffini, não pelo de Pacini."
+        }
+      ],
+      "explanation": "Os corpúsculos de Pacini são responsáveis pela deteção de mudanças de pressão e vibrações.",
+      "reasoning": "1. Rever a função sensorial específica dos corpúsculos de Pacini. 2. A descreve o corpúsculo de Meissner - eliminar. 3. C descreve o bulbo terminal de Krause - eliminar. 4. D descreve as terminações nervosas livres - eliminar. 5. E descreve o corpúsculo de Ruffini - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0347",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "tegumentar/anexos-cutaneos"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "No folículo piloso, a camada de células queratinizadas fortemente compactadas, situada entre a medula e a cutícula do pelo, denomina-se:",
+      "choices": [
+        {
+          "text": "Bainha interna",
+          "correct": false,
+          "why": "A bainha interna situa-se mais externamente, terminando nas glândulas sebáceas, não entre a medula e a cutícula."
+        },
+        {
+          "text": "Córtex do pelo",
+          "correct": true
+        },
+        {
+          "text": "Bainha externa",
+          "correct": false,
+          "why": "A bainha externa é contínua com a pele, sendo a camada mais externa do folículo, não a intermédia."
+        },
+        {
+          "text": "Bainha de tecido conjuntivo",
+          "correct": false,
+          "why": "A bainha de tecido conjuntivo é a camada mais externa do folículo piloso."
+        },
+        {
+          "text": "Papila dérmica",
+          "correct": false,
+          "why": "A papila dérmica localiza-se no bulbo piloso, na base do folículo, não entre a medula e a cutícula."
+        }
+      ],
+      "explanation": "O córtex do pelo, composto por células queratinizadas fortemente compactadas, situa-se entre a medula e a cutícula do pelo.",
+      "reasoning": "1. Rever a organização do folículo piloso do centro para a periferia. 2. A é a camada que termina nas glândulas sebáceas, situada mais externamente - eliminar. 3. C é contínua com a pele, ainda mais externa - eliminar. 4. D é a camada mais externa - eliminar. 5. E é a estrutura que inclui a raiz do pelo, na base do folículo, não a camada intermédia - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0348",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "tegumentar/anexos-cutaneos"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "As glândulas sebáceas, que secretam sebo, apresentam qual tipo de secreção?",
+      "choices": [
+        {
+          "text": "Merócrina",
+          "correct": false,
+          "why": "A secreção merócrina não é o tipo descrito para as glândulas sebáceas."
+        },
+        {
+          "text": "Holócrina",
+          "correct": true
+        },
+        {
+          "text": "Apócrina",
+          "correct": false,
+          "why": "A secreção apócrina é característica de outro tipo de glândulas sudoríparas, não das sebáceas."
+        },
+        {
+          "text": "Écrina exclusivamente",
+          "correct": false,
+          "why": "A secreção écrina é característica de outro tipo de glândulas sudoríparas, não das sebáceas."
+        },
+        {
+          "text": "Endócrina",
+          "correct": false,
+          "why": "As glândulas sebáceas são exócrinas (secretam para a superfície cutânea através de ductos), não endócrinas."
+        }
+      ],
+      "explanation": "As glândulas sebáceas secretam sebo através de secreção holócrina, desenvolvendo-se a partir da bainha folicular externa.",
+      "reasoning": "1. Rever o tipo de secreção específico das glândulas sebáceas. 2. A, C, D e E não correspondem ao tipo de secreção descrito para estas glândulas - eliminar todas. 3. B é a correta."
+    },
+    {
+      "id": "he-0349",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "tegumentar/anexos-cutaneos"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Comparativamente às glândulas sudoríparas écrinas, as apócrinas caracterizam-se por:",
+      "choices": [
+        {
+          "text": "Terem lúmen mais estreito e serem mais numerosas na pele espessa",
+          "correct": false,
+          "why": "É o oposto: as glândulas écrinas, não as apócrinas, são mais numerosas na pele espessa."
+        },
+        {
+          "text": "Terem lúmen grande, estarem associadas aos folículos pilosos, e só começarem a funcionar na puberdade sob controlo de hormonas sexuais",
+          "correct": true
+        },
+        {
+          "text": "Não terem qualquer relação com folículos pilosos",
+          "correct": false,
+          "why": "As glândulas apócrinas estão, sim, associadas aos folículos pilosos, geralmente abrindo acima das glândulas sebáceas."
+        },
+        {
+          "text": "Serem inervadas exclusivamente por fibras parassimpáticas",
+          "correct": false,
+          "why": "As glândulas écrinas são inervadas principalmente por fibras simpáticas; a inervação das apócrinas não é descrita desta forma."
+        },
+        {
+          "text": "Produzirem exclusivamente água e eletrólitos",
+          "correct": false,
+          "why": "A produção de água e eletrólitos é característica do segmento secretor das glândulas écrinas (células claras), não das apócrinas."
+        }
+      ],
+      "explanation": "As glândulas sudoríparas apócrinas têm lúmen grande, estão associadas aos folículos pilosos (abrindo geralmente acima das glândulas sebáceas), e começam a funcionar na puberdade, sendo controladas por hormonas sexuais.",
+      "reasoning": "1. Rever as características distintivas das glândulas apócrinas face às écrinas. 2. A inverte as características (as écrinas são mais numerosas na pele espessa, não as apócrinas) - eliminar. 3. C contraria diretamente a associação folicular descrita - eliminar. 4. D descreve a inervação das écrinas (simpática), não das apócrinas - eliminar. 5. E descreve a secreção das écrinas (células claras), não das apócrinas - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0350",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "tegumentar/anexos-cutaneos"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A matriz ungueal, local a partir do qual a unha cresce, localiza-se:",
+      "choices": [
+        {
+          "text": "No leito ungueal distal",
+          "correct": false,
+          "why": "O leito ungueal prende a unha ao dedo, sendo uma estrutura distinta da matriz ungueal."
+        },
+        {
+          "text": "Na base da unha",
+          "correct": true
+        },
+        {
+          "text": "No hiponíquio",
+          "correct": false,
+          "why": "O hiponíquio é a camada da epiderme abaixo do bordo livre da placa ungueal, distinta da matriz."
+        },
+        {
+          "text": "Na prega ungueal proximal exclusivamente",
+          "correct": false,
+          "why": "A prega ungueal proximal é uma dobra de pele que contém o eponíquio, distinta da matriz ungueal em si."
+        },
+        {
+          "text": "Na cutícula",
+          "correct": false,
+          "why": "A cutícula cobre a placa ungueal proximal, sendo uma continuação do eponíquio, distinta da matriz."
+        }
+      ],
+      "explanation": "A matriz ungueal está localizada na base da unha, sendo o local a partir do qual a unha cresce.",
+      "reasoning": "1. Rever a localização específica da matriz ungueal. 2. A, C, D e E descrevem outras estruturas da unidade ungueal, distintas da matriz - eliminar todas. 3. B é a correta."
+    },
+    {
+      "id": "he-0351",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "tegumentar"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Relativamente ao envelhecimento intrínseco (cronológico) da pele, é correto afirmar que:",
+      "choices": [
+        {
+          "text": "O número de melanócitos e de células de Langerhans aumenta",
+          "correct": false,
+          "why": "É o oposto: o número de melanócitos e de células de Langerhans diminui com o envelhecimento intrínseco."
+        },
+        {
+          "text": "O número de melanócitos diminui significativamente, o número de células de Langerhans diminui, e a hipoderme reduz o volume de lípidos",
+          "correct": true
+        },
+        {
+          "text": "Está associado exclusivamente à exposição à radiação UV",
+          "correct": false,
+          "why": "A exposição à radiação UV está associada ao envelhecimento extrínseco (fotoenvelhecimento), não ao intrínseco/cronológico."
+        },
+        {
+          "text": "A epiderme torna-se mais espessa",
+          "correct": false,
+          "why": "É o oposto: a epiderme torna-se mais fina com o envelhecimento (as camadas mantêm-se as mesmas, mas mais finas)."
+        },
+        {
+          "text": "A junção dermo-epidérmica torna-se mais ondulada, com derme papilar mais evidente",
+          "correct": false,
+          "why": "É o oposto: a junção dermo-epidérmica torna-se plana, sem derme papilar evidente, com o envelhecimento."
+        }
+      ],
+      "explanation": "No envelhecimento intrínseco/cronológico, o número de melanócitos diminui significativamente, o número de células de Langerhans diminui, e a hipoderme reduz o volume de lípidos.",
+      "reasoning": "1. Rever as alterações específicas do envelhecimento intrínseco. 2. A é o oposto (diminuição, não aumento) - eliminar. 3. C descreve o envelhecimento extrínseco/fotoenvelhecimento, não o intrínseco - eliminar. 4. D é o oposto (a epiderme torna-se fina) - eliminar. 5. E é o oposto (a junção torna-se plana, sem derme papilar evidente) - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0352",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "musculo-esqueletico/musculo-esqueletico"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "O sistema fascial incorpora vários elementos, incluindo:",
+      "choices": [
+        {
+          "text": "Apenas tecido adiposo",
+          "correct": false,
+          "why": "O tecido adiposo é apenas um dos vários elementos que compõem o sistema fascial, não o único."
+        },
+        {
+          "text": "Tecido adiposo, adventícia, bainhas neurovasculares, aponevroses, fáscias profundas e superficiais, cápsulas articulares, ligamentos, membranas, meninges e expansões miofasciais",
+          "correct": true
+        },
+        {
+          "text": "Exclusivamente cartilagem",
+          "correct": false,
+          "why": "A cartilagem não é referida como componente do sistema fascial."
+        },
+        {
+          "text": "Apenas o endomísio",
+          "correct": false,
+          "why": "O endomísio é apenas um dos vários elementos que compõem o sistema fascial, não o único."
+        },
+        {
+          "text": "Apenas tendões",
+          "correct": false,
+          "why": "Os tendões são apenas um dos vários elementos que compõem o sistema fascial, não o único."
+        }
+      ],
+      "explanation": "O sistema fascial incorpora elementos como tecido adiposo, adventícia e bainhas neurovasculares, aponevroses, fáscias profundas e superficiais, cápsulas articulares, ligamentos, membranas, meninges e expansões miofasciais e intermusculares, incluindo endomísio/perimísio/epimísio.",
+      "reasoning": "1. Rever a lista completa de elementos do sistema fascial. 2. A, C, D e E restringem incorretamente a composição a um único elemento - eliminar todas. 3. B é a correta."
+    },
+    {
+      "id": "he-0353",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "musculo-esqueletico/musculo-esqueletico"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Comparativamente aos tendões, os ligamentos caracterizam-se por:",
+      "choices": [
+        {
+          "text": "Serem mais elásticos, com menos colagénio e mais GAGs, retomando a sua forma original após redução da tensão",
+          "correct": true
+        },
+        {
+          "text": "Ligarem músculo ao osso",
+          "correct": false,
+          "why": "Ligar músculo ao osso é a função dos tendões, não dos ligamentos (que ligam osso a osso)."
+        },
+        {
+          "text": "Serem mais organizados e suportarem maior tensão",
+          "correct": false,
+          "why": "Ser mais organizado e suportar maior tensão é característica dos tendões, não dos ligamentos."
+        },
+        {
+          "text": "Conterem tenoblastos",
+          "correct": false,
+          "why": "Os tenoblastos são fibroblastos que produzem a matriz extracelular dos tendões, não dos ligamentos."
+        },
+        {
+          "text": "Serem revestidos por epitenon",
+          "correct": false,
+          "why": "O epitenon é a bainha de tecido conjuntivo laxo que rodeia o tendão, não o ligamento."
+        }
+      ],
+      "explanation": "Os ligamentos ligam osso a osso em articulações móveis, sendo mais elásticos (menos colagénio, mais GAGs) e retomando a sua forma original logo após a redução da tensão, com fascículos de menor diâmetro.",
+      "reasoning": "1. Rever a comparação específica entre ligamentos e tendões. 2. B, D e E descrevem características dos tendões, não dos ligamentos - eliminar. 3. C também descreve os tendões, que são mais organizados e suportam maior tensão - eliminar. 4. A é a correta."
+    },
+    {
+      "id": "he-0354",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "musculo-esqueletico/musculo-esqueletico"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Uma unidade motora corresponde a:",
+      "choices": [
+        {
+          "text": "Um único sarcómero",
+          "correct": false,
+          "why": "O sarcómero é a unidade contrátil do músculo, um conceito distinto da unidade motora (unidade de inervação)."
+        },
+        {
+          "text": "Um conjunto de fibras musculares esqueléticas inervadas por um neurónio motor",
+          "correct": true
+        },
+        {
+          "text": "Um fascículo muscular isolado sem inervação",
+          "correct": false,
+          "why": "A unidade motora implica, precisamente, inervação por um neurónio motor, não a sua ausência."
+        },
+        {
+          "text": "A totalidade do músculo esquelético",
+          "correct": false,
+          "why": "A unidade motora refere-se a um subconjunto específico de fibras inervadas por um único neurónio motor, não à totalidade do músculo."
+        },
+        {
+          "text": "Um complexo juncional entre duas fibras musculares",
+          "correct": false,
+          "why": "Este conceito não corresponde à definição de unidade motora."
+        }
+      ],
+      "explanation": "Uma unidade motora corresponde a um conjunto de fibras musculares esqueléticas inervadas por um neurónio motor.",
+      "reasoning": "1. Rever a definição precisa de unidade motora. 2. A não corresponde a esta definição, tratando-se de uma estrutura contrátil, não uma unidade de inervação - eliminar. 3. C contraria a natureza inervada da unidade motora - eliminar. 4. D sobrestima o conceito, que se refere a um subconjunto de fibras, não à totalidade do músculo - eliminar. 5. E não corresponde à definição - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0355",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "musculo-esqueletico/musculo-esqueletico"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Na organização do tecido conjuntivo do músculo esquelético, o perimísio envolve:",
+      "choices": [
+        {
+          "text": "O músculo na sua totalidade",
+          "correct": false,
+          "why": "O envolvimento do músculo na sua totalidade é função do epimísio, não do perimísio."
+        },
+        {
+          "text": "Fascículos (grupos de fibras musculares)",
+          "correct": true
+        },
+        {
+          "text": "Cada fibra muscular individual",
+          "correct": false,
+          "why": "O envolvimento de cada fibra muscular individual é função do endomísio, não do perimísio."
+        },
+        {
+          "text": "Apenas o tendão",
+          "correct": false,
+          "why": "O perimísio não envolve especificamente o tendão."
+        },
+        {
+          "text": "Apenas os vasos sanguíneos",
+          "correct": false,
+          "why": "O perimísio não envolve especificamente apenas os vasos sanguíneos, embora estes o acompanhem."
+        }
+      ],
+      "explanation": "O perimísio envolve os fascículos, definidos como grupos de fibras musculares; o epimísio envolve o músculo na sua totalidade, e o endomísio envolve cada fibra muscular individual.",
+      "reasoning": "1. Rever a hierarquia organizacional do tecido conjuntivo muscular. 2. A descreve o epimísio, não o perimísio - eliminar. 3. C descreve o endomísio - eliminar. 4. D e E não correspondem à função do perimísio - eliminar. 5. B é a correta."
+    },
+    {
+      "id": "he-0356",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "musculo-esqueletico/musculo-esqueletico"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "O sarcómero, unidade contrátil repetitiva do músculo esquelético, corresponde à porção de miofibrilas entre:",
+      "choices": [
+        {
+          "text": "Duas bandas A adjacentes",
+          "correct": false,
+          "why": "A banda A corresponde ao comprimento dos miofilamentos de miosina, uma subestrutura dentro do sarcómero, não os seus limites."
+        },
+        {
+          "text": "Duas linhas Z adjacentes",
+          "correct": true
+        },
+        {
+          "text": "Duas linhas M adjacentes",
+          "correct": false,
+          "why": "A linha M é a linha central do sarcómero, não os seus limites externos."
+        },
+        {
+          "text": "Duas bandas I adjacentes",
+          "correct": false,
+          "why": "A banda I corresponde aos miofilamentos de actina, uma subestrutura dentro do sarcómero, não os seus limites."
+        },
+        {
+          "text": "Dois núcleos adjacentes",
+          "correct": false,
+          "why": "Os núcleos não definem os limites do sarcómero, que é uma estrutura contrátil, não nuclear."
+        }
+      ],
+      "explanation": "O sarcómero corresponde à porção de miofibrilas entre duas linhas Z adjacentes.",
+      "reasoning": "1. Rever a definição estrutural precisa do sarcómero. 2. A, C, D e E não correspondem à definição descrita para os limites do sarcómero - eliminar todas. 3. B é a correta."
+    },
+    {
+      "id": "he-0357",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "musculo-esqueletico/musculo-esqueletico"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Na linha Z do sarcómero, os filamentos de actina estão ancorados através de:",
+      "choices": [
+        {
+          "text": "Miomesina",
+          "correct": false,
+          "why": "A miomesina é uma proteína da linha M, não da linha Z."
+        },
+        {
+          "text": "Alfa-actinina",
+          "correct": true
+        },
+        {
+          "text": "Obscurina",
+          "correct": false,
+          "why": "A obscurina é uma proteína da linha M, não da linha Z."
+        },
+        {
+          "text": "Miosina",
+          "correct": false,
+          "why": "A miosina sobrepõe-se à actina na banda A, não sendo a proteína de ancoragem na linha Z."
+        },
+        {
+          "text": "Titina exclusivamente",
+          "correct": false,
+          "why": "A titina não é a proteína especificamente referida para a ancoragem dos filamentos de actina na linha Z neste contexto."
+        }
+      ],
+      "explanation": "A linha Z é composta por filamentos de alfa-actinina, ancorados ao sarcolema, aos quais os filamentos de actina se ancoram pela sua extremidade positiva.",
+      "reasoning": "1. Rever a proteína específica de ancoragem na linha Z. 2. A e C são proteínas da linha M, não da linha Z - eliminar. 3. D corresponde aos filamentos que se sobrepõem à actina na banda A, não à ancoragem na linha Z - eliminar. 4. E não é a proteína referida especificamente para esta ancoragem - eliminar. 5. B é a correta."
+    },
+    {
+      "id": "he-0358",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "musculo-esqueletico/musculo-esqueletico"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Relativamente à histologia geral das fibras musculares esqueléticas, é correto afirmar que:",
+      "choices": [
+        {
+          "text": "Têm um único núcleo central",
+          "correct": false,
+          "why": "As fibras musculares esqueléticas são multinucleadas, não têm um único núcleo."
+        },
+        {
+          "text": "Têm múltiplos núcleos distribuídos perifericamente no sarcoplasma, próximos do sarcolema",
+          "correct": true
+        },
+        {
+          "text": "Não contêm miofibrilas",
+          "correct": false,
+          "why": "As fibras musculares esqueléticas contêm, precisamente, muitas miofibrilas."
+        },
+        {
+          "text": "São células mononucleadas com núcleo central",
+          "correct": false,
+          "why": "As fibras musculares esqueléticas são multinucleadas e os núcleos são periféricos, não centrais e únicos."
+        },
+        {
+          "text": "Não apresentam qualquer aparência estriada",
+          "correct": false,
+          "why": "O músculo esquelético apresenta, precisamente, uma aparência estriada característica."
+        }
+      ],
+      "explanation": "As fibras musculares esqueléticas têm muitos núcleos distribuídos perifericamente no sarcoplasma, muito próximos da membrana celular (sarcolema).",
+      "reasoning": "1. Rever a organização nuclear das fibras musculares esqueléticas. 2. A e D contrariam a multinucleação descrita - eliminar. 3. C contraria diretamente a presença de miofibrilas - eliminar. 4. E contraria a aparência estriada característica descrita - eliminar. 5. B é a correta."
+    },
+    {
+      "id": "he-0359",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "musculo-esqueletico/musculo-esqueletico"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "O mecanismo de contração muscular inicia-se quando:",
+      "choices": [
+        {
+          "text": "As miofibrilas em repouso já estão em contacto",
+          "correct": false,
+          "why": "É o oposto: em repouso, as miofibrilas não estão em contacto."
+        },
+        {
+          "text": "A miosina contacta com a actina adjacente, promovendo um movimento de translação entre as miofibrilas",
+          "correct": true
+        },
+        {
+          "text": "O sarcómero se alonga permanentemente",
+          "correct": false,
+          "why": "O sarcómero encurta durante a contração, não se alonga permanentemente."
+        },
+        {
+          "text": "A linha Z desaparece",
+          "correct": false,
+          "why": "A linha Z não desaparece durante a contração; permanece como ponto de ancoragem estrutural."
+        },
+        {
+          "text": "Os núcleos migram para o centro da fibra",
+          "correct": false,
+          "why": "A migração nuclear não é o mecanismo descrito para a contração muscular."
+        }
+      ],
+      "explanation": "No mecanismo de contração, em repouso as miofibrilas não estão em contacto; no início do processo, a miosina contacta com a actina adjacente, promovendo um movimento de translação entre as miofibrilas.",
+      "reasoning": "1. Rever a sequência do mecanismo de contração descrito. 2. A contraria diretamente a descrição de repouso sem contacto - eliminar. 3. C, D e E não correspondem ao mecanismo descrito - eliminar. 4. B é a correta."
+    },
+    {
+      "id": "he-0360",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "musculo-esqueletico/cartilagem"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Relativamente aos tipos de cartilagem, a fibrocartilagem distingue-se das restantes por:",
+      "choices": [
+        {
+          "text": "Possuir pericôndrio bem desenvolvido",
+          "correct": false,
+          "why": "É o oposto: a fibrocartilagem não possui pericôndrio, ao contrário da hialina e elástica."
+        },
+        {
+          "text": "Não possuir pericôndrio, sendo dependente do crescimento intersticial",
+          "correct": true
+        },
+        {
+          "text": "Ser exclusivamente composta por colagénio tipo II",
+          "correct": false,
+          "why": "A fibrocartilagem contém colagénio dos tipos I e II, não exclusivamente tipo II (que é característico da hialina e elástica)."
+        },
+        {
+          "text": "Calcificar precocemente com a idade",
+          "correct": false,
+          "why": "A calcificação precoce não é a característica distintiva descrita para a fibrocartilagem."
+        },
+        {
+          "text": "Localizar-se exclusivamente na traqueia",
+          "correct": false,
+          "why": "A fibrocartilagem localiza-se em discos articulares, sínfise púbica e inserções de tendões, não na traqueia (que tem cartilagem hialina)."
+        }
+      ],
+      "explanation": "A fibrocartilagem não possui pericôndrio, estando por isso dependente do crescimento intersticial; forma-se a partir de tecido conjuntivo denso rico em fibroblastos.",
+      "reasoning": "1. Rever a tabela comparativa dos tipos de cartilagem. 2. A contraria diretamente a ausência de pericôndrio na fibrocartilagem - eliminar. 3. C é incorreto (contém colagénio tipo I e II) - eliminar. 4. D não é a característica distintiva descrita - eliminar. 5. E não corresponde à localização da fibrocartilagem (discos intervertebrais, sínfise púbica) - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0361",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "musculo-esqueletico/cartilagem"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A cartilagem elástica, encontrada na epiglote, laringe e canal auditivo, caracteriza-se por:",
+      "choices": [
+        {
+          "text": "Não possuir pericôndrio",
+          "correct": false,
+          "why": "A cartilagem elástica possui, sim, pericôndrio, ao contrário da fibrocartilagem."
+        },
+        {
+          "text": "Possuir uma rede densa e rica em fibras elásticas, não calcificando com a idade",
+          "correct": true
+        },
+        {
+          "text": "Ser o tipo de cartilagem que reveste as superfícies articulares",
+          "correct": false,
+          "why": "A cartilagem hialina (na sua porção articular, sem pericôndrio) reveste as superfícies articulares, não a elástica."
+        },
+        {
+          "text": "Ter condrócitos menores e mais numerosos que a cartilagem hialina",
+          "correct": false,
+          "why": "É o oposto: os condrócitos da cartilagem elástica são maiores e mais abundantes que os da hialina."
+        },
+        {
+          "text": "Ser composta predominantemente por colagénio tipo I",
+          "correct": false,
+          "why": "A cartilagem elástica é composta predominantemente por colagénio tipo II (mais fibras elásticas), não tipo I."
+        }
+      ],
+      "explanation": "A cartilagem elástica possui uma rede densa e rica em fibras elásticas, tem mais flexibilidade e elasticidade que os outros tipos de cartilagem, e não calcifica com a idade.",
+      "reasoning": "1. Rever as características distintivas da cartilagem elástica. 2. A contraria a presença de pericôndrio na cartilagem elástica - eliminar. 3. C descreve a cartilagem hialina na superfície articular, que não tem pericôndrio nesta localização, não a elástica - eliminar. 4. D é o oposto (os condrócitos da elástica são maiores e mais abundantes que na hialina) - eliminar. 5. E é incorreto (predomina o colagénio tipo II, como na hialina) - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0362",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "musculo-esqueletico/cartilagem"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Na cartilagem hialina, a matriz territorial (adjacente aos condrócitos), comparativamente à matriz interterritorial, caracteriza-se por:",
+      "choices": [
+        {
+          "text": "Ter mais colagénio e menos proteoglicanos, sendo menos basofílica",
+          "correct": false,
+          "why": "As características estão invertidas: a matriz territorial tem mais proteoglicanos e menos colagénio, não o contrário."
+        },
+        {
+          "text": "Ter mais proteoglicanos e menos colagénio, apresentando coloração basofílica mais intensa",
+          "correct": true
+        },
+        {
+          "text": "Ser acelular",
+          "correct": false,
+          "why": "A matriz territorial é a matriz adjacente aos condrócitos, não sendo ela própria acelular no sentido de estar isolada das células."
+        },
+        {
+          "text": "Não conter proteoglicanos",
+          "correct": false,
+          "why": "A matriz territorial contém, precisamente, mais proteoglicanos que a interterritorial."
+        },
+        {
+          "text": "Ser indistinguível da matriz interterritorial",
+          "correct": false,
+          "why": "As duas matrizes são distinguíveis pela sua diferente coloração e composição, não sendo indistinguíveis."
+        }
+      ],
+      "explanation": "A matriz territorial tem mais proteoglicanos e menos colagénio (coloração basofílica mais intensa); a matriz interterritorial tem mais colagénio (coloração menos intensa).",
+      "reasoning": "1. Rever a distinção entre matriz territorial e interterritorial. 2. A inverte as características corretas - eliminar. 3. C e D contrariam a composição celular/molecular descrita - eliminar. 4. E contraria a distinção clara descrita entre as duas matrizes - eliminar. 5. B é a correta."
+    },
+    {
+      "id": "he-0363",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "musculo-esqueletico/cartilagem"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "O crescimento aposicional da cartilagem inicia-se:",
+      "choices": [
+        {
+          "text": "Na parte interna do pericôndrio, a partir da diferenciação de células condrogénicas em condroblastos",
+          "correct": true
+        },
+        {
+          "text": "Exclusivamente pela divisão de condrócitos maduros no interior da matriz",
+          "correct": false,
+          "why": "Esta descrição corresponde ao crescimento intersticial, não ao aposicional."
+        },
+        {
+          "text": "Apenas na fibrocartilagem",
+          "correct": false,
+          "why": "O crescimento aposicional ocorre apenas na cartilagem com pericôndrio, o que exclui precisamente a fibrocartilagem (que não tem pericôndrio)."
+        },
+        {
+          "text": "Apenas após a puberdade",
+          "correct": false,
+          "why": "O crescimento aposicional não está restrito ao período pós-puberdade."
+        },
+        {
+          "text": "A partir de osteoblastos",
+          "correct": false,
+          "why": "O crescimento aposicional origina-se nas células condrogénicas do pericôndrio, não em osteoblastos."
+        }
+      ],
+      "explanation": "O crescimento aposicional inicia-se na parte interna do pericôndrio, nas células condrogénicas, que se diferenciam em condroblastos, produzindo matriz para a região periférica; é o crescimento mais frequente no corpo humano, ocorrendo apenas na cartilagem com pericôndrio.",
+      "reasoning": "1. Rever o mecanismo específico do crescimento aposicional. 2. B descreve o crescimento intersticial, não o aposicional - eliminar. 3. C contraria a condição de existência de pericôndrio (a fibrocartilagem não tem) - eliminar. 4. D não corresponde à restrição temporal descrita - eliminar. 5. E não corresponde à origem celular descrita - eliminar. 6. A é a correta."
+    },
+    {
+      "id": "he-0364",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "musculo-esqueletico/cartilagem"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "O crescimento intersticial da cartilagem ocorre por:",
+      "choices": [
+        {
+          "text": "Deposição de matriz exclusivamente na periferia",
+          "correct": false,
+          "why": "A deposição de matriz na periferia é característica do crescimento aposicional, não do intersticial."
+        },
+        {
+          "text": "Divisão celular dos condrócitos, formando grupos isógenos que ocupam a lacuna da célula-mãe, separando-se depois com a secreção de nova matriz",
+          "correct": true
+        },
+        {
+          "text": "Diferenciação de células do pericôndrio",
+          "correct": false,
+          "why": "A diferenciação de células do pericôndrio é característica do crescimento aposicional, não do intersticial."
+        },
+        {
+          "text": "Reabsorção ativa por osteoclastos",
+          "correct": false,
+          "why": "A reabsorção por osteoclastos é um processo ósseo, sem relação com o crescimento cartilagíneo."
+        },
+        {
+          "text": "Mineralização direta da matriz",
+          "correct": false,
+          "why": "A mineralização direta da matriz não é o mecanismo descrito para o crescimento cartilagíneo."
+        }
+      ],
+      "explanation": "O crescimento intersticial inicia-se com a divisão celular dos condrócitos, formando grupos isógenos (ou filas) que ocupam a lacuna da célula-mãe; com a secreção de nova matriz, as células separam-se, ocupando a sua própria lacuna.",
+      "reasoning": "1. Rever o mecanismo específico do crescimento intersticial. 2. A descreve o crescimento aposicional, não o intersticial - eliminar. 3. C também descreve o crescimento aposicional - eliminar. 4. D e E não correspondem a nenhum dos mecanismos de crescimento cartilagíneo - eliminar. 5. B é a correta."
+    },
+    {
+      "id": "he-0365",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "musculo-esqueletico/osso"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Relativamente à matriz óssea, é correto afirmar que:",
+      "choices": [
+        {
+          "text": "Contém mais água que a cartilagem",
+          "correct": false,
+          "why": "É o oposto: a cartilagem contém mais água (75%) do que o osso (25%)."
+        },
+        {
+          "text": "A porção orgânica (osteóide) é composta predominantemente por colagénio tipo I (90%)",
+          "correct": true
+        },
+        {
+          "text": "A porção inorgânica é composta predominantemente por colagénio",
+          "correct": false,
+          "why": "A porção inorgânica é composta predominantemente por hidroxiapatita (fosfato de cálcio) e outros minerais, não por colagénio."
+        },
+        {
+          "text": "Não contém qualquer componente mineral",
+          "correct": false,
+          "why": "O osso possui, sim, uma porção inorgânica/calcificada significativa, composta por minerais."
+        },
+        {
+          "text": "É idêntica à matriz da cartilagem hialina",
+          "correct": false,
+          "why": "A matriz óssea e a matriz da cartilagem hialina têm composições distintas (por exemplo, quanto ao conteúdo de água e mineralização)."
+        }
+      ],
+      "explanation": "A matriz óssea contém 25% de água, comparativamente com a cartilagem (75%); a porção orgânica/osteóide é composta predominantemente por colagénio tipo I (90%) e outros tipos, menos tipo V.",
+      "reasoning": "1. Rever a composição da matriz óssea. 2. A é o oposto (a cartilagem tem mais água, 75% vs 25% do osso) - eliminar. 3. C confunde as porções (a inorgânica é composta por hidroxiapatita/minerais, não colagénio) - eliminar. 4. D contraria diretamente a existência de uma porção inorgânica calcificada - eliminar. 5. E contraria as diferenças de composição entre osso e cartilagem hialina - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0366",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "musculo-esqueletico/osso"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Os osteoblastos, responsáveis pela produção da matriz óssea não mineralizada, diferenciam-se em osteócitos em que percentagem?",
+      "choices": [
+        {
+          "text": "100%",
+          "correct": false,
+          "why": "Esta percentagem não corresponde ao valor descrito; apenas uma minoria dos osteoblastos se diferencia em osteócitos."
+        },
+        {
+          "text": "10 a 20%, sofrendo a maioria apoptose",
+          "correct": true
+        },
+        {
+          "text": "50%",
+          "correct": false,
+          "why": "Esta percentagem não corresponde ao valor descrito no texto."
+        },
+        {
+          "text": "0%, nunca se diferenciam em osteócitos",
+          "correct": false,
+          "why": "Uma parte dos osteoblastos diferencia-se, sim, em osteócitos (10-20%)."
+        },
+        {
+          "text": "90%",
+          "correct": false,
+          "why": "Esta percentagem é demasiado elevada relativamente ao valor descrito no texto."
+        }
+      ],
+      "explanation": "Os osteoblastos produzem a matriz óssea não mineralizada; 10 a 20% diferenciam-se em osteócitos e a maioria sofre apoptose.",
+      "reasoning": "1. Rever a percentagem específica de diferenciação de osteoblastos em osteócitos. 2. A, C, D e E não correspondem ao valor descrito - eliminar todas. 3. B é a correta."
+    },
+    {
+      "id": "he-0367",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "musculo-esqueletico/osso"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Os osteoclastos, células grandes e multinucleadas responsáveis pela reabsorção óssea, derivam de:",
+      "choices": [
+        {
+          "text": "Osteoblastos maduros",
+          "correct": false,
+          "why": "Os osteoblastos maduros não são a origem dos osteoclastos; têm linhagens celulares distintas."
+        },
+        {
+          "text": "Células progenitoras de granulócitos e macrófagos",
+          "correct": true
+        },
+        {
+          "text": "Condrócitos",
+          "correct": false,
+          "why": "Os condrócitos são células da cartilagem, sem relação com a origem dos osteoclastos."
+        },
+        {
+          "text": "Fibroblastos do periósteo",
+          "correct": false,
+          "why": "Os fibroblastos do periósteo estão relacionados com a linhagem osteoprogenitora/osteoblástica, não com a origem dos osteoclastos."
+        },
+        {
+          "text": "Células estreladas hepáticas",
+          "correct": false,
+          "why": "As células estreladas hepáticas são células do fígado, sem relação com os osteoclastos."
+        }
+      ],
+      "explanation": "Os osteoclastos derivam das células progenitoras de granulócitos e macrófagos, diferenciando-se e promovendo a reabsorção óssea pelo sistema OPG/RANKL.",
+      "reasoning": "1. Rever a origem celular específica dos osteoclastos. 2. A, C, D e E não correspondem à origem descrita - eliminar todas. 3. B é a correta."
+    },
+    {
+      "id": "he-0368",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "musculo-esqueletico/osso"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "No sistema OPG/RANKL, a osteoprotegerina (OPG), produzida pelos osteoblastos, tem como função:",
+      "choices": [
+        {
+          "text": "Estimular diretamente a diferenciação de osteoclastos",
+          "correct": false,
+          "why": "É o oposto: a OPG reduz, não estimula, a diferenciação de precursores em osteoclastos."
+        },
+        {
+          "text": "Ligar-se à proteína RANKL, reduzindo a diferenciação de precursores em osteoclastos e, portanto, reduzindo a reabsorção óssea",
+          "correct": true
+        },
+        {
+          "text": "Promover a mineralização da matriz",
+          "correct": false,
+          "why": "A mineralização da matriz não é a função direta descrita para a OPG."
+        },
+        {
+          "text": "Substituir a função do RANK",
+          "correct": false,
+          "why": "A OPG não substitui a função do RANK; liga-se à RANKL, impedindo a sua ligação ao RANK."
+        },
+        {
+          "text": "Inibir os osteoblastos",
+          "correct": false,
+          "why": "A OPG não inibe os osteoblastos; é, aliás, produzida por eles."
+        }
+      ],
+      "explanation": "A OPG, produzida pelos osteoblastos, liga-se à proteína RANKL (nas células do estroma ou livre), reduzindo a diferenciação das células precursoras em osteoclastos e, consequentemente, reduzindo a reabsorção óssea; a sua síntese é estimulada pelo estrogénio.",
+      "reasoning": "1. Rever a função específica da OPG no sistema de regulação óssea. 2. A é o oposto (a OPG inibe, não estimula, a diferenciação de osteoclastos) - eliminar. 3. C, D e E não correspondem à função descrita - eliminar. 4. B é a correta."
+    },
+    {
+      "id": "he-0369",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "musculo-esqueletico/osso"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Na organização do osso maduro em sistemas de Havers, o canal que percorre transversalmente, ligando canais de Havers adjacentes, sem lamelas concêntricas, denomina-se:",
+      "choices": [
+        {
+          "text": "Canal de Havers",
+          "correct": false,
+          "why": "O canal de Havers é o canal central com suprimento vascular e nervoso, com lamelas concêntricas, não o canal transversal."
+        },
+        {
+          "text": "Canal de Volkmann",
+          "correct": true
+        },
+        {
+          "text": "Canalículo",
+          "correct": false,
+          "why": "Os canalículos são prolongamentos radiais dos osteócitos, não um canal transversal entre canais de Havers."
+        },
+        {
+          "text": "Lacuna de Howship",
+          "correct": false,
+          "why": "As lacunas de Howship são depressões na superfície óssea associadas aos osteoclastos, não um canal."
+        },
+        {
+          "text": "Ósteon",
+          "correct": false,
+          "why": "O ósteon corresponde à unidade estrutural completa (lamelas concêntricas em torno do canal central), não ao canal transversal em si."
+        }
+      ],
+      "explanation": "O canal de Volkmann percorre transversalmente ao canal de Havers, sem lamelas concêntricas, ligando canais de Havers adjacentes.",
+      "reasoning": "1. Rever as estruturas específicas do sistema de Havers. 2. A é o canal central com lamelas concêntricas, não o transversal - eliminar. 3. C é o prolongamento dos osteócitos, não um canal transversal - eliminar. 4. D é uma depressão associada aos osteoclastos, não um canal - eliminar. 5. E é a unidade estrutural completa (lamelas + canal central), não o canal transversal - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0370",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "musculo-esqueletico/osso"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Relativamente à ossificação endocondral, é correto afirmar que:",
+      "choices": [
+        {
+          "text": "Ocorre nos ossos planos do crânio, sem precursor cartilagíneo",
+          "correct": false,
+          "why": "Esta descrição corresponde à ossificação intramembranosa (ossos do crânio, sem precursor cartilagíneo), não à endocondral."
+        },
+        {
+          "text": "Ocorre nos membros e partes do esqueleto responsáveis pela sustentação do peso, utilizando a cartilagem hialina como modelo precursor",
+          "correct": true
+        },
+        {
+          "text": "Os osteoblastos diferenciam-se diretamente do tecido conjuntivo mesenquimal, sem fase cartilagínea",
+          "correct": false,
+          "why": "Esta diferenciação direta a partir do mesênquima, sem fase cartilagínea, é característica da ossificação intramembranosa, não da endocondral."
+        },
+        {
+          "text": "É o único tipo de ossificação existente",
+          "correct": false,
+          "why": "Existem dois tipos de ossificação: endocondral e intramembranosa."
+        },
+        {
+          "text": "Não envolve qualquer centro de ossificação",
+          "correct": false,
+          "why": "A ossificação endocondral envolve, precisamente, a formação de centros de ossificação na diáfise do modelo de cartilagem."
+        }
+      ],
+      "explanation": "A ossificação endocondral ocorre nos membros e nas partes do esqueleto responsáveis pela sustentação do peso, com a cartilagem hialina a servir de modelo precursor: prolifera, calcifica, e é gradualmente substituída por osso.",
+      "reasoning": "1. Rever a definição e localização da ossificação endocondral. 2. A e C descrevem a ossificação intramembranosa, não a endocondral - eliminar. 3. D contraria a existência de dois tipos de ossificação - eliminar. 4. E contraria a formação de centros de ossificação na diáfise - eliminar. 5. B é a correta."
+    },
+    {
+      "id": "he-0371",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "musculo-esqueletico/osso"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Na sequência de ossificação das placas de crescimento, a zona em que os condrócitos se dividem sob influência da hormona do crescimento denomina-se:",
+      "choices": [
+        {
+          "text": "Zona de reserva",
+          "correct": false,
+          "why": "Na zona de reserva, os condrócitos estão organizados aleatoriamente em pequenos agregados, sem esta divisão ativa específica."
+        },
+        {
+          "text": "Zona proliferativa",
+          "correct": true
+        },
+        {
+          "text": "Zona de calcificação provisória",
+          "correct": false,
+          "why": "Na zona de calcificação provisória, formam-se espículas de matriz calcificada, numa fase posterior à divisão celular."
+        },
+        {
+          "text": "Zona de ossificação da metáfise",
+          "correct": false,
+          "why": "Na zona de ossificação da metáfise, os osteoblastos formam osteóide mineralizado, numa fase ainda mais avançada."
+        },
+        {
+          "text": "Zona de maturação e hipertrofia",
+          "correct": false,
+          "why": "Na zona de maturação e hipertrofia, a divisão já cessou e as células aumentam de tamanho, sendo uma fase posterior à divisão."
+        }
+      ],
+      "explanation": "Na zona proliferativa, os condrócitos dividem-se sob influência da hormona do crescimento.",
+      "reasoning": "1. Rever as cinco zonas da sequência de ossificação da placa de crescimento. 2. A é constituída por agregados de condrócitos em repouso, sem divisão ativa nesta zona - eliminar. 3. C, D e E descrevem fases posteriores, sem esta divisão específica sob hormona do crescimento - eliminar. 4. B é a correta."
+    },
+    {
+      "id": "he-0372",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "musculo-esqueletico/articulacoes"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Na membrana sinovial que reveste a cavidade articular, os sinoviócitos tipo B, células modificadas semelhantes a fibroblastos, têm como função:",
+      "choices": [
+        {
+          "text": "Fagocitose, tal como os sinoviócitos tipo A",
+          "correct": false,
+          "why": "A fagocitose é função dos sinoviócitos tipo A (macrófagos), não dos tipo B."
+        },
+        {
+          "text": "Produção dos constituintes da matriz (ácido hialurónico, colagénio e fibronectina)",
+          "correct": true
+        },
+        {
+          "text": "Reabsorção óssea",
+          "correct": false,
+          "why": "A reabsorção óssea é função dos osteoclastos, sem relação com os sinoviócitos tipo B."
+        },
+        {
+          "text": "Produção de queratina",
+          "correct": false,
+          "why": "A produção de queratina é função dos queratinócitos epidérmicos, sem relação com os sinoviócitos."
+        },
+        {
+          "text": "Secreção de melanina",
+          "correct": false,
+          "why": "A secreção de melanina é função dos melanócitos, sem relação com os sinoviócitos."
+        }
+      ],
+      "explanation": "Os sinoviócitos tipo B, células modificadas semelhantes a fibroblastos, estão envolvidos na produção dos constituintes da matriz (ácido hialurónico, colagénio e fibronectina); os sinoviócitos tipo A correspondem a macrófagos.",
+      "reasoning": "1. Distinguir sinoviócitos tipo A (macrófagos) de tipo B (produtores de matriz). 2. A descreve os sinoviócitos tipo A, não os tipo B - eliminar. 3. C, D e E não correspondem à função dos sinoviócitos tipo B - eliminar. 4. B é a correta."
+    },
+    {
+      "id": "he-0373",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "mama"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A mama é composta por três componentes principais. O componente mesenquimatoso inclui, entre outros elementos:",
+      "choices": [
+        {
+          "text": "Apenas ácinos secretores",
+          "correct": false,
+          "why": "Os ácinos secretores pertencem ao componente glandular, não ao mesenquimatoso."
+        },
+        {
+          "text": "Tecido conjuntivo denso de sustentação, tecido conjuntivo laxo intralobular, tecido adiposo e ligamentos suspensores de Cooper",
+          "correct": true
+        },
+        {
+          "text": "Apenas o complexo areolo-mamilar",
+          "correct": false,
+          "why": "O complexo areolo-mamilar corresponde ao componente cutâneo, não ao mesenquimatoso."
+        },
+        {
+          "text": "Exclusivamente ductos galactóforos",
+          "correct": false,
+          "why": "Os ductos galactóforos pertencem ao componente glandular, não ao mesenquimatoso."
+        },
+        {
+          "text": "Apenas células mioepiteliais",
+          "correct": false,
+          "why": "As células mioepiteliais são um tipo celular específico, não representam o componente mesenquimatoso como um todo."
+        }
+      ],
+      "explanation": "O componente mesenquimatoso da mama inclui tecido conjuntivo denso para sustentação e fixação, tecido conjuntivo laxo intralobular (para expansão na gravidez/amamentação), tecido adiposo, e os ligamentos suspensores de Cooper.",
+      "reasoning": "1. Rever os elementos do componente mesenquimatoso da mama. 2. A descreve o componente glandular, não o mesenquimatoso - eliminar. 3. C descreve o componente cutâneo - eliminar. 4. D descreve parte do componente glandular - eliminar. 5. E descreve células específicas, não o componente mesenquimatoso em geral - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0374",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "mama"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Na imuno-histoquímica da mama, o marcador p63 é utilizado para identificar:",
+      "choices": [
+        {
+          "text": "Células epiteliais luminais",
+          "correct": false,
+          "why": "As células epiteliais luminais são marcadas pela CK14, não pelo p63."
+        },
+        {
+          "text": "Núcleos das células mioepiteliais",
+          "correct": true
+        },
+        {
+          "text": "Membrana basal",
+          "correct": false,
+          "why": "A membrana basal é marcada pelo colagénio IV, não pelo p63."
+        },
+        {
+          "text": "Lípidos no leite",
+          "correct": false,
+          "why": "Os lípidos no leite são marcados pelo Sudan black, não pelo p63."
+        },
+        {
+          "text": "Células de Toker exclusivamente",
+          "correct": false,
+          "why": "As células de Toker são evidenciadas pela CK7, não pelo p63."
+        }
+      ],
+      "explanation": "O marcador p63, em imuno-histoquímica mamária, identifica os núcleos das células mioepiteliais.",
+      "reasoning": "1. Rever os marcadores específicos de IHQ mamária. 2. A é marcada por CK14, não p63 - eliminar. 3. C é marcada por colagénio IV - eliminar. 4. D é marcado por Sudan black - eliminar. 5. E é marcada por CK7 - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0375",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "mama"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "As células de Toker, células epiteliais vacuolizadas da camada basal do mamilo, são evidenciadas por qual marcador?",
+      "choices": [
+        {
+          "text": "CK5",
+          "correct": false,
+          "why": "O CK5 é utilizado noutro contexto (camada luminal interna na ginecomastia), não para as células de Toker."
+        },
+        {
+          "text": "CK7",
+          "correct": true
+        },
+        {
+          "text": "CK14",
+          "correct": false,
+          "why": "O CK14 marca as células epiteliais luminais em geral, não especificamente as células de Toker."
+        },
+        {
+          "text": "P63",
+          "correct": false,
+          "why": "O p63 marca os núcleos das células mioepiteliais, não as células de Toker."
+        },
+        {
+          "text": "Colagénio IV",
+          "correct": false,
+          "why": "O colagénio IV marca a membrana basal, não as células de Toker."
+        }
+      ],
+      "explanation": "As células de Toker, células epiteliais da camada basal do mamilo, com citoplasma mais abundante e pálido, são evidenciadas com marcação CK7.",
+      "reasoning": "1. Rever o marcador específico das células de Toker. 2. A, C, D e E são marcadores de outras estruturas mamárias (mioepiteliais, membrana basal, luminais) - eliminar todas. 3. B é a correta."
+    },
+    {
+      "id": "he-0376",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "mama"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Na base do mamilo, os ductos lactíferos são revestidos por dupla camada de epitélio cúbico estratificado; na extremidade do mamilo, este epitélio é substituído por:",
+      "choices": [
+        {
+          "text": "Epitélio cilíndrico simples",
+          "correct": false,
+          "why": "O epitélio cilíndrico simples não é descrito para esta transição específica."
+        },
+        {
+          "text": "Epitélio pavimentoso estratificado queratinizado",
+          "correct": true
+        },
+        {
+          "text": "Epitélio de transição",
+          "correct": false,
+          "why": "O epitélio de transição não é descrito para o mamilo."
+        },
+        {
+          "text": "Epitélio pseudo-estratificado ciliado",
+          "correct": false,
+          "why": "O epitélio pseudo-estratificado ciliado não é descrito para o mamilo."
+        },
+        {
+          "text": "Epitélio cúbico simples",
+          "correct": false,
+          "why": "O epitélio cúbico simples não corresponde ao tipo descrito para a extremidade do mamilo (que é pavimentoso estratificado queratinizado)."
+        }
+      ],
+      "explanation": "Na extremidade do mamilo, o epitélio é substituído por epitélio pavimentoso estratificado queratinizado, ao contrário da dupla camada de epitélio cúbico estratificado na base.",
+      "reasoning": "1. Rever a transição epitelial ao longo dos ductos lactíferos no mamilo. 2. A, C, D e E não correspondem ao tipo de epitélio descrito para a extremidade do mamilo - eliminar todas. 3. B é a correta."
+    },
+    {
+      "id": "he-0377",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "mama/desenvolvimento-e-evolucao"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Durante a gravidez, no primeiro trimestre, ocorre predominantemente:",
+      "choices": [
+        {
+          "text": "Maturação completa dos alvéolos com secreção acumulada",
+          "correct": false,
+          "why": "A maturação completa dos alvéolos com secreção acumulada ocorre no terceiro trimestre, não no primeiro."
+        },
+        {
+          "text": "Alongamento e ramificação dos ductos terminais, com proliferação das células epiteliais e mioepiteliais",
+          "correct": true
+        },
+        {
+          "text": "Involução dos lóbulos",
+          "correct": false,
+          "why": "A gravidez está associada a um crescimento ativo do tecido mamário, não a involução."
+        },
+        {
+          "text": "Diminuição da pigmentação mamária",
+          "correct": false,
+          "why": "É o oposto: há aumento, não diminuição, da pigmentação mamária durante a gravidez."
+        },
+        {
+          "text": "Formação de calcificações mamárias",
+          "correct": false,
+          "why": "As calcificações mamárias são mais associadas à mama involutiva pós-50 anos, não à gravidez precoce."
+        }
+      ],
+      "explanation": "No primeiro trimestre da gravidez, ocorre alongamento e ramificação dos ductos terminais, proliferação das células epiteliais e mioepiteliais, e aumento mamário e da pigmentação.",
+      "reasoning": "1. Rever as alterações específicas de cada trimestre da gravidez. 2. A descreve o terceiro trimestre, não o primeiro - eliminar. 3. C contraria o crescimento ativo descrito para a gravidez - eliminar. 4. D é o oposto (há aumento, não diminuição, da pigmentação) - eliminar. 5. E não é uma alteração fisiológica da gravidez precoce - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0378",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "mama/desenvolvimento-e-evolucao"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Durante a lactação, a oxitocina, produzida na neuro-hipófise, tem como função:",
+      "choices": [
+        {
+          "text": "Estimular a produção de leite pelas células ductais",
+          "correct": false,
+          "why": "A estimulação da produção de leite é função da prolactina (adeno-hipófise), não da oxitocina."
+        },
+        {
+          "text": "Induzir a contração das células mioepiteliais para a ejeção do leite",
+          "correct": true
+        },
+        {
+          "text": "Aumentar a pigmentação areolar",
+          "correct": false,
+          "why": "O aumento da pigmentação areolar está relacionado com hormonas ováricas na puberdade/gravidez, não é a função descrita para a oxitocina na lactação."
+        },
+        {
+          "text": "Reduzir a secreção de IgA",
+          "correct": false,
+          "why": "A oxitocina não tem a função descrita de reduzir a secreção de IgA; as células plasmáticas adicionam IgA às secreções."
+        },
+        {
+          "text": "Inibir a prolactina",
+          "correct": false,
+          "why": "A oxitocina não inibe a prolactina; ambas atuam de forma complementar durante a lactação."
+        }
+      ],
+      "explanation": "A oxitocina, produzida na neuro-hipófise, induz a contração das células mioepiteliais na mama para a ejeção do leite; a prolactina, sintetizada pelos mamotrofos da adeno-hipófise, atua nas células ductais estimulando a produção e libertação do leite.",
+      "reasoning": "1. Distinguir as funções da oxitocina (ejeção) e da prolactina (produção) durante a lactação. 2. A descreve a função da prolactina, não da oxitocina - eliminar. 3. C, D e E não correspondem à função descrita para a oxitocina - eliminar. 4. B é a correta."
+    },
+    {
+      "id": "he-0379",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "mama/desenvolvimento-e-evolucao"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Relativamente às alterações mamárias na menopausa, é correto afirmar que:",
+      "choices": [
+        {
+          "text": "Há aumento do número de lóbulos",
+          "correct": false,
+          "why": "É o oposto: há diminuição, não aumento, do número de lóbulos na menopausa."
+        },
+        {
+          "text": "Há aumento do tecido adiposo, diminuição dos lóbulos e estroma com menos colagénio",
+          "correct": true
+        },
+        {
+          "text": "O estroma torna-se mais rico em colagénio",
+          "correct": false,
+          "why": "É o oposto: o estroma torna-se mais pobre, não mais rico, em colagénio na menopausa."
+        },
+        {
+          "text": "Não ocorre qualquer alteração significativa",
+          "correct": false,
+          "why": "Ocorrem, sim, alterações involutivas significativas na menopausa."
+        },
+        {
+          "text": "Há proliferação ductal ativa",
+          "correct": false,
+          "why": "A menopausa está associada a involução, não a proliferação ductal ativa."
+        }
+      ],
+      "explanation": "Na menopausa, ocorre involução mamária: aumento do tecido adiposo, diminuição dos lóbulos, estroma com menos colagénio, podendo surgir quistos.",
+      "reasoning": "1. Rever as alterações mamárias específicas da menopausa. 2. A é o oposto (diminuição, não aumento, dos lóbulos) - eliminar. 3. C é o oposto (menos, não mais, colagénio) - eliminar. 4. D contraria diretamente as alterações involutivas descritas - eliminar. 5. E contraria o processo involutivo, não proliferativo, descrito - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0380",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "mama/mama-masculina"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Os elementos epiteliais da mama masculina normal consistem em:",
+      "choices": [
+        {
+          "text": "Lóbulos bem desenvolvidos, semelhantes aos da mama feminina adulta",
+          "correct": false,
+          "why": "É precisamente o oposto: a mama masculina não forma lóbulos, ao contrário da mama feminina adulta."
+        },
+        {
+          "text": "Ductos ramificados sem formação de lóbulos",
+          "correct": true
+        },
+        {
+          "text": "Ácinos secretores maduros",
+          "correct": false,
+          "why": "Sem formação de lóbulos, não há desenvolvimento de ácinos secretores maduros na mama masculina normal."
+        },
+        {
+          "text": "Ausência completa de qualquer estrutura ductal",
+          "correct": false,
+          "why": "A mama masculina tem, sim, ductos ramificados como estrutura epitelial."
+        },
+        {
+          "text": "Tecido adiposo exclusivamente, sem componente epitelial",
+          "correct": false,
+          "why": "A mama masculina tem componente epitelial (ductos ramificados), não é composta exclusivamente por tecido adiposo."
+        }
+      ],
+      "explanation": "Os elementos epiteliais da mama masculina consistem em ductos ramificados sem formação de lóbulos.",
+      "reasoning": "1. Rever a descrição específica da mama masculina normal. 2. A contraria diretamente a ausência de lóbulos descrita - eliminar. 3. C contraria a ausência de formação lobular/acinar - eliminar. 4. D contraria a presença de ductos ramificados - eliminar. 5. E contraria a existência de componente epitelial ductal - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0381",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "mama/mama-masculina"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A ginecomastia na puberdade, um dos três padrões de ginecomastia fisiológica, ocorre em que percentagem de adolescentes, regredindo tipicamente em 6-12 meses?",
+      "choices": [
+        {
+          "text": "1-5%",
+          "correct": false,
+          "why": "Esta percentagem é demasiado baixa relativamente ao valor descrito no texto."
+        },
+        {
+          "text": "30-60%",
+          "correct": true
+        },
+        {
+          "text": "90-100%",
+          "correct": false,
+          "why": "Esta percentagem é demasiado elevada relativamente ao valor descrito no texto."
+        },
+        {
+          "text": "Nunca ocorre fisiologicamente na puberdade",
+          "correct": false,
+          "why": "A ginecomastia na puberdade é, precisamente, um dos três padrões de ginecomastia fisiológica descritos."
+        },
+        {
+          "text": "Apenas em 10%",
+          "correct": false,
+          "why": "Esta percentagem não corresponde ao valor descrito no texto (30-60%)."
+        }
+      ],
+      "explanation": "A ginecomastia na puberdade ocorre em 30-60% dos adolescentes, associada ao aumento de estrogénios, regredindo tipicamente em 6-12 meses.",
+      "reasoning": "1. Rever a percentagem específica descrita para a ginecomastia puberal. 2. A, C e E não correspondem ao valor descrito - eliminar. 3. D contraria diretamente a existência deste padrão fisiológico - eliminar. 4. B é a correta."
+    },
+    {
+      "id": "he-0382",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "mama/mama-masculina"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Na ginecomastia, a camada luminal interna do epitélio ductal, CK5 positiva e negativa para recetores de estrogénio e progesterona, tem a particularidade de:",
+      "choices": [
+        {
+          "text": "Estar também presente na mama masculina normal",
+          "correct": false,
+          "why": "É precisamente o oposto: esta camada não está presente na mama normal, sendo uma particularidade da ginecomastia."
+        },
+        {
+          "text": "Não estar presente na mama normal",
+          "correct": true
+        },
+        {
+          "text": "Corresponder às células mioepiteliais",
+          "correct": false,
+          "why": "As células mioepiteliais correspondem à camada externa CK5+, distinta desta camada luminal interna."
+        },
+        {
+          "text": "Ser idêntica à camada luminal intermédia",
+          "correct": false,
+          "why": "A camada luminal intermédia é constituída por células cubóides a colunares, positivas para recetores hormonais, distinta da camada luminal interna."
+        },
+        {
+          "text": "Expressar recetores hormonais positivos",
+          "correct": false,
+          "why": "É o oposto: esta camada é negativa, não positiva, para recetores de estrogénio e progesterona."
+        }
+      ],
+      "explanation": "A camada luminal interna, CK5+ e negativa para recetores de estrogénio e progesterona, identificada na ginecomastia, não está presente na mama normal.",
+      "reasoning": "1. Rever a particularidade específica desta camada na ginecomastia. 2. A contraria diretamente a afirmação de que não está presente na mama normal - eliminar. 3. C confunde esta camada com a camada mioepitelial externa, distinta - eliminar. 4. D contraria a distinção entre as três camadas descritas na ginecomastia - eliminar. 5. E é o oposto (é negativa para recetores hormonais) - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0383",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "nervoso/neuronio"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Os neurónios pseudounipolares, cujo corpo celular apresenta um único prolongamento que se divide em dois, caracterizam-se por:",
+      "choices": [
+        {
+          "text": "Não possuírem dendritos, sendo típicos de neurónios sensitivos",
+          "correct": true
+        },
+        {
+          "text": "Serem neurónios motores exclusivamente",
+          "correct": false,
+          "why": "Os neurónios motores são tipicamente multipolares, não pseudounipolares."
+        },
+        {
+          "text": "Possuírem múltiplas dendrites",
+          "correct": false,
+          "why": "É o oposto: os neurónios pseudounipolares não têm dendritos."
+        },
+        {
+          "text": "Serem exclusivos dos recetores dos sentidos especiais",
+          "correct": false,
+          "why": "Os recetores dos sentidos especiais correspondem tipicamente aos neurónios bipolares, não aos pseudounipolares."
+        },
+        {
+          "text": "Corresponderem a interneurónios",
+          "correct": false,
+          "why": "Os interneurónios são tipicamente multipolares, não pseudounipolares."
+        }
+      ],
+      "explanation": "Os neurónios pseudounipolares têm um corpo celular com um prolongamento que se divide em dois; este tipo de neurónio não tem dendritos, sendo típico de neurónios sensitivos.",
+      "reasoning": "1. Rever as três classificações morfológicas dos neurónios. 2. B descreve os neurónios multipolares (motores e interneurónios) - eliminar. 3. C contraria diretamente a ausência de dendritos descrita - eliminar. 4. D descreve os neurónios bipolares - eliminar. 5. E descreve também os neurónios multipolares - eliminar. 6. A é a correta."
+    },
+    {
+      "id": "he-0384",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "nervoso/neuronio"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Os corpúsculos de Nissl, visíveis no citoplasma perinuclear do corpo celular dos neurónios, correspondem a:",
+      "choices": [
+        {
+          "text": "Mitocôndrias",
+          "correct": false,
+          "why": "As mitocôndrias não são a identidade descrita para os corpúsculos de Nissl."
+        },
+        {
+          "text": "Retículo endoplasmático rugoso (RER) desenvolvido",
+          "correct": true
+        },
+        {
+          "text": "Grânulos de melanina",
+          "correct": false,
+          "why": "Os grânulos de melanina não são a identidade descrita para os corpúsculos de Nissl; a neuromelanina é referida especificamente na substância nigra."
+        },
+        {
+          "text": "Lisossomas",
+          "correct": false,
+          "why": "Os lisossomas não são a identidade descrita para os corpúsculos de Nissl."
+        },
+        {
+          "text": "Complexo de Golgi exclusivamente",
+          "correct": false,
+          "why": "O Complexo de Golgi é uma organela distinta, também presente no corpo celular, mas não corresponde aos corpúsculos de Nissl (que são RER)."
+        }
+      ],
+      "explanation": "O citoplasma perinuclear do corpo celular dos neurónios apresenta um RER desenvolvido, onde são visíveis os corpúsculos de Nissl.",
+      "reasoning": "1. Rever a identidade organelar dos corpúsculos de Nissl. 2. A, C, D e E não correspondem à identidade descrita para os corpúsculos de Nissl - eliminar todas. 3. B é a correta."
+    },
+    {
+      "id": "he-0385",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "nervoso/neuronio"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Relativamente aos axónios, é correto afirmar que:",
+      "choices": [
+        {
+          "text": "Têm origem no cone axónico, a partir do qual deixam de existir a maioria dos organelos, mantendo-se microtúbulos, neurofilamentos, mitocôndrias e vesículas",
+          "correct": true
+        },
+        {
+          "text": "São sempre mais curtos que os dendritos",
+          "correct": false,
+          "why": "Os axónios podem ser muito mais longos que os dendritos, atingindo mais de um metro nos neurónios motores do SNC."
+        },
+        {
+          "text": "Têm Complexo de Golgi bem desenvolvido ao longo de todo o seu comprimento",
+          "correct": false,
+          "why": "O Complexo de Golgi localiza-se no corpo celular; a partir do cone axónico, a maioria dos organelos deixa de estar presente."
+        },
+        {
+          "text": "Não transmitem qualquer informação a outras células",
+          "correct": false,
+          "why": "Os axónios têm, precisamente, a função de transmitir informações para outro neurónio ou célula efetora."
+        },
+        {
+          "text": "São mielinizados apenas no cone axónico",
+          "correct": false,
+          "why": "É o oposto: o cone axónico e as arborizações terminais não têm mielina; a mielina cobre o restante trajeto do axónio."
+        }
+      ],
+      "explanation": "Os axónios têm origem no cone axónico, a partir do qual deixam de existir a maioria dos organelos, mantendo-se apenas microtúbulos, neurofilamentos, mitocôndrias e vesículas.",
+      "reasoning": "1. Rever a organização estrutural específica do axónio a partir do cone axónico. 2. B contraria a existência de axónios muito longos (até mais de um metro) - eliminar. 3. C contraria diretamente a ausência de Golgi no axónio - eliminar. 4. D contraria a função primária de transmissão de informação - eliminar. 5. E é o oposto (o cone axónico e as arborizações terminais não têm mielina) - eliminar. 6. A é a correta."
+    },
+    {
+      "id": "he-0386",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "nervoso/neuronio"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A condução saltatória, mais rápida e com menor gasto energético, ocorre em fibras:",
+      "choices": [
+        {
+          "text": "Não mielinizadas exclusivamente",
+          "correct": false,
+          "why": "É o oposto: a condução saltatória ocorre em fibras mielinizadas, não em fibras não mielinizadas."
+        },
+        {
+          "text": "Mielinizadas",
+          "correct": true
+        },
+        {
+          "text": "Musculares lisas",
+          "correct": false,
+          "why": "O músculo liso não é o tipo de tecido associado à condução saltatória, que é um fenómeno neuronal."
+        },
+        {
+          "text": "Do tecido conjuntivo",
+          "correct": false,
+          "why": "O tecido conjuntivo não é o tipo de tecido associado à condução saltatória, que é um fenómeno neuronal."
+        },
+        {
+          "text": "Epiteliais",
+          "correct": false,
+          "why": "O tecido epitelial não é o tipo de tecido associado à condução saltatória, que é um fenómeno neuronal."
+        }
+      ],
+      "explanation": "Em fibras mielinizadas ocorre condução saltatória, mais rápida e com menores gastos energéticos.",
+      "reasoning": "1. Rever o tipo de fibra associado à condução saltatória. 2. A contraria diretamente o tipo de fibra descrito - eliminar. 3. C, D e E não correspondem a tecido nervoso, sem relação com condução saltatória - eliminar. 4. B é a correta."
+    },
+    {
+      "id": "he-0387",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "nervoso/neuroglia"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "As células de Schwann são responsáveis pela produção da bainha de mielina no sistema nervoso periférico, sendo esta constituída essencialmente por:",
+      "choices": [
+        {
+          "text": "Proteínas (80%)",
+          "correct": false,
+          "why": "As proteínas não são o componente predominante (80%) descrito para a bainha de mielina."
+        },
+        {
+          "text": "Lípidos (80%)",
+          "correct": true
+        },
+        {
+          "text": "Água (80%)",
+          "correct": false,
+          "why": "A água não é o componente predominante descrito para a bainha de mielina."
+        },
+        {
+          "text": "Colagénio",
+          "correct": false,
+          "why": "O colagénio não é um componente da bainha de mielina."
+        },
+        {
+          "text": "Queratina",
+          "correct": false,
+          "why": "A queratina não é um componente da bainha de mielina, sendo característica da epiderme."
+        }
+      ],
+      "explanation": "A bainha de mielina é constituída essencialmente por lípidos (80%), isolando o axónio do endoneuro e garantindo a rápida condução do impulso nervoso.",
+      "reasoning": "1. Rever a composição específica da bainha de mielina. 2. A, C, D e E não correspondem à composição predominante descrita - eliminar todas. 3. B é a correta."
+    },
+    {
+      "id": "he-0388",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "nervoso/neuroglia"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "O nó de Ranvier corresponde a:",
+      "choices": [
+        {
+          "text": "O espaço entre duas células de Schwann adjacentes",
+          "correct": true
+        },
+        {
+          "text": "O corpo celular da célula de Schwann",
+          "correct": false,
+          "why": "O corpo celular da célula de Schwann é uma estrutura distinta do espaço entre células adjacentes que define o nó de Ranvier."
+        },
+        {
+          "text": "A região do cone axónico",
+          "correct": false,
+          "why": "A região do cone axónico é uma estrutura distinta, na origem do axónio no corpo celular do neurónio."
+        },
+        {
+          "text": "Uma estrutura exclusiva do SNC",
+          "correct": false,
+          "why": "O nó de Ranvier é uma estrutura do sistema nervoso periférico (associado às células de Schwann), não exclusiva do SNC."
+        },
+        {
+          "text": "O local de origem dos dendritos",
+          "correct": false,
+          "why": "Os dendritos originam-se no corpo celular do neurónio, sem relação direta com o nó de Ranvier."
+        }
+      ],
+      "explanation": "O nó de Ranvier corresponde ao espaço entre duas células de Schwann adjacentes.",
+      "reasoning": "1. Rever a definição precisa do nó de Ranvier. 2. B, C, D e E não correspondem à definição descrita - eliminar todas. 3. A é a correta."
+    },
+    {
+      "id": "he-0389",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "nervoso/neuroglia"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "As células satélite, que envolvem os corpos celulares dos neurónios dos gânglios, têm função semelhante às células de Schwann, mas distinguem-se destas por:",
+      "choices": [
+        {
+          "text": "Produzirem também mielina",
+          "correct": false,
+          "why": "É precisamente o oposto: as células satélite não produzem mielina, ao contrário das células de Schwann."
+        },
+        {
+          "text": "Não produzirem mielina",
+          "correct": true
+        },
+        {
+          "text": "Serem exclusivas do SNC",
+          "correct": false,
+          "why": "As células satélite localizam-se nos gânglios do sistema nervoso periférico, não são exclusivas do SNC."
+        },
+        {
+          "text": "Serem responsáveis pela fagocitose",
+          "correct": false,
+          "why": "A fagocitose é função da microglia (SNC), não das células satélite."
+        },
+        {
+          "text": "Formarem a barreira hematoencefálica",
+          "correct": false,
+          "why": "A formação da barreira hematoencefálica é função dos astrócitos, não das células satélite."
+        }
+      ],
+      "explanation": "As células satélite, pequenas células cúbicas em torno dos corpos celulares dos neurónios dos gânglios, mantêm um microambiente controlado e dão isolamento (função semelhante às células de Schwann), mas não produzem mielina.",
+      "reasoning": "1. Rever a distinção funcional entre células satélite e células de Schwann. 2. A contraria diretamente a ausência de produção de mielina - eliminar. 3. C contraria a localização periférica (gânglios) das células satélite - eliminar. 4. D e E não correspondem à função descrita para as células satélite - eliminar. 5. B é a correta."
+    },
+    {
+      "id": "he-0390",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "nervoso/neuroglia"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Os astrócitos, as maiores células da neuroglia central, contribuem para a manutenção da barreira hematoencefálica através de:",
+      "choices": [
+        {
+          "text": "Produção de mielina",
+          "correct": false,
+          "why": "A produção de mielina no SNC é função dos oligodendrócitos, não dos astrócitos."
+        },
+        {
+          "text": "Junções de oclusão que confinam os neurotransmissores na fenda sináptica",
+          "correct": true
+        },
+        {
+          "text": "Fagocitose ativa",
+          "correct": false,
+          "why": "A fagocitose ativa é função da microglia, não dos astrócitos."
+        },
+        {
+          "text": "Produção de líquido cefalorraquidiano",
+          "correct": false,
+          "why": "A produção de líquido cefalorraquidiano está associada às células ependimárias/plexo coroide, não diretamente aos astrócitos nesta função."
+        },
+        {
+          "text": "Formação de nós de Ranvier",
+          "correct": false,
+          "why": "Os nós de Ranvier são formados entre células de Schwann no SNP, sem relação com a função dos astrócitos."
+        }
+      ],
+      "explanation": "Os astrócitos possuem filamentos de GFAP, mantêm as junções de oclusão na barreira hematoencefálica e confinam os neurotransmissores na fenda sináptica.",
+      "reasoning": "1. Rever a função específica dos astrócitos na barreira hematoencefálica. 2. A descreve os oligodendrócitos, não os astrócitos - eliminar. 3. C descreve a microglia - eliminar. 4. D e E não correspondem à função descrita para os astrócitos - eliminar. 5. B é a correta."
+    },
+    {
+      "id": "he-0391",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "nervoso/neuroglia"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Os oligodendrócitos, responsáveis pela mielinização no SNC, distinguem-se das células de Schwann por:",
+      "choices": [
+        {
+          "text": "Um oligodendrócito poder mielinizar mais do que um axónio, através de múltiplos prolongamentos",
+          "correct": true
+        },
+        {
+          "text": "Produzirem menos mielina por célula",
+          "correct": false,
+          "why": "Não é descrito que os oligodendrócitos produzam menos mielina por célula; pelo contrário, podem mielinizar múltiplos axónios."
+        },
+        {
+          "text": "Não terem qualquer relação com axónios",
+          "correct": false,
+          "why": "Os oligodendrócitos têm, precisamente, uma relação direta e essencial com os axónios que mielinizam."
+        },
+        {
+          "text": "Serem células fagocitárias",
+          "correct": false,
+          "why": "A função fagocitária é atribuída à microglia, não aos oligodendrócitos."
+        },
+        {
+          "text": "Formarem a barreira hematoencefálica",
+          "correct": false,
+          "why": "A formação da barreira hematoencefálica é função dos astrócitos, não dos oligodendrócitos."
+        }
+      ],
+      "explanation": "Um oligodendrócito pode mielinizar mais do que um axónio, sendo cada prolongamento responsável por enrolar-se em torno de um axónio, formando camadas concêntricas; isto contrasta com a célula de Schwann, que mieliniza apenas um axónio.",
+      "reasoning": "1. Rever a diferença específica entre oligodendrócitos e células de Schwann na capacidade de mielinização. 2. B contraria a maior capacidade descrita para os oligodendrócitos - eliminar. 3. C contraria diretamente a função mielinizante descrita - eliminar. 4. D descreve a microglia - eliminar. 5. E descreve os astrócitos - eliminar. 6. A é a correta."
+    },
+    {
+      "id": "he-0392",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "nervoso/neuroglia"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A microglia, células fagocitárias do SNC, representa aproximadamente que percentagem das células gliais centrais?",
+      "choices": [
+        {
+          "text": "50%",
+          "correct": false,
+          "why": "Esta percentagem é demasiado elevada relativamente ao valor descrito no texto."
+        },
+        {
+          "text": "5%",
+          "correct": true
+        },
+        {
+          "text": "90%",
+          "correct": false,
+          "why": "Esta percentagem é demasiado elevada relativamente ao valor descrito no texto."
+        },
+        {
+          "text": "25%",
+          "correct": false,
+          "why": "Esta percentagem não corresponde ao valor descrito no texto."
+        },
+        {
+          "text": "0,5%",
+          "correct": false,
+          "why": "Esta percentagem é demasiado baixa relativamente ao valor descrito no texto."
+        }
+      ],
+      "explanation": "A microglia representa cerca de 5% das células gliais do SNC, sendo as células neurogliais mais pequenas, proliferando e fagocitando em regiões de lesão e doença.",
+      "reasoning": "1. Rever a percentagem específica descrita para a microglia. 2. A, C, D e E não correspondem ao valor descrito - eliminar todas. 3. B é a correta."
+    },
+    {
+      "id": "he-0393",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "nervoso"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A miastenia gravis, doença autoimune que afeta a transmissão neuromuscular, é causada por uma reação autoimune contra:",
+      "choices": [
+        {
+          "text": "A mielina",
+          "correct": false,
+          "why": "A reação autoimune contra a mielina é característica da esclerose múltipla, não da miastenia gravis."
+        },
+        {
+          "text": "A acetilcolina (ou o seu recetor)",
+          "correct": true
+        },
+        {
+          "text": "Os canais de sódio",
+          "correct": false,
+          "why": "O bloqueio dos canais de sódio é o mecanismo descrito para a tetrodotoxina (uma neurotoxina), não para a miastenia gravis."
+        },
+        {
+          "text": "O RER dos neurónios",
+          "correct": false,
+          "why": "O RER dos neurónios não é o alvo descrito para a miastenia gravis."
+        },
+        {
+          "text": "Os astrócitos",
+          "correct": false,
+          "why": "Os astrócitos não são o alvo descrito para a miastenia gravis."
+        }
+      ],
+      "explanation": "A miastenia gravis é causada por uma reação autoimune anti-acetilcolina (ou o seu recetor), afetando a transmissão na placa motora.",
+      "reasoning": "1. Rever o alvo autoimune específico da miastenia gravis. 2. A descreve a esclerose múltipla, não a miastenia gravis - eliminar. 3. C descreve o mecanismo de ação da tetrodotoxina, não da miastenia gravis - eliminar. 4. D e E não são alvos descritos para nenhuma das patologias mencionadas - eliminar. 5. B é a correta."
+    },
+    {
+      "id": "he-0394",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "nervoso"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A denominação substância cinzenta/branca, com base na observação macroscópica, corresponde respetivamente a:",
+      "choices": [
+        {
+          "text": "Zonas ricas em corpos neuronais / zonas pobres em corpos neuronais, ricas em mielina",
+          "correct": true
+        },
+        {
+          "text": "Zonas pobres em corpos neuronais / zonas ricas em corpos neuronais",
+          "correct": false,
+          "why": "As definições estão invertidas: a substância cinzenta é rica em corpos neuronais, e a branca é pobre nestes."
+        },
+        {
+          "text": "Zonas exclusivamente gliais / zonas exclusivamente neuronais",
+          "correct": false,
+          "why": "Esta distinção não corresponde à definição histológica descrita, baseada na densidade de corpos neuronais e mielina."
+        },
+        {
+          "text": "Camadas superficiais / camadas profundas, sem relação com composição celular",
+          "correct": false,
+          "why": "A distinção entre substância cinzenta e branca baseia-se na composição celular (corpos neuronais/mielina), não apenas na profundidade."
+        },
+        {
+          "text": "Zonas vasculares / zonas avasculares",
+          "correct": false,
+          "why": "A distinção não se baseia em vascularização, mas sim na densidade de corpos neuronais e mielina."
+        }
+      ],
+      "explanation": "A substância cinzenta corresponde a zonas ricas em corpos neuronais; a substância branca corresponde a zonas pobres em corpos neuronais, ricas em mielina.",
+      "reasoning": "1. Rever a definição histológica de substância cinzenta e branca. 2. B inverte as definições corretas - eliminar. 3. C, D e E não correspondem à distinção descrita, baseada na riqueza em corpos neuronais e mielina - eliminar. 4. A é a correta."
+    },
+    {
+      "id": "he-0395",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "nervoso"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "No cerebelo, a camada de células de Purkinje, neurónios especiais com substância de Nissl proeminente, projeta os seus axónios para:",
+      "choices": [
+        {
+          "text": "A camada molecular",
+          "correct": false,
+          "why": "A camada molecular é hipocelular e situa-se acima da camada de Purkinje, não sendo o destino descrito para os seus axónios."
+        },
+        {
+          "text": "A camada granular",
+          "correct": true
+        },
+        {
+          "text": "Diretamente para a medula espinhal, sem passar por outras camadas",
+          "correct": false,
+          "why": "O trajeto descrito é para a camada granular do próprio córtex cerebelar, não diretamente para a medula espinhal."
+        },
+        {
+          "text": "O córtex cerebral exclusivamente",
+          "correct": false,
+          "why": "O córtex cerebral é uma estrutura distinta do cerebelo, não sendo o destino descrito para os axónios das células de Purkinje."
+        },
+        {
+          "text": "Não projetam axónios",
+          "correct": false,
+          "why": "As células de Purkinje projetam, precisamente, os seus axónios para a camada granular."
+        }
+      ],
+      "explanation": "As células de Purkinje, com substância de Nissl proeminente, têm os seus axónios projetados na camada granular do córtex cerebelar.",
+      "reasoning": "1. Rever a organização das três camadas do córtex cerebelar (molecular, Purkinje, granular) e o trajeto axonal descrito. 2. A é a camada hipocelular acima da camada de Purkinje, não o destino da projeção axonal - eliminar. 3. C e D não correspondem ao trajeto descrito - eliminar. 4. E contraria diretamente a existência desta projeção - eliminar. 5. B é a correta."
+    },
+    {
+      "id": "he-0396",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "nervoso"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Relativamente às meninges, é correto afirmar que:",
+      "choices": [
+        {
+          "text": "São compostas apenas por uma camada",
+          "correct": false,
+          "why": "As meninges são compostas por três camadas distintas (pia máter, aracnóide, duramáter), não apenas uma."
+        },
+        {
+          "text": "Compreendem, da mais interna para a mais externa, pia máter, aracnóide (tecido conjuntivo laxo) e duramáter (tecido colagenoso)",
+          "correct": true
+        },
+        {
+          "text": "A duramáter é a camada mais interna",
+          "correct": false,
+          "why": "É o oposto: a duramáter é a camada mais externa, não a mais interna (a pia máter é a mais interna)."
+        },
+        {
+          "text": "Não têm qualquer relação com os astrócitos",
+          "correct": false,
+          "why": "Os astrócitos enviam, precisamente, prolongamentos para a pia máter, formando uma rede de suporte."
+        },
+        {
+          "text": "São exclusivas do sistema nervoso periférico",
+          "correct": false,
+          "why": "As meninges envolvem o sistema nervoso central (cérebro e medula espinhal), não são exclusivas do sistema nervoso periférico."
+        }
+      ],
+      "explanation": "As meninges compreendem, da mais interna para a mais externa, a pia máter, a aracnóide (tecido conjuntivo laxo) e a duramáter (tecido colagenoso); os astrócitos enviam prolongamentos para a pia máter, formando uma rede de suporte.",
+      "reasoning": "1. Rever a organização das três camadas meníngeas, da mais interna para a mais externa. 2. A contraria a existência de três camadas distintas - eliminar. 3. C inverte a posição correta (a duramáter é a mais externa) - eliminar. 4. D contraria a relação descrita entre astrócitos e pia máter - eliminar. 5. E contraria a localização das meninges no SNC (cérebro e medula espinhal) - eliminar. 6. B é a correta."
+    }
+  ]
+}

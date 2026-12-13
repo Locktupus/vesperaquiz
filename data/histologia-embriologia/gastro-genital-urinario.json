@@ -1,0 +1,3526 @@
+{
+  "title": "Gastrointestinal, genital e urinário (MCHE caps. 11-14)",
+  "questions": [
+    {
+      "id": "he-0157",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "O tubo digestivo primitivo divide-se, em função da relação com o saco vitelino, em três porções. Qual delas dá origem à faringe, ao esófago, ao estômago e ao duodeno?",
+      "choices": [
+        {
+          "text": "Intestino médio (midgut)",
+          "correct": false,
+          "why": "O intestino médio origina outras estruturas, mais distais no trato digestivo."
+        },
+        {
+          "text": "Intestino anterior (foregut)",
+          "correct": true
+        },
+        {
+          "text": "Intestino posterior (hindgut)",
+          "correct": false,
+          "why": "O intestino posterior dá origem ao cólon distal, reto e canal anal superior, não à faringe/esófago/estômago."
+        },
+        {
+          "text": "Alantoide",
+          "correct": false,
+          "why": "O alantoide não é uma das três porções do tubo digestivo primitivo."
+        },
+        {
+          "text": "Placa cloacal",
+          "correct": false,
+          "why": "A placa cloacal delimita o tubo digestivo primitivo, não é uma das suas três porções."
+        }
+      ],
+      "explanation": "O intestino anterior (foregut) dá origem à faringe, ao esófago, ao estômago e ao duodeno.",
+      "reasoning": "1. Rever a divisão do tubo digestivo primitivo em três porções e as respetivas estruturas derivadas. 2. A origina estruturas mais distais (parte do duodeno, jejuno, íleo, etc.) - eliminar. 3. C origina o cólon distal e reto - eliminar. 4. D e E não são porções do tubo digestivo primitivo - eliminar. 5. B é a correta."
+    },
+    {
+      "id": "he-0158",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A padronização (patterning) inicial da endoderme intestinal, que começa na gastrulação tardia, é regulada nos domínios anterior e posterior, respetivamente, por:",
+      "choices": [
+        {
+          "text": "Nodal e FGF-4",
+          "correct": true
+        },
+        {
+          "text": "Wnt e Shh",
+          "correct": false,
+          "why": "O Wnt está envolvido na diferenciação do intestino anterior/posterior noutro contexto, e o Shh não é o regulador do domínio posterior aqui descrito."
+        },
+        {
+          "text": "BMP-4 e Sox-9",
+          "correct": false,
+          "why": "Estes fatores são referidos noutros contextos embriológicos do sistema digestivo (esfíncter pilórico), não na padronização inicial."
+        },
+        {
+          "text": "HGF e Hhex",
+          "correct": false,
+          "why": "Estes fatores são referidos no desenvolvimento hepático, não na padronização inicial da endoderme intestinal."
+        },
+        {
+          "text": "Cdx-2 e Pax-3",
+          "correct": false,
+          "why": "O Cdx-2 regula fatores Hox numa fase posterior; o Pax-3 é referido no desenvolvimento muscular da língua."
+        }
+      ],
+      "explanation": "O domínio anterior é regulado pelo Nodal e o domínio posterior pelo fator de crescimento de fibroblastos-4 (FGF-4).",
+      "reasoning": "1. Identificar os reguladores específicos de cada domínio referidos no texto. 2. B, C, D e E não correspondem à regulação anterior/posterior descrita neste contexto específico - eliminar. 3. A é a correta."
+    },
+    {
+      "id": "he-0159",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "O fator de transcrição que regula a expressão de diferentes genes Hox, responsáveis pela diferenciação nas várias regiões do sistema digestivo, é:",
+      "choices": [
+        {
+          "text": "Sox-17",
+          "correct": false,
+          "why": "O Sox-17 é referido na diferenciação das células precursoras da árvore biliar extra-hepática, não na regulação geral dos genes Hox digestivos."
+        },
+        {
+          "text": "Cdx-2",
+          "correct": true
+        },
+        {
+          "text": "SF-1",
+          "correct": false,
+          "why": "O SF-1 é referido no contexto da diferenciação gonadal, não do sistema digestivo."
+        },
+        {
+          "text": "WT-1",
+          "correct": false,
+          "why": "O WT-1 é referido no contexto da formação renal e gonadal, não do sistema digestivo."
+        },
+        {
+          "text": "Sry",
+          "correct": false,
+          "why": "O Sry é o fator determinante do testículo, sem relação com a diferenciação do sistema digestivo."
+        }
+      ],
+      "explanation": "O fator de transcrição Cdx-2 regula a expressão de diferentes fatores de transcrição Hox, responsáveis pela diferenciação nas várias regiões do sistema digestivo.",
+      "reasoning": "1. Identificar o fator de transcrição explicitamente referido para a regulação dos genes Hox digestivos. 2. A é referido no contexto pancreático/biliar - eliminar. 3. C, D e E são referidos no contexto da diferenciação gonadal - eliminar. 4. B é a correta."
+    },
+    {
+      "id": "he-0160",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Relativamente ao desenvolvimento do esófago, é correto afirmar que:",
+      "choices": [
+        {
+          "text": "O epitélio é pavimentoso estratificado desde os estadios mais iniciais",
+          "correct": false,
+          "why": "Nos estadios iniciais o epitélio é colunar estratificado, não pavimentoso."
+        },
+        {
+          "text": "Às 8 semanas o epitélio oclui parcialmente o lúmen, seguindo-se recanalização e, no 4º mês, substituição por epitélio pavimentoso estratificado",
+          "correct": true
+        },
+        {
+          "text": "A organização radial não depende de qualquer sinalização molecular",
+          "correct": false,
+          "why": "A organização radial é regulada pelo SHH e BMP-4 emitidos pela endoderme."
+        },
+        {
+          "text": "A camada muscular circular interna surge apenas no período fetal tardio",
+          "correct": false,
+          "why": "A camada muscular circular interna surge às 5 semanas, não no período fetal tardio."
+        },
+        {
+          "text": "O SHH promove a formação de músculo liso na submucosa",
+          "correct": false,
+          "why": "É o oposto: o SHH inibe a formação de músculo liso na submucosa."
+        }
+      ],
+      "explanation": "Às 8 semanas o epitélio esofágico oclui parcialmente o lúmen, com vacúolos que depois coalescem permitindo a recanalização (epitélio ciliado estratificado); durante o 4º mês o epitélio é substituído por epitélio pavimentoso estratificado.",
+      "reasoning": "1. Rever a sequência cronológica da diferenciação epitelial esofágica. 2. A contraria a sequência descrita (inicialmente é colunar estratificado) - eliminar. 3. C contraria a regulação por SHH e BMP-4 - eliminar. 4. D contraria o surgimento às 5 semanas - eliminar. 5. E é o oposto (o SHH inibe a formação de músculo liso) - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0161",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "No desenvolvimento gástrico, o FGF-10, produzido na mesoderme gástrica num gradiente póstero-anterior, tem como função:",
+      "choices": [
+        {
+          "text": "Inibir a diferenciação glandular do epitélio gástrico",
+          "correct": false,
+          "why": "É o oposto: o FGF-10 estimula, não inibe, a diferenciação glandular."
+        },
+        {
+          "text": "Estimular a diferenciação glandular do epitélio gástrico",
+          "correct": true
+        },
+        {
+          "text": "Regular exclusivamente a rotação do estômago",
+          "correct": false,
+          "why": "A rotação gástrica é regulada por outros mecanismos, não sendo a função descrita para o FGF-10."
+        },
+        {
+          "text": "Formar o esfíncter pilórico isoladamente",
+          "correct": false,
+          "why": "A formação do esfíncter pilórico é regulada por Sox-9 e NKX 2.5, ativados pelo BMP-4, não pelo FGF-10 isoladamente."
+        },
+        {
+          "text": "Induzir a regressão dos ductos mesonéfricos",
+          "correct": false,
+          "why": "A regressão dos ductos mesonéfricos não é referida no contexto do desenvolvimento gástrico."
+        }
+      ],
+      "explanation": "O FGF-10, produzido na mesoderme gástrica num gradiente póstero-anterior, estimula a diferenciação glandular do epitélio gástrico.",
+      "reasoning": "1. Rever a função específica do FGF-10 no desenvolvimento gástrico. 2. A é o oposto do descrito - eliminar. 3. C e D não correspondem à função descrita para o FGF-10 - eliminar. 4. E refere-se à inibina mülleriana no sistema genital - eliminar. 5. B é a correta."
+    },
+    {
+      "id": "he-0162",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A configuração final do estômago resulta de duas rotações simultâneas. A primeira rotação, de 90º em torno do eixo cranio-caudal, tem como resultado:",
+      "choices": [
+        {
+          "text": "A margem côncava ficar posicionada à esquerda",
+          "correct": false,
+          "why": "É o oposto: a margem côncava fica posicionada à direita, não à esquerda."
+        },
+        {
+          "text": "A margem côncava ficar posicionada à direita",
+          "correct": true
+        },
+        {
+          "text": "A curvatura da ponta caudal em direção cranial",
+          "correct": false,
+          "why": "Esta descrição corresponde à segunda rotação, não à primeira."
+        },
+        {
+          "text": "A formação do omento menor exclusivamente",
+          "correct": false,
+          "why": "A formação do omento maior (não menor exclusivamente) resulta do acompanhamento do mesogástrio pela rotação, não é o resultado direto da primeira rotação isoladamente."
+        },
+        {
+          "text": "A fusão do mesogástrio dorsal com o ventral",
+          "correct": false,
+          "why": "O mesogástrio acompanha a rotação, mas não se trata de uma fusão dorsal-ventral como descrito."
+        }
+      ],
+      "explanation": "A primeira rotação, de 90º em torno do eixo cranio-caudal, faz com que a margem côncava (inicialmente ventral) fique posicionada à direita.",
+      "reasoning": "1. Rever a sequência das duas rotações gástricas. 2. A inverte o resultado correto - eliminar. 3. C descreve a segunda rotação, não a primeira - eliminar. 4. D e E não correspondem ao resultado direto da primeira rotação - eliminar. 5. B é a correta."
+    },
+    {
+      "id": "he-0163",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A formação do esfíncter pilórico é regulada pelos fatores de transcrição Sox-9 e NKX 2.5, cuja expressão é ativada por:",
+      "choices": [
+        {
+          "text": "BMP-4",
+          "correct": true
+        },
+        {
+          "text": "Shh",
+          "correct": false,
+          "why": "O Shh não é referido como o ativador de Sox-9 e NKX 2.5 no contexto da formação do esfíncter pilórico."
+        },
+        {
+          "text": "Wnt",
+          "correct": false,
+          "why": "A via Wnt é inicialmente inibida por Hoxa-5 e Barx-1 no desenvolvimento gástrico, não é o ativador destes fatores."
+        },
+        {
+          "text": "Cdx-2",
+          "correct": false,
+          "why": "O Cdx-2 regula genes Hox de forma mais geral, não é o ativador direto referido para Sox-9/NKX 2.5."
+        },
+        {
+          "text": "HGF",
+          "correct": false,
+          "why": "O HGF é referido no desenvolvimento hepático, não na formação do esfíncter pilórico."
+        }
+      ],
+      "explanation": "A expressão de Sox-9 e NKX 2.5, fatores de transcrição envolvidos na formação do esfíncter pilórico, é ativada pelo BMP-4, sendo também necessária a ação de fatores de transcrição Hox.",
+      "reasoning": "1. Identificar o ativador específico referido no texto para estes fatores de transcrição. 2. B, C, D e E não são referidos como ativadores diretos de Sox-9/NKX 2.5 neste contexto - eliminar. 3. A é a correta."
+    },
+    {
+      "id": "he-0164",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Relativamente à origem embriológica dos hepatócitos e colangiócitos, é correto afirmar que:",
+      "choices": [
+        {
+          "text": "Derivam de hepatoblastos bipotenciais, sendo os hepatócitos regulados por HNF-4 e FoxA, e os colangiócitos por TGF-β e Notch",
+          "correct": true
+        },
+        {
+          "text": "Têm origens germinativas completamente distintas, ectodérmica e mesodérmica respetivamente",
+          "correct": false,
+          "why": "Ambos derivam da mesma linhagem de hepatoblastos bipotenciais de origem endodérmica, não de origens germinativas distintas."
+        },
+        {
+          "text": "Os colangiócitos derivam exclusivamente das células estreladas do espaço de Dissé",
+          "correct": false,
+          "why": "Os colangiócitos derivam dos hepatoblastos bipotenciais, não das células estreladas."
+        },
+        {
+          "text": "Os hepatócitos formam-se antes da migração das células epiteliais hepáticas através da membrana basal",
+          "correct": false,
+          "why": "A migração das células epiteliais hepáticas através da membrana basal ocorre antes da diferenciação em hepatócitos/colangiócitos, não depois."
+        },
+        {
+          "text": "Ambos derivam do septo transverso, sem contribuição da endoderme",
+          "correct": false,
+          "why": "O fígado tem origem endodérmica fundamental, com indução a partir da mesoderme cardíaca e do septo transverso."
+        }
+      ],
+      "explanation": "Os hepatoblastos nos cordões hepáticos são bipotenciais, podendo originar hepatócitos (regulados por HNF-4 e FoxA) ou colangiócitos (regulados por TGF-β e Notch).",
+      "reasoning": "1. Rever a origem comum bipotencial dos hepatócitos e colangiócitos. 2. B contraria a origem endodérmica comum - eliminar. 3. C atribui origem errada aos colangiócitos - eliminar. 4. D inverte a sequência temporal correta - eliminar. 5. E ignora a origem endodérmica fundamental do fígado - eliminar. 6. A é a correta."
+    },
+    {
+      "id": "he-0165",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Os sinusóides hepáticos e as células estreladas (armazenadoras de vitamina A) derivam embriologicamente de:",
+      "choices": [
+        {
+          "text": "Mesênquima do proepicárdio e do septo transverso",
+          "correct": true
+        },
+        {
+          "text": "Endoderme hepática exclusivamente",
+          "correct": false,
+          "why": "A endoderme hepática origina os hepatoblastos (hepatócitos/colangiócitos), não os sinusóides e células estreladas."
+        },
+        {
+          "text": "Crista neural",
+          "correct": false,
+          "why": "A crista neural não é a origem descrita para os sinusóides hepáticos."
+        },
+        {
+          "text": "Mesonefro",
+          "correct": false,
+          "why": "O mesonefro não é a origem descrita para os sinusóides hepáticos."
+        },
+        {
+          "text": "Ectoderme oral",
+          "correct": false,
+          "why": "A ectoderme oral não é a origem descrita para os sinusóides hepáticos."
+        }
+      ],
+      "explanation": "Os sinusóides hepáticos derivam do mesênquima do proepicárdio e do septo transverso, que também originam as células estreladas que armazenam vitamina A.",
+      "reasoning": "1. Rever a origem germinativa específica dos sinusóides e células estreladas. 2. B contraria a origem mesenquimal descrita - eliminar. 3. C, D e E não correspondem à origem descrita - eliminar. 4. A é a correta."
+    },
+    {
+      "id": "he-0166",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Relativamente à formação do pâncreas, é correto afirmar que:",
+      "choices": [
+        {
+          "text": "O pâncreas dorsal e o ventral formam-se sempre como estruturas completamente independentes, sem qualquer fusão",
+          "correct": false,
+          "why": "O pâncreas ventral estabelece contacto e funde-se com o pâncreas dorsal durante o desenvolvimento."
+        },
+        {
+          "text": "As células precursoras da árvore biliar extra-hepática e do pâncreas ventral são bipotenciais e expressam Sox-17 e Pdx-1, mantendo cada linhagem apenas um destes marcadores após a diferenciação",
+          "correct": true
+        },
+        {
+          "text": "O pâncreas ventral é sempre maior que o dorsal durante o desenvolvimento inicial",
+          "correct": false,
+          "why": "É o oposto: durante o crescimento inicial, o pâncreas dorsal torna-se consideravelmente maior que o ventral."
+        },
+        {
+          "text": "A diferenciação endócrina não depende da neurogenina 3",
+          "correct": false,
+          "why": "As células progenitoras endócrinas expressam neurogenina 3 e Isl-1, sendo estes fatores importantes na diferenciação endócrina."
+        },
+        {
+          "text": "O pâncreas dorsal forma-se a partir da endoderme mais ventral, sob repressão de ativinas",
+          "correct": false,
+          "why": "O pâncreas dorsal forma-se a partir da endoderme mais dorsal, induzido por ativinas e FGF da notocorda, com repressão do Shh."
+        }
+      ],
+      "explanation": "As células precursoras do pâncreas ventral e da árvore biliar extra-hepática são bipotenciais e expressam Sox-17 e Pdx-1; as células do pâncreas ventral deixam de expressar Sox-17 e mantêm a Pdx-1, enquanto as da árvore biliar deixam de expressar Pdx-1 e mantêm a Sox-17.",
+      "reasoning": "1. Rever o processo de diferenciação bipotencial das células precursoras pancreático-biliares. 2. A contraria a fusão descrita entre pâncreas dorsal e ventral - eliminar. 3. C é o oposto (o pâncreas dorsal torna-se maior) - eliminar. 4. D contraria a expressão de neurogenina 3 pelas células progenitoras endócrinas - eliminar. 5. E inverte a localização (mais dorsal, não ventral) e a ação (induzido, não reprimido, por ativinas) - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0167",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/cavidade-oral-e-faringe"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Relativamente à orofaringe, é correto afirmar que a mucosa é composta por:",
+      "choices": [
+        {
+          "text": "Epitélio pavimentoso estratificado não queratinizado com lâmina própria de tecido conjuntivo laxo e glândulas mistas",
+          "correct": true
+        },
+        {
+          "text": "Epitélio respiratório pseudo-estratificado ciliado",
+          "correct": false,
+          "why": "Este tipo de epitélio não é descrito para a orofaringe."
+        },
+        {
+          "text": "Epitélio cilíndrico simples sem glândulas",
+          "correct": false,
+          "why": "A mucosa orofaríngea possui, sim, glândulas mistas na lâmina própria."
+        },
+        {
+          "text": "Epitélio de transição",
+          "correct": false,
+          "why": "O epitélio de transição não é descrito para a orofaringe."
+        },
+        {
+          "text": "Epitélio pavimentoso estratificado queratinizado",
+          "correct": false,
+          "why": "O epitélio orofaríngeo é não queratinizado, não queratinizado."
+        }
+      ],
+      "explanation": "A mucosa da orofaringe é composta por epitélio pavimentoso estratificado não queratinizado, com lâmina própria de tecido conjuntivo laxo contendo glândulas mistas.",
+      "reasoning": "1. Rever o tipo de epitélio descrito para a mucosa orofaríngea. 2. B, C, D e E não correspondem à descrição do texto - eliminar todas. 3. A é a correta."
+    },
+    {
+      "id": "he-0168",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/cavidade-oral-e-faringe"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Das quatro papilas linguais, aquelas responsáveis pela abertura das glândulas salivares linguais de von Ebner, localizadas anteriormente ao sulco terminal, denominam-se:",
+      "choices": [
+        {
+          "text": "Filiformes",
+          "correct": false,
+          "why": "As papilas filiformes têm papel mecânico, sem relação com as glândulas de von Ebner."
+        },
+        {
+          "text": "Fungiformes",
+          "correct": false,
+          "why": "As papilas fungiformes têm papel sensorial (botões gustativos), mas não estão associadas à abertura das glândulas de von Ebner."
+        },
+        {
+          "text": "Folheadas",
+          "correct": false,
+          "why": "As papilas folheadas localizam-se na margem lateral da língua e não estão associadas às glândulas de von Ebner."
+        },
+        {
+          "text": "Circunvaladas",
+          "correct": true
+        },
+        {
+          "text": "Nenhuma das anteriores possui esta função",
+          "correct": false,
+          "why": "Existe, sim, uma papila específica associada a esta função - as circunvaladas."
+        }
+      ],
+      "shuffle": false,
+      "explanation": "As papilas circunvaladas (8 a 12, anteriores ao sulco terminal) são responsáveis pela abertura das glândulas salivares linguais de von Ebner e têm papel sensorial.",
+      "reasoning": "1. Rever a tabela de classificação das papilas linguais. 2. A tem papel exclusivamente mecânico - eliminar. 3. B e C têm papel sensorial mas não estão associadas à abertura das glândulas de von Ebner - eliminar. 4. E contraria a existência desta função específica - eliminar. 5. D é a correta."
+    },
+    {
+      "id": "he-0169",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/cavidade-oral-e-faringe"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Num botão gustativo, as células responsáveis por dar origem às restantes células, situadas entre as bases das outras, denominam-se:",
+      "choices": [
+        {
+          "text": "Células neuroepiteliais/gustativas",
+          "correct": false,
+          "why": "As células neuroepiteliais/gustativas são células diferenciadas, não a origem das restantes."
+        },
+        {
+          "text": "Células de sustentação",
+          "correct": false,
+          "why": "As células de sustentação são células diferenciadas, não a origem das restantes."
+        },
+        {
+          "text": "Células basais",
+          "correct": true
+        },
+        {
+          "text": "Células principais",
+          "correct": false,
+          "why": "Este termo não corresponde a nenhuma população celular descrita no botão gustativo."
+        },
+        {
+          "text": "Células mioepiteliais",
+          "correct": false,
+          "why": "As células mioepiteliais não são descritas nos botões gustativos, mas sim em glândulas exócrinas."
+        }
+      ],
+      "explanation": "As células basais, situadas entre as bases das outras células do botão gustativo, dão origem às restantes células (neuroepiteliais e de sustentação).",
+      "reasoning": "1. Rever as três populações celulares do botão gustativo. 2. A e B são as células diferenciadas, não as progenitoras - eliminar. 3. D e E não são populações descritas nos botões gustativos - eliminar. 4. C é a correta."
+    },
+    {
+      "id": "he-0170",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/glandulas-salivares"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Relativamente à composição das glândulas salivares maiores, é correto afirmar que:",
+      "choices": [
+        {
+          "text": "As parótidas são glândulas compostas acinares capsuladas, essencialmente serosas",
+          "correct": true
+        },
+        {
+          "text": "As submandibulares são glândulas puramente mucosas",
+          "correct": false,
+          "why": "As submandibulares são glândulas mistas, principalmente serosas, não puramente mucosas."
+        },
+        {
+          "text": "As sublinguais são glândulas capsuladas, essencialmente serosas",
+          "correct": false,
+          "why": "As sublinguais são glândulas túbulo-acinares não capsuladas, mistas mas principalmente mucosas, não essencialmente serosas capsuladas."
+        },
+        {
+          "text": "As parótidas são glândulas túbulo-acinares não capsuladas",
+          "correct": false,
+          "why": "As parótidas são glândulas acinares capsuladas, não túbulo-acinares não capsuladas."
+        },
+        {
+          "text": "Todas as glândulas salivares maiores são exclusivamente mucosas",
+          "correct": false,
+          "why": "As glândulas salivares maiores têm composições distintas (serosas, mistas), não são todas exclusivamente mucosas."
+        }
+      ],
+      "explanation": "As glândulas parótidas são glândulas compostas acinares capsuladas, essencialmente serosas.",
+      "reasoning": "1. Rever a composição descrita para cada glândula salivar maior. 2. B é incorreto (as submandibulares são mistas, principalmente serosas) - eliminar. 3. C é incorreto (as sublinguais são túbulo-acinares não capsuladas, mistas mas principalmente mucosas) - eliminar. 4. D contraria a descrição correta (acinares capsuladas) - eliminar. 5. E contraria as diferentes composições descritas - eliminar. 6. A é a correta."
+    },
+    {
+      "id": "he-0171",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/glandulas-salivares"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A saliva, secretada pelas glândulas salivares, é composta predominantemente por:",
+      "choices": [
+        {
+          "text": "50% água e 50% proteínas",
+          "correct": false,
+          "why": "Esta proporção não corresponde à composição real da saliva, que é predominantemente aquosa (99%)."
+        },
+        {
+          "text": "99% água, com proteínas, enzimas, glucose, colesterol, ureia, ácido úrico, iões e agentes anti-microbianos",
+          "correct": true
+        },
+        {
+          "text": "Exclusivamente enzimas digestivas",
+          "correct": false,
+          "why": "A saliva contém enzimas, mas não é composta exclusivamente por elas."
+        },
+        {
+          "text": "Muco puro sem componente aquoso",
+          "correct": false,
+          "why": "A saliva tem um componente aquoso predominante (99%), não é muco puro."
+        },
+        {
+          "text": "99% lípidos",
+          "correct": false,
+          "why": "A saliva não é composta predominantemente por lípidos."
+        }
+      ],
+      "explanation": "A saliva é composta por 99% de água, com proteínas, enzimas, glucose, colesterol, ureia, ácido úrico, iões e agentes anti-microbianos.",
+      "reasoning": "1. Rever a composição percentual da saliva descrita no texto. 2. A, C, D e E não correspondem à composição descrita - eliminar todas. 3. B é a correta."
+    },
+    {
+      "id": "he-0172",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/estrutura-geral-do-tubo-digestivo"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "No trato digestivo, o plexo mioentérico (de Auerbach), responsável pelo controlo dos movimentos peristálticos, localiza-se:",
+      "choices": [
+        {
+          "text": "Na submucosa, entre a mucosa e a muscular externa",
+          "correct": false,
+          "why": "Esta é a localização do plexo submucoso (Meissner), não do plexo mioentérico."
+        },
+        {
+          "text": "Entre as duas camadas da muscular externa",
+          "correct": true
+        },
+        {
+          "text": "Na lâmina própria da mucosa",
+          "correct": false,
+          "why": "O plexo mioentérico não se localiza na lâmina própria da mucosa."
+        },
+        {
+          "text": "Exclusivamente na serosa",
+          "correct": false,
+          "why": "O plexo mioentérico localiza-se na muscular externa, não na serosa."
+        },
+        {
+          "text": "Na adventícia",
+          "correct": false,
+          "why": "O plexo mioentérico localiza-se na muscular externa, não na adventícia."
+        }
+      ],
+      "explanation": "O plexo mioentérico (Auerbach) localiza-se entre as duas camadas de músculo liso da muscular externa, controlando os movimentos peristálticos.",
+      "reasoning": "1. Localizar o plexo mioentérico na parede do trato digestivo. 2. A descreve a localização do plexo submucoso (Meissner), não do mioentérico - eliminar. 3. C, D e E não correspondem à localização descrita - eliminar. 4. B é a correta."
+    },
+    {
+      "id": "he-0173",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/estrutura-geral-do-tubo-digestivo"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Relativamente à muscular externa do trato digestivo, é correto afirmar que:",
+      "choices": [
+        {
+          "text": "É sempre composta por músculo liso, sem exceções",
+          "correct": false,
+          "why": "Existem exceções descritas: músculo estriado no esófago proximal e canal anal distal."
+        },
+        {
+          "text": "No esófago proximal e no canal anal distal é composta por músculo estriado, relacionado com o controlo voluntário da deglutição e da defecação",
+          "correct": true
+        },
+        {
+          "text": "No estômago apresenta apenas duas camadas",
+          "correct": false,
+          "why": "O estômago apresenta três camadas de músculo liso na muscular externa (longitudinal externa, circular média e oblíqua interna)."
+        },
+        {
+          "text": "É desprovida de qualquer plexo nervoso",
+          "correct": false,
+          "why": "A muscular externa contém o plexo mioentérico (Auerbach) entre as suas duas camadas."
+        },
+        {
+          "text": "No intestino delgado tem uma camada circular mais espessa que no intestino grosso",
+          "correct": false,
+          "why": "O intestino grosso é descrito como tendo a camada longitudinal mais espessada (ténias), não o intestino delgado a camada circular."
+        }
+      ],
+      "explanation": "No esófago proximal e no canal anal distal, a muscular externa é composta por músculo estriado (esfíncteres), relacionado com o controlo voluntário da deglutição e da defecação.",
+      "reasoning": "1. Rever as variações da muscular externa ao longo do trato digestivo. 2. A contraria diretamente esta exceção - eliminar. 3. C é incorreto (o estômago tem 3 camadas) - eliminar. 4. D contraria a presença do plexo mioentérico - eliminar. 5. E não é uma comparação descrita no texto desta forma - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0174",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/esofago"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Na mucosa esofágica, o epitélio pavimentoso estratificado não queratinizado pode conter, em alguns indivíduos, glândulas do tipo cárdico na lâmina própria, encontradas em aproximadamente:",
+      "choices": [
+        {
+          "text": "1% dos indivíduos",
+          "correct": false,
+          "why": "Esta percentagem é demasiado baixa relativamente ao valor descrito no texto."
+        },
+        {
+          "text": "16% dos indivíduos",
+          "correct": true
+        },
+        {
+          "text": "50% dos indivíduos",
+          "correct": false,
+          "why": "Esta percentagem não corresponde ao valor descrito no texto."
+        },
+        {
+          "text": "90% dos indivíduos",
+          "correct": false,
+          "why": "Esta percentagem é demasiado elevada relativamente ao valor descrito no texto."
+        },
+        {
+          "text": "100% dos indivíduos, universalmente",
+          "correct": false,
+          "why": "Estas glândulas não são universais; o texto especifica uma percentagem de 16% dos indivíduos."
+        }
+      ],
+      "explanation": "As glândulas do tipo cárdico na lâmina própria do esófago são encontradas em aproximadamente 16% dos indivíduos, sendo PAS+.",
+      "reasoning": "1. Rever a percentagem específica referida no texto. 2. A, C, D e E não correspondem ao valor descrito - eliminar todas. 3. B é a correta."
+    },
+    {
+      "id": "he-0175",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/estomago"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Na mucosa oxíntica do corpo e fundo gástricos, a porção da glândula predominantemente composta por células parietais (oxínticas) é:",
+      "choices": [
+        {
+          "text": "A base",
+          "correct": false,
+          "why": "A base é composta principalmente por células zimogénicas/principais, não por células parietais."
+        },
+        {
+          "text": "O istmo",
+          "correct": true
+        },
+        {
+          "text": "O colo",
+          "correct": false,
+          "why": "O colo é uma mistura de células principais e parietais, com células mucosas do colo, não uma predominância exclusiva de parietais."
+        },
+        {
+          "text": "A superfície da fovéola",
+          "correct": false,
+          "why": "A superfície da fovéola é composta por células mucosas da superfície, distintas das glândulas gástricas propriamente ditas."
+        },
+        {
+          "text": "Nenhuma zona específica - estão distribuídas uniformemente",
+          "correct": false,
+          "why": "A distribuição celular varia claramente entre as três porções descritas (base, colo, istmo)."
+        }
+      ],
+      "explanation": "O istmo da glândula gástrica oxíntica é predominantemente composto por células parietais; a base é composta principalmente por células zimogénicas/principais, e o colo por uma mistura de ambas com células mucosas do colo.",
+      "reasoning": "1. Rever a distribuição celular nas três porções da glândula gástrica (base, colo, istmo). 2. A é predominantemente composta por células principais - eliminar. 3. C é uma mistura de células, não predominância de parietais - eliminar. 4. D refere-se às células mucosas da superfície, não às glândulas propriamente ditas - eliminar. 5. E contraria a organização por porções descrita - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0176",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/estomago"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Relativamente às células mucosas da superfície gástrica, é correto afirmar que:",
+      "choices": [
+        {
+          "text": "Apresentam núcleo e RER apicais com grânulos de mucinogénio na região basal",
+          "correct": false,
+          "why": "As localizações estão invertidas: núcleo e RER são basais, e os grânulos de mucinogénio são apicais."
+        },
+        {
+          "text": "Apresentam núcleo e RER basais, com grânulos de mucinogénio na região apical",
+          "correct": true
+        },
+        {
+          "text": "São desprovidas de qualquer organelo secretor",
+          "correct": false,
+          "why": "Estas células possuem, sim, organelos secretores (RER, grânulos de mucinogénio)."
+        },
+        {
+          "text": "Secretam pepsinogénio",
+          "correct": false,
+          "why": "A secreção de pepsinogénio é característica das células zimogénicas/principais, não das células mucosas da superfície."
+        },
+        {
+          "text": "Correspondem às células parietais",
+          "correct": false,
+          "why": "As células parietais (oxínticas) secretam HCl e fator intrínseco, sendo distintas das células mucosas da superfície."
+        }
+      ],
+      "explanation": "As células mucosas da superfície gástrica apresentam núcleo e RER basais, com grânulos de mucinogénio na região apical.",
+      "reasoning": "1. Rever a polaridade celular descrita para as células mucosas da superfície. 2. A inverte as localizações corretas - eliminar. 3. C contraria a presença de RER e grânulos - eliminar. 4. D descreve as células principais/zimogénicas, não as mucosas de superfície - eliminar. 5. E confunde dois tipos celulares distintos - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0177",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/intestino-delgado"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "As células responsáveis pela secreção de substâncias antimicrobianas (lisozima e alfa-defensinas), localizadas na base das glândulas intestinais, denominam-se:",
+      "choices": [
+        {
+          "text": "Enterócitos",
+          "correct": false,
+          "why": "Os enterócitos têm função absortiva, não são responsáveis pela secreção de substâncias antimicrobianas."
+        },
+        {
+          "text": "Células de Paneth",
+          "correct": true
+        },
+        {
+          "text": "Células M",
+          "correct": false,
+          "why": "As células M têm função de transporte de antigénios do lúmen, não de secreção antimicrobiana."
+        },
+        {
+          "text": "Células enteroendócrinas",
+          "correct": false,
+          "why": "As células enteroendócrinas produzem hormonas peptídicas, não substâncias antimicrobianas."
+        },
+        {
+          "text": "Células caliciformes",
+          "correct": false,
+          "why": "As células caliciformes produzem muco, não substâncias antimicrobianas como lisozima e defensinas."
+        }
+      ],
+      "explanation": "As células de Paneth, localizadas na base das glândulas intestinais, secretam substâncias antimicrobianas como a lisozima e as alfa-defensinas, tendo função reguladora da flora intestinal.",
+      "reasoning": "1. Rever a função e localização das células de Paneth. 2. A tem função absortiva, não antimicrobiana - eliminar. 3. C tem função de transporte de antigénios, não secreção antimicrobiana direta - eliminar. 4. D produz hormonas peptídicas, não substâncias antimicrobianas - eliminar. 5. E produz muco, não substâncias antimicrobianas - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0178",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/intestino-delgado"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "As células M do intestino delgado, localizadas acima das placas de Peyer, têm como principal função:",
+      "choices": [
+        {
+          "text": "Absorção de nutrientes através de microvilosidades altas",
+          "correct": false,
+          "why": "A absorção de nutrientes é função dos enterócitos, não das células M."
+        },
+        {
+          "text": "Facilitar o transporte de antigénios do lúmen para células dendríticas, macrófagos e linfócitos subjacentes",
+          "correct": true
+        },
+        {
+          "text": "Secreção de muco protetor",
+          "correct": false,
+          "why": "A secreção de muco é função das células caliciformes, não das células M."
+        },
+        {
+          "text": "Produção de hormonas peptídicas como a secretina",
+          "correct": false,
+          "why": "A produção de hormonas peptídicas é função das células enteroendócrinas, não das células M."
+        },
+        {
+          "text": "Secreção de substâncias antimicrobianas",
+          "correct": false,
+          "why": "A secreção de substâncias antimicrobianas é função das células de Paneth, não das células M."
+        }
+      ],
+      "explanation": "As células M possuem uma invaginação basolateral que forma um espaço de ligação a células dendríticas, macrófagos e linfócitos, reduzindo a distância entre as vesículas com antigénios do lúmen e estas células, facilitando assim o transporte de antigénios.",
+      "reasoning": "1. Rever a função imunológica específica das células M. 2. A descreve os enterócitos, não as células M - eliminar. 3. C descreve as células caliciformes - eliminar. 4. D descreve as células enteroendócrinas - eliminar. 5. E descreve as células de Paneth - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0179",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/intestino-delgado"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Relativamente às diferenças entre o jejuno e o íleo, é correto afirmar que:",
+      "choices": [
+        {
+          "text": "O íleo tem maior área absortiva e superfície mais irregular",
+          "correct": false,
+          "why": "Estas características (maior área absortiva, superfície mais irregular) descrevem o jejuno, não o íleo."
+        },
+        {
+          "text": "O jejuno tem mais células caliciformes que o íleo",
+          "correct": false,
+          "why": "É o oposto: o íleo tem mais células caliciformes que o jejuno."
+        },
+        {
+          "text": "O jejuno tem parede mais espessa, lúmen maior e mais enterócitos que células caliciformes, comparativamente ao íleo",
+          "correct": true
+        },
+        {
+          "text": "O íleo tem menor quantidade de GALT que o jejuno",
+          "correct": false,
+          "why": "É o oposto: o íleo tem maior quantidade de GALT (placas de Peyer) que o jejuno."
+        },
+        {
+          "text": "Não existem diferenças histológicas relevantes entre jejuno e íleo",
+          "correct": false,
+          "why": "Existem diferenças histológicas claramente descritas entre jejuno e íleo."
+        }
+      ],
+      "explanation": "O jejuno tem maior área absortiva, superfície mais irregular (plicae circulares), parede mais espessa, lúmen maior e mais enterócitos que células caliciformes; o íleo tem superfície mais lisa, mais células caliciformes e maior quantidade de GALT (placas de Peyer).",
+      "reasoning": "1. Rever a tabela comparativa jejuno vs. íleo. 2. A inverte as características corretas (estas descrevem o jejuno) - eliminar. 3. B é o oposto (o íleo tem mais células caliciformes) - eliminar. 4. D é o oposto (o íleo tem maior quantidade de GALT) - eliminar. 5. E contraria as diferenças claramente descritas - eliminar. 6. C é a correta."
+    },
+    {
+      "id": "he-0180",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/intestino-delgado"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "As glândulas de Brunner, encontradas na submucosa do duodeno, têm como função principal:",
+      "choices": [
+        {
+          "text": "Produzir uma secreção com pH de 8,1 a 9,3 que protege as células da acidez gástrica",
+          "correct": true
+        },
+        {
+          "text": "Secretar ácido clorídrico",
+          "correct": false,
+          "why": "A secreção de ácido clorídrico é função das células parietais gástricas, não das glândulas de Brunner."
+        },
+        {
+          "text": "Produzir enzimas antimicrobianas",
+          "correct": false,
+          "why": "A produção de enzimas antimicrobianas é função das células de Paneth, não das glândulas de Brunner."
+        },
+        {
+          "text": "Secretar hormonas enteroendócrinas",
+          "correct": false,
+          "why": "A secreção de hormonas enteroendócrinas é função das células enteroendócrinas, não das glândulas de Brunner."
+        },
+        {
+          "text": "Absorver nutrientes lipídicos",
+          "correct": false,
+          "why": "A absorção de nutrientes lipídicos é função dos enterócitos, não das glândulas de Brunner."
+        }
+      ],
+      "explanation": "As glândulas de Brunner (submucosas), tubulares e ramificadas, com características mistas, produzem uma secreção com pH de 8,1 a 9,3 que protege as células da acidez gástrica.",
+      "reasoning": "1. Rever a função específica das glândulas de Brunner. 2. B descreve as células parietais gástricas - eliminar. 3. C descreve as células de Paneth - eliminar. 4. D descreve as células enteroendócrinas - eliminar. 5. E descreve os enterócitos - eliminar. 6. A é a correta."
+    },
+    {
+      "id": "he-0181",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/intestino-grosso-e-canal-anal"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Relativamente à mucosa do intestino grosso, comparativamente à do intestino delgado, é correto afirmar que:",
+      "choices": [
+        {
+          "text": "Apresenta vilosidades bem desenvolvidas",
+          "correct": false,
+          "why": "O intestino grosso não apresenta vilosidades, ao contrário do intestino delgado."
+        },
+        {
+          "text": "Apresenta criptas de Lieberkuhn lineares e organizadas, mas sem vilosidades",
+          "correct": true
+        },
+        {
+          "text": "É desprovida de células caliciformes",
+          "correct": false,
+          "why": "O intestino grosso apresenta, sim, células caliciformes, e em maior quantidade que produzem mais mucinas."
+        },
+        {
+          "text": "Não apresenta qualquer tecido linfóide associado",
+          "correct": false,
+          "why": "O intestino grosso apresenta GALT contínuo com o do íleo terminal, mais desenvolvido, especialmente no apêndice."
+        },
+        {
+          "text": "Tem menos células caliciformes que o intestino delgado",
+          "correct": false,
+          "why": "É o oposto: há aumento na quantidade de células caliciformes no intestino grosso."
+        }
+      ],
+      "explanation": "A mucosa do intestino grosso apresenta criptas de Lieberkuhn lineares e organizadas, mas não apresenta vilosidades, ao contrário do intestino delgado.",
+      "reasoning": "1. Rever a diferença estrutural fundamental entre as mucosas do intestino grosso e delgado. 2. A contraria diretamente a ausência de vilosidades no intestino grosso - eliminar. 3. C contraria o aumento de células caliciformes descrito - eliminar. 4. D contraria a presença de GALT contínuo com o do íleo terminal - eliminar. 5. E é o oposto (há aumento na quantidade de células caliciformes) - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0182",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/intestino-grosso-e-canal-anal"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "As faixas longitudinais proeminentes de músculo, características da camada muscular externa do cego e do cólon, denominam-se:",
+      "choices": [
+        {
+          "text": "Haustrações",
+          "correct": false,
+          "why": "As haustrações são as saculações da parede do cólon, resultado da atividade das ténias, mas não são elas próprias as faixas musculares."
+        },
+        {
+          "text": "Apêndices epiplóicos",
+          "correct": false,
+          "why": "Os apêndices epiplóicos são pequenas bolsas de tecido adiposo peritoneal, não faixas musculares."
+        },
+        {
+          "text": "Ténias do cólon",
+          "correct": true
+        },
+        {
+          "text": "Plicas circulares",
+          "correct": false,
+          "why": "As plicas circulares são projeções da submucosa características do intestino delgado, não do intestino grosso."
+        },
+        {
+          "text": "Colunas de Morgagni",
+          "correct": false,
+          "why": "As colunas de Morgagni são pregas longitudinais do canal anal, não faixas musculares do cego/cólon."
+        }
+      ],
+      "explanation": "As ténias do cólon são faixas longitudinais proeminentes de músculo, características da camada muscular externa do cego e do cólon.",
+      "reasoning": "1. Rever as particularidades macroscópicas do intestino grosso. 2. A e B são outras particularidades macroscópicas distintas (não musculares longitudinais) - eliminar. 3. D é característica do intestino delgado - eliminar. 4. E é característica do canal anal - eliminar. 5. C é a correta."
+    },
+    {
+      "id": "he-0183",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/intestino-grosso-e-canal-anal"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A linha pectínea do canal anal corresponde à transição entre epitélio cilíndrico simples e epitélio pavimentoso estratificado, marcando a localização embrionária de:",
+      "choices": [
+        {
+          "text": "A membrana orofaríngea",
+          "correct": false,
+          "why": "A membrana orofaríngea separa a cavidade oral primitiva da faringe, sem relação com o canal anal."
+        },
+        {
+          "text": "A membrana anal (localização da membrana cloacal no embrião)",
+          "correct": true
+        },
+        {
+          "text": "A placa cloacal exclusivamente na sua porção anterior",
+          "correct": false,
+          "why": "A descrição no texto refere especificamente a membrana anal, não a placa cloacal na sua generalidade."
+        },
+        {
+          "text": "O ducto vitelino",
+          "correct": false,
+          "why": "O ducto vitelino não tem relação com a linha pectínea do canal anal."
+        },
+        {
+          "text": "O septo transverso",
+          "correct": false,
+          "why": "O septo transverso está relacionado com o desenvolvimento hepático, sem relação com a linha pectínea."
+        }
+      ],
+      "explanation": "A linha pectínea marca a zona de transição do epitélio no canal anal (⅓ médio), correspondendo à localização embrionária da membrana anal (parte da membrana cloacal).",
+      "reasoning": "1. Rever a localização embrionária associada à linha pectínea. 2. A refere-se a outra membrana embrionária, sem relação com o canal anal - eliminar. 3. C não corresponde à descrição específica dada - eliminar. 4. D e E não têm relação com a linha pectínea - eliminar. 5. B é a correta."
+    },
+    {
+      "id": "he-0184",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/figado-e-vias-biliares"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Relativamente ao suprimento sanguíneo hepático, é correto afirmar que:",
+      "choices": [
+        {
+          "text": "A veia porta hepática é responsável por 70% do suprimento e tem um lúmen maior do que a artéria hepática associada",
+          "correct": true
+        },
+        {
+          "text": "A artéria hepática é responsável por 70% do suprimento sanguíneo",
+          "correct": false,
+          "why": "É o oposto: a veia porta é responsável por 70% e a artéria hepática por apenas 30% do suprimento."
+        },
+        {
+          "text": "A veia porta hepática transporta sangue proveniente exclusivamente do coração",
+          "correct": false,
+          "why": "A veia porta hepática transporta sangue proveniente do trato gastrointestinal, pâncreas e baço, não do coração."
+        },
+        {
+          "text": "O ducto colédoco participa no suprimento sanguíneo do fígado",
+          "correct": false,
+          "why": "O ducto colédoco transporta bílis, não sangue, não participando no suprimento sanguíneo."
+        },
+        {
+          "text": "A artéria hepática tem lúmen maior que a veia porta",
+          "correct": false,
+          "why": "É o oposto: a veia porta tem lúmen maior do que a artéria hepática associada."
+        }
+      ],
+      "explanation": "A veia porta hepática é responsável por 70% do suprimento sanguíneo hepático (proveniente do trato gastrointestinal, pâncreas e baço) e tem um lúmen maior do que a artéria hepática associada, que é responsável pelos restantes 30%.",
+      "reasoning": "1. Rever as percentagens e características dos vasos das tríades porta. 2. B inverte as percentagens corretas - eliminar. 3. C contraria a origem gastrointestinal/esplénica/pancreática do sangue portal - eliminar. 4. D confunde o ducto biliar com um vaso sanguíneo - eliminar. 5. E inverte a comparação de lúmen correta - eliminar. 6. A é a correta."
+    },
+    {
+      "id": "he-0185",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/figado-e-vias-biliares"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "No lóbulo clássico (hexagonal) do fígado, o foco estrutural e funcional está centrado em:",
+      "choices": [
+        {
+          "text": "Uma tríade porta, com foco no fluxo da bílis",
+          "correct": false,
+          "why": "Esta é a definição do lóbulo porta (triangular), centrado numa tríade porta, com foco no fluxo da bílis."
+        },
+        {
+          "text": "Uma vénula hepática terminal (veia central), com foco no fluxo de sangue",
+          "correct": true
+        },
+        {
+          "text": "O eixo curto e longo definidos por tríades porta e veias centrais",
+          "correct": false,
+          "why": "Esta é a definição do ácino hepático (losango), definido pelo eixo entre duas tríades porta e duas veias centrais."
+        },
+        {
+          "text": "A vesícula biliar",
+          "correct": false,
+          "why": "A vesícula biliar não é o centro de organização do lóbulo hepático clássico."
+        },
+        {
+          "text": "O ducto pancreático principal",
+          "correct": false,
+          "why": "O ducto pancreático principal não tem relação com a organização do lóbulo hepático."
+        }
+      ],
+      "explanation": "O lóbulo clássico (hexagonal) está centrado na vénula hepática terminal (veia central), sendo definido nos ângulos por tríades porta, com foco no fluxo de sangue.",
+      "reasoning": "1. Rever a definição do lóbulo clássico. 2. A descreve o lóbulo porta (triangular), não o clássico - eliminar. 3. C descreve o ácino hepático (losango) - eliminar. 4. D e E não são relevantes para a definição do lóbulo clássico - eliminar. 5. B é a correta."
+    },
+    {
+      "id": "he-0186",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/figado-e-vias-biliares"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "O ácino hepático (em forma de losango) é útil na correlação entre perfusão sanguínea e atividade metabólica/doença porque define:",
+      "choices": [
+        {
+          "text": "Três zonas de hepatócitos numeradas de 1 a 3, de acordo com a oxigenação do sangue, sendo a zona 1 a mais próxima do sangue arterial",
+          "correct": true
+        },
+        {
+          "text": "Apenas uma zona homogénea de oxigenação",
+          "correct": false,
+          "why": "O ácino hepático define precisamente três zonas distintas de oxigenação, não uma zona homogénea."
+        },
+        {
+          "text": "As porções que secretam bílis para o ducto biliar, exclusivamente",
+          "correct": false,
+          "why": "Esta é a função descrita para o lóbulo porta, não para o ácino hepático."
+        },
+        {
+          "text": "O fluxo de sangue centrado na vénula hepática terminal",
+          "correct": false,
+          "why": "Este é o foco descrito para o lóbulo clássico, não para o ácino hepático."
+        },
+        {
+          "text": "A localização exclusiva das células de Kupffer",
+          "correct": false,
+          "why": "A localização das células de Kupffer não é a característica que define o ácino hepático."
+        }
+      ],
+      "explanation": "O ácino hepático define três zonas de hepatócitos (1 a 3), conforme a oxigenação do sangue - a zona 1 apresenta maior teor de oxigénio por maior proximidade ao sangue arterial - sendo útil na correlação entre perfusão sanguínea e atividade metabólica/doença.",
+      "reasoning": "1. Rever a organização zonal do ácino hepático. 2. B contraria a existência de três zonas distintas - eliminar. 3. C descreve a função do lóbulo porta, não do ácino - eliminar. 4. D descreve o foco do lóbulo clássico, não do ácino - eliminar. 5. E não é a característica definidora do ácino hepático - eliminar. 6. A é a correta."
+    },
+    {
+      "id": "he-0187",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/figado-e-vias-biliares"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "As células de Kupffer, que fazem parte da parede dos sinusóides hepáticos, têm como principal função:",
+      "choices": [
+        {
+          "text": "Armazenamento de vitamina A",
+          "correct": false,
+          "why": "O armazenamento de vitamina A é função das células de Ito, não das células de Kupffer."
+        },
+        {
+          "text": "Degradação final de eritrócitos danificados, com possível acumulação de hemossiderina",
+          "correct": true
+        },
+        {
+          "text": "Produção de albumina e fibrinogénio",
+          "correct": false,
+          "why": "A produção de proteínas plasmáticas é função dos hepatócitos, não das células de Kupffer."
+        },
+        {
+          "text": "Secreção biliar direta",
+          "correct": false,
+          "why": "A secreção biliar direta é função dos hepatócitos, não das células de Kupffer."
+        },
+        {
+          "text": "Produção de bílis a partir do colesterol",
+          "correct": false,
+          "why": "A produção de bílis a partir do colesterol é função dos hepatócitos, não das células de Kupffer."
+        }
+      ],
+      "explanation": "As células de Kupffer, parte do sistema fagocítico mononuclear na parede dos sinusóides, são responsáveis pela degradação final de eritrócitos danificados, podendo resultar em acumulação de hemossiderina.",
+      "reasoning": "1. Rever a função específica das células de Kupffer. 2. A descreve as células de Ito - eliminar. 3. C e E descrevem funções dos hepatócitos - eliminar. 4. D não é a função direta descrita para as células de Kupffer - eliminar. 5. B é a correta."
+    },
+    {
+      "id": "he-0188",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/figado-e-vias-biliares"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "As células de Ito, localizadas no espaço perisinusoidal de Dissé, são responsáveis por:",
+      "choices": [
+        {
+          "text": "Fagocitose de eritrócitos danificados",
+          "correct": false,
+          "why": "A fagocitose de eritrócitos danificados é função das células de Kupffer, não das células de Ito."
+        },
+        {
+          "text": "Armazenamento de vitamina A",
+          "correct": true
+        },
+        {
+          "text": "Produção de proteínas plasmáticas",
+          "correct": false,
+          "why": "A produção de proteínas plasmáticas é função dos hepatócitos, não das células de Ito."
+        },
+        {
+          "text": "Formação da cápsula hepática",
+          "correct": false,
+          "why": "A formação da cápsula hepática não é a função descrita para as células de Ito."
+        },
+        {
+          "text": "Secreção de bílis",
+          "correct": false,
+          "why": "A secreção de bílis é função dos hepatócitos, não das células de Ito."
+        }
+      ],
+      "explanation": "As células de Ito (fibroblastos modificados, com núcleos heterocromáticos), localizadas no espaço perisinusoidal de Dissé, são responsáveis pelo armazenamento de vitamina A.",
+      "reasoning": "1. Rever a função específica das células de Ito. 2. A descreve as células de Kupffer - eliminar. 3. C e E descrevem funções dos hepatócitos - eliminar. 4. D não corresponde à função das células de Ito - eliminar. 5. B é a correta."
+    },
+    {
+      "id": "he-0189",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/figado-e-vias-biliares"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Relativamente ao fluxo biliar dentro do fígado, a estrutura que constitui a localização das células-tronco hepáticas é:",
+      "choices": [
+        {
+          "text": "O canalículo biliar",
+          "correct": false,
+          "why": "O canalículo biliar é o local de secreção direta de bílis pelos hepatócitos, não a localização das células-tronco."
+        },
+        {
+          "text": "O canal de Hering/dúctulos terminais",
+          "correct": true
+        },
+        {
+          "text": "O ducto biliar interlobular",
+          "correct": false,
+          "why": "O ducto biliar interlobular corresponde às tríades porta, composto por colangiócitos, sem esta função específica."
+        },
+        {
+          "text": "O ducto biliar intra-hepático",
+          "correct": false,
+          "why": "O ducto biliar intra-hepático é um segmento posterior do fluxo biliar, sem esta função específica."
+        },
+        {
+          "text": "O ducto hepático comum",
+          "correct": false,
+          "why": "O ducto hepático comum é um segmento ainda mais posterior (extra-hepático), sem esta função específica."
+        }
+      ],
+      "explanation": "O canal de Hering/dúctulos terminais, revestidos de hepatócitos e colangiócitos, constituem a localização das células-tronco hepáticas.",
+      "reasoning": "1. Rever a sequência do fluxo biliar e identificar a estrutura específica das células-tronco. 2. A é o primeiro segmento do fluxo, sem esta função - eliminar. 3. C, D e E são segmentos posteriores compostos por colangiócitos, sem esta função específica - eliminar. 4. B é a correta."
+    },
+    {
+      "id": "he-0190",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/pancreas"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "As células centro-acinares do pâncreas exócrino caracterizam-se por:",
+      "choices": [
+        {
+          "text": "Terem grânulos de zimogénio acidófilos abundantes",
+          "correct": false,
+          "why": "Os grânulos de zimogénio acidófilos abundantes são característicos das células acinares, não das centro-acinares."
+        },
+        {
+          "text": "Serem células pavimentosas sem grânulos secretores, fracamente coradas pela eosina, constituindo o início dos ductos intercalares",
+          "correct": true
+        },
+        {
+          "text": "Produzirem enzimas digestivas diretamente para o lúmen intestinal",
+          "correct": false,
+          "why": "A produção de enzimas digestivas é função das células acinares, não das centro-acinares."
+        },
+        {
+          "text": "Corresponderem às células dos ilhéus de Langerhans",
+          "correct": false,
+          "why": "As células dos ilhéus de Langerhans pertencem ao componente endócrino, distinto das células centro-acinares do componente exócrino."
+        },
+        {
+          "text": "Formarem o ducto pancreático principal",
+          "correct": false,
+          "why": "O ducto pancreático principal é uma estrutura mais avançada do sistema ductal, não corresponde às células centro-acinares."
+        }
+      ],
+      "explanation": "As células centro-acinares constituem o início dos ductos intercalares (ductos coletores), sendo células pavimentosas sem grânulos secretores, fracamente coradas pela eosina.",
+      "reasoning": "1. Rever a descrição morfológica das células centro-acinares. 2. A descreve as células acinares, não as centro-acinares - eliminar. 3. C descreve as células acinares - eliminar. 4. D confunde componente exócrino com endócrino - eliminar. 5. E atribui uma função errada (o ducto principal é formado mais adiante no sistema ductal) - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0191",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "gastrointestinal/pancreas"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "No sistema ductal do pâncreas exócrino, os ductos interlobulares, com epitélio cilíndrico baixo e células enteroendócrinas e caliciformes ocasionais, têm como função:",
+      "choices": [
+        {
+          "text": "Produção de enzimas digestivas primárias",
+          "correct": false,
+          "why": "A produção de enzimas digestivas primárias é função das células acinares, não dos ductos interlobulares."
+        },
+        {
+          "text": "Secreção de água e bicarbonatos, reduzindo o pH da secreção pancreática exócrina e aumentando o volume de fluido",
+          "correct": true
+        },
+        {
+          "text": "Absorção de nutrientes",
+          "correct": false,
+          "why": "A absorção de nutrientes não é a função descrita para os ductos interlobulares pancreáticos."
+        },
+        {
+          "text": "Armazenamento de insulina",
+          "correct": false,
+          "why": "O armazenamento de insulina relaciona-se com o componente endócrino (ilhéus), não com os ductos exócrinos."
+        },
+        {
+          "text": "Produção de bílis",
+          "correct": false,
+          "why": "A produção de bílis é função hepática, sem relação com os ductos pancreáticos."
+        }
+      ],
+      "explanation": "Os ductos interlobulares, com células enteroendócrinas e caliciformes ocasionais, são responsáveis pela secreção de água e bicarbonatos, o que reduz o pH da secreção pancreática exócrina e aumenta o volume de fluido.",
+      "reasoning": "1. Rever a função específica atribuída aos ductos interlobulares. 2. A é função das células acinares, não dos ductos interlobulares - eliminar. 3. C não é a função descrita - eliminar. 4. D confunde componente exócrino com endócrino - eliminar. 5. E é função hepática, não pancreática - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0192",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-feminino"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "O sistema de ductos responsável pela origem da maior parte do sistema genital feminino (trompa de falópio, útero e epitélio da superfície do ovário) denomina-se:",
+      "choices": [
+        {
+          "text": "Sistema de ductos mesonéfricos (wolffianos)",
+          "correct": false,
+          "why": "Os ductos mesonéfricos (wolffianos) dão origem ao sistema de ductos masculino, não ao feminino."
+        },
+        {
+          "text": "Sistema de ductos paramesonéfricos (mullerianos)",
+          "correct": true
+        },
+        {
+          "text": "Ducto pronéfrico",
+          "correct": false,
+          "why": "O ducto pronéfrico é uma estrutura vestigial do desenvolvimento renal precoce, sem relação com o sistema genital feminino."
+        },
+        {
+          "text": "Botão uretérico",
+          "correct": false,
+          "why": "O botão uretérico origina a porção coletora dos rins e ureteres, sem relação com o sistema genital feminino."
+        },
+        {
+          "text": "Ducto metanéfrico",
+          "correct": false,
+          "why": "O ducto metanéfrico está relacionado com o desenvolvimento renal, não com o sistema genital feminino."
+        }
+      ],
+      "explanation": "O sistema de ductos paramesonéfricos (mullerianos) dá origem à maior parte do sistema genital feminino - trompa de falópio, útero e epitélio da superfície do ovário (sistema mulleriano).",
+      "reasoning": "1. Rever qual sistema de ductos é responsável pela genitália feminina. 2. A é responsável pela diferenciação masculina, não feminina - eliminar. 3. C, D e E pertencem ao desenvolvimento do sistema urinário, não genital - eliminar. 4. B é a correta."
+    },
+    {
+      "id": "he-0193",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-feminino"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "O ponto de contacto entre os ductos mullerianos e o seio urogenital, às 8 semanas de gestação, denomina-se:",
+      "choices": [
+        {
+          "text": "Tubérculo mulleriano",
+          "correct": true
+        },
+        {
+          "text": "Canal uterovaginal",
+          "correct": false,
+          "why": "O canal uterovaginal é formado pela fusão dos ductos mullerianos, sendo uma estrutura distinta do ponto de contacto com o seio urogenital."
+        },
+        {
+          "text": "Cordão sexual primitivo",
+          "correct": false,
+          "why": "O cordão sexual primitivo é uma estrutura do desenvolvimento testicular, sem relação com este contexto."
+        },
+        {
+          "text": "Blastema metanéfrico",
+          "correct": false,
+          "why": "O blastema metanéfrico está relacionado com o desenvolvimento renal, não com este contexto."
+        },
+        {
+          "text": "Crista genital",
+          "correct": false,
+          "why": "A crista genital é a estrutura inicial da gónada indiferenciada, não o ponto de contacto descrito."
+        }
+      ],
+      "explanation": "O tubérculo mulleriano é o ponto de contacto entre os ductos mullerianos e o seio urogenital, às 8 semanas de gestação.",
+      "reasoning": "1. Rever o evento específico às 8 semanas de gestação. 2. B refere-se à estrutura formada pela fusão dos ductos mullerianos, não ao ponto de contacto com o seio urogenital - eliminar. 3. C, D e E não correspondem a esta estrutura específica - eliminar. 4. A é a correta."
+    },
+    {
+      "id": "he-0194",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-feminino/ovario"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Os folículos primordiais, presentes em grande número à nascença (400 000 a 1 000 000), caracterizam-se por:",
+      "choices": [
+        {
+          "text": "Conter oócitos I com desenvolvimento suspenso, rodeados por uma única camada de células foliculares",
+          "correct": true
+        },
+        {
+          "text": "Apresentarem já um antro preenchido por fluido",
+          "correct": false,
+          "why": "A formação do antro é característica do folículo secundário (antral), uma fase muito posterior ao primordial."
+        },
+        {
+          "text": "Estarem rodeados pela zona pelúcida e várias camadas de células da granulosa",
+          "correct": false,
+          "why": "A zona pelúcida e múltiplas camadas da granulosa caracterizam o folículo primário multilamelar/maduro, não o primordial."
+        },
+        {
+          "text": "Corresponderem à fase final da maturação folicular",
+          "correct": false,
+          "why": "É o oposto: o folículo primordial corresponde à fase mais inicial, não à fase final da maturação."
+        },
+        {
+          "text": "Estarem já sob influência direta do pico de LH",
+          "correct": false,
+          "why": "O pico de LH ocorre próximo da ovulação, numa fase muito posterior à do folículo primordial."
+        }
+      ],
+      "explanation": "Os folículos primordiais contêm oócitos I cujo desenvolvimento foi suspenso, rodeados por uma camada única de células foliculares.",
+      "reasoning": "1. Rever a definição da fase mais inicial do desenvolvimento folicular. 2. B descreve o folículo secundário/antral - eliminar. 3. C descreve o folículo primário multilamelar/maduro - eliminar. 4. D é o oposto (é a fase mais inicial) - eliminar. 5. E refere-se ao momento da ovulação, muito mais tardio - eliminar. 6. A é a correta."
+    },
+    {
+      "id": "he-0195",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-feminino/ovario"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "O antro folicular, espaço preenchido por fluido que aumenta com a maturação do folículo, surge caracteristicamente em qual fase de desenvolvimento folicular?",
+      "choices": [
+        {
+          "text": "Folículo primordial",
+          "correct": false,
+          "why": "O folículo primordial é a fase mais inicial, sem qualquer formação de antro."
+        },
+        {
+          "text": "Folículo primário unilamelar",
+          "correct": false,
+          "why": "O folículo primário unilamelar é uma fase anterior à formação do antro."
+        },
+        {
+          "text": "Folículo secundário (antral)",
+          "correct": true
+        },
+        {
+          "text": "Corpo lúteo",
+          "correct": false,
+          "why": "O corpo lúteo é a estrutura formada após a ovulação, a partir dos restos do folículo, não uma fase de desenvolvimento com antro."
+        },
+        {
+          "text": "Corpo albicans",
+          "correct": false,
+          "why": "O corpo albicans é uma cicatriz fibrosa resultante da involução do corpo lúteo, numa fase muito posterior."
+        }
+      ],
+      "explanation": "O folículo secundário (antral) é caracterizado pela formação do antro, espaço com fluido que aumenta com a maturação do folículo.",
+      "reasoning": "1. Identificar a fase de desenvolvimento folicular associada à formação do antro. 2. A e B são fases anteriores, sem antro - eliminar. 3. D e E são estruturas pós-ovulatórias, não fases de desenvolvimento folicular pré-ovulatório com esta característica - eliminar. 4. C é a correta."
+    },
+    {
+      "id": "he-0196",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-feminino/ovario"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A teca interna dos folículos ovarianos, camada mais vascularizada, é responsável pela secreção de:",
+      "choices": [
+        {
+          "text": "Progesterona diretamente",
+          "correct": false,
+          "why": "A produção direta de progesterona é função das células da granulosa no corpo lúteo, não diretamente da teca interna no folículo antral."
+        },
+        {
+          "text": "Andrógenos, que são posteriormente convertidos em estrogénio pelas células da granulosa",
+          "correct": true
+        },
+        {
+          "text": "Ácido hialurónico exclusivamente",
+          "correct": false,
+          "why": "O ácido hialurónico é produzido pelas células da granulosa nos corpúsculos de Call-Exner, não pela teca interna."
+        },
+        {
+          "text": "Inibina mülleriana",
+          "correct": false,
+          "why": "A inibina mülleriana é produzida pelas células de Sertoli no sistema genital masculino, sem relação com a teca interna."
+        },
+        {
+          "text": "FSH",
+          "correct": false,
+          "why": "O FSH é produzido pela adeno-hipófise, não pela teca interna."
+        }
+      ],
+      "explanation": "A teca interna, camada mais vascularizada do folículo, é responsável pela secreção de andrógenos, que são convertidos em estrogénio pelas células da granulosa.",
+      "reasoning": "1. Rever a função hormonal específica da teca interna. 2. A é função das células da granulosa do corpo lúteo, não diretamente da teca interna no folículo antral - eliminar. 3. C descreve os corpúsculos de Call-Exner, não a teca interna - eliminar. 4. D é produzida pelas células de Sertoli no sistema genital masculino - eliminar. 5. E é produzida pela adeno-hipófise - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0197",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-feminino/ovario"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "No corpo lúteo, formado após a ovulação, as células da granulosa e as células da teca interna secretam, respetivamente:",
+      "choices": [
+        {
+          "text": "Estrogénios e progesterona",
+          "correct": false,
+          "why": "As secreções estão invertidas: as células da granulosa secretam progesterona e as da teca secretam estrogénios."
+        },
+        {
+          "text": "Progesterona e estrogénios",
+          "correct": true
+        },
+        {
+          "text": "FSH e LH",
+          "correct": false,
+          "why": "O FSH e o LH são produzidos pela adeno-hipófise, não pelas células do corpo lúteo."
+        },
+        {
+          "text": "Testosterona e androstenediona",
+          "correct": false,
+          "why": "A testosterona e a androstenediona são hormonas associadas ao sistema genital masculino (células de Leydig), não ao corpo lúteo."
+        },
+        {
+          "text": "Inibina e ativina",
+          "correct": false,
+          "why": "A inibina e a ativina não são as hormonas principais atribuídas a estas células no corpo lúteo neste contexto."
+        }
+      ],
+      "explanation": "No corpo lúteo, as células da granulosa (grandes, poliédricas, com lípidos) secretam progesterona; as células da teca interna (pequenas) secretam estrogénios.",
+      "reasoning": "1. Rever a função hormonal de cada tipo celular no corpo lúteo. 2. A inverte as secreções corretas - eliminar. 3. C, D e E não correspondem às hormonas secretadas por estas células no corpo lúteo - eliminar. 4. B é a correta."
+    },
+    {
+      "id": "he-0198",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-feminino/trompas-uterinas"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Nas trompas uterinas, as células intercalares secretoras, com uma projeção apical abaulada acima da superfície epitelial, denominam-se:",
+      "choices": [
+        {
+          "text": "Células ciliadas",
+          "correct": false,
+          "why": "As células ciliadas são o outro tipo celular do epitélio tubário, com cílios que batem em direção ao útero, distintas das células de Peg."
+        },
+        {
+          "text": "Células de Peg",
+          "correct": true
+        },
+        {
+          "text": "Células basais",
+          "correct": false,
+          "why": "As células basais não são descritas como o tipo celular secretor do epitélio tubário."
+        },
+        {
+          "text": "Células caliciformes",
+          "correct": false,
+          "why": "O epitélio tubário não contém células caliciformes, segundo o texto."
+        },
+        {
+          "text": "Células de Paneth",
+          "correct": false,
+          "why": "As células de Paneth são características do intestino delgado, não das trompas uterinas."
+        }
+      ],
+      "explanation": "As células de Peg são células intercalares secretoras das trompas uterinas, que apresentam uma projeção apical abaulada acima da superfície epitelial.",
+      "reasoning": "1. Rever os tipos celulares do epitélio tubário. 2. A descreve o outro tipo celular presente (com cílios que batem em direção ao útero), não as secretoras - eliminar. 3. C, D e E não são descritas no epitélio tubário - eliminar. 4. B é a correta."
+    },
+    {
+      "id": "he-0199",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-feminino/trompas-uterinas"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Relativamente à variação morfológica das trompas uterinas de acordo com o local da secção, é correto afirmar que:",
+      "choices": [
+        {
+          "text": "O istmo tem parede muscular fina com 2 camadas",
+          "correct": false,
+          "why": "É o oposto: o istmo tem parede de músculo liso espessa com 3 camadas."
+        },
+        {
+          "text": "A ampola tem parede muscular espessa com 3 camadas",
+          "correct": false,
+          "why": "É o oposto: a ampola tem parede muscular mais fina com 2 camadas."
+        },
+        {
+          "text": "O infundíbulo, com fimbrias terminais, não tem parede muscular e apresenta predomínio de células ciliadas",
+          "correct": true
+        },
+        {
+          "text": "O istmo apresenta predomínio de células ciliadas",
+          "correct": false,
+          "why": "É o oposto: o istmo apresenta predomínio de células secretoras, não ciliadas."
+        },
+        {
+          "text": "A ampola não apresenta projeções da mucosa",
+          "correct": false,
+          "why": "A ampola apresenta, sim, aumento do número e complexidade arquitetural das projeções da mucosa."
+        }
+      ],
+      "explanation": "O infundíbulo com fimbrias terminais não tem parede muscular, apresentando fimbrias de 1mm de espessura e predomínio de células ciliadas.",
+      "reasoning": "1. Rever a tabela de variação morfológica das trompas por região. 2. A inverte as características do istmo (parede espessa com 3 camadas) - eliminar. 3. B inverte as características da ampola (parede mais fina com 2 camadas) - eliminar. 4. D é o oposto (o istmo tem predomínio de células secretoras) - eliminar. 5. E contraria o aumento de complexidade das projeções na ampola - eliminar. 6. C é a correta."
+    },
+    {
+      "id": "he-0200",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-feminino/utero"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "No endométrio uterino, a camada retida durante a menstruação, responsável pela regeneração do endométrio e apenas ligeiramente responsiva às alterações hormonais, denomina-se:",
+      "choices": [
+        {
+          "text": "Camada funcional",
+          "correct": false,
+          "why": "A camada funcional é a que sofre descamação na menstruação e responde às variações hormonais, sendo o oposto da camada basal."
+        },
+        {
+          "text": "Camada basal",
+          "correct": true
+        },
+        {
+          "text": "Miométrio",
+          "correct": false,
+          "why": "O miométrio é a camada muscular da parede uterina, distinta das camadas do endométrio."
+        },
+        {
+          "text": "Perimétrio",
+          "correct": false,
+          "why": "O perimétrio é a túnica externa (serosa/adventícia) da parede uterina, distinta das camadas do endométrio."
+        },
+        {
+          "text": "Endocolo",
+          "correct": false,
+          "why": "O endocolo é uma estrutura do colo do útero, não do endométrio do corpo uterino."
+        }
+      ],
+      "explanation": "A camada basal do endométrio é retida durante a menstruação, sendo responsável pela regeneração do endométrio e apenas ligeiramente responsiva às alterações hormonais.",
+      "reasoning": "1. Distinguir camada funcional (que descama) de camada basal (que é retida). 2. A é a camada que sofre alterações e descamação, não a retida - eliminar. 3. C e D são outras camadas da parede uterina, não do endométrio propriamente - eliminar. 4. E pertence ao colo do útero, não ao corpo - eliminar. 5. B é a correta."
+    },
+    {
+      "id": "he-0201",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-feminino/utero"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Os quistos de Naboth, resultantes da metaplasia pavimentosa na zona de transformação cervical, formam-se por:",
+      "choices": [
+        {
+          "text": "Obliteração das invaginações glandulares do endocolo por muco retido",
+          "correct": true
+        },
+        {
+          "text": "Proliferação neoplásica do epitélio exocervical",
+          "correct": false,
+          "why": "Os quistos de Naboth resultam de um processo de metaplasia e obliteração glandular, não de proliferação neoplásica."
+        },
+        {
+          "text": "Infeção bacteriana crónica",
+          "correct": false,
+          "why": "A infeção bacteriana crónica não é o mecanismo descrito para a formação destes quistos."
+        },
+        {
+          "text": "Rutura do miométrio",
+          "correct": false,
+          "why": "A rutura do miométrio não tem relação com a formação dos quistos de Naboth, que ocorrem no colo uterino."
+        },
+        {
+          "text": "Acumulação de sangue menstrual na cavidade uterina",
+          "correct": false,
+          "why": "A acumulação de sangue menstrual não é o mecanismo descrito para estes quistos cervicais."
+        }
+      ],
+      "explanation": "Os quistos de Naboth formam-se quando a metaplasia pavimentosa causa a obliteração do lúmen das invaginações glandulares do endocolo, com retenção do muco e formação de quistos.",
+      "reasoning": "1. Rever o mecanismo específico de formação dos quistos de Naboth. 2. B contraria a natureza não neoplásica descrita - eliminar. 3. C, D e E não correspondem ao mecanismo descrito - eliminar. 4. A é a correta."
+    },
+    {
+      "id": "he-0202",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-feminino/ciclo-menstrual"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Durante a fase secretora (lútea) do ciclo uterino, a progesterona estimula as células epiteliais uterinas a:",
+      "choices": [
+        {
+          "text": "Proliferar rapidamente através de mitoses",
+          "correct": false,
+          "why": "A proliferação mitótica rápida caracteriza a fase proliferativa (regulada por estrogénios), não a fase secretora."
+        },
+        {
+          "text": "Acumular glicogénio, com alongamento das artérias espiraladas",
+          "correct": true
+        },
+        {
+          "text": "Descamar a camada funcional",
+          "correct": false,
+          "why": "A descamação da camada funcional ocorre na fase menstrual, no início de um novo ciclo, não na fase secretora."
+        },
+        {
+          "text": "Reduzir a espessura do endométrio",
+          "correct": false,
+          "why": "É o oposto: na fase secretora há hipertrofia das glândulas e aumento da espessura do endométrio."
+        },
+        {
+          "text": "Inibir a secreção glandular",
+          "correct": false,
+          "why": "É o oposto: numa fase mais tardia da fase secretora ocorre secreção ativa das glândulas."
+        }
+      ],
+      "explanation": "Na fase secretora, após a ovulação, a progesterona estimula as células epiteliais uterinas a acumular glicogénio e as artérias espiraladas a alongar.",
+      "reasoning": "1. Rever os efeitos da progesterona na fase secretora. 2. A descreve a fase proliferativa, regulada por estrogénios, não a fase secretora - eliminar. 3. C descreve o início de um novo ciclo (fase menstrual), não a fase secretora - eliminar. 4. D é o oposto (há hipertrofia glandular e aumento de espessura) - eliminar. 5. E é o oposto (ocorre secreção ativa) - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0203",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-feminino/ciclo-menstrual"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A ovulação, marcada pela conclusão da primeira divisão meiótica e formação de um oócito secundário, é induzida por:",
+      "choices": [
+        {
+          "text": "Um pico de FSH",
+          "correct": false,
+          "why": "O FSH é elevado na fase folicular precoce, estimulando o crescimento folicular, mas não é o gatilho direto da ovulação."
+        },
+        {
+          "text": "Um pico de LH",
+          "correct": true
+        },
+        {
+          "text": "Níveis baixos de estrogénio",
+          "correct": false,
+          "why": "Níveis baixos de estrogénio não são o mecanismo descrito para induzir a ovulação."
+        },
+        {
+          "text": "Níveis baixos de progesterona",
+          "correct": false,
+          "why": "Níveis baixos de progesterona não são o mecanismo descrito para induzir a ovulação."
+        },
+        {
+          "text": "Um pico de prolactina",
+          "correct": false,
+          "why": "A prolactina não é referida no texto como indutora da ovulação."
+        }
+      ],
+      "explanation": "A ovulação é induzida por um pico de LH; após esta, os restos do folículo modificam-se sob influência da secreção continuada de LH pela adeno-hipófise, formando o corpo lúteo.",
+      "reasoning": "1. Rever a hormona diretamente responsável pela indução da ovulação. 2. A é elevada na fase folicular precoce, mas não é o gatilho direto da ovulação descrito - eliminar. 3. C e D não correspondem ao mecanismo descrito - eliminar. 4. E não é referida como indutora da ovulação - eliminar. 5. B é a correta."
+    },
+    {
+      "id": "he-0204",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-feminino/ciclo-menstrual"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Relativamente às fases do ciclo menstrual, a ordem correta é:",
+      "choices": [
+        {
+          "text": "Lútea, folicular, menstrual, pré-menstrual",
+          "correct": false,
+          "why": "Esta ordem não corresponde à sequência cronológica correta do ciclo."
+        },
+        {
+          "text": "Menstrual, folicular/proliferativa, lútea/secretora, pré-menstrual/isquémica",
+          "correct": true
+        },
+        {
+          "text": "Folicular, menstrual, pré-menstrual, lútea",
+          "correct": false,
+          "why": "Esta ordem não corresponde à sequência cronológica correta do ciclo."
+        },
+        {
+          "text": "Pré-menstrual, lútea, folicular, menstrual",
+          "correct": false,
+          "why": "Esta ordem está completamente invertida relativamente à sequência correta."
+        },
+        {
+          "text": "Menstrual, lútea, folicular, pré-menstrual",
+          "correct": false,
+          "why": "Esta ordem inverte a posição das fases folicular e lútea."
+        }
+      ],
+      "explanation": "A ordem correta das fases do ciclo menstrual é: menstrual (dias 1-4), folicular ou proliferativa (dias 4-15), lútea ou secretora (dias 15-27), pré-menstrual ou isquémica (dia 28).",
+      "reasoning": "1. Rever a sequência cronológica das fases do ciclo menstrual. 2. A, C, D e E apresentam ordens incorretas - eliminar todas. 3. B corresponde à ordem correta descrita no texto."
+    },
+    {
+      "id": "he-0205",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-feminino/vagina-e-vulva"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A mucosa vaginal, apesar de poder ser confundida histologicamente com o esófago, distingue-se deste por:",
+      "choices": [
+        {
+          "text": "Possuir camada muscular da mucosa bem definida e glândulas",
+          "correct": false,
+          "why": "É precisamente o oposto: a vagina não tem camada muscular da mucosa nem glândulas, ao contrário do esófago."
+        },
+        {
+          "text": "Não possuir camada muscular da mucosa nem glândulas",
+          "correct": true
+        },
+        {
+          "text": "Ser revestida por epitélio cilíndrico simples",
+          "correct": false,
+          "why": "A vagina é revestida por epitélio pavimentoso estratificado não queratinizado, não cilíndrico simples."
+        },
+        {
+          "text": "Não possuir lâmina própria",
+          "correct": false,
+          "why": "A vagina possui, sim, lâmina própria de tecido conjuntivo laxo rico em fibras elásticas."
+        },
+        {
+          "text": "Ser desprovida de fibras elásticas",
+          "correct": false,
+          "why": "A lâmina própria vaginal é descrita como rica em fibras elásticas, não desprovida delas."
+        }
+      ],
+      "explanation": "A mucosa vaginal pode ser confundida com o esófago (ambos com epitélio pavimentoso estratificado não queratinizado), mas distingue-se por não ter camada muscular da mucosa nem glândulas.",
+      "reasoning": "1. Rever a distinção específica feita no texto entre vagina e esófago. 2. A contraria diretamente esta distinção - eliminar. 3. C contraria o tipo de epitélio vaginal (pavimentoso, não cilíndrico) - eliminar. 4. D contraria a presença de lâmina própria descrita - eliminar. 5. E contraria a riqueza em fibras elásticas descrita - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0206",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-feminino/vagina-e-vulva"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "As glândulas de Bartholin, produtoras de muco e localizadas na região póstero-lateral da vagina, caracterizam-se por:",
+      "choices": [
+        {
+          "text": "Serem análogas à próstata, com revestimento urotelial",
+          "correct": false,
+          "why": "Esta descrição corresponde às glândulas de Skene, análogas à próstata, não às glândulas de Bartholin."
+        },
+        {
+          "text": "Terem ácinos de epitélio colunar produtor de muco, com núcleos picnóticos e citoplasma pálido abundante",
+          "correct": true
+        },
+        {
+          "text": "Corresponderem às glândulas de Skene",
+          "correct": false,
+          "why": "As glândulas de Bartholin são estruturalmente distintas das glândulas de Skene, que são periuretrais e análogas à próstata."
+        },
+        {
+          "text": "Serem glândulas sebáceas modificadas",
+          "correct": false,
+          "why": "As glândulas de Bartholin não são descritas como glândulas sebáceas modificadas."
+        },
+        {
+          "text": "Não produzirem qualquer secreção",
+          "correct": false,
+          "why": "As glândulas de Bartholin produzem, sim, muco, sendo glândulas vulvo-vaginais secretoras."
+        }
+      ],
+      "explanation": "As glândulas de Bartholin (vulvo-vaginais) têm ácinos de epitélio colunar produtor de muco, caracterizado por núcleos picnóticos com citoplasma pálido abundante, e estroma densamente colagenizado.",
+      "reasoning": "1. Rever a descrição histológica das glândulas de Bartholin. 2. A e C descrevem as glândulas de Skene, análogas à próstata, não as de Bartholin - eliminar. 3. D não corresponde à descrição das glândulas de Bartholin - eliminar. 4. E contraria a função secretora descrita - eliminar. 5. B é a correta."
+    },
+    {
+      "id": "he-0207",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-masculino"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "O fator determinante do testículo (Sry), localizado no cromossoma Y, atua estimulando a expressão de:",
+      "choices": [
+        {
+          "text": "Sox-9, que inicia a diferenciação de células estromais indiferenciadas em células de Sertoli",
+          "correct": true
+        },
+        {
+          "text": "WT-1 exclusivamente",
+          "correct": false,
+          "why": "O WT-1 é expresso na mesoderme intermédia, importante na formação renal inicial, não sendo o alvo direto de ativação do Sry."
+        },
+        {
+          "text": "Lim-1",
+          "correct": false,
+          "why": "O Lim-1, quando silenciado, impede a formação de rins e gónadas, mas não é o alvo direto de ativação do Sry."
+        },
+        {
+          "text": "Cdx-2",
+          "correct": false,
+          "why": "O Cdx-2 está relacionado com a diferenciação do sistema digestivo, sem relação com a ação do Sry."
+        },
+        {
+          "text": "Hoxa-10",
+          "correct": false,
+          "why": "O Hoxa-10 está relacionado com a diferenciação do trato genital masculino numa fase posterior, não sendo o alvo direto do Sry."
+        }
+      ],
+      "explanation": "O Sry estimula a expressão de Sox-9, que inicia a via de diferenciação de células estromais indiferenciadas em células de Sertoli e reforça a atividade FGF-9.",
+      "reasoning": "1. Rever o mecanismo de ação do Sry na diferenciação gonadal. 2. B, C, D e E não correspondem ao alvo direto de ativação do Sry descrito no texto - eliminar todas. 3. A é a correta."
+    },
+    {
+      "id": "he-0208",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-masculino"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Se a ativação das células de Sertoli não ocorrer atempadamente durante o desenvolvimento gonadal, o que sucede às células germinativas primordiais (PGCs)?",
+      "choices": [
+        {
+          "text": "Entram em meiose e a gónada diferencia-se em ovário",
+          "correct": true
+        },
+        {
+          "text": "Diferenciam-se diretamente em células de Leydig",
+          "correct": false,
+          "why": "As células de Leydig têm origem distinta das PGCs, não sendo esta a consequência descrita."
+        },
+        {
+          "text": "Sofrem apoptose maciça sem qualquer consequência gonadal",
+          "correct": false,
+          "why": "O texto não descreve apoptose maciça sem consequência, mas sim entrada em meiose e diferenciação em ovário."
+        },
+        {
+          "text": "Migram para a crista genital contralateral",
+          "correct": false,
+          "why": "A migração para a crista genital contralateral não é a consequência descrita no texto."
+        },
+        {
+          "text": "Formam diretamente os túbulos seminíferos",
+          "correct": false,
+          "why": "A formação dos túbulos seminíferos depende da diferenciação em testículo, que precisamente não ocorre neste cenário."
+        }
+      ],
+      "explanation": "Se a ativação das células de Sertoli não for atempada, as PGCs entram em meiose e a gónada diferencia-se em ovário.",
+      "reasoning": "1. Rever a consequência descrita da falha de ativação atempada das células de Sertoli. 2. B, C, D e E não correspondem à consequência descrita no texto - eliminar todas. 3. A é a correta."
+    },
+    {
+      "id": "he-0209",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-masculino"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Durante a 8ª semana de gestação, as células fetais de Leydig tornam-se reconhecíveis e começam a sintetizar testosterona e androstenediona, regulado por:",
+      "choices": [
+        {
+          "text": "SF-1",
+          "correct": true
+        },
+        {
+          "text": "WT-1",
+          "correct": false,
+          "why": "O WT-1 está envolvido na formação renal inicial e na diferenciação de células somáticas da gónada, mas não é o regulador direto da síntese hormonal de Leydig referido neste contexto."
+        },
+        {
+          "text": "Sry",
+          "correct": false,
+          "why": "O Sry atua numa fase anterior, estimulando o Sox-9 e a diferenciação em células de Sertoli, não regulando diretamente a síntese hormonal de Leydig."
+        },
+        {
+          "text": "Cdx-2",
+          "correct": false,
+          "why": "O Cdx-2 está relacionado com a diferenciação do sistema digestivo, sem relação com a síntese hormonal de Leydig."
+        },
+        {
+          "text": "Pax5",
+          "correct": false,
+          "why": "O Pax5 está relacionado com a diferenciação de linfócitos B, sem relação com este contexto."
+        }
+      ],
+      "explanation": "A síntese de testosterona e androstenediona pelas células fetais de Leydig, a partir da 8ª semana, é regulada pelo SF-1.",
+      "reasoning": "1. Identificar o regulador específico referido para a síntese hormonal das células de Leydig. 2. B, C, D e E não correspondem ao regulador descrito neste contexto específico - eliminar todas. 3. A é a correta."
+    },
+    {
+      "id": "he-0210",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-masculino"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A inibina mülleriana (hormona anti-mülleriana), produzida pelas células de Sertoli, tem como principal função:",
+      "choices": [
+        {
+          "text": "Estimular a diferenciação dos ductos mesonéfricos em epidídimo e ductos deferentes",
+          "correct": false,
+          "why": "A estimulação dos ductos mesonéfricos é função da testosterona, produzida pelas células de Leydig, não da inibina mülleriana."
+        },
+        {
+          "text": "Induzir a involução dos precursores dos ductos genitais femininos (regressão dos ductos paramesonéfricos)",
+          "correct": true
+        },
+        {
+          "text": "Estimular diretamente a espermatogénese fetal",
+          "correct": false,
+          "why": "A espermatogénese é estimulada pelas células de Leydig na puberdade, não diretamente pela inibina mülleriana fetal."
+        },
+        {
+          "text": "Promover a descida testicular",
+          "correct": false,
+          "why": "A descida testicular é regulada por outros fatores (androgénios, Insl-3, testosterona), não pela inibina mülleriana."
+        },
+        {
+          "text": "Inibir a produção de testosterona",
+          "correct": false,
+          "why": "A inibina mülleriana não tem a função descrita de inibir a produção de testosterona."
+        }
+      ],
+      "explanation": "A inibina mülleriana, produzida pelas células de Sertoli, induz a involução dos precursores dos ductos genitais femininos, promovendo a regressão dos ductos paramesonéfricos.",
+      "reasoning": "1. Rever a função específica da inibina mülleriana. 2. A é função da testosterona, produzida pelas células de Leydig, não da inibina mülleriana - eliminar. 3. C, D e E não correspondem à função descrita - eliminar. 4. B é a correta."
+    },
+    {
+      "id": "he-0211",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-masculino"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A testosterona, produzida pelas células de Leydig fetais, estimula a diferenciação dos ductos mesonéfricos em:",
+      "choices": [
+        {
+          "text": "Ductos eferentes, epidídimo, canais deferentes e ducto ejaculatório",
+          "correct": true
+        },
+        {
+          "text": "Trompas uterinas e útero",
+          "correct": false,
+          "why": "As trompas uterinas e o útero derivam dos ductos paramesonéfricos (mullerianos), que regridem no sexo masculino, não são estimulados pela testosterona."
+        },
+        {
+          "text": "Vagina e vulva",
+          "correct": false,
+          "why": "A vagina e a vulva também derivam de estruturas femininas que regridem no sexo masculino."
+        },
+        {
+          "text": "Ovários",
+          "correct": false,
+          "why": "Os ovários não derivam dos ductos mesonéfricos nem são estimulados pela testosterona neste contexto."
+        },
+        {
+          "text": "Bexiga e ureteres",
+          "correct": false,
+          "why": "A bexiga e os ureteres têm origem embriológica distinta (sistema urinário), não são as estruturas resultantes da diferenciação dos ductos mesonéfricos genitais."
+        }
+      ],
+      "explanation": "A testosterona, produzida pelas células de Leydig, estimula a diferenciação dos ductos mesonéfricos em ductos eferentes, epidídimo, canais deferentes e ducto ejaculatório.",
+      "reasoning": "1. Rever as estruturas derivadas dos ductos mesonéfricos sob ação da testosterona. 2. B, C e D pertencem ao sistema mulleriano/genital feminino, regredido no sexo masculino - eliminar. 3. E pertence ao sistema urinário, com origem embriológica distinta - eliminar. 4. A é a correta."
+    },
+    {
+      "id": "he-0212",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-masculino"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A segunda fase da descida testicular, denominada descida transabdominal, que leva os testículos até o nível do anel inguinal, é comandada por:",
+      "choices": [
+        {
+          "text": "Testosterona",
+          "correct": false,
+          "why": "A testosterona comanda a terceira fase (descida transinguinal), não a segunda fase."
+        },
+        {
+          "text": "Insl-3, produzido pelas células de Leydig",
+          "correct": true
+        },
+        {
+          "text": "Androgénios atuando no ligamento suspensor cranial",
+          "correct": false,
+          "why": "Os androgénios atuando no ligamento suspensor cranial comandam a primeira fase, não a segunda."
+        },
+        {
+          "text": "Inibina mülleriana",
+          "correct": false,
+          "why": "A inibina mülleriana não é o regulador descrito para a descida testicular."
+        },
+        {
+          "text": "SF-1",
+          "correct": false,
+          "why": "O SF-1 está envolvido na diferenciação gonadal inicial, não especificamente na descida transabdominal."
+        }
+      ],
+      "explanation": "A segunda fase da descida testicular (descida transabdominal), que leva os testículos até o anel inguinal, é comandada pelo Insl-3, produzido pelas células de Leydig.",
+      "reasoning": "1. Rever as três fases da descida testicular e os respetivos reguladores. 2. A e C descrevem a terceira fase (transinguinal) e a primeira fase, respetivamente - eliminar. 3. D e E não são os reguladores desta fase específica - eliminar. 4. B é a correta."
+    },
+    {
+      "id": "he-0213",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-masculino"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Relativamente à meiose das células germinativas masculinas durante o desenvolvimento fetal, é correto afirmar que:",
+      "choices": [
+        {
+          "text": "Ocorre normalmente a partir da 8ª semana de gestação",
+          "correct": false,
+          "why": "A meiose é, na verdade, inibida durante o desenvolvimento fetal, não ocorrendo normalmente a partir da 8ª semana."
+        },
+        {
+          "text": "É inibida, possivelmente por um fator secretado pelas células de Sertoli, e o ambiente testicular só se torna favorável à meiose na puberdade",
+          "correct": true
+        },
+        {
+          "text": "É estimulada diretamente pelo ácido retinoico produzido nos cordões testiculares",
+          "correct": false,
+          "why": "É o oposto: as células germinativas são protegidas dos efeitos indutores de meiose do ácido retinoico, pela sua localização profunda nos cordões."
+        },
+        {
+          "text": "Ocorre apenas nas células de Leydig",
+          "correct": false,
+          "why": "A meiose refere-se às células germinativas, distintas das células de Leydig (que são somáticas endócrinas)."
+        },
+        {
+          "text": "É independente da localização das células germinativas nos cordões testiculares",
+          "correct": false,
+          "why": "A localização profunda das células germinativas dentro dos cordões testiculares é precisamente o que as protege dos efeitos indutores de meiose."
+        }
+      ],
+      "explanation": "A meiose das células germinativas masculinas é inibida, possivelmente por um fator secretado pelas células de Sertoli (ainda não identificado), e o ambiente testicular só se torna favorável à meiose na puberdade.",
+      "reasoning": "1. Rever o estado da meiose nas células germinativas masculinas fetais. 2. A contraria diretamente a inibição descrita - eliminar. 3. C é o oposto (as células são protegidas dos efeitos indutores de meiose do ácido retinoico) - eliminar. 4. D confunde células germinativas com células de Leydig - eliminar. 5. E contraria a proteção conferida pela localização profunda nos cordões - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0214",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-masculino"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Antes da descida testicular, os testículos estão ancorados em dois pontos: cranialmente ao ligamento suspensor cranial e caudalmente a que estrutura?",
+      "choices": [
+        {
+          "text": "Ligamento inguinal (caudal) do mesonefro",
+          "correct": true
+        },
+        {
+          "text": "Ducto deferente",
+          "correct": false,
+          "why": "O ducto deferente não é o ponto de ancoragem caudal descrito para os testículos."
+        },
+        {
+          "text": "Túnica albugínea",
+          "correct": false,
+          "why": "A túnica albugínea é uma camada de tecido conjuntivo que separa os cordões sexuais do epitélio germinativo, não um ponto de ancoragem."
+        },
+        {
+          "text": "Gubernáculo exclusivamente na fase adulta",
+          "correct": false,
+          "why": "O ligamento inguinal do mesonefro é posteriormente denominado gubernáculo, mas nesta fase inicial ainda se designa ligamento inguinal."
+        },
+        {
+          "text": "Septo transverso",
+          "correct": false,
+          "why": "O septo transverso está relacionado com o desenvolvimento hepático, sem relação com a ancoragem testicular."
+        }
+      ],
+      "explanation": "Antes da descida, os testículos estão ancorados cranialmente ao ligamento suspensor cranial e caudalmente ao ligamento inguinal (caudal) do mesonefro.",
+      "reasoning": "1. Rever os dois pontos de ancoragem testicular pré-descida. 2. B, C, D e E não correspondem ao ponto de ancoragem caudal descrito - eliminar todas. 3. A é a correta."
+    },
+    {
+      "id": "he-0215",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-masculino/testiculo"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "As células de Leydig, encontradas no tecido intersticial testicular, caracterizam-se por:",
+      "choices": [
+        {
+          "text": "Serem células pequenas, basófilas, dispostas em túbulos",
+          "correct": false,
+          "why": "É o oposto: as células de Leydig são grandes e eosinófilas (acidófilas), encontradas no tecido intersticial, não dispostas em túbulos."
+        },
+        {
+          "text": "Serem células grandes, poligonais, eosinófilas, com núcleos vesiculados e produção endócrina de testosterona na idade adulta",
+          "correct": true
+        },
+        {
+          "text": "Estabelecerem a barreira hematotesticular",
+          "correct": false,
+          "why": "O estabelecimento da barreira hematotesticular é função das células de Sertoli, não das células de Leydig."
+        },
+        {
+          "text": "Serem exclusivamente encontradas dentro dos túbulos seminíferos",
+          "correct": false,
+          "why": "As células de Leydig localizam-se no tecido intersticial, fora dos túbulos seminíferos."
+        },
+        {
+          "text": "Não apresentarem qualquer relação com vasos sanguíneos",
+          "correct": false,
+          "why": "As células de Leydig encontram-se, frequentemente, próximas de vasos sanguíneos no tecido intersticial."
+        }
+      ],
+      "explanation": "As células de Leydig são células grandes, poligonais, eosinófilas (acidófilas), com núcleos vesiculados e redondos, encontradas no tecido intersticial (frequentemente próximas de vasos sanguíneos), responsáveis pela produção endócrina de testosterona na idade adulta.",
+      "reasoning": "1. Rever a morfologia e localização das células de Leydig. 2. A contraria a morfologia descrita (grandes, eosinófilas) - eliminar. 3. C descreve as células de Sertoli - eliminar. 4. D contraria a localização intersticial (fora dos túbulos) - eliminar. 5. E contraria a proximidade descrita a vasos sanguíneos - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0216",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-masculino/testiculo"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Os cristais de Reinke, identificáveis nas células de Leydig, são característicos de testículos:",
+      "choices": [
+        {
+          "text": "Pré-puberdade exclusivamente",
+          "correct": false,
+          "why": "Os cristais de Reinke não são característicos da fase pré-puberdade, mas sim pós-puberdade."
+        },
+        {
+          "text": "Pós-puberdade",
+          "correct": true
+        },
+        {
+          "text": "Fetais",
+          "correct": false,
+          "why": "Os testículos fetais não apresentam tipicamente os cristais de Reinke, identificáveis apenas pós-puberdade."
+        },
+        {
+          "text": "De recém-nascidos",
+          "correct": false,
+          "why": "Os testículos de recém-nascidos não apresentam tipicamente os cristais de Reinke, identificáveis apenas pós-puberdade."
+        },
+        {
+          "text": "Não são identificáveis em nenhuma fase da vida",
+          "correct": false,
+          "why": "Os cristais de Reinke são, sim, identificáveis - especificamente em testículos pós-puberdade."
+        }
+      ],
+      "explanation": "Os cristais de Reinke são identificáveis em testículos pós-puberdade.",
+      "reasoning": "1. Rever a fase da vida associada à presença dos cristais de Reinke. 2. A, C e D descrevem fases anteriores à puberdade, quando estes cristais não são tipicamente identificáveis - eliminar. 3. E contraria diretamente a existência destes cristais - eliminar. 4. B é a correta."
+    },
+    {
+      "id": "he-0217",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-masculino/testiculo"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "As células de Sertoli, células epiteliais dos túbulos seminíferos, têm como funções, entre outras:",
+      "choices": [
+        {
+          "text": "Produção endócrina de testosterona",
+          "correct": false,
+          "why": "A produção endócrina de testosterona é função das células de Leydig, não das células de Sertoli."
+        },
+        {
+          "text": "Estabelecer a barreira hematotesticular e dar suporte às células germinativas através de projeções citoplasmáticas, com secreção de inibina e ABP",
+          "correct": true
+        },
+        {
+          "text": "Fagocitose de eritrócitos danificados",
+          "correct": false,
+          "why": "A fagocitose de eritrócitos danificados é função das células de Kupffer hepáticas, sem relação com as células de Sertoli."
+        },
+        {
+          "text": "Produção de PSA",
+          "correct": false,
+          "why": "A produção de PSA é função da próstata, não das células de Sertoli."
+        },
+        {
+          "text": "Armazenamento de vitamina A",
+          "correct": false,
+          "why": "O armazenamento de vitamina A é função das células de Ito hepáticas, sem relação com as células de Sertoli."
+        }
+      ],
+      "explanation": "As células de Sertoli estabelecem a barreira hematotesticular, dão suporte às células germinativas através de projeções citoplasmáticas, e têm secreção endócrina e exócrina (inibina, ABP).",
+      "reasoning": "1. Rever as funções específicas das células de Sertoli. 2. A é função das células de Leydig, não de Sertoli - eliminar. 3. C descreve as células de Kupffer hepáticas - eliminar. 4. D descreve a próstata - eliminar. 5. E descreve as células de Ito hepáticas - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0218",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-masculino/testiculo"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A rede testicular, localizada no mediastino testicular, é revestida por epitélio cúbico ou cilíndrico baixo cujas células apresentam qual característica distintiva?",
+      "choices": [
+        {
+          "text": "Múltiplos cílios longos e móveis",
+          "correct": false,
+          "why": "É descrito um único cílio apical, não múltiplos cílios longos e móveis."
+        },
+        {
+          "text": "Um único cílio apical e poucas pequenas microvilosidades curtas",
+          "correct": true
+        },
+        {
+          "text": "Ausência total de projeções apicais",
+          "correct": false,
+          "why": "As células da rede testicular apresentam, sim, projeções apicais (cílio e microvilosidades curtas)."
+        },
+        {
+          "text": "Estereocílios abundantes",
+          "correct": false,
+          "why": "Os estereocílios abundantes são característicos do epitélio do epidídimo e ducto deferente, não da rede testicular."
+        },
+        {
+          "text": "Bordas em escova semelhantes ao túbulo contornado proximal renal",
+          "correct": false,
+          "why": "As bordas em escova são características do túbulo contornado proximal renal, não da rede testicular."
+        }
+      ],
+      "explanation": "As células do epitélio da rede testicular possuem um único cílio apical e poucas pequenas microvilosidades curtas.",
+      "reasoning": "1. Rever a característica apical distintiva das células da rede testicular. 2. A contraria a presença de um único cílio, não múltiplos - eliminar. 3. C contraria a presença descrita de cílio e microvilosidades - eliminar. 4. D descreve o epidídimo, não a rede testicular - eliminar. 5. E não corresponde à descrição da rede testicular - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0219",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-masculino/vias-espermaticas"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "O ducto do epidídimo é revestido por qual tipo de epitélio, distinguindo-se quantos tipos de células?",
+      "choices": [
+        {
+          "text": "Epitélio cilíndrico pseudoestratificado, com 4 tipos de células (basais, principais, apicais e claras)",
+          "correct": true
+        },
+        {
+          "text": "Epitélio pavimentoso simples, com 2 tipos de células",
+          "correct": false,
+          "why": "Este tipo de epitélio não corresponde ao descrito para o ducto do epidídimo."
+        },
+        {
+          "text": "Epitélio de transição, com 3 tipos de células",
+          "correct": false,
+          "why": "Este tipo de epitélio corresponde à uretra prostática, não ao ducto do epidídimo."
+        },
+        {
+          "text": "Epitélio cúbico simples, sem distinção celular",
+          "correct": false,
+          "why": "O ducto do epidídimo apresenta distinção clara entre 4 tipos de células, não é uniforme."
+        },
+        {
+          "text": "Epitélio pavimentoso estratificado queratinizado",
+          "correct": false,
+          "why": "Este tipo de epitélio corresponde à glande peniana, não ao ducto do epidídimo."
+        }
+      ],
+      "explanation": "O ducto do epidídimo é revestido por epitélio cilíndrico pseudoestratificado, distinguindo-se 4 tipos de células: basais, principais, apicais e claras.",
+      "reasoning": "1. Rever o tipo de epitélio e os tipos celulares do ducto do epidídimo. 2. B, C, D e E não correspondem à descrição do texto - eliminar todas. 3. A é a correta."
+    },
+    {
+      "id": "he-0220",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-masculino/vias-espermaticas"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Os dúctulos/canais eferentes, que ligam a rede testicular à cabeça do epidídimo, apresentam quantas camadas estruturais principais?",
+      "choices": [
+        {
+          "text": "Uma camada, apenas epitélio",
+          "correct": false,
+          "why": "Os dúctulos eferentes têm mais do que apenas epitélio, incluindo camadas de tecido conjuntivo e músculo liso."
+        },
+        {
+          "text": "Duas camadas: epitélio e músculo liso",
+          "correct": false,
+          "why": "Os dúctulos eferentes têm três camadas, não apenas duas."
+        },
+        {
+          "text": "Três camadas: epitélio, tecido conjuntivo fino e músculo liso fino",
+          "correct": true
+        },
+        {
+          "text": "Quatro camadas, incluindo cartilagem",
+          "correct": false,
+          "why": "A cartilagem não é uma componente descrita para os dúctulos eferentes."
+        },
+        {
+          "text": "Cinco camadas, semelhante ao trato digestivo",
+          "correct": false,
+          "why": "Os dúctulos eferentes têm apenas três camadas, não cinco como no trato digestivo."
+        }
+      ],
+      "explanation": "Os dúctulos eferentes têm três camadas: o epitélio, uma camada fina de tecido conjuntivo e uma camada fina de músculo liso.",
+      "reasoning": "1. Rever o número e composição das camadas dos dúctulos eferentes. 2. A e B subestimam o número de camadas - eliminar. 3. D introduz cartilagem, não descrita nesta estrutura - eliminar. 4. E sobrestima o número de camadas - eliminar. 5. C é a correta."
+    },
+    {
+      "id": "he-0221",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-masculino/vias-espermaticas"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A uretra masculina é composta por diferentes tipos de epitélio ao longo do seu trajeto. Na porção prostática, o epitélio predominante é:",
+      "choices": [
+        {
+          "text": "Epitélio pavimentoso estratificado queratinizado",
+          "correct": false,
+          "why": "Este tipo de epitélio corresponde à fossa navicular (porção mais distal da uretra), não à porção prostática."
+        },
+        {
+          "text": "Epitélio transicional (urotélio)",
+          "correct": true
+        },
+        {
+          "text": "Epitélio cilíndrico simples",
+          "correct": false,
+          "why": "Este tipo de epitélio não corresponde à porção prostática da uretra masculina."
+        },
+        {
+          "text": "Epitélio pseudo-estratificado ciliado",
+          "correct": false,
+          "why": "O epitélio descrito para a uretra membranosa e esponjosa é cilíndrico estratificado, não pseudo-estratificado ciliado."
+        },
+        {
+          "text": "Epitélio cúbico simples",
+          "correct": false,
+          "why": "Este tipo de epitélio não é descrito para nenhum segmento da uretra masculina."
+        }
+      ],
+      "explanation": "Na porção prostática da uretra masculina, o epitélio é do tipo transicional (urotélio), podendo apresentar também áreas de epitélio cilíndrico estratificado.",
+      "reasoning": "1. Rever o tipo de epitélio de cada segmento da uretra masculina. 2. A corresponde à porção mais distal (fossa navicular) - eliminar. 3. C não é o descrito para a porção prostática - eliminar. 4. D não corresponde ao descrito - eliminar. 5. E não é o tipo descrito para nenhum segmento uretral - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0222",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-masculino/glandulas-acessorias"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A vesícula seminal segrega o líquido seminal que corresponde a aproximadamente que percentagem do fluido seminal total, contendo frutose, ácido ascórbico e prostaglandinas?",
+      "choices": [
+        {
+          "text": "15%",
+          "correct": false,
+          "why": "Esta percentagem corresponde à contribuição da próstata para o fluido seminal, não da vesícula seminal."
+        },
+        {
+          "text": "30%",
+          "correct": false,
+          "why": "Esta percentagem não corresponde ao valor descrito no texto para a vesícula seminal."
+        },
+        {
+          "text": "50%",
+          "correct": false,
+          "why": "Esta percentagem não corresponde ao valor descrito no texto para a vesícula seminal."
+        },
+        {
+          "text": "70%",
+          "correct": true
+        },
+        {
+          "text": "95%",
+          "correct": false,
+          "why": "Esta percentagem é demasiado elevada relativamente ao valor descrito no texto."
+        }
+      ],
+      "explanation": "A vesícula seminal segrega o líquido seminal que corresponde a aproximadamente 70% do fluido seminal, contendo frutose (substrato dos espermatozoides), ácido ascórbico e prostaglandinas.",
+      "reasoning": "1. Rever a percentagem específica atribuída ao fluido da vesícula seminal. 2. A corresponde à contribuição prostática, não à vesícula seminal - eliminar. 3. B, C e E não correspondem aos valores descritos - eliminar. 4. D é a correta."
+    },
+    {
+      "id": "he-0223",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-masculino/glandulas-acessorias"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "O antigénio específico da próstata (PSA), importante no diagnóstico de cancro da próstata, é produzido:",
+      "choices": [
+        {
+          "text": "Pelas vesículas seminais",
+          "correct": false,
+          "why": "As vesículas seminais produzem frutose, ácido ascórbico e prostaglandinas, não o PSA."
+        },
+        {
+          "text": "Pela próstata, juntamente com a fosfatase ácida prostática (PAP) e a fibrinolisina",
+          "correct": true
+        },
+        {
+          "text": "Pelos testículos",
+          "correct": false,
+          "why": "Os testículos produzem espermatozoides e testosterona, não o PSA."
+        },
+        {
+          "text": "Pelas glândulas bulbouretrais (Cowper)",
+          "correct": false,
+          "why": "As glândulas bulbouretrais produzem líquido pré-seminal lubrificante, não o PSA."
+        },
+        {
+          "text": "Pelo epidídimo",
+          "correct": false,
+          "why": "O epidídimo tem função de armazenamento e maturação dos espermatozoides, não produção de PSA."
+        }
+      ],
+      "explanation": "A próstata produz um líquido claro e alcalino que contém o PSA, importante no diagnóstico de cancro da próstata, bem como a fosfatase ácida prostática (PAP) e a fibrinolisina.",
+      "reasoning": "1. Rever a origem específica do PSA. 2. A, C, D e E não correspondem à glândula produtora do PSA descrita - eliminar todas. 3. B é a correta."
+    },
+    {
+      "id": "he-0224",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-masculino/penis"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Os corpos cavernosos do pénis são compostos por uma rede vascular anastomosada com trabéculas, sendo estas revestidas por:",
+      "choices": [
+        {
+          "text": "Epitélio pavimentoso estratificado queratinizado",
+          "correct": false,
+          "why": "Este tipo de epitélio corresponde à glande peniana, não às trabéculas dos corpos cavernosos."
+        },
+        {
+          "text": "Uma camada simples de endotélio (epitélio pavimentoso simples)",
+          "correct": true
+        },
+        {
+          "text": "Epitélio de transição",
+          "correct": false,
+          "why": "O epitélio de transição não é o tipo de revestimento descrito para as trabéculas dos corpos cavernosos."
+        },
+        {
+          "text": "Epitélio cilíndrico pseudoestratificado",
+          "correct": false,
+          "why": "O epitélio cilíndrico pseudoestratificado não é o tipo de revestimento descrito para as trabéculas."
+        },
+        {
+          "text": "Epitélio cúbico simples",
+          "correct": false,
+          "why": "O epitélio cúbico simples não é o tipo de revestimento descrito para as trabéculas dos corpos cavernosos."
+        }
+      ],
+      "explanation": "As trabéculas dos corpos cavernosos são revestidas por uma camada simples de endotélio (epitélio pavimentoso simples).",
+      "reasoning": "1. Rever o tipo de revestimento das trabéculas dos corpos cavernosos. 2. A descreve a glande peniana, não as trabéculas - eliminar. 3. C, D e E não correspondem ao revestimento descrito - eliminar. 4. B é a correta."
+    },
+    {
+      "id": "he-0225",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "genital-masculino/penis"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A artéria diretamente responsável pela ereção peniana, através do enchimento dos espaços vasculares dos corpos cavernosos, denomina-se:",
+      "choices": [
+        {
+          "text": "Artéria pudenda externa superficial",
+          "correct": false,
+          "why": "A veia pudenda externa superficial é responsável pela drenagem venosa, não pelo enchimento arterial responsável pela ereção."
+        },
+        {
+          "text": "Artéria profunda do pénis",
+          "correct": true
+        },
+        {
+          "text": "Artéria dorsal do pénis exclusivamente",
+          "correct": false,
+          "why": "A artéria dorsal do pénis não é descrita como a principal responsável pela ereção neste texto."
+        },
+        {
+          "text": "Artéria bulbouretral",
+          "correct": false,
+          "why": "A artéria bulbouretral não é descrita como a principal responsável pela ereção."
+        },
+        {
+          "text": "Artéria testicular",
+          "correct": false,
+          "why": "A artéria testicular irriga os testículos, sem relação com a ereção peniana."
+        }
+      ],
+      "explanation": "A artéria profunda do pénis é a principal responsável pela ereção, através do enchimento dos espaços vasculares dos corpos cavernosos com sangue.",
+      "reasoning": "1. Rever a artéria especificamente descrita como principal responsável pela ereção. 2. A é responsável pela drenagem venosa superficial, não pela ereção arterial - eliminar. 3. C, D e E não correspondem à artéria descrita como principal responsável pela ereção - eliminar. 4. B é a correta."
+    },
+    {
+      "id": "he-0226",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "urinario"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "O botão uretérico, que emerge da porção mais caudal do ducto metanéfrico e vai formar a porção coletora dos rins e ureteres, induz na mesoderme circundante a formação de:",
+      "choices": [
+        {
+          "text": "O blastema metanéfrico, que dará origem aos nefrónios",
+          "correct": true
+        },
+        {
+          "text": "O ducto pronéfrico",
+          "correct": false,
+          "why": "O ducto pronéfrico é uma estrutura vestigial de uma fase muito anterior, não induzida pelo botão uretérico."
+        },
+        {
+          "text": "O ducto mesonéfrico",
+          "correct": false,
+          "why": "O ducto mesonéfrico é uma estrutura de fase anterior à formação do botão uretérico, não induzida por este."
+        },
+        {
+          "text": "A cloaca",
+          "correct": false,
+          "why": "A cloaca é a estrutura onde o intestino posterior e o alantoide se abrem, sem relação direta com esta indução específica."
+        },
+        {
+          "text": "A membrana orofaríngea",
+          "correct": false,
+          "why": "A membrana orofaríngea pertence ao desenvolvimento do tubo digestivo, sem relação com o desenvolvimento renal."
+        }
+      ],
+      "explanation": "O botão uretérico induz, na mesoderme do cordão nefrogénico circundante, a formação do blastema metanéfrico, que por sua vez, induzido pelos túbulos coletores, dará origem aos nefrónios (nefrogénese).",
+      "reasoning": "1. Rever o processo de indução mesenquimal pelo botão uretérico. 2. B e C são ductos de fases embriológicas anteriores (pronéfrico, mesonéfrico), não induzidos pelo botão uretérico - eliminar. 3. D e E não correspondem a este processo específico - eliminar. 4. A é a correta."
+    },
+    {
+      "id": "he-0227",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "urinario/rim"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "O córtex renal apresenta tonalidade vermelha intensa e aspeto granular devido, principalmente, a:",
+      "choices": [
+        {
+          "text": "Presença exclusiva de tecido adiposo",
+          "correct": false,
+          "why": "O tecido adiposo não é a explicação para o aspeto granular do córtex renal."
+        },
+        {
+          "text": "Numerosos segmentos contorcidos dos túbulos proximais e distais cortados em vários planos, e à presença de corpúsculos renais",
+          "correct": true
+        },
+        {
+          "text": "Ausência de vascularização",
+          "correct": false,
+          "why": "O córtex renal é altamente vascularizado, não desprovido de vascularização."
+        },
+        {
+          "text": "Presença exclusiva das ansas de Henle",
+          "correct": false,
+          "why": "As ansas de Henle são predominantemente uma estrutura medular (raios medulares), não a explicação principal para o aspeto cortical."
+        },
+        {
+          "text": "Depósitos de cálcio",
+          "correct": false,
+          "why": "Depósitos de cálcio não são a explicação para o aspeto granular do córtex renal normal."
+        }
+      ],
+      "explanation": "O aspeto granular do córtex renal deve-se principalmente aos numerosos segmentos contorcidos dos túbulos proximais e distais, cortados em vários planos, e à presença de corpúsculos renais entremeados pela rede tubular.",
+      "reasoning": "1. Rever a explicação histológica do aspeto granular cortical. 2. A, C, D e E não correspondem à explicação descrita no texto - eliminar todas. 3. B é a correta."
+    },
+    {
+      "id": "he-0228",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "urinario/rim"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "A camada visceral da cápsula de Bowman é constituída por que tipo de células altamente especializadas?",
+      "choices": [
+        {
+          "text": "Podócitos",
+          "correct": true
+        },
+        {
+          "text": "Células mesangiais",
+          "correct": false,
+          "why": "As células mesangiais não são a descrição dada para a camada visceral da cápsula de Bowman no texto."
+        },
+        {
+          "text": "Células justaglomerulares",
+          "correct": false,
+          "why": "As células justaglomerulares fazem parte do aparelho justaglomerular, cobrindo as arteríolas, não constituindo a camada visceral da cápsula de Bowman."
+        },
+        {
+          "text": "Células da mácula densa",
+          "correct": false,
+          "why": "As células da mácula densa pertencem ao túbulo contornado distal, componente do aparelho justaglomerular, não à cápsula de Bowman."
+        },
+        {
+          "text": "Células principais",
+          "correct": false,
+          "why": "Este termo não corresponde ao tipo celular descrito para a cápsula de Bowman."
+        }
+      ],
+      "explanation": "Os podócitos são as células altamente especializadas que constituem a camada visceral da cápsula de Bowman, revestindo os capilares glomerulares.",
+      "reasoning": "1. Rever o tipo celular específico da camada visceral da cápsula de Bowman. 2. B não é mencionada explicitamente nesta função no texto - eliminar. 3. C e D pertencem ao aparelho justaglomerular, com localização e função distintas - eliminar. 4. E não é um tipo celular renal descrito neste contexto - eliminar. 5. A é a correta."
+    },
+    {
+      "id": "he-0229",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "urinario/rim"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "As células da mácula densa, componente tubular do aparelho justaglomerular, ao detetarem uma diminuição na concentração de sódio, induzem:",
+      "choices": [
+        {
+          "text": "Vasoconstrição da arteríola eferente",
+          "correct": false,
+          "why": "A vasoconstrição da arteríola eferente é induzida pelas células justaglomerulares (via renina), não pelas células da mácula densa."
+        },
+        {
+          "text": "Vasodilatação da arteríola aferente",
+          "correct": true
+        },
+        {
+          "text": "Produção direta de eritropoietina",
+          "correct": false,
+          "why": "A produção de eritropoietina não é a função descrita para as células da mácula densa."
+        },
+        {
+          "text": "Encerramento completo do glomérulo",
+          "correct": false,
+          "why": "O objetivo destas alterações é favorecer, não impedir, a filtração glomerular."
+        },
+        {
+          "text": "Vasoconstrição da arteríola aferente",
+          "correct": false,
+          "why": "É o oposto: as células da mácula densa induzem vasodilatação, não vasoconstrição, da arteríola aferente."
+        }
+      ],
+      "explanation": "As células da mácula densa, ao detetarem diminuição na concentração de sódio, induzem vasodilatação da arteríola aferente, aumentando o influxo de sangue e favorecendo a filtração.",
+      "reasoning": "1. Distinguir a função das células da mácula densa (sódio, arteríola aferente) da função das células justaglomerulares (pressão, arteríola eferente, renina). 2. A e E descrevem a ação das células justaglomerulares, não da mácula densa - eliminar. 3. C não é a função descrita para a mácula densa - eliminar. 4. D contraria o objetivo de favorecer a filtração - eliminar. 5. B é a correta."
+    },
+    {
+      "id": "he-0230",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "urinario/rim"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "As células justaglomerulares, ao detetarem uma diminuição na pressão sanguínea, produzem uma hormona que induz vasoconstrição da arteríola eferente. Esta hormona denomina-se:",
+      "choices": [
+        {
+          "text": "Eritropoietina",
+          "correct": false,
+          "why": "A eritropoietina é produzida pelo rim em resposta à diminuição de oxigénio, não pelas células justaglomerulares em resposta à pressão, e não tem esta ação vasomotora direta."
+        },
+        {
+          "text": "Renina",
+          "correct": true
+        },
+        {
+          "text": "Aldosterona",
+          "correct": false,
+          "why": "A aldosterona é produzida pelo córtex suprarrenal (zona glomerulosa), não pelas células justaglomerulares renais."
+        },
+        {
+          "text": "ADH",
+          "correct": false,
+          "why": "A ADH é produzida no hipotálamo e armazenada na neuro-hipófise, não pelas células justaglomerulares."
+        },
+        {
+          "text": "PTH",
+          "correct": false,
+          "why": "A PTH é produzida pela paratiroide, sem relação com o aparelho justaglomerular renal."
+        }
+      ],
+      "explanation": "As células justaglomerulares, ao detetarem diminuição na pressão sanguínea, produzem renina, que induz vasoconstrição da arteríola eferente.",
+      "reasoning": "1. Rever a hormona específica produzida pelas células justaglomerulares neste contexto. 2. A é produzida também pelo rim, mas em resposta à hipóxia, não à pressão, e não induz vasoconstrição da arteríola eferente - eliminar. 3. C, D e E não são produzidas pelas células justaglomerulares - eliminar. 4. B é a correta."
+    },
+    {
+      "id": "he-0231",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "urinario/rim"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Comparativamente aos túbulos contornados distais (TCD), os túbulos contornados proximais (TCP) caracterizam-se por:",
+      "choices": [
+        {
+          "text": "Terem diâmetro menor e lúmen perfeitamente redondo",
+          "correct": false,
+          "why": "Estas características (diâmetro menor, lúmen redondo) descrevem os TCD, não os TCP."
+        },
+        {
+          "text": "Terem diâmetro maior, lúmen irregular/em forma de estrela, bordas em escova e maior razão citoplasma/núcleo",
+          "correct": true
+        },
+        {
+          "text": "Não possuírem qualquer tipo de microvilosidades",
+          "correct": false,
+          "why": "Os TCP possuem, sim, microvilosidades longas (bordas em escova), ao contrário do que esta opção sugere."
+        },
+        {
+          "text": "Corarem menos intensamente devido à ausência de mitocôndrias",
+          "correct": false,
+          "why": "É o oposto: as células dos TCP coram mais intensamente devido às mitocôndrias abundantes."
+        },
+        {
+          "text": "Serem revestidos por epitélio pavimentoso simples",
+          "correct": false,
+          "why": "Ambos os túbulos são formados por epitélio cúbico ou cilíndrico baixo simples, não pavimentoso simples."
+        }
+      ],
+      "explanation": "Os TCP têm diâmetro maior que os TCD, lúmen irregular/em forma de estrela (vs. redondo nos TCD), bordas em escova (microvilosidades longas), e maior razão citoplasma/núcleo (o núcleo ocupa menor percentagem da célula, ao contrário dos TCD).",
+      "reasoning": "1. Rever a tabela comparativa TCP vs. TCD. 2. A inverte as características corretas (descreve os TCD) - eliminar. 3. C contraria a presença de bordas em escova (microvilosidades longas) - eliminar. 4. D é o oposto (coram mais intensamente devido às mitocôndrias) - eliminar. 5. E não corresponde ao epitélio descrito (cúbico/cilíndrico baixo) - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0232",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "urinario/ureteres-bexiga-e-uretra"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "O epitélio de transição (urotélio), que reveste os ureteres e a bexiga, caracteriza-se por:",
+      "choices": [
+        {
+          "text": "Ser fino e não distensível",
+          "correct": false,
+          "why": "É o oposto: o urotélio é expansível/distensível, variando de espessura."
+        },
+        {
+          "text": "Variar em espessura consoante o grau de distensão, sendo mais espesso no estado colapsado e mais fino quando distendido",
+          "correct": true
+        },
+        {
+          "text": "Ser permeável à água",
+          "correct": false,
+          "why": "É o oposto: o urotélio é impermeável à água, uma característica funcional importante."
+        },
+        {
+          "text": "Estar presente apenas na uretra",
+          "correct": false,
+          "why": "O urotélio está presente nos ureteres, na bexiga e em parte da uretra, não apenas na uretra."
+        },
+        {
+          "text": "Ser composto por uma única camada celular",
+          "correct": false,
+          "why": "O urotélio é estratificado, com múltiplos níveis celulares, não uma única camada."
+        }
+      ],
+      "explanation": "O urotélio varia em espessura consoante o grau de distensão, sendo mais espesso (5 a 10 níveis celulares na bexiga vazia) e mais fino no estado distendido, sendo também impermeável à água.",
+      "reasoning": "1. Rever as propriedades do epitélio de transição. 2. A contraria diretamente a distensibilidade descrita - eliminar. 3. C é o oposto (é impermeável à água) - eliminar. 4. D contraria a presença também em ureteres e bexiga - eliminar. 5. E contraria a natureza estratificada do urotélio - eliminar. 6. B é a correta."
+    },
+    {
+      "id": "he-0233",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "urinario/ureteres-bexiga-e-uretra"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Relativamente à túnica muscular externa dos ureteres e da bexiga, é correto afirmar que:",
+      "choices": [
+        {
+          "text": "O ureter tem uma camada interna longitudinal e uma externa circular; a bexiga tem duas camadas longitudinais (interna e externa) e uma intermédia circular",
+          "correct": true
+        },
+        {
+          "text": "Ambos têm apenas uma camada de músculo liso",
+          "correct": false,
+          "why": "Tanto o ureter (2 camadas) como a bexiga (3 camadas) têm mais do que uma camada de músculo liso."
+        },
+        {
+          "text": "A bexiga tem menos camadas musculares que o ureter",
+          "correct": false,
+          "why": "É o oposto: a bexiga tem mais camadas musculares (3) do que o ureter (2)."
+        },
+        {
+          "text": "O ureter tem três camadas musculares, tal como a bexiga",
+          "correct": false,
+          "why": "O ureter tem apenas duas camadas musculares, não três como a bexiga."
+        },
+        {
+          "text": "Nenhum dos dois órgãos possui músculo liso na sua parede",
+          "correct": false,
+          "why": "Ambos os órgãos possuem, sim, músculo liso na túnica muscular externa."
+        }
+      ],
+      "explanation": "O ureter tem uma camada interna longitudinal e uma externa circular; a bexiga tem duas camadas longitudinais (interna e externa) e uma intermédia circular.",
+      "reasoning": "1. Rever a organização muscular específica de cada órgão. 2. B subestima o número de camadas em ambos - eliminar. 3. C é o oposto (a bexiga tem mais camadas, 3 vs. 2 do ureter) - eliminar. 4. D é incorreto para o ureter, que tem apenas 2 camadas - eliminar. 5. E contraria diretamente a presença de músculo liso descrita - eliminar. 6. A é a correta."
+    },
+    {
+      "id": "he-0234",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "urinario/ureteres-bexiga-e-uretra"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Na uretra feminina, a sequência de epitélios ao longo do seu trajeto é:",
+      "choices": [
+        {
+          "text": "Epitélio de transição, seguido de epitélio cilíndrico estratificado, e finalmente epitélio pavimentoso estratificado não queratinizado",
+          "correct": true
+        },
+        {
+          "text": "Exclusivamente epitélio pavimentoso estratificado queratinizado",
+          "correct": false,
+          "why": "O epitélio pavimentoso estratificado queratinizado corresponde apenas à porção final, não a todo o trajeto."
+        },
+        {
+          "text": "Exclusivamente epitélio de transição em todo o trajeto",
+          "correct": false,
+          "why": "O epitélio de transição corresponde apenas à porção inicial, não a todo o trajeto."
+        },
+        {
+          "text": "Epitélio cúbico simples ao longo de todo o trajeto",
+          "correct": false,
+          "why": "O epitélio cúbico simples não é descrito para nenhuma porção da uretra feminina."
+        },
+        {
+          "text": "Epitélio pseudo-estratificado ciliado ao longo de todo o trajeto",
+          "correct": false,
+          "why": "O epitélio pseudo-estratificado ciliado não é descrito para a uretra feminina."
+        }
+      ],
+      "explanation": "A uretra feminina é composta inicialmente por epitélio de transição, sendo substituído por epitélio cilíndrico estratificado, e no final por epitélio pavimentoso estratificado não queratinizado.",
+      "reasoning": "1. Rever a sequência de transição epitelial ao longo da uretra feminina. 2. B, C, D e E simplificam incorretamente esta transição para um único tipo de epitélio - eliminar todas. 3. A é a correta."
+    },
+    {
+      "id": "he-0235",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "urinario/ureteres-bexiga-e-uretra"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Na uretra masculina, o segmento mais curto, localizado entre a próstata e o corpo cavernoso do pénis, denomina-se uretra membranosa e é revestido por:",
+      "choices": [
+        {
+          "text": "Epitélio de transição",
+          "correct": false,
+          "why": "O epitélio de transição corresponde à uretra prostática, não à uretra membranosa."
+        },
+        {
+          "text": "Epitélio cilíndrico estratificado",
+          "correct": true
+        },
+        {
+          "text": "Epitélio pavimentoso estratificado queratinizado",
+          "correct": false,
+          "why": "O epitélio pavimentoso estratificado queratinizado corresponde à fossa navicular, porção distal da uretra peniana, não à membranosa."
+        },
+        {
+          "text": "Epitélio pavimentoso simples",
+          "correct": false,
+          "why": "O epitélio pavimentoso simples não é descrito para nenhum segmento da uretra masculina."
+        },
+        {
+          "text": "Epitélio cúbico simples",
+          "correct": false,
+          "why": "O epitélio cúbico simples não é descrito para nenhum segmento da uretra masculina."
+        }
+      ],
+      "explanation": "A uretra membranosa, segmento mais curto entre a próstata e o corpo cavernoso do pénis, é revestida por epitélio cilíndrico estratificado.",
+      "reasoning": "1. Localizar a uretra membranosa entre os três segmentos da uretra masculina. 2. A corresponde à uretra prostática, não à membranosa - eliminar. 3. C corresponde à fossa navicular da uretra peniana, não à membranosa - eliminar. 4. D e E não correspondem a nenhum segmento uretral descrito - eliminar. 5. B é a correta."
+    },
+    {
+      "id": "he-0236",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "urinario/ureteres-bexiga-e-uretra"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "manual"
+        ]
+      },
+      "prompt": "Na uretra peniana (esponjosa), na sua porção distal (fossa navicular), o epitélio cilíndrico estratificado é substituído por:",
+      "choices": [
+        {
+          "text": "Epitélio de transição",
+          "correct": false,
+          "why": "O epitélio de transição corresponde à porção proximal (uretra prostática), não à porção distal da uretra peniana."
+        },
+        {
+          "text": "Epitélio pavimentoso estratificado",
+          "correct": true
+        },
+        {
+          "text": "Epitélio cúbico simples",
+          "correct": false,
+          "why": "O epitélio cúbico simples não é descrito para esta porção da uretra."
+        },
+        {
+          "text": "Epitélio pseudo-estratificado ciliado",
+          "correct": false,
+          "why": "O epitélio pseudo-estratificado ciliado não é descrito para esta porção da uretra."
+        },
+        {
+          "text": "Epitélio colunar simples",
+          "correct": false,
+          "why": "O epitélio colunar simples não é descrito para esta porção da uretra."
+        }
+      ],
+      "explanation": "Na fossa navicular (porção distal da uretra peniana), o epitélio cilíndrico estratificado é substituído por epitélio pavimentoso estratificado.",
+      "reasoning": "1. Rever a transição epitelial na porção distal da uretra peniana. 2. A corresponde à porção proximal (prostática) - eliminar. 3. C, D e E não correspondem à descrição desta transição específica - eliminar. 4. B é a correta."
+    }
+  ]
+}

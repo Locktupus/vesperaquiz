@@ -1,0 +1,14 @@
+{
+  "facets": [
+    {
+      "id": "topic",
+      "label": "Tópicos",
+      "values": []
+    },
+    {
+      "id": "source",
+      "label": "Origem",
+      "values": []
+    }
+  ]
+}

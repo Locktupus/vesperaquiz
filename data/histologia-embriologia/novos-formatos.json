@@ -1,0 +1,139 @@
+{
+  "title": "Exemplos dos novos formatos de questão",
+  "questions": [
+    {
+      "type": "cloze",
+      "tags": {
+        "topic": [
+          "endocrino/suprarrenal"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "novos-formatos"
+        ]
+      },
+      "prompt": "Complete as frases sobre a glândula suprarrenal com os termos corretos.",
+      "sentences": [
+        {
+          "text": "A zona ___ do córtex produz mineralocorticoides, como a aldosterona.",
+          "answer": "glomerulosa"
+        },
+        {
+          "text": "A zona ___ produz sobretudo glucocorticoides, como o cortisol.",
+          "answer": "fasciculada"
+        },
+        {
+          "text": "A zona ___ produz androgénios suprarrenais, como a DHEA.",
+          "answer": "reticular"
+        },
+        {
+          "text": "As células cromafins da ___ produzem catecolaminas.",
+          "answer": "medula"
+        }
+      ],
+      "decoys": [
+        "cápsula",
+        "zona pelúcida"
+      ],
+      "explanation": "Do exterior para o interior, o córtex tem as zonas glomerulosa (mineralocorticoides), fasciculada (glucocorticoides) e reticular (androgénios). A medula, formada por células cromafins, produz adrenalina e noradrenalina.",
+      "id": "he-0397"
+    },
+    {
+      "type": "open",
+      "tags": {
+        "topic": [
+          "endocrino/tiroide"
+        ],
+        "area": [
+          "histologia"
+        ],
+        "source": [
+          "novos-formatos"
+        ]
+      },
+      "prompt": "Que células da tiroide produzem calcitonina?",
+      "answers": [
+        "células parafoliculares",
+        "parafoliculares",
+        "células C",
+        "células claras"
+      ],
+      "reject": [
+        "células foliculares",
+        "foliculares",
+        "tirócitos",
+        "tireócitos"
+      ],
+      "explanation": "As células parafoliculares (células C) produzem calcitonina. As células foliculares produzem as hormonas tiroideias T3 e T4.",
+      "id": "he-0398"
+    },
+    {
+      "type": "order",
+      "tags": {
+        "topic": [
+          "geral"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "novos-formatos"
+        ]
+      },
+      "prompt": "Ordene estes acontecimentos do desenvolvimento embrionário, do primeiro para o último.",
+      "items": [
+        "Fecundação",
+        "Formação da mórula",
+        "Formação do blastocisto",
+        "Implantação",
+        "Gastrulação",
+        "Neurulação"
+      ],
+      "explanation": "A fecundação ocorre na ampola da trompa uterina. Seguem-se a clivagem até à mórula e a formação do blastocisto, que inicia a implantação no fim da 1.ª semana. A gastrulação, na 3.ª semana, forma as três camadas germinativas e precede a neurulação.",
+      "id": "he-0399"
+    },
+    {
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "geral/3-a-a-8-a-semana"
+        ],
+        "area": [
+          "embriologia"
+        ],
+        "source": [
+          "novos-formatos"
+        ]
+      },
+      "prompt": "Quais das seguintes estruturas derivam da crista neural? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Melanócitos",
+          "correct": true
+        },
+        {
+          "text": "Células de Schwann",
+          "correct": true
+        },
+        {
+          "text": "Células cromafins da medula suprarrenal",
+          "correct": true
+        },
+        {
+          "text": "Hepatócitos",
+          "correct": false,
+          "why": "Derivam da endoderme, a partir do divertículo hepático."
+        },
+        {
+          "text": "Células de Sertoli",
+          "correct": false,
+          "why": "Têm origem mesodérmica, no epitélio celómico das cristas genitais."
+        }
+      ],
+      "explanation": "A crista neural origina, entre outros, melanócitos, células de Schwann, neurónios dos gânglios sensitivos e autonómicos e as células cromafins da medula suprarrenal.",
+      "id": "he-0400"
+    }
+  ]
+}

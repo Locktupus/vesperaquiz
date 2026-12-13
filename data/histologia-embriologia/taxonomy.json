@@ -1,0 +1,414 @@
+{
+  "facets": [
+    {
+      "id": "topic",
+      "label": "Tópicos",
+      "values": [
+        {
+          "id": "geral",
+          "label": "Embriologia geral",
+          "children": [
+            {
+              "id": "geral/1-a-semana",
+              "label": "1.ª semana"
+            },
+            {
+              "id": "geral/2-a-semana",
+              "label": "2.ª semana"
+            },
+            {
+              "id": "geral/3-a-a-8-a-semana",
+              "label": "3.ª a 8.ª semana"
+            },
+            {
+              "id": "geral/anexos-embrionarios-e-placenta",
+              "label": "Anexos embrionários e placenta"
+            },
+            {
+              "id": "geral/diagnostico-pre-natal",
+              "label": "Diagnóstico pré-natal"
+            },
+            {
+              "id": "geral/gametogenese-e-gonadas",
+              "label": "Gametogénese e gónadas"
+            },
+            {
+              "id": "geral/malformacoes-congenitas",
+              "label": "Malformações congénitas"
+            },
+            {
+              "id": "geral/periodo-fetal",
+              "label": "Período fetal"
+            },
+            {
+              "id": "geral/sinalizacao-e-eixos-corporais",
+              "label": "Sinalização e eixos corporais"
+            }
+          ]
+        },
+        {
+          "id": "tecidos",
+          "label": "Tecidos e técnicas",
+          "children": [
+            {
+              "id": "tecidos/biologia-celular",
+              "label": "Biologia celular"
+            },
+            {
+              "id": "tecidos/tecido-conjuntivo",
+              "label": "Tecido conjuntivo"
+            },
+            {
+              "id": "tecidos/tecido-epitelial",
+              "label": "Tecido epitelial"
+            },
+            {
+              "id": "tecidos/tecnicas-histologicas",
+              "label": "Técnicas histológicas"
+            }
+          ]
+        },
+        {
+          "id": "tegumentar",
+          "label": "Pele e anexos",
+          "children": [
+            {
+              "id": "tegumentar/anexos-cutaneos",
+              "label": "Anexos cutâneos"
+            },
+            {
+              "id": "tegumentar/derme-e-hipoderme",
+              "label": "Derme e hipoderme"
+            },
+            {
+              "id": "tegumentar/epiderme",
+              "label": "Epiderme"
+            }
+          ]
+        },
+        {
+          "id": "musculo-esqueletico",
+          "label": "Sistema músculo-esquelético",
+          "children": [
+            {
+              "id": "musculo-esqueletico/articulacoes",
+              "label": "Articulações"
+            },
+            {
+              "id": "musculo-esqueletico/cartilagem",
+              "label": "Cartilagem"
+            },
+            {
+              "id": "musculo-esqueletico/musculo-esqueletico",
+              "label": "Músculo esquelético"
+            },
+            {
+              "id": "musculo-esqueletico/osso",
+              "label": "Osso"
+            }
+          ]
+        },
+        {
+          "id": "mama",
+          "label": "Mama",
+          "children": [
+            {
+              "id": "mama/desenvolvimento-e-evolucao",
+              "label": "Desenvolvimento e evolução"
+            },
+            {
+              "id": "mama/mama-masculina",
+              "label": "Mama masculina"
+            }
+          ]
+        },
+        {
+          "id": "nervoso",
+          "label": "Sistema nervoso",
+          "children": [
+            {
+              "id": "nervoso/neuroglia",
+              "label": "Neuroglia"
+            },
+            {
+              "id": "nervoso/neuronio",
+              "label": "Neurónio"
+            }
+          ]
+        },
+        {
+          "id": "endocrino",
+          "label": "Sistema endócrino",
+          "children": [
+            {
+              "id": "endocrino/hipofise",
+              "label": "Hipófise"
+            },
+            {
+              "id": "endocrino/paratiroide",
+              "label": "Paratiroide"
+            },
+            {
+              "id": "endocrino/pineal",
+              "label": "Pineal"
+            },
+            {
+              "id": "endocrino/pancreas-endocrino",
+              "label": "Pâncreas endócrino"
+            },
+            {
+              "id": "endocrino/suprarrenal",
+              "label": "Suprarrenal"
+            },
+            {
+              "id": "endocrino/tiroide",
+              "label": "Tiroide"
+            }
+          ]
+        },
+        {
+          "id": "cabeca-pescoco",
+          "label": "Cabeça e pescoço",
+          "children": [
+            {
+              "id": "cabeca-pescoco/aparelho-faringeo",
+              "label": "Aparelho faríngeo"
+            },
+            {
+              "id": "cabeca-pescoco/nariz",
+              "label": "Nariz"
+            },
+            {
+              "id": "cabeca-pescoco/nasofaringe",
+              "label": "Nasofaringe"
+            },
+            {
+              "id": "cabeca-pescoco/olho",
+              "label": "Olho"
+            },
+            {
+              "id": "cabeca-pescoco/ouvido",
+              "label": "Ouvido"
+            },
+            {
+              "id": "cabeca-pescoco/seios-perinasais",
+              "label": "Seios perinasais"
+            }
+          ]
+        },
+        {
+          "id": "respiratorio",
+          "label": "Sistema respiratório",
+          "children": [
+            {
+              "id": "respiratorio/pulmao-e-pleura",
+              "label": "Pulmão e pleura"
+            },
+            {
+              "id": "respiratorio/vias-aereas",
+              "label": "Vias aéreas"
+            }
+          ]
+        },
+        {
+          "id": "cardiovascular",
+          "label": "Sistema cardiovascular",
+          "children": [
+            {
+              "id": "cardiovascular/coracao",
+              "label": "Coração"
+            },
+            {
+              "id": "cardiovascular/vasos",
+              "label": "Vasos"
+            }
+          ]
+        },
+        {
+          "id": "sangue",
+          "label": "Sangue e medula óssea",
+          "children": [
+            {
+              "id": "sangue/celulas-do-sangue",
+              "label": "Células do sangue"
+            },
+            {
+              "id": "sangue/hematopoiese",
+              "label": "Hematopoiese"
+            },
+            {
+              "id": "sangue/medula-ossea",
+              "label": "Medula óssea"
+            }
+          ]
+        },
+        {
+          "id": "linfoide",
+          "label": "Sistema linfoide",
+          "children": [
+            {
+              "id": "linfoide/amigdalas",
+              "label": "Amígdalas"
+            },
+            {
+              "id": "linfoide/baco",
+              "label": "Baço"
+            },
+            {
+              "id": "linfoide/ganglios-linfaticos",
+              "label": "Gânglios linfáticos"
+            },
+            {
+              "id": "linfoide/timo",
+              "label": "Timo"
+            }
+          ]
+        },
+        {
+          "id": "gastrointestinal",
+          "label": "Sistema gastrointestinal",
+          "children": [
+            {
+              "id": "gastrointestinal/cavidade-oral-e-faringe",
+              "label": "Cavidade oral e faringe"
+            },
+            {
+              "id": "gastrointestinal/estrutura-geral-do-tubo-digestivo",
+              "label": "Estrutura geral do tubo digestivo"
+            },
+            {
+              "id": "gastrointestinal/estomago",
+              "label": "Estômago"
+            },
+            {
+              "id": "gastrointestinal/esofago",
+              "label": "Esófago"
+            },
+            {
+              "id": "gastrointestinal/figado-e-vias-biliares",
+              "label": "Fígado e vias biliares"
+            },
+            {
+              "id": "gastrointestinal/glandulas-salivares",
+              "label": "Glândulas salivares"
+            },
+            {
+              "id": "gastrointestinal/intestino-delgado",
+              "label": "Intestino delgado"
+            },
+            {
+              "id": "gastrointestinal/intestino-grosso-e-canal-anal",
+              "label": "Intestino grosso e canal anal"
+            },
+            {
+              "id": "gastrointestinal/pancreas",
+              "label": "Pâncreas"
+            }
+          ]
+        },
+        {
+          "id": "genital-feminino",
+          "label": "Sistema genital feminino",
+          "children": [
+            {
+              "id": "genital-feminino/ciclo-menstrual",
+              "label": "Ciclo menstrual"
+            },
+            {
+              "id": "genital-feminino/ovario",
+              "label": "Ovário"
+            },
+            {
+              "id": "genital-feminino/trompas-uterinas",
+              "label": "Trompas uterinas"
+            },
+            {
+              "id": "genital-feminino/vagina-e-vulva",
+              "label": "Vagina e vulva"
+            },
+            {
+              "id": "genital-feminino/utero",
+              "label": "Útero"
+            }
+          ]
+        },
+        {
+          "id": "genital-masculino",
+          "label": "Sistema genital masculino",
+          "children": [
+            {
+              "id": "genital-masculino/glandulas-acessorias",
+              "label": "Glândulas acessórias"
+            },
+            {
+              "id": "genital-masculino/penis",
+              "label": "Pénis"
+            },
+            {
+              "id": "genital-masculino/testiculo",
+              "label": "Testículo"
+            },
+            {
+              "id": "genital-masculino/vias-espermaticas",
+              "label": "Vias espermáticas"
+            }
+          ]
+        },
+        {
+          "id": "urinario",
+          "label": "Sistema urinário",
+          "children": [
+            {
+              "id": "urinario/rim",
+              "label": "Rim"
+            },
+            {
+              "id": "urinario/ureteres-bexiga-e-uretra",
+              "label": "Ureteres, bexiga e uretra"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "area",
+      "label": "Área",
+      "values": [
+        {
+          "id": "histologia",
+          "label": "Histologia"
+        },
+        {
+          "id": "embriologia",
+          "label": "Embriologia"
+        }
+      ]
+    },
+    {
+      "id": "source",
+      "label": "Origem",
+      "values": [
+        {
+          "id": "exame-2223-1f",
+          "label": "Exame de 2022/23, 1.ª fase"
+        },
+        {
+          "id": "exame-2223-2f",
+          "label": "Exame de 2022/23, 2.ª fase"
+        },
+        {
+          "id": "exame-2324-1f",
+          "label": "Exame de 2023/24, 1.ª fase"
+        },
+        {
+          "id": "manual",
+          "label": "Questões do manual Muito Convenientemente H&E"
+        },
+        {
+          "id": "novos-formatos",
+          "label": "Exemplos dos novos formatos"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+// Arranque, navegação e moldura da aplicação.
+import { h, icon, toast, emptyState, subjectTile, button, applyTextSize } from './ui.js';
+import { K, input as kinput } from './kumo.js';
+import { applyAccent, paintStyle, BRAND, BRAND_PATTERN } from './color.js';
+import { groupSubjects, yearLabel, semesterShort } from './curriculum.js';
+import * as store from './store.js';
+import { loadCatalog, loadCurriculum } from './data.js';
+import { migrateOldProgress } from './legacy.js';
+
+const ROUTES = [
+  [/^\/?$/, () => import('./views/home.js'), 'home'],
+  [/^\/d\/([\w-]+)\/?$/, () => import('./views/subject.js'), 'subject'],
+  [/^\/d\/([\w-]+)\/novo\/?$/, () => import('./views/builder.js'), 'subject'],
+  [/^\/questoes\/?$/, () => import('./views/browse.js'), 'browse'],
+  [/^\/teste\/([\w-]+)\/?$/, () => import('./views/quiz.js'), 'quiz'],
+  [/^\/resultado\/([\w-]+)\/?$/, () => import('./views/results.js'), 'results'],
+  [/^\/estatisticas\/?$/, () => import('./views/stats.js'), 'stats'],
+  [/^\/definicoes\/?$/, () => import('./views/settings.js'), 'settings'],
+  [/^\/valores\/?$/, () => import('./views/clinical.js'), 'settings'],
+];
+
+const NAV = [
+  ['#/', 'house', 'Início', 'home'],
+  ['#/questoes', 'magnifying-glass', 'Questões', 'browse'],
+  ['#/estatisticas', 'chart-bar', 'Estatísticas', 'stats'],
+  ['#/definicoes', 'gear-six', 'Definições', 'settings'],
+];
+
+const app = document.getElementById('app');
+const main = document.getElementById('main');
+let keyHandler = null;
+let cleanup = [];
+let renderToken = 0;
+
+/* ---------- cor da disciplina aberta ---------- */
+function setAccent(color) { applyAccent(document.documentElement, color); }
+
+/* ---------- moldura: barra lateral do Kumo, recolhível ---------- */
+const SB = K.sidebar;
+const TRIGGER_BAR = 'transition-transform duration-(--sidebar-animation-duration) ease-(--sidebar-easing)';
+
+function menuButton({ href, ic, text, key, color }) {
+  const iconEl = icon(ic, SB.buttonIcon);
+  if (color) { iconEl.classList.add('subject-icon'); iconEl.style.color = color; }
+  const a = h('a', {
+    href, class: SB.button, title: text, dataset: { nav: key || '', sidebar: 'menu-button', kumoComponent: 'Sidebar', kumoPart: 'menu-button' },
+  }, h('div', { class: SB.buttonInner }, iconEl, h('span', { class: SB.buttonText }, h('span', { class: SB.buttonTextInner }, text))));
+  return h('li', { class: SB.menuItem, dataset: { sidebar: 'menu-item' } }, a);
+}
+
+function group(label, items, id) {
+  return h('div', { class: SB.group, dataset: { sidebar: 'group' } },
+    label ? h('div', { class: SB.groupLabel, dataset: { sidebar: 'group-label' } },
+      h('div', { class: SB.groupLabelInner }, h('div', { class: SB.groupLabelText, id: id ? `${id}-label` : null }, label))) : null,
+    h('ul', { class: SB.menu, dataset: { sidebar: 'menu' }, id: id || null, 'aria-labelledby': id ? `${id}-label` : null }, items));
+}
+
+function sidebarState() { return store.settings().sidebar === 'collapsed' ? 'collapsed' : 'expanded'; }
+
+function setSidebar(state, save = true) {
+  const aside = document.getElementById('sidebar');
+  if (!aside) return;
+  const open = state !== 'collapsed';
+  for (const el of [aside, app]) el.dataset.state = open ? 'expanded' : 'collapsed';
+  aside.style.width = open ? 'var(--sidebar-width)' : 'var(--sidebar-width-icon)';
+  aside.querySelector('[data-sidebar="content-container"]').style.width = aside.style.width;
+  const trigger = aside.querySelector('[data-sidebar="trigger"]');
+  trigger.setAttribute('aria-expanded', String(open));
+  trigger.setAttribute('aria-label', open ? 'Recolher a barra lateral' : 'Expandir a barra lateral');
+  trigger.title = `${open ? 'Recolher' : 'Expandir'} (Ctrl+B)`;
+  trigger.querySelector('path:last-child')?.setAttribute('class', `${TRIGGER_BAR} ${open ? 'translate-x-px' : 'translate-x-[10.5px]'}`);
+  if (save) store.setSetting('sidebar', open ? 'expanded' : 'collapsed');
+}
+
+function buildShell() {
+  const trigger = h('button', {
+    type: 'button', class: SB.trigger, dataset: { sidebar: 'trigger', kumoComponent: 'Sidebar', kumoPart: 'trigger' },
+    'aria-controls': 'sidebar', html: SB.triggerSvg,
+    onclick: () => setSidebar(app.dataset.state === 'collapsed' ? 'expanded' : 'collapsed'),
+  });
+  const search = h('form', {
+    class: 'side-search', role: 'search',
+    onsubmit: (e) => { e.preventDefault(); const v = e.target.q.value.trim(); location.hash = `#/questoes${v ? `?q=${encodeURIComponent(v)}` : ''}`; },
+  }, h('label', { class: 'sr-only', for: 'side-q' }, 'Pesquisar questões'),
+  icon('magnifying-glass', 'side-search-icon'),
+  kinput({ id: 'side-q', name: 'q', type: 'search', placeholder: 'Pesquisar questões', autocomplete: 'off' }));
+
+  const sidebar = h('aside', {
+    id: 'sidebar', class: `${SB.aside} app-sidebar`, 'aria-label': 'Navegação principal',
+    dataset: { side: 'left', variant: 'sidebar', collapsible: 'icon', sidebar: 'sidebar' },
+  }, h('div', { class: SB.container, dataset: { sidebar: 'content-container' } },
+    h('div', { class: SB.header, dataset: { sidebar: 'header' } },
+      h('a', { class: 'side-brand', href: '#/', 'aria-label': 'Véspera, início' },
+        h('span', { class: 'brand-mark gtile sm', style: paintStyle(BRAND, BRAND_PATTERN, false) }, icon('book-open')), h('b', null, 'Véspera')),
+      trigger),
+    h('div', { class: SB.content, dataset: { sidebar: 'content' } },
+      h('div', { class: `${SB.viewport} side-scroll`, dataset: { sidebar: 'viewport' } },
+        h('div', { class: SB.viewportInner },
+          search,
+          group(null, NAV.map(([href, ic, text, key]) => menuButton({ href, ic, text, key }))),
+          h('div', { id: 'side-subjects' })))),
+    h('div', { class: `${SB.footer} side-foot`, dataset: { sidebar: 'footer' } },
+      icon('hard-drives', SB.buttonIcon), h('span', { class: 'side-label' }, 'Progresso guardado neste browser'))));
+
+  const tabbar = h('nav', { class: 'tabbar', 'aria-label': 'Navegação principal' },
+    NAV.map(([href, ic, text, key]) => h('a', { href, dataset: { nav: key } }, icon(ic), h('span', null, text))));
+  const offline = h('div', { class: 'offline', id: 'offline', hidden: navigator.onLine }, icon('wifi-slash', 'sm'), 'Sem ligação. As disciplinas já abertas continuam disponíveis.');
+  app.prepend(offline, sidebar);
+  app.append(tabbar);
+  setSidebar(sidebarState(), false);
+  addEventListener('online', () => { offline.hidden = true; });
+  addEventListener('offline', () => { offline.hidden = false; });
+  addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'b') {
+      e.preventDefault();
+      setSidebar(app.dataset.state === 'collapsed' ? 'expanded' : 'collapsed');
+    }
+  });
+}
+
+async function fillSidebarSubjects(currentId) {
+  const box = document.getElementById('side-subjects');
+  if (!box) return;
+  try {
+    const [list, curriculum] = await Promise.all([loadCatalog(), loadCurriculum()]);
+    box.replaceChildren(...groupSubjects(curriculum, list).map((g, i) => group(
+      g.year ? `${yearLabel(g.year)} · ${semesterShort(g.semester)}` : g.label,
+      g.subjects.map((s) => {
+        const li = menuButton({ href: `#/d/${s.id}`, ic: s.icon, text: s.name, key: `subject:${s.id}`, color: s.color });
+        if (s.count === 0 && !s.local) { li.classList.add('is-draft'); li.firstChild.title = `${s.name} (em preparação)`; }
+        return li;
+      }),
+      `side-g${i}`)));
+    markNav(currentNav, currentId);
+  } catch { box.replaceChildren(); }
+}
+
+let currentNav = null;
+function markNav(key, subjectId) {
+  currentNav = key;
+  document.querySelectorAll('[data-nav]').forEach((a) => {
+    const on = a.dataset.nav === key || (subjectId && a.dataset.nav === `subject:${subjectId}`);
+    if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    if (a.dataset.sidebar === 'menu-button') {
+      a.className = on ? SB.buttonActive : SB.button;
+      if (on) a.dataset.active = ''; else delete a.dataset.active;
+    }
+  });
+}
+
+/* ---------- router ---------- */
+function parseHash() {
+  const raw = location.hash.replace(/^#/, '') || '/';
+  const [path, qs = ''] = raw.split('?');
+  return { path, query: new URLSearchParams(qs) };
+}
+
+export function navigate(hash, { replace = false } = {}) {
+  if (replace) { history.replaceState(null, '', hash); render(); }
+  else location.hash = hash;
+}
+
+async function render() {
+  const token = ++renderToken;
+  const { path, query } = parseHash();
+  cleanup.forEach((fn) => { try { fn(); } catch { /* ignorar */ } });
+  cleanup = []; keyHandler = null;
+  document.body.classList.remove('focus-mode', 'has-action-bar');
+  setAccent(null);
+
+  const route = ROUTES.find(([re]) => re.test(path));
+  const ctx = {
+    params: route ? path.match(route[0]).slice(1) : [], query, path,
+    navigate,
+    setTitle: (t) => { document.title = t ? `${t} | Véspera` : 'Véspera'; },
+    setKeys: (fn) => { keyHandler = fn; },
+    onLeave: (fn) => cleanup.push(fn),
+    focusMode: (on) => document.body.classList.toggle('focus-mode', on),
+    actionBar: (on) => document.body.classList.toggle('has-action-bar', on),
+    setAccent,
+    isCurrent: () => token === renderToken,
+  };
+  const subjectId = route && route[2] === 'subject' ? ctx.params[0] : null;
+  markNav(route ? route[2] : null, subjectId);
+  fillSidebarSubjects(subjectId);
+
+  const page = h('div', { class: 'page' });
+  if (!route) {
+    ctx.setTitle('Página não encontrada');
+    page.append(emptyState({ heading: 'h1', iconName: 'question', title: 'Esta página não existe', text: 'O endereço pode estar incompleto.', action: button({ variant: 'secondary', href: '#/' }, 'Ir para o início') }));
+    main.replaceChildren(page);
+    return;
+  }
+
+  const slow = setTimeout(() => { if (token === renderToken) main.replaceChildren(h('div', { class: 'page' }, h('div', { class: 'skeleton', 'aria-label': 'A carregar' }), h('div', { class: 'skeleton', style: { marginTop: '12px', minHeight: '160px' } }))); }, 180);
+  try {
+    const mod = await route[1]();
+    const node = await mod.default(ctx);
+    if (token !== renderToken) return;
+    clearTimeout(slow);
+    page.append(node);
+    main.replaceChildren(page);
+  } catch (err) {
+    clearTimeout(slow);
+    if (token !== renderToken) return;
+    console.error(err);
+    ctx.setTitle('Erro');
+    const offline = !navigator.onLine;
+    page.append(emptyState({
+      heading: 'h1', iconName: offline ? 'wifi-slash' : 'warning',
+      title: offline ? 'Sem ligação à internet' : 'Não foi possível abrir esta página',
+      text: offline ? 'Ligue-se à internet para carregar as questões.' : String(err.message || err),
+      action: button({ variant: 'secondary', onclick: render }, icon('arrows-clockwise', 'sm'), 'Tentar de novo'),
+    }));
+    main.replaceChildren(page);
+  }
+  if (!history.state?.keepScroll) window.scrollTo(0, 0);
+  const heading = main.querySelector('h1');
+  if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus({ preventScroll: true }); }
+}
+
+/* ---------- arranque ---------- */
+async function injectIcons() {
+  try {
+    const res = await fetch('assets/icons.svg');
+    const text = await res.text();
+    const holder = document.createElement('div');
+    holder.innerHTML = text;
+    holder.firstElementChild?.setAttribute('aria-hidden', 'true');
+    document.body.prepend(holder.firstElementChild);
+  } catch { /* sem ícones, o texto continua legível */ }
+}
+
+async function boot() {
+  await injectIcons();
+  applyTextSize(store.settings().textSize);
+  buildShell();
+  addEventListener('hashchange', render);
+  addEventListener('keydown', (e) => {
+    if (!keyHandler || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target.closest('input, textarea, select, [contenteditable]')) return;
+    if (document.querySelector('dialog[open]')) return;
+    keyHandler(e);
+  });
+  await render();
+
+  if (!store.storageWorks()) toast('Este browser não deixa guardar dados. O progresso perde-se ao fechar a página.');
+  const result = await migrateOldProgress();
+  if (result && (result.answers || result.importedName)) {
+    const parts = [];
+    if (result.answers) parts.push(`${result.answers} respostas da versão anterior foram recuperadas`);
+    if (result.importedName) parts.push(`o banco «${result.importedName}» foi mantido`);
+    toast(`${parts.join(' e ')}.`.replace(/^./, (c) => c.toUpperCase()));
+    if (parseHash().path === '/' || parseHash().path === '') render();
+  }
+}
+
+boot();
+export { subjectTile };
