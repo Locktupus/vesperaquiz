@@ -225,5 +225,5 @@ export function emptyState({ iconName = 'info', title, text, action, heading = '
 
 /** Azulejo com o ícone da disciplina: o gradiente da sua cor com o padrão associado. */
 export function subjectTile(subject, size = '') {
-  return h('span', { class: `gtile ${size === true ? 'lg' : size || ''}`.trim(), style: paintStyle(subject.color, subject.pattern, false) }, icon(subject.icon));
+  return h('span', { class: `gtile ${size === true ? 'lg' : size || ''}`.trim(), style: paintStyle(subject, subject.pattern, false) }, icon(subject.icon));
 }

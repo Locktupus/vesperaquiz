@@ -73,7 +73,7 @@ export default async function stats(ctx) {
       return { t, total: qs.length, seen: seen.length, right };
     }).filter((r) => r.seen);
     rows.sort((a, b) => a.right / a.seen - b.right / b.seen);
-    root.append(h('section', { class: 'subject-stats', 'aria-labelledby': `h-${s.id}`, style: accentStyle(s.color) },
+    root.append(h('section', { class: 'subject-stats', 'aria-labelledby': `h-${s.id}`, style: accentStyle(s) },
       sectionHead({ title: h('span', { class: 'title-with-tile' }, subjectTile(s, 'sm'), s.name), id: `h-${s.id}`, sub: 'Do tópico mais fraco para o mais forte. Toque num tópico para rever as que errou.',
         actions: button({ variant: 'ghost', href: `#/d/${s.id}`, iconEnd: 'caret-right' }, 'Abrir') }),
       layerCard({ tag: 'div', bodyClass: 'flush' }, list([

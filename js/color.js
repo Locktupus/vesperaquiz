@@ -123,21 +123,41 @@ export const BRAND_STOPS = ['#1548E8', '#0B6FDB', '#0A8FA6', '#17A47C'];
 export const BRAND_PATTERN = 'ondas';
 const BRAND_WASH = 'linear-gradient(90deg, #EEF4FF 0%, #E6F6FC 55%, #E5F8EF 100%)';
 
+/*
+ * Uma «tinta» pode ser só a cor (hex) ou a própria disciplina ({ color, gradient }).
+ * `gradient` (opcional em subjects.json) são quatro paragens do escuro para o
+ * claro, com a cor principal em segundo lugar: duas disciplinas com a mesma cor
+ * (pares 1 e 2) distinguem-se pelo gradiente. Sem `gradient`, as paragens
+ * calculam-se com o desvio de matiz.
+ */
+const HEX = /^#[0-9a-f]{6}$/i;
+function paint(x) {
+  if (!x) return { color: null, stops: null };
+  if (typeof x === 'string') return { color: x, stops: null };
+  const g = Array.isArray(x.gradient) && x.gradient.length === 4 && x.gradient.every((c) => HEX.test(c)) ? x.gradient : null;
+  return { color: x.color || null, stops: g };
+}
+const isBrand = (hex) => !hex || hex.toUpperCase() === BRAND;
+
 /** Quatro paragens (do escuro para o claro) para gradientes e padrões. */
-export function stopsFor(hex) {
-  if (!hex || hex.toUpperCase() === BRAND) return BRAND_STOPS;
+export function stopsFor(x) {
+  const { color: hex, stops } = paint(x);
+  if (stops) return stops;
+  if (isBrand(hex)) return BRAND_STOPS;
   return [shadow(hex), hex, highlight(hex), highlight(hex, 2)];
 }
 
 /** Lavagem muito clara do gradiente, para o topo dos cartões. */
-export function washFor(hex) {
-  if (!hex || hex.toUpperCase() === BRAND) return BRAND_WASH;
+export function washFor(x) {
+  const { color: hex, stops } = paint(x);
+  if (stops) return `linear-gradient(90deg, ${soft(stops[1], 0.958)} 0%, ${soft(stops[3], 0.968)} 100%)`;
+  if (isBrand(hex)) return BRAND_WASH;
   return `linear-gradient(90deg, ${soft(hex, 0.958)} 0%, ${soft(highlight(hex), 0.968)} 100%)`;
 }
 
 /** Gradiente completo (escuro à esquerda, claro à direita). */
-export function gradientFor(hex) {
-  const s = stopsFor(hex);
+export function gradientFor(x) {
+  const s = stopsFor(x);
   return `linear-gradient(120deg, ${s[0]} 0%, ${s[1]} 38%, ${s[2]} 72%, ${s[3]} 100%)`;
 }
 
@@ -146,9 +166,10 @@ export function gradientFor(hex) {
  * h('div', { style: accentStyle(s.color) }). Os botões principais do Kumo
  * passam a usar essa cor porque --color-kumo-brand também muda.
  */
-export function accentStyle(hex) {
+export function accentStyle(x) {
+  const { color: hex, stops } = paint(x);
   if (!hex) return null;
-  const hi = highlight(hex), lo = shadow(hex);
+  const hi = stops ? stops[2] : highlight(hex), lo = stops ? stops[0] : shadow(hex);
   return {
     '--accent': hex,
     '--accent-hi': hi,
@@ -156,20 +177,22 @@ export function accentStyle(hex) {
     '--accent-soft': soft(hex),
     '--accent-mid': soft(hex, 0.9),
     '--accent-ink': ink(hex),
-    '--accent-wash': washFor(hex),
-    '--grad-accent': gradientFor(hex),
+    '--accent-wash': washFor(x),
+    '--grad-accent': gradientFor(x),
     '--color-kumo-brand': hex,
   };
 }
 
 /** accentStyle mais o padrão associado (para azulejos e capas). */
-export function paintStyle(hex, pattern, detail = true) {
-  return { ...accentStyle(hex || BRAND), '--pattern': patternURL(pattern || BRAND_PATTERN, stopsFor(hex), detail) };
+export function paintStyle(x, pattern, detail = true) {
+  const p = paint(x).color ? x : BRAND;
+  return { ...accentStyle(p), '--pattern': patternURL(pattern || BRAND_PATTERN, stopsFor(p), detail) };
 }
 
-/** Aplica accentStyle a um elemento (ou limpa, sem cor). */
-export function applyAccent(el, hex) {
+/** Aplica accentStyle a um elemento (ou limpa, sem cor). Aceita a cor ou a disciplina. */
+export function applyAccent(el, x) {
   const keys = ['--accent', '--accent-hi', '--accent-lo', '--accent-soft', '--accent-mid', '--accent-ink', '--accent-wash', '--grad-accent', '--color-kumo-brand'];
-  if (!hex) { keys.forEach((k) => el.style.removeProperty(k)); return; }
-  for (const [k, v] of Object.entries(accentStyle(hex))) el.style.setProperty(k, v);
+  const style = accentStyle(x);
+  if (!style) { keys.forEach((k) => el.style.removeProperty(k)); return; }
+  for (const [k, v] of Object.entries(style)) el.style.setProperty(k, v);
 }

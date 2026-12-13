@@ -244,7 +244,13 @@
       "year": 2,
       "semester": 1,
       "icon": "magnifying-glass-plus",
-      "color": "#7C4A2D",
+      "color": "#C43C78",
+      "gradient": [
+        "#A83372",
+        "#C43C78",
+        "#EE8FBF",
+        "#FBD3E6"
+      ],
       "pattern": "relevo",
       "count": 0,
       "shards": [],
@@ -258,7 +264,13 @@
       "year": 2,
       "semester": 1,
       "icon": "pill",
-      "color": "#C2410C",
+      "color": "#4A6A8C",
+      "gradient": [
+        "#1F3550",
+        "#4A6A8C",
+        "#6FA0B8",
+        "#B4DCD6"
+      ],
       "pattern": "veus",
       "count": 0,
       "shards": [],
@@ -272,7 +284,13 @@
       "year": 2,
       "semester": 1,
       "icon": "pulse",
-      "color": "#4D7C0F",
+      "color": "#C8203F",
+      "gradient": [
+        "#9A0F30",
+        "#C8203F",
+        "#E0283F",
+        "#F2545A"
+      ],
       "pattern": "riscas",
       "count": 0,
       "shards": [],
@@ -300,7 +318,13 @@
       "year": 2,
       "semester": 2,
       "icon": "magnifying-glass-plus",
-      "color": "#5E3A23",
+      "color": "#C43C78",
+      "gradient": [
+        "#AD2F5F",
+        "#C43C78",
+        "#F58C9B",
+        "#FFD0C2"
+      ],
       "pattern": "relevo",
       "count": 0,
       "shards": [],
@@ -314,7 +338,13 @@
       "year": 2,
       "semester": 2,
       "icon": "pulse",
-      "color": "#3F6212",
+      "color": "#C8203F",
+      "gradient": [
+        "#6A0A22",
+        "#C8203F",
+        "#B5173A",
+        "#D9334F"
+      ],
       "pattern": "riscas",
       "count": 0,
       "shards": [],
@@ -328,7 +358,13 @@
       "year": 2,
       "semester": 2,
       "icon": "stethoscope",
-      "color": "#047857",
+      "color": "#B45309",
+      "gradient": [
+        "#6B2A06",
+        "#B45309",
+        "#F08A1C",
+        "#FCCB4A"
+      ],
       "pattern": "colinas",
       "count": 0,
       "shards": [],
@@ -342,7 +378,13 @@
       "year": 2,
       "semester": 2,
       "icon": "pill",
-      "color": "#9A3412",
+      "color": "#4A6A8C",
+      "gradient": [
+        "#24324A",
+        "#4A6A8C",
+        "#93A9BF",
+        "#E6D7B8"
+      ],
       "pattern": "veus",
       "count": 0,
       "shards": [],
@@ -356,7 +398,13 @@
       "year": 2,
       "semester": 2,
       "icon": "virus",
-      "color": "#A16207",
+      "color": "#0B7A5E",
+      "gradient": [
+        "#073F3F",
+        "#0B7A5E",
+        "#2FAE7E",
+        "#B5E07A"
+      ],
       "pattern": "arcos",
       "count": 0,
       "shards": [],

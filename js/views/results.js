@@ -29,7 +29,7 @@ export default async function results(ctx) {
     return r.score > 0 ? 'part' : 'bad';
   };
   const STATE = { ok: ['Certa', 'var(--ok)'], part: ['Parcial', 'var(--part)'], bad: ['Errada', 'var(--bad)'], none: ['Sem resposta', 'var(--none)'] };
-  if (meta) ctx.setAccent(meta.color);
+  if (meta) ctx.setAccent(meta);
 
   const root = h('div');
   root.append(button({ variant: 'ghost', size: 'sm', icon: 'caret-left', href: meta ? `#/d/${meta.id}` : '#/', class: 'backlink' }, meta ? meta.name : 'Início'));

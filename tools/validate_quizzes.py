@@ -204,6 +204,16 @@ def check_question(where, q, facets):
                 err(tag, f"item repetido: {t!r}")
 
 
+def contrast_white(hex_color):
+    """Contraste WCAG entre a cor e o branco."""
+    def lin(c):
+        c /= 255
+        return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = (int(hex_color[i:i + 2], 16) for i in (1, 3, 5))
+    lum = 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
+    return 1.05 / (lum + 0.05)
+
+
 def sprite_icons():
     try:
         with open(os.path.join(ROOT, "assets", "icons.svg"), encoding="utf-8") as f:
@@ -235,6 +245,7 @@ def main():
     if not CURRICULUM:
         err("subjects.json", "falta 'curriculum' (anos, semestres e unidades curriculares)")
     seen_subjects, all_ids, used_files, seen_prefixes = set(), {}, set(), set()
+    seen_patterns = {}
     changed = False
 
     for subj in subjects:
@@ -252,8 +263,23 @@ def main():
                 err(where, f"falta '{key}'")
         if s(subj.get("color")) and not re.fullmatch(r"#[0-9A-Fa-f]{6}", subj["color"]):
             err(where, "'color' tem de ser hexadecimal, como #128078")
+        if s(subj.get("color")) and re.fullmatch(r"#[0-9A-Fa-f]{6}", subj["color"]) and contrast_white(subj["color"]) < 4.5:
+            err(where, f"'color' tem pouco contraste com branco ({contrast_white(subj['color']):.1f}:1; mínimo 4,5:1)")
+        grad = subj.get("gradient")
+        if grad is not None:
+            if not isinstance(grad, list) or len(grad) != 4 or not all(isinstance(c, str) and re.fullmatch(r"#[0-9A-Fa-f]{6}", c) for c in grad):
+                err(where, "'gradient' tem de ser uma lista de 4 cores hexadecimais, do escuro para o claro")
+            elif grad[1].upper() != str(subj.get("color", "")).upper():
+                err(where, "a segunda paragem de 'gradient' tem de ser a própria 'color'")
         if subj.get("pattern") not in PATTERNS:
             err(where, f"'pattern' tem de ser um de {', '.join(PATTERNS)}")
+        elif subj.get("pattern") == "ondas":
+            err(where, "'ondas' é o padrão da marca; escolher outro")
+        else:
+            slot = (subj.get("year"), subj.get("semester"), subj.get("pattern"))
+            if slot in seen_patterns:
+                err(where, f"o padrão {subj.get('pattern')!r} já é usado por {seen_patterns[slot]} no mesmo ano e semestre")
+            seen_patterns[slot] = sid
         if not isinstance(subj.get("year"), int) or not 1 <= subj["year"] <= 6:
             err(where, "'year' tem de ser o ano do curso (1 a 6)")
         if subj.get("semester") not in (1, 2, None):

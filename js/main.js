@@ -55,6 +55,30 @@ function group(label, items, id) {
     h('ul', { class: SB.menu, dataset: { sidebar: 'menu' }, id: id || null, 'aria-labelledby': id ? `${id}-label` : null }, items));
 }
 
+/* Grupos de ano e semestre recolhíveis. O estado escolhido fica em
+   settings.sideGroups ({ 'a1s2': true|false }); sem escolha, abre-se o grupo
+   que tem questões e fecha-se o que só tem disciplinas em preparação. */
+function subjectGroup(label, items, id, key, defaultOpen) {
+  const saved = store.settings().sideGroups?.[key];
+  const open = saved == null ? defaultOpen : !!saved;
+  const list = h('ul', { class: SB.menu, dataset: { sidebar: 'menu' }, id, 'aria-labelledby': `${id}-label` }, items);
+  const toggle = h('button', {
+    type: 'button', class: 'side-group-toggle', id: `${id}-label`, 'aria-expanded': String(open), 'aria-controls': id,
+  }, h('span', null, label), icon('caret-down', 'chev'));
+  const g = h('div', { class: `${SB.group} side-group${open ? '' : ' is-closed'}`, dataset: { sidebar: 'group', key } },
+    h('div', { class: SB.groupLabel, dataset: { sidebar: 'group-label' } },
+      h('div', { class: SB.groupLabelInner }, h('div', { class: SB.groupLabelText }, toggle))),
+    h('div', { class: 'side-collapse' }, list));
+  toggle.addEventListener('click', () => setGroup(g, g.classList.contains('is-closed'), true));
+  return g;
+}
+
+function setGroup(g, open, save) {
+  g.classList.toggle('is-closed', !open);
+  g.querySelector('.side-group-toggle').setAttribute('aria-expanded', String(open));
+  if (save) store.setSetting('sideGroups', { ...(store.settings().sideGroups || {}), [g.dataset.key]: open });
+}
+
 function sidebarState() { return store.settings().sidebar === 'collapsed' ? 'collapsed' : 'expanded'; }
 
 function setSidebar(state, save = true) {
@@ -123,14 +147,16 @@ async function fillSidebarSubjects(currentId) {
   if (!box) return;
   try {
     const [list, curriculum] = await Promise.all([loadCatalog(), loadCurriculum()]);
-    box.replaceChildren(...groupSubjects(curriculum, list).map((g, i) => group(
+    box.replaceChildren(...groupSubjects(curriculum, list).map((g, i) => subjectGroup(
       g.year ? `${yearLabel(g.year)} · ${semesterShort(g.semester)}` : g.label,
       g.subjects.map((s) => {
         const li = menuButton({ href: `#/d/${s.id}`, ic: s.icon, text: s.name, key: `subject:${s.id}`, color: s.color });
         if (s.count === 0 && !s.local) { li.classList.add('is-draft'); li.firstChild.title = `${s.name} (em preparação)`; }
         return li;
       }),
-      `side-g${i}`)));
+      `side-g${i}`,
+      g.year ? `a${g.year}s${g.semester ?? 0}` : `x-${i}`,
+      g.subjects.some((s) => s.count > 0 || s.local))));
     markNav(currentNav, currentId);
   } catch { box.replaceChildren(); }
 }
@@ -144,6 +170,9 @@ function markNav(key, subjectId) {
     if (a.dataset.sidebar === 'menu-button') {
       a.className = on ? SB.buttonActive : SB.button;
       if (on) a.dataset.active = ''; else delete a.dataset.active;
+      // a disciplina aberta nunca fica escondida num grupo fechado
+      const g = on && a.closest('.side-group.is-closed');
+      if (g) setGroup(g, true, false);
     }
   });
 }

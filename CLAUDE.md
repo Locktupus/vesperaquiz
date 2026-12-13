@@ -98,8 +98,17 @@ o 4.º ano, juntar mais um objeto a `years`.
 - `icon`: nome de um ícone [Phosphor](https://phosphoricons.com/) presente em
   `assets/icons.svg`. Para um ícone novo: `python3 tools/icons.py <nome>`. O
   validador recusa nomes que não estejam no sprite.
-- `color`: cor da disciplina; o ícone é branco por cima, por isso tem de ter
-  contraste de pelo menos 3:1 com branco.
+- `color`: cor principal da disciplina (ícone na barra lateral, botões, texto
+  do topo dos cartões). Texto e ícones brancos vão por cima, por isso precisa
+  de contraste de pelo menos 4,5:1 com branco; o validador verifica.
+- `gradient` (opcional): quatro paragens hexadecimais, do escuro para o claro,
+  com a própria `color` em segundo lugar. Define o gradiente, a lavagem dos
+  cartões e as cores do padrão. Sem ele, as paragens calculam-se com o
+  desvio de matiz. Os pares (1 e 2) têm a mesma `color` e gradientes
+  diferentes. A primeira paragem não deve ser muito escura nem fugir da
+  família da cor: os padrões usam-na como fundo, e um rosa com a primeira
+  paragem ameixa passa a parecer roxo. Ver sempre a capa da disciplina
+  depois de mudar.
 - `count`: nunca à mão. `python3 tools/validate_quizzes.py --fix` atualiza-o.
 - `description`: uma ou duas frases sobre a disciplina; aparece na capa da
   disciplina e, enquanto não houver questões, no cartão do início.
@@ -264,8 +273,12 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
 - **Barra lateral**: a Sidebar do Kumo, recolhível para só ícones (botão no
   topo ou Ctrl/Cmd+B), com animação curta (170 ms). Distingue-se do conteúdo:
   fundo com um leve tom da marca, borda e sombra, item ativo em branco com
-  anel. O estado fica em `settings.sidebar`. No telemóvel há a barra de
-  separadores em baixo.
+  anel. O estado fica em `settings.sidebar`. Os grupos «1.º ano · 2.º sem.»
+  abrem e fecham no rótulo (`settings.sideGroups`, por grupo); sem escolha,
+  abre-se o que tem questões e fecha-se o que só tem disciplinas em
+  preparação. A disciplina aberta nunca fica escondida num grupo fechado, e
+  com a barra recolhida aparecem todos os ícones. O rodapé tem espaço por
+  baixo. No telemóvel há a barra de separadores em baixo.
 - **Hierarquia da cor**, sempre a mesma:
   1. *Identidade*: gradiente completo com o seu padrão. Só nas capas
      (`pageHeader({ cover })`, início e página da disciplina) e nos azulejos de
@@ -295,8 +308,7 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
   (faixas diagonais com linhas de luz), `colinas` (colinas em camadas sobre um
   horizonte com brilho), `relevo` (formas orgânicas em relevo com aresta de luz
   e grão), `veus` (fitas translúcidas sobrepostas), `riscas` (riscas onduladas
-  em diagonal, repetidas) e `arcos` (arcos largos concêntricos). Os cinco
-  últimos estão por usar, para as próximas disciplinas. Usar
+  em diagonal, repetidas) e `arcos` (arcos largos concêntricos). Usar
   `paintStyle(cor, padrão)` para pôr os dois num elemento; o padrão nunca
   aparece sem o seu gradiente.
 - **Anos e semestres** em todo o lado: o início mostra o curso em pastas
@@ -306,15 +318,16 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
   estatísticas agrupam por semestre.
 - Cada disciplina tem uma cor saturada em `subjects.json`. 1.º ano:
   Histologia e Embriologia `#D3125B` framboesa, Bioquímica Nutricional
-  `#2E7D32` verde (`bowl-food`), Fisiologia `#A8102E` bordéus. 2.º ano:
-  Genética `#0E7C86` petróleo (`dna`), Anatomia Patológica 1 e 2 `#7C4A2D` e
-  `#5E3A23` sépia (`magnifying-glass-plus`), Farmacologia 1 e 2 `#C2410C` e
-  `#9A3412` laranja e ferrugem (`pill`), Fisiopatologia 1 e 2 `#4D7C0F` e
-  `#3F6212` oliva (`pulse`), Neurociências `#A3127F` magenta (`brain`),
-  Introdução à Prática Clínica `#047857` esmeralda (`stethoscope`),
-  Microbiologia `#A16207` mostarda (`virus`). Escolher cores bem distintas
-  entre si e da marca; evitar índigo, violeta e azuis (são da marca). Texto
-  branco tem de ter contraste de pelo menos 4,5:1 sobre a cor.
+  `#2E7D32` verde (`bowl-food`), Fisiologia `#A8102E` bordéus. 2.º ano (escolhas
+  do utilizador): Genética `#0E7C86` petróleo (`dna`); Anatomia Patológica
+  `#C43C78` rosa (`magnifying-glass-plus`; 1 rosa a orquídea, 2 rosa a pêssego);
+  Farmacologia `#4A6A8C` azul acinzentado (`pill`; 1 até verde-mar, 2 até
+  areia); Fisiopatologia `#C8203F` carmim (`pulse`; 1 carmim a escarlate, 2
+  vinho a carmim); Neurociências `#A3127F` magenta (`brain`); Introdução à
+  Prática Clínica `#B45309` laranja (`stethoscope`, até amarelo-girassol);
+  Microbiologia `#0B7A5E` verde-azulado (`virus`, até verde-lima). Escolher cores bem distintas
+  entre si e da marca; evitar índigo e violeta. Texto branco tem de ter
+  contraste de pelo menos 4,5:1 sobre a cor.
 - Para pintar um elemento com a cor de uma disciplina:
   `style: accentStyle(cor)` (de `js/color.js`). Define `--accent`,
   `--accent-hi`, `--accent-lo`, `--accent-soft`, `--accent-mid`,
@@ -325,15 +338,29 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
 - Letra: a do sistema (a do Kumo). Tamanhos do Kumo passados a `rem` em
   `app.css`; no computador o tamanho base acompanha o ecrã. Não usar px fixos
   em layout.
-- Teste: um só cartão de cabeçalho com «Sair», a barra de ações («Marcar» e
-  «Descartar», este em vermelho e sempre com confirmação), azulejo da
-  disciplina, anel de progresso e barra com «5 / 20».
+- Teste: um só cartão de cabeçalho. No topo, «Sair» e as ações «Marcar»
+  (estrela na cor da disciplina; marcada fica com fundo suave e estrela
+  dourada) e «Descartar» (ícone vermelho, sempre com confirmação), botões
+  secundários do Kumo separados (`.qtool`; no telemóvel só ícone, 44 px). No
+  corpo: azulejo da disciplina e o **relógio**: com tempo limite, contagem
+  decrescente num anel que se esvazia (vermelho nos últimos 10 % ou 5 min);
+  sem limite, só o tempo decorrido, sem anel. Em baixo, a barra «5 / 20».
+- **Lista de questões** (`qrail` em `quiz.js`): em ecrãs com 1100 px ou mais,
+  coluna à esquerda da questão, fixa ao descer e com deslocamento próprio.
+  Cada linha: número, início do enunciado (duas linhas), estrela se marcada
+  e marca de estado (certa, errada, parcial, respondida, por responder),
+  nunca só por cor. A atual vai com o número no gradiente. Em baixo, quantas
+  faltam e «Terminar teste». Em ecrãs mais estreitos a mesma lista abre numa
+  folha pelo botão do rodapé (tecla M), com legenda, «Descartar» e
+  «Terminar teste».
 - **Questão** (`renderQuestion`): quatro partes, `q-top` (enunciado),
   `q-ctx` (imagem, caso, valores), `q-ans` (respostas) e `q-fb` (correção).
   O enunciado vai sempre em cima, a toda a largura e em letra grande; é o
   mais importante. A classe `layout-*` diz o que a questão tem:
   `stem` (só enunciado: coluna central estreita; opções curtas em duas
-  colunas), `case`, `labs`, `image` e `image-case`. Na horizontal, com
+  colunas), `case`, `labs`, `image` e `image-case`. Na horizontal, quando a
+  própria questão tem pelo menos 44 rem de largura (container query em
+  `.q-wrap`, porque a lista e a barra lateral tiram espaço), com
   contexto: contexto à esquerda, fixo ao descer e com deslocamento próprio,
   respostas e correção à direita; as proporções mudam com o tipo (imagem
   mais larga, só análises mais estreita). Na vertical: enunciado, contexto,
@@ -348,6 +375,9 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
   por rever, marcadas). Na horizontal fica na coluna da direita, no topo;
   na vertical fica antes do conteúdo. Nada de contagens que não ajudam (n.º
   de disciplinas ou de questões).
+- Início: o ano escolhe-se em cartões (`yearPicker`, grupo de rádio): número
+  num azulejo da marca, nome do ano e o que tem; o escolhido fica com a
+  lavagem e o anel da marca.
 - Início: sem «teste aleatório» geral. As **predefinições** mostradas são só
   as das disciplinas do ano escolhido e dos semestres abertos (os semestres
   com disciplinas são pastas que se fecham). Um teste em curso aparece no

@@ -11,7 +11,7 @@ export default async function subjectView(ctx) {
   const [id] = ctx.params;
   const s = await loadSubject(id);
   ctx.setTitle(s.name);
-  ctx.setAccent(s.color);
+  ctx.setAccent(s);
   const root = h('div');
   const p = subjectProgress(s);
   const stats = store.questionStats();
@@ -30,7 +30,7 @@ export default async function subjectView(ctx) {
   /* cabeçalho */
   root.append(pageHeader({
     id: 'h-subj',
-    cover: { color: s.color, pattern: s.pattern },
+    cover: { color: s, pattern: s.pattern },
     tile: subjectTile(s, 'xl'),
     kicker: termLabel(s) || 'Disciplina',
     title: s.name,

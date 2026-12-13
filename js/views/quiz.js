@@ -31,17 +31,33 @@ export default async function quiz(ctx) {
   const headTile = h('span', { class: 'quiz-tile' });
   const headTitle = h('h1', { class: K.text.heading3 });
   const headSub = h('p', { class: `${K.text.secondary} sub` });
-  const ring = h('div', { class: 'ring-mini', role: 'img' }, h('b'));
-  const progressFill = h('div', { class: K.meter.fill, style: { width: '0%' } });
+  // Relógio do teste: com tempo limite, contagem decrescente num anel que se
+  // esvazia; sem limite, só o tempo decorrido, sem anel.
+  const limited = s.config.timer > 0;
+  const clockText = h('b');
+  const clock = limited
+    ? h('div', { class: 'countdown', role: 'timer', 'aria-live': 'off' }, h('span', { class: 'countdown-in' }, clockText, h('small', null, 'restam')))
+    : h('div', { class: 'clock-up', role: 'timer', 'aria-live': 'off' }, icon('timer'), h('span', null, clockText, h('small', null, 'decorrido')));
+  const progressFill = h('div', { class: `${K.meter.fill} kfill`, style: { width: '0%' } });
   const track = h('div', { class: `${K.meter.track} track`, role: 'progressbar', 'aria-label': 'Questões respondidas', 'aria-valuemin': '0', 'aria-valuemax': String(s.ids.length) }, progressFill);
   const countEl = h('span', { class: 'count', 'aria-hidden': 'true' });
   s.times = s.times || {};
-  const timerEl = h('span', { class: 'timer', role: 'timer', 'aria-live': 'off' });
-  const starBtn = button({ variant: 'secondary', size: 'sm', class: 'star', onclick: () => toggleStar() }, icon('star'), h('span', { class: 'tool-label' }, 'Marcar'));
-  const discardBtn = button({ variant: 'secondary', size: 'sm', class: 'discard', onclick: () => discard() }, icon('trash'), h('span', { class: 'tool-label' }, 'Descartar'));
+  const starBtn = button({ variant: 'secondary', class: 'qtool star', 'aria-pressed': 'false', title: 'Marcar para rever (S)', onclick: () => toggleStar() }, icon('star'), h('span', { class: 'tool-label' }, 'Marcar'));
+  const discardBtn = button({ variant: 'secondary', class: 'qtool discard', title: 'Descartar este teste', onclick: () => discard() }, icon('trash'), h('span', { class: 'tool-label' }, 'Descartar'));
   const prevBtn = button({ variant: 'secondary', size: 'lg', icon: 'caret-left', 'aria-label': 'Questão anterior', onclick: () => go(s.cur - 1) }, h('span', { class: 'prev-label' }, 'Anterior'));
   let mainBtn = button({ variant: 'primary', size: 'lg', class: 'next' });
-  const gridBtn = button({ variant: 'secondary', size: 'lg', square: true, icon: 'squares-four', 'aria-label': 'Mapa de questões', 'aria-haspopup': 'dialog', onclick: () => openNav() });
+  const gridBtn = button({ variant: 'secondary', size: 'lg', square: true, icon: 'list-numbers', class: 'nav-btn', 'aria-label': 'Lista de questões', 'aria-haspopup': 'dialog', onclick: () => openNav() });
+
+  /* lista lateral de questões (horizontal larga); no resto abre-se numa folha */
+  const railList = h('ol', { class: 'qr-list', 'aria-label': 'Questões do teste' });
+  const railCount = h('span', { class: 'qr-count' });
+  const railLeft = h('p', { class: 'qr-left' });
+  const rail = h('aside', { class: `${K.layerCard.root} qrail`, 'aria-labelledby': 'qrail-title' },
+    h('div', { class: `${K.layerCard.secondary} kcard-head` },
+      h('span', { class: 'kcard-title', id: 'qrail-title' }, icon('list-numbers'), 'Questões'), railCount),
+    h('div', { class: `${K.layerCard.primary} qrail-body` }, railList),
+    h('div', { class: 'qrail-foot' }, railLeft,
+      button({ variant: 'secondary', class: 'block', icon: 'flag-checkered', onclick: () => finish() }, 'Terminar teste')));
 
   const chips = [badge('secondary', icon('list-checks'), `${s.ids.length} questões`), badge('secondary', icon(immediate ? 'check-circle' : 'clipboard-text'), modeTxt)];
   if (s.config.timer) chips.unshift(badge('secondary', icon('timer'), `${s.config.timer} min`));
@@ -54,10 +70,10 @@ export default async function quiz(ctx) {
       h('div', { class: `${K.layerCard.primary} quiz-head-in` },
         headTile,
         h('div', { class: 'quiz-head-text' }, h('div', { id: 'quiz-title' }, headTitle), headSub, h('div', { class: 'quiz-chips' }, chips)),
-        ring),
+        clock),
       h('div', { class: 'quiz-progress' }, track, countEl)),
     missing.length ? kbanner({ variant: 'alert', icon: 'info', class: 'quiz-note' }, `${missing.length === 1 ? 'Uma questão foi removida' : `${missing.length} questões foram removidas`} do banco desde que este teste começou.`) : null,
-    qBox,
+    h('div', { class: 'runner-body' }, rail, qBox),
     h('div', { class: 'runner-foot' }, h('div', { class: 'runner-foot-in' }, prevBtn, gridBtn, mainBtn))].filter(Boolean));
 
   const current = () => map.get(s.ids[s.cur]);
@@ -65,11 +81,58 @@ export default async function quiz(ctx) {
     progressFill.style.width = `${(n / s.ids.length) * 100}%`;
     track.setAttribute('aria-valuenow', String(n));
     countEl.textContent = `${n} / ${s.ids.length}`;
-    const p = Math.round((n / s.ids.length) * 100);
-    ring.style.setProperty('--p', p);
-    ring.firstChild.textContent = `${p}%`;
-    ring.setAttribute('aria-label', `${p}% respondido`);
   };
+
+  /* estado de cada questão, para a lista lateral e a folha */
+  const answeredAt = (id) => (immediate ? !!s.results[id] && !s.results[id].detail?.unanswered : isAnswered(map.get(id).q, s.answers[id]));
+  function stateOf(id) {
+    const r = s.results[id];
+    if (immediate && r && !r.detail?.unanswered) {
+      if (r.correct) return ['ok', 'certa', 'check'];
+      if (r.score > 0) return ['part', 'parcialmente certa', 'minus'];
+      return ['bad', 'errada', 'x'];
+    }
+    if (isAnswered(map.get(id).q, s.answers[id])) return ['answered', 'respondida', null];
+    return ['none', 'por responder', null];
+  }
+  const snippet = (q) => String(q.prompt || '').replace(/[*_`#>]+/g, '').replace(/\s+/g, ' ').trim();
+
+  function listItems(onPick) {
+    return s.ids.map((id, i) => {
+      const { q } = map.get(id);
+      const [key, label, ic] = stateOf(id);
+      const starred = store.isStarred(id);
+      const cur = i === s.cur;
+      return h('li', null, h('button', {
+        type: 'button', class: `qr-item is-${key}${cur ? ' is-current' : ''}`, 'aria-current': cur ? 'step' : null,
+        'aria-label': `Questão ${i + 1}, ${label}${starred ? ', marcada' : ''}${cur ? ', atual' : ''}: ${snippet(q).slice(0, 90)}`,
+        onclick: () => onPick(i),
+      },
+      h('span', { class: 'qr-num', 'aria-hidden': 'true' }, String(i + 1)),
+      h('span', { class: 'qr-text', 'aria-hidden': 'true' }, snippet(q)),
+      h('span', { class: 'qr-side', 'aria-hidden': 'true' },
+        starred ? icon('star-fill', 'qr-star') : null,
+        h('span', { class: `qr-mark ${key}` }, ic ? icon(ic) : null))));
+    });
+  }
+
+  function drawRail() {
+    const keep = railList.scrollTop;
+    railList.replaceChildren(...listItems((i) => go(i)));
+    railList.scrollTop = keep;
+    const done = s.ids.filter(answeredAt).length;
+    railCount.textContent = `${done} / ${s.ids.length}`;
+    const left = s.ids.length - done;
+    railLeft.textContent = left ? `${left === 1 ? 'Falta 1 questão' : `Faltam ${left} questões`} por responder.` : 'Todas respondidas.';
+    // a questão atual fica sempre à vista na lista, sem mexer na página
+    const it = railList.querySelector('.is-current');
+    if (it && railList.clientHeight) {
+      const lr = railList.getBoundingClientRect(), r = it.getBoundingClientRect();
+      if (r.top < lr.top + 4) railList.scrollTop -= lr.top - r.top + 8;
+      else if (r.bottom > lr.bottom - 4) railList.scrollTop += r.bottom - lr.bottom + 8;
+    }
+  }
+  const railShown = () => rail.offsetParent !== null;
   const save = () => store.saveSession(s);
 
   function draw({ keepFocus = false } = {}) {
@@ -77,18 +140,19 @@ export default async function quiz(ctx) {
     const result = immediate ? s.results[q.id] : undefined;
     const answered = s.ids.filter((id) => (immediate ? s.results[id] : isAnswered(map.get(id).q, s.answers[id]))).length;
     setProgress(answered);
-    ctx.setAccent(subject.color);
+    ctx.setAccent(subject);
     headTile.replaceChildren(subjectTile(subject));
     headTitle.textContent = subject.name;
     headSub.textContent = s.subject ? s.title : `${s.title}, várias disciplinas`;
     const starred = store.isStarred(q.id);
     starBtn.setAttribute('aria-pressed', String(starred));
     starBtn.replaceChildren(icon(starred ? 'star-fill' : 'star'), h('span', { class: 'tool-label' }, starred ? 'Marcada' : 'Marcar'));
-    starBtn.setAttribute('aria-label', 'Marcar questão para rever');
+    starBtn.setAttribute('aria-label', 'Marcar esta questão para rever');
     prevBtn.disabled = s.cur === 0;
 
+    drawRail();
     const node = renderQuestion({
-      q, subject, seed: s.seed, answer: s.answers[q.id], result, immediate, number: s.cur + 1, total: s.ids.length, topRight: timerEl,
+      q, subject, seed: s.seed, answer: s.answers[q.id], result, immediate, number: s.cur + 1, total: s.ids.length,
       onAnswer: (a, opts = {}) => onAnswer(q, a, opts),
       onOverride: () => override(q),
     });
@@ -209,35 +273,27 @@ export default async function quiz(ctx) {
   }
 
   function openNav() {
-    const cells = s.ids.map((id, i) => {
-      const { q } = map.get(id);
-      const r = s.results[id];
-      let cls = 'navcell', state = 'por responder';
-      if (immediate && r && !r.detail?.unanswered) { cls += r.correct ? ' ok' : ' bad'; state = r.correct ? 'certa' : 'errada'; }
-      else if (isAnswered(q, s.answers[id])) { cls += ' answered'; state = 'respondida'; }
-      if (i === s.cur) cls += ' current';
-      const starred = store.isStarred(id);
-      return h('button', { class: cls, type: 'button', 'aria-label': `Questão ${i + 1}, ${state}${starred ? ', marcada' : ''}${i === s.cur ? ', atual' : ''}`, onclick: () => { sh.close(); go(i); } },
-        String(i + 1), starred ? icon('star-fill', 'badge star') : null);
-    });
-    const unanswered = s.ids.filter((id) => !(immediate ? s.results[id] : isAnswered(map.get(id).q, s.answers[id]))).length;
+    if (railShown()) { railList.querySelector('.is-current')?.focus({ preventScroll: true }); return; }
+    const list = h('ol', { class: 'qr-list in-sheet', 'aria-label': 'Questões do teste' }, listItems((i) => { sh.close(); go(i); }));
+    const left = s.ids.filter((id) => !answeredAt(id)).length;
     const sh = sheet({
-      title: 'Questões', wide: true,
-      body: h('div', null,
-        h('div', { class: 'navgrid' }, cells),
-        h('div', { class: 'legend' },
+      title: 'Questões',
+      body: h('div', { class: 'qr-sheet' },
+        list,
+        h('div', { class: 'qr-legend' },
           immediate ? [
-            h('span', null, h('i', { class: 'lg-ok' }), 'Certa'),
-            h('span', null, h('i', { class: 'lg-bad' }), 'Errada'),
-          ] : h('span', null, h('i', { class: 'lg-answered' }), 'Respondida'),
-          h('span', null, h('i', { class: 'lg-none' }), 'Por responder'),
-          h('span', null, icon('star-fill', 'lg-star'), 'Marcada')),
-        unanswered ? h('p', { class: `${K.text.secondary} nav-left` }, `Faltam ${unanswered} por responder.`) : null),
+            h('span', null, h('span', { class: 'qr-mark ok' }, icon('check')), 'Certa'),
+            h('span', null, h('span', { class: 'qr-mark bad' }, icon('x')), 'Errada'),
+          ] : h('span', null, h('span', { class: 'qr-mark answered' }), 'Respondida'),
+          h('span', null, h('span', { class: 'qr-mark none' }), 'Por responder'),
+          h('span', null, icon('star-fill', 'qr-star'), 'Marcada')),
+        left ? h('p', { class: `${K.text.secondary} nav-left` }, `${left === 1 ? 'Falta 1 questão' : `Faltam ${left} questões`} por responder.`) : null),
       foot: [
-        button({ variant: 'ghost', icon: 'trash', class: 'discard', onclick: () => { sh.close(); discard(); } }, 'Descartar teste'),
-        button({ variant: 'primary', onclick: () => { sh.close(); finish(); } }, 'Terminar teste'),
+        button({ variant: 'secondary', icon: 'trash', class: 'discard', onclick: () => { sh.close(); discard(); } }, 'Descartar'),
+        button({ variant: 'primary', icon: 'flag-checkered', onclick: () => { sh.close(); finish(); } }, 'Terminar teste'),
       ],
     });
+    requestAnimationFrame(() => list.querySelector('.is-current')?.scrollIntoView({ block: 'center' }));
   }
 
   async function finish({ timeUp = false } = {}) {
@@ -273,14 +329,15 @@ export default async function quiz(ctx) {
       last = now;
       const limit = s.config.timer * 60;
       if (limit) {
-        const left = limit - s.elapsed;
-        timerEl.replaceChildren(icon('timer', 'sm'), fmtClock(left));
-        timerEl.classList.toggle('low', left < 60);
-        timerEl.setAttribute('aria-label', `Faltam ${fmtClock(left)}`);
+        const left = Math.max(0, limit - s.elapsed);
+        clockText.textContent = fmtClock(left);
+        clock.style.setProperty('--p', ((left / limit) * 100).toFixed(2));
+        clock.classList.toggle('low', left < Math.min(300, limit * 0.1));
+        clock.setAttribute('aria-label', `Faltam ${fmtClock(left)} de ${s.config.timer} min`);
         if (left <= 0) { stop(); finish({ timeUp: true }); return; }
       } else {
-        timerEl.replaceChildren(icon('timer', 'sm'), fmtClock(s.elapsed));
-        timerEl.setAttribute('aria-label', `Tempo decorrido ${fmtClock(s.elapsed)}`);
+        clockText.textContent = fmtClock(s.elapsed);
+        clock.setAttribute('aria-label', `Tempo decorrido ${fmtClock(s.elapsed)}`);
       }
       if (now - saveAt > 5000) { saveAt = now; save(); }
     };

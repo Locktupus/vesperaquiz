@@ -1,8 +1,7 @@
 import { h, icon, plural, pct, fmtDate, confirmDialog, sheet, toast, button, subjectTile } from '../ui.js';
 import { K, badge, layerCard, meter, banner as kbanner } from '../kumo.js';
-import { accentStyle, BRAND, BRAND_PATTERN } from '../color.js';
+import { accentStyle, paintStyle, BRAND, BRAND_PATTERN } from '../color.js';
 import { buildTree, termLabel, yearLabel } from '../curriculum.js';
-import { tabs } from '../kumo.js';
 import { pageHeader, sectionHead, list, listRow, iconTile, progressPanel } from '../components/blocks.js';
 import * as store from '../store.js';
 import { loadCatalog, loadAll, loadSubject, loadCurriculum } from '../data.js';
@@ -129,23 +128,55 @@ function courseSection(ctx, curriculum, loaded, active, onVisible = () => {}) {
   };
   const head = sectionHead({
     title: 'O curso', id: 'h-subjects', icon: 'graduation-cap', sub: 'As disciplinas arrumadas por ano e semestre, como no plano de estudos.',
-    actions: years.length > 1 ? tabs({
-      label: 'Ano', value: year,
-      options: years.map((y) => [y.year, yearLabel(y.year)]),
-      onChange: (v) => {
-        year = Number(v); draw(); store.setSetting('year', year);
-        history.replaceState(null, '', `#/?ano=${year}`);
-      },
-    }) : null,
   });
+  const picker = years.length > 1 ? yearPicker(years, year, (v) => {
+    year = v; draw(); store.setSetting('year', year);
+    history.replaceState(null, '', `#/?ano=${year}`);
+  }) : null;
   draw();
-  const section = h('section', { 'aria-labelledby': 'h-subjects' }, head, body);
+  const section = h('section', { 'aria-labelledby': 'h-subjects' }, head, picker, body);
   if (extra.length) {
     section.append(h('div', { class: 'term' },
       h('div', { class: 'term-head' }, icon('folder-open'), h('h3', null, 'Bancos importados'), badge('secondary', plural(extra.length, 'banco', 'bancos'))),
       h('div', { class: 'subject-list' }, extra.map((s) => subjectCard(s, active.find((a) => a.subject === s.id))))));
   }
   return section;
+}
+
+/* Escolha do ano: um cartão por ano, com o número num azulejo da marca e o que
+   o ano tem. Grupo de rádio: setas mudam de ano, Tab entra e sai. */
+function yearPicker(years, value, onChange) {
+  const summary = (y) => {
+    const subs = y.terms.flatMap((t) => t.items.filter((i) => i.subject).map((i) => i.subject));
+    const ready = subs.filter((x) => x.questions.length);
+    const qs = ready.reduce((n, x) => n + x.questions.length, 0);
+    if (ready.length) return `${plural(ready.length, 'disciplina', 'disciplinas')} · ${plural(qs, 'questão', 'questões')}`;
+    if (subs.length) return `${plural(subs.length, 'disciplina', 'disciplinas')} em preparação`;
+    return 'Ainda sem disciplinas';
+  };
+  const btns = years.map((y) => h('button', {
+    type: 'button', role: 'radio', class: 'year-pick', dataset: { year: y.year },
+  },
+  h('span', { class: 'gtile sm year-num', style: paintStyle(BRAND, BRAND_PATTERN, false), 'aria-hidden': 'true' }, `${y.year}.º`),
+  h('span', { class: 'year-text' }, h('b', null, yearLabel(y.year)), h('span', null, summary(y)))));
+  const paint = (v) => btns.forEach((b) => {
+    const on = Number(b.dataset.year) === v;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-checked', String(on));
+    b.tabIndex = on ? 0 : -1;
+  });
+  btns.forEach((b) => b.addEventListener('click', () => { const v = Number(b.dataset.year); paint(v); onChange(v); }));
+  const group = h('div', { class: 'year-picker', role: 'radiogroup', 'aria-label': 'Ano do curso' }, btns);
+  group.addEventListener('keydown', (e) => {
+    const dir = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (!dir) return;
+    const i = btns.indexOf(document.activeElement);
+    if (i < 0) return;
+    const next = btns[(i + dir + btns.length) % btns.length];
+    next.focus(); next.click(); e.preventDefault();
+  });
+  paint(value);
+  return group;
 }
 
 const closedTerms = new Set();
@@ -192,7 +223,7 @@ function subjectCard(s, activeSession) {
       resumeNote(activeSession))
     : button({ variant: 'primary', icon: 'play', href: `#/d/${s.id}/novo` }, p.seen ? 'Continuar' : 'Começar');
   return layerCard({
-    tag: 'article', class: 'subject-card', style: accentStyle(s.color), 'aria-labelledby': `sc-${s.id}`,
+    tag: 'article', class: 'subject-card', style: accentStyle(s), 'aria-labelledby': `sc-${s.id}`,
     title: h('div', { class: 'subject-card-head' },
       subjectTile(s),
       h('h3', { id: `sc-${s.id}` }, h('a', { href: `#/d/${s.id}` }, s.name)),
@@ -229,7 +260,7 @@ export function resumeNote(sess) {
 /* Disciplina ainda sem questões: só a descrição e a identidade. */
 function draftCard(s) {
   return layerCard({
-    tag: 'article', class: 'subject-card is-draft', style: accentStyle(s.color), 'aria-labelledby': `sc-${s.id}`,
+    tag: 'article', class: 'subject-card is-draft', style: accentStyle(s), 'aria-labelledby': `sc-${s.id}`,
     title: h('div', { class: 'subject-card-head' },
       subjectTile(s),
       h('h3', { id: `sc-${s.id}` }, h('a', { href: `#/d/${s.id}` }, s.name)),
@@ -254,7 +285,7 @@ export function presetCard(ctx, s, p) {
   };
   const parts = [`${n} questões`, p.mode === 'exame' ? 'modo exame' : 'modo treino'];
   if (p.timer) parts.push(`${p.timer} min`);
-  return layerCard({ tag: 'article', class: 'preset-card', style: accentStyle(s.color),
+  return layerCard({ tag: 'article', class: 'preset-card', style: accentStyle(s),
     title: h('span', { class: 'preset-subject' }, icon(s.icon, 'subject-icon'), s.name) },
   h('h3', null, h('a', { href: `#/d/${s.id}/novo?preset=${encodeURIComponent(p.id)}` }, p.name)),
   h('p', { class: 'meta' }, parts.join(' · ')),
