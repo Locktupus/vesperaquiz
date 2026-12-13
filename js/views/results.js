@@ -1,4 +1,6 @@
-import { h, icon, segmented, plural, fmtDate, fmtClock, toast, focusIfKeyboard } from '../ui.js';
+import { h, icon, segmented, plural, fmtDate, fmtClock, toast, focusIfKeyboard, button, bar } from '../ui.js';
+import { K, badge, layerCard } from '../kumo.js';
+import { pageHeader, sectionHead, list as klist, listRow } from '../components/blocks.js';
 import * as store from '../store.js';
 import { questionsByIds, subjectMeta, label } from '../data.js';
 import { sessionScore, createSession, grade, filtersToParams } from '../engine.js';
@@ -26,12 +28,12 @@ export default async function results(ctx) {
     if (r.correct) return 'ok';
     return r.score > 0 ? 'part' : 'bad';
   };
-  const STATE = { ok: ['Certa', 'var(--success)'], part: ['Parcial', 'var(--warning)'], bad: ['Errada', 'var(--danger)'], none: ['Sem resposta', '#B9C6E6'] };
+  const STATE = { ok: ['Certa', 'var(--ok)'], part: ['Parcial', 'var(--part)'], bad: ['Errada', 'var(--bad)'], none: ['Sem resposta', 'var(--none)'] };
   if (meta) ctx.setAccent(meta.color);
 
   const root = h('div');
-  root.append(h('a', { class: 'backlink', href: meta ? `#/d/${meta.id}` : '#/' }, icon('chevron-left'), meta ? meta.name : 'Início'));
-  root.append(h('div', { class: 'titlebar' }, h('div', null, h('h1', { class: 'large-title' }, 'Resultado'), h('p', { class: 'title-sub' }, `${s.title}, ${fmtDate(s.finished)}`))));
+  root.append(button({ variant: 'ghost', size: 'sm', icon: 'caret-left', href: meta ? `#/d/${meta.id}` : '#/', class: 'backlink' }, meta ? meta.name : 'Início'));
+  root.append(pageHeader({ title: 'Resultado', sub: `${s.title}, ${fmtDate(s.finished)}` }));
 
   const counts = { ok: 0, part: 0, bad: 0, none: 0 };
   ids.forEach((id) => counts[stateOf(id)]++);
@@ -39,10 +41,10 @@ export default async function results(ctx) {
   const answeredTimes = ids.map(timeOf).filter((t) => t != null);
   const avg = answeredTimes.length ? answeredTimes.reduce((a, b) => a + b, 0) / answeredTimes.length : null;
 
-  root.append(h('section', { class: 'score', 'aria-labelledby': 'h-score' },
+  root.append(h('section', { class: `${K.layerCard.root} score`, 'aria-labelledby': 'h-score' }, h('div', { class: `${K.layerCard.primary} score-in` },
     donut(ids, stateOf, timeOf, STATE, frac, (i) => openQuestion(i)),
     h('div', null,
-      h('h2', { id: 'h-score' }, `${sc.correct} de ${sc.total} certas`),
+      h('h2', { id: 'h-score', class: K.text.heading2 }, `${sc.correct} de ${sc.total} certas`),
       h('div', { class: 'legend-inline' }, Object.entries(STATE).filter(([k]) => counts[k]).map(([k, [text, color]]) =>
         h('span', null, h('i', { style: { background: color } }), `${text} (${counts[k]})`))),
       h('div', { class: 'score-facts' },
@@ -50,22 +52,22 @@ export default async function results(ctx) {
         h('div', { class: 'score-fact bad' }, h('b', null, String(counts.bad + counts.part)), h('span', null, 'erradas')),
         counts.none ? h('div', { class: 'score-fact' }, h('b', null, String(counts.none)), h('span', null, 'sem resposta')) : null,
         h('div', { class: 'score-fact' }, h('b', null, fmtClock(s.elapsed)), h('span', null, s.config.timer ? `de ${s.config.timer} min` : 'tempo total')),
-        avg != null ? h('div', { class: 'score-fact' }, h('b', null, fmtClock(avg)), h('span', null, 'por resposta, em média')) : null))));
+        avg != null ? h('div', { class: 'score-fact' }, h('b', null, fmtClock(avg)), h('span', null, 'por resposta, em média')) : null)))));
 
   const wrongIds = ids.filter((id) => !s.results[id]?.correct);
-  const actions = h('div', { class: 'btn-row', style: { marginTop: 'var(--s4)' } },
-    wrongIds.length ? h('button', {
-      class: 'btn btn-primary', type: 'button',
+  const actions = h('div', { class: 'btn-row result-actions' },
+    wrongIds.length ? button({
+      variant: 'primary', icon: 'arrow-counter-clockwise',
       onclick: () => {
         const n = createSession({ subject: s.subject, title: `Repetir erradas: ${s.title}`, ids: wrongIds, config: { ...s.config, n: wrongIds.length, feedback: 'imediato', mode: 'treino', timer: 0, seed: undefined } });
         ctx.navigate(`#/teste/${n.id}`);
       },
-    }, icon('rotate-ccw', 'sm'), `Repetir as que falhei (${wrongIds.length})`) : null,
-    meta && s.config.filters ? h('a', {
-      class: 'btn btn-gray',
+    }, `Repetir as que falhei (${wrongIds.length})`) : null,
+    meta && s.config.filters ? button({
+      variant: 'secondary', icon: 'shuffle',
       href: `#/d/${meta.id}/novo?${(() => { const p = filtersToParams(s.config.filters); p.set('n', s.config.n); p.set('m', s.config.mode); p.set('c', s.config.feedback === 'fim' ? 'fim' : 'imediata'); if (s.config.timer) p.set('tm', s.config.timer); return p; })()}`,
-    }, icon('shuffle', 'sm'), 'Novo teste igual') : null,
-    h('a', { class: 'btn btn-gray', href: meta ? `#/d/${meta.id}` : '#/' }, 'Concluir'));
+    }, 'Novo teste igual') : null,
+    button({ variant: 'secondary', href: meta ? `#/d/${meta.id}` : '#/' }, 'Concluir'));
   root.append(actions);
 
   /* tempo por questão */
@@ -73,10 +75,8 @@ export default async function results(ctx) {
     const max = Math.max(...ids.map((id) => timeOf(id) || 0), 1);
     const slow = ids.reduce((best, id, i) => ((timeOf(id) || 0) > (best.t || 0) ? { i, t: timeOf(id) } : best), {});
     root.append(h('section', { class: 'section', 'aria-labelledby': 'h-time' },
-      h('div', { class: 'section-head' },
-        h('h2', { class: 'section-title', id: 'h-time' }, 'Tempo por questão'),
-        avg != null ? h('span', { class: 'muted small' }, `Média ${fmtClock(avg)}, mais demorada a ${slow.i + 1} (${fmtClock(slow.t)})`) : null),
-      h('div', { class: 'card' },
+      sectionHead({ title: 'Tempo por questão', id: 'h-time', sub: avg != null ? `Média ${fmtClock(avg)}, mais demorada a ${slow.i + 1} (${fmtClock(slow.t)}).` : null }),
+      layerCard({ tag: 'div' },
         h('div', { class: 'timechart', role: 'list', 'aria-label': 'Tempo gasto em cada questão' }, ids.map((id, i) => {
           const t = timeOf(id) || 0;
           const st = stateOf(id);
@@ -91,7 +91,7 @@ export default async function results(ctx) {
             ids.length <= 40 ? h('span', { class: 'n', 'aria-hidden': 'true' }, String(i + 1)) : null);
         })),
         h('div', { class: 'legend-inline', 'aria-hidden': 'true' },
-          Object.entries(STATE).filter(([k]) => counts[k]).map(([k, [text]]) => h('span', null, h('i', { class: `t-${k}`, style: { background: k === 'none' ? '#B9C6E6' : STATE[k][1] } }), text)),
+          Object.entries(STATE).filter(([k]) => counts[k]).map(([k, [text]]) => h('span', null, h('i', { style: { background: STATE[k][1] } }), text)),
           h('span', null, `Barra mais alta: ${fmtClock(max)}`)))));
   }
 
@@ -110,33 +110,31 @@ export default async function results(ctx) {
   if (byTopic.size > 1) {
     const rows = [...byTopic.values()].sort((a, b) => a.ok / a.n - b.ok / b.n);
     root.append(h('section', { class: 'section', 'aria-labelledby': 'h-topic' },
-      h('div', { class: 'section-head' }, h('h2', { class: 'section-title', id: 'h-topic' }, 'Por tópico')),
-      h('div', { class: 'group' }, rows.map((r) => h('div', { class: 'row' },
-        h('span', { class: 'grow' }, h('span', { class: 'row-title' }, r.name),
-          h('div', { style: { marginTop: '0.4rem', maxWidth: '20rem' } }, h('div', { class: 'bar success' }, h('i', { style: { width: `${Math.round((r.ok / r.n) * 100)}%` } })))),
-        h('span', { class: 'count' }, `${r.ok} de ${r.n}`)))),
-      h('p', { class: 'group-foot' }, 'Ordenado do tópico com mais erros para o com menos.')));
+      sectionHead({ title: 'Por tópico', id: 'h-topic', sub: 'Ordenado do tópico com mais erros para o com menos.' }),
+      layerCard({ tag: 'div', bodyClass: 'flush' }, klist(rows.map((r) => listRow({
+        title: r.name, chevron: false, trail: h('span', { class: 'topic-trail' }, bar(r.ok / r.n, 'success'), badge('secondary', `${r.ok} de ${r.n}`)),
+      }))))));
   }
 
   /* questões */
   let view = wrongIds.length ? 'wrong' : 'all';
-  const list = h('div', { class: 'group' });
+  const list = h('div', { class: `${K.layerCard.root} qlist` });
   const drawList = () => {
     const shown = ids.filter((id) => view === 'all' || (view === 'wrong' ? !s.results[id]?.correct : s.results[id]?.correct));
-    if (!shown.length) { list.replaceChildren(h('p', { class: 'row muted' }, view === 'wrong' ? 'Nenhuma errada. Muito bem.' : 'Nenhuma.')); return; }
+    if (!shown.length) { list.replaceChildren(h('p', { class: `klist-row ${K.text.secondary}` }, view === 'wrong' ? 'Nenhuma errada.' : 'Nenhuma.')); return; }
     list.replaceChildren(...shown.map((id) => {
       const i = s.ids.indexOf(id);
       const { q, subject } = map.get(id);
       const r = s.results[id];
-      const state = r?.detail?.unanswered ? ['circle-alert', 'Sem resposta', 'bad'] : r?.correct ? ['circle-check', 'Certa', 'ok'] : ['circle-x', r?.score > 0 ? 'Parcial' : 'Errada', 'bad'];
+      const state = r?.detail?.unanswered ? ['warning-circle', 'Sem resposta', 'bad'] : r?.correct ? ['check-circle', 'Certa', 'ok'] : ['x-circle', r?.score > 0 ? 'Parcial' : 'Errada', 'bad'];
       const body = h('div', { class: 'qdetail' });
-      const det = h('details', { class: 'row-wrap', id: `rq-${i}` },
-        h('summary', { class: 'row', style: { cursor: 'pointer', listStyle: 'none' } },
-          h('span', { class: 'num muted', style: { minWidth: '2ch' } }, String(i + 1)),
+      const det = h('details', { class: 'qitem', id: `rq-${i}` },
+        h('summary', { class: 'klist-row' },
+          h('span', { class: 'row-num' }, String(i + 1)),
           h('span', { class: 'grow' }, h('span', { class: 'qrow-text' }, plain(q.prompt)),
             h('span', { class: 'qrow-meta' }, h('span', { class: `state ${state[2]}` }, icon(state[0]), state[1]),
               timeOf(id) != null ? h('span', { class: 'qtime' }, icon('timer'), fmtClock(timeOf(id))) : null)),
-          icon('chevron-down', 'chev')),
+          icon('caret-down', 'chev')),
         body);
       det.addEventListener('toggle', () => {
         if (!det.open || body.childElementCount) return;
@@ -155,8 +153,8 @@ export default async function results(ctx) {
     }));
   };
   root.append(h('section', { class: 'section', 'aria-labelledby': 'h-qs' },
-    h('div', { class: 'section-head' }, h('h2', { class: 'section-title', id: 'h-qs' }, 'Questões')),
-    h('div', { style: { maxWidth: '28rem', marginBottom: 'var(--s3)' } }, segmented({
+    sectionHead({ title: 'Questões', id: 'h-qs' }),
+    h('div', { class: 'view-tabs' }, segmented({
       label: 'Mostrar', value: view,
       options: [['wrong', `Erradas (${wrongIds.length})`], ['right', `Certas (${sc.correct})`], ['all', `Todas (${ids.length})`]],
       onChange: (v) => { view = v; drawList(); },
@@ -169,7 +167,7 @@ export default async function results(ctx) {
     const shownNow = view === 'all' || (view === 'wrong' ? !s.results[id]?.correct : s.results[id]?.correct);
     if (!shownNow) {
       view = 'all';
-      root.querySelectorAll('#h-qs ~ div [role="radio"]').forEach((b, k, all) => b.setAttribute('aria-checked', String(k === all.length - 1)));
+      root.querySelector('.view-tabs [role="radio"]:last-child')?.click();
       drawList();
     }
     const det = root.querySelector(`#rq-${i}`);

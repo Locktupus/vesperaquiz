@@ -1,4 +1,7 @@
-import { h, icon, bar, plural, pct, fmtDate, subjectTile, emptyState } from '../ui.js';
+import { h, icon, bar, plural, pct, fmtDate, subjectTile, emptyState, button } from '../ui.js';
+import { K, layerCard, badge } from '../kumo.js';
+import { accentStyle } from '../color.js';
+import { pageHeader, sectionHead, statCard, list, listRow } from '../components/blocks.js';
 import * as store from '../store.js';
 import { loadCatalog, loadSubject } from '../data.js';
 import { subjectProgress, streakDays, sessionScore, filterQuestions, EMPTY_FILTERS } from '../engine.js';
@@ -9,20 +12,20 @@ export default async function stats(ctx) {
   const subjects = (await Promise.all(catalog.map((c) => loadSubject(c.id).catch(() => null)))).filter(Boolean);
   const attempts = store.allAttempts();
   const root = h('div');
-  root.append(h('div', { class: 'titlebar' }, h('div', null, h('h1', { class: 'large-title' }, 'Estatísticas'))));
+  root.append(pageHeader({ title: 'Estatísticas', sub: 'Calculadas a partir das suas respostas neste browser.' }));
 
   if (!attempts.length) {
-    root.append(emptyState({ iconName: 'chart-column', title: 'Ainda não há estatísticas', text: 'Responda a algumas questões e o seu progresso aparece aqui.', action: h('a', { class: 'btn btn-primary', href: '#/' }, 'Começar um teste') }));
+    root.append(emptyState({ iconName: 'chart-bar', title: 'Ainda não há estatísticas', text: 'Responda a algumas questões e o seu progresso aparece aqui.', action: button({ variant: 'primary', href: '#/' }, 'Começar um teste') }));
     return root;
   }
 
   const ok = attempts.filter((a) => a[2] >= 1).length;
   const qstats = store.questionStats();
-  root.append(h('div', { class: 'stats' },
-    h('div', { class: 'stat' }, h('b', null, String(qstats.size)), h('span', null, 'questões diferentes respondidas')),
-    h('div', { class: 'stat' }, h('b', null, String(attempts.length)), h('span', null, 'respostas no total')),
-    h('div', { class: 'stat' }, h('b', null, pct(ok / attempts.length)), h('span', null, 'respostas certas')),
-    h('div', { class: 'stat' }, h('b', null, String(streakDays())), h('span', null, streakDays() === 1 ? 'dia seguido' : 'dias seguidos'))));
+  root.append(h('div', { class: 'stat-row' },
+    statCard({ label: 'Questões respondidas', icon: 'file-text', value: String(qstats.size), sub: 'questões diferentes' }),
+    statCard({ label: 'Respostas', icon: 'list-checks', value: String(attempts.length), sub: 'no total' }),
+    statCard({ label: 'Certas', icon: 'check-circle', value: pct(ok / attempts.length), sub: plural(ok, 'resposta certa', 'respostas certas') }),
+    statCard({ label: 'Dias seguidos', icon: 'calendar-check', value: String(streakDays()), sub: 'com pelo menos uma resposta' })));
 
   /* atividade dos últimos 14 dias */
   const days = [];
@@ -36,17 +39,18 @@ export default async function stats(ctx) {
     if (e) { e.n++; if (score >= 1) e.ok++; }
   }
   const max = Math.max(1, ...days.map((d) => d.n));
-  const chart = h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(14, 1fr)', gap: '0.375rem', alignItems: 'end', height: '8rem' }, 'aria-hidden': 'true' },
-    days.map((d) => h('div', { title: `${d.d.toLocaleDateString('pt-PT')}: ${d.n} respostas`, style: { display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', height: '100%' } },
-      h('div', { style: { height: `${(d.n / max) * 100}%`, minHeight: d.n ? '3px' : '0', background: 'var(--tint)', borderRadius: '4px 4px 0 0' } }))));
-  const axis = h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(14, 1fr)', gap: '0.375rem', marginTop: '0.4rem' }, 'aria-hidden': 'true' },
-    days.map((d, i) => h('span', { class: 'muted', style: { fontSize: '0.75rem', textAlign: 'center' } }, i % 2 === 1 || i === 13 ? String(d.d.getDate()) : '')));
+  const chart = h('div', { class: 'daychart', 'aria-hidden': 'true' },
+    days.map((d) => h('div', { class: 'day', title: `${d.d.toLocaleDateString('pt-PT')}: ${d.n} respostas, ${d.ok} certas` },
+      h('i', { style: { height: `${(d.n / max) * 100}%` } }, h('b', { style: { height: d.n ? `${(d.ok / d.n) * 100}%` : '0' } })))));
+  const axis = h('div', { class: 'daychart-axis', 'aria-hidden': 'true' },
+    days.map((d, i) => h('span', null, i % 2 === 1 || i === 13 ? String(d.d.getDate()) : '')));
+  const legend = h('div', { class: 'legend-inline', 'aria-hidden': 'true' }, h('span', null, h('i', { class: 'lg-ok' }), 'Certas'), h('span', null, h('i', { class: 'lg-all' }), 'Outras respostas'));
   const table = h('table', { class: 'sr-only' }, h('caption', null, 'Respostas por dia nas últimas duas semanas'),
     h('tbody', null, days.map((d) => h('tr', null, h('th', { scope: 'row' }, d.d.toLocaleDateString('pt-PT')), h('td', null, `${d.n} respostas, ${d.ok} certas`)))));
   const total14 = days.reduce((n, d) => n + d.n, 0);
   root.append(h('section', { class: 'section', 'aria-labelledby': 'h-act' },
-    h('div', { class: 'section-head' }, h('h2', { class: 'section-title', id: 'h-act' }, 'Últimas duas semanas'), h('span', { class: 'muted small' }, plural(total14, 'resposta', 'respostas'))),
-    h('div', { class: 'card' }, chart, axis, table)));
+    sectionHead({ title: 'Últimas duas semanas', id: 'h-act', actions: badge('secondary', plural(total14, 'resposta', 'respostas')) }),
+    layerCard({ tag: 'div' }, chart, axis, legend, table)));
 
   /* por disciplina e tópico */
   for (const s of subjects) {
@@ -60,30 +64,27 @@ export default async function stats(ctx) {
       return { t, total: qs.length, seen: seen.length, right };
     }).filter((r) => r.seen);
     rows.sort((a, b) => a.right / a.seen - b.right / b.seen);
-    root.append(h('section', { class: 'section', 'aria-labelledby': `h-${s.id}` },
-      h('div', { class: 'section-head' },
-        h('h2', { class: 'section-title', id: `h-${s.id}`, style: { display: 'flex', alignItems: 'center', gap: 'var(--s3)' } }, subjectTile(s), s.name),
-        h('a', { href: `#/d/${s.id}`, class: 'small' }, 'Abrir')),
-      h('div', { class: 'group' },
-        h('div', { class: 'row' }, h('span', { class: 'grow' }, h('span', { class: 'row-title' }, 'Respondidas'), h('div', { style: { marginTop: '0.4rem', maxWidth: '20rem' } }, bar(p.seen / p.total))), h('span', { class: 'count' }, `${p.seen} de ${p.total}`)),
-        ...rows.map((r) => h('a', { class: 'row', href: `#/d/${s.id}/novo?t=${encodeURIComponent(r.t.id)}&e=wrong` },
-          h('span', { class: 'grow' }, h('span', { class: 'row-title' }, r.t.label), h('span', { class: 'row-sub' }, `${r.right} de ${r.seen} certas na última tentativa, ${r.total - r.seen} por responder`),
-            h('div', { style: { marginTop: '0.4rem', maxWidth: '20rem' } }, bar(r.right / r.seen, 'success'))),
-          h('span', { class: 'count' }, pct(r.right / r.seen)), icon('chevron-right', 'chev')))),
-      h('p', { class: 'group-foot' }, 'Do tópico mais fraco para o mais forte. Toque num tópico para rever as que errou.')));
+    root.append(h('section', { class: 'section', 'aria-labelledby': `h-${s.id}`, style: accentStyle(s.color) },
+      sectionHead({ title: h('span', { class: 'title-with-tile' }, subjectTile(s, 'sm'), s.name), id: `h-${s.id}`, sub: 'Do tópico mais fraco para o mais forte. Toque num tópico para rever as que errou.',
+        actions: button({ variant: 'ghost', href: `#/d/${s.id}`, iconEnd: 'caret-right' }, 'Abrir') }),
+      layerCard({ tag: 'div', bodyClass: 'flush' }, list([
+        listRow({ title: 'Respondidas', sub: null, chevron: false, trail: h('span', { class: 'topic-trail' }, bar(p.seen / p.total), badge('secondary', `${p.seen} de ${p.total}`)) }),
+        ...rows.map((r) => listRow({
+          href: `#/d/${s.id}/novo?t=${encodeURIComponent(r.t.id)}&e=wrong`, title: r.t.label,
+          sub: `${r.right} de ${r.seen} certas na última tentativa, ${r.total - r.seen} por responder`,
+          trail: h('span', { class: 'topic-trail' }, bar(r.right / r.seen, 'success'), badge('secondary', pct(r.right / r.seen))),
+        }))]))));
   }
 
   /* testes recentes */
   const done = store.finishedSessions().slice(0, 10);
   if (done.length) {
     root.append(h('section', { class: 'section', 'aria-labelledby': 'h-hist' },
-      h('div', { class: 'section-head' }, h('h2', { class: 'section-title', id: 'h-hist' }, 'Testes recentes')),
-      h('div', { class: 'group' }, done.map((s) => {
+      sectionHead({ title: 'Testes recentes', id: 'h-hist' }),
+      layerCard({ tag: 'div', bodyClass: 'flush' }, list(done.map((s) => {
         const sc = sessionScore(s);
-        return h('a', { class: 'row', href: `#/resultado/${s.id}` },
-          h('span', { class: 'grow' }, h('span', { class: 'row-title' }, s.title), h('span', { class: 'row-sub' }, fmtDate(s.finished))),
-          h('span', { class: 'count' }, `${sc.correct} de ${sc.total}`), icon('chevron-right', 'chev'));
-      }))));
+        return listRow({ href: `#/resultado/${s.id}`, title: s.title, sub: fmtDate(s.finished), trail: badge('secondary', `${sc.correct} de ${sc.total}`) });
+      })))));
   }
   return root;
 }

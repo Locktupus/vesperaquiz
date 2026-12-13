@@ -1,4 +1,7 @@
-import { h, icon, bar, plural, pct, fmtDate, confirmDialog, sheet, toast } from '../ui.js';
+import { h, icon, plural, pct, fmtDate, confirmDialog, sheet, toast, button, subjectTile } from '../ui.js';
+import { K, badge, layerCard, meter, banner as kbanner } from '../kumo.js';
+import { accentStyle } from '../color.js';
+import { pageHeader, sectionHead, statCard, list, listRow } from '../components/blocks.js';
 import * as store from '../store.js';
 import { loadCatalog, loadAll, loadSubject } from '../data.js';
 import { createSession, pickIds, newSeed, subjectProgress, streakDays, sessionScore, filterQuestions, EMPTY_FILTERS } from '../engine.js';
@@ -22,95 +25,85 @@ export default async function home(ctx) {
   const randomTest = () => startMixed(ctx, 'Teste aleatório', pickIds(loaded.flatMap((s) => s.questions), Math.min(20, total), newSeed()));
   const root = h('div');
 
-  /* faixa principal */
+  /* cabeçalho */
   const today = new Date().toLocaleDateString('pt-PT', { weekday: 'long', day: 'numeric', month: 'long' });
-  const left = h('div', null,
-    h('p', { class: 'kicker' }, `${greeting()}. ${today.replace(/^./, (c) => c.toUpperCase())}.`),
-    h('div', { class: 'banner-head' },
-      h('span', { class: 'emblem' }, icon('book-open')),
-      h('div', null, h('h1', null, 'Véspera'), h('p', { class: 'lead' }, 'O seu banco de questões para a NOVA Medicina.'))),
-    h('p', { class: 'desc' }, 'Questões organizadas por disciplina: casos clínicos, exames de anos anteriores e bancos temáticos, sempre à mão.'));
+  root.append(pageHeader({
+    tile: h('span', { class: 'gtile lg brand-tile' }, icon('book-open')),
+    kicker: `${greeting()}. ${today.replace(/^./, (c) => c.toUpperCase())}.`,
+    title: 'Véspera',
+    sub: 'Banco de questões da NOVA Medicina: casos clínicos, exames de anos anteriores e bancos temáticos.',
+    actions: total ? [
+      button({ variant: 'secondary', icon: 'magnifying-glass', href: '#/questoes' }, 'Explorar questões'),
+      button({ variant: 'primary', icon: 'plus', onclick: () => chooseSubject(ctx, loaded) }, 'Criar teste'),
+    ] : null,
+  }));
+
   if (active.length) {
     const s = active[0];
     const subj = catalog.find((c) => c.id === s.subject);
     const answered = s.ids.filter((id) => s.answers[id] != null).length;
-    left.append(h('div', { class: 'banner-resume' },
-      h('div', null,
-        h('b', null, s.title),
-        h('span', null, `${subj ? `${subj.name}, ` : ''}${answered} de ${s.ids.length} respondidas`),
-        h('div', { style: { marginTop: 'var(--s2)' } }, bar(answered / s.ids.length, 'on-color'))),
-      h('div', { class: 'btn-row' },
-        h('button', {
-          class: 'btn btn-glass', type: 'button', onclick: async () => {
+    root.append(kbanner({ variant: 'default', icon: 'play', class: 'resume' },
+      h('div', { class: 'resume-text' },
+        h('b', null, `Teste em curso: ${s.title}`),
+        h('span', null, `${subj ? `${subj.name}, ` : ''}${answered} de ${s.ids.length} respondidas`)),
+      h('div', { class: 'resume-actions' },
+        button({
+          variant: 'ghost', onclick: async () => {
             if (await confirmDialog({ title: 'Descartar este teste?', message: 'As respostas já corrigidas continuam nas estatísticas.', confirm: 'Descartar', destructive: true })) {
               store.deleteSession(s.id); ctx.navigate('#/', { replace: true });
             }
           },
         }, 'Descartar'),
-        h('a', { class: 'btn btn-white', href: `#/teste/${s.id}` }, icon('play', 'sm'), 'Continuar'))));
-  } else if (total) {
-    left.append(h('div', { class: 'btn-row' },
-      h('button', { class: 'btn btn-white lg', type: 'button', onclick: randomTest }, icon('shuffle', 'sm'), 'Teste aleatório'),
-      h('a', { class: 'btn btn-glass lg', href: '#/questoes' }, icon('search', 'sm'), 'Explorar questões')));
+        button({ variant: 'primary', icon: 'play', href: `#/teste/${s.id}` }, 'Continuar'))));
   }
-  const glass = h('div', { class: 'glass-stats' },
-    glassStat('layers', String(loaded.length), loaded.length === 1 ? 'disciplina' : 'disciplinas'),
-    glassStat('file-text', String(total), 'questões'),
-    attempts.length ? glassStat('circle-check', pct(ok / attempts.length), 'certas') : glassStat('target', String(seen), 'respondidas'));
-  root.append(h('section', { class: 'banner', 'aria-label': 'Véspera' }, waveSVG(), h('div', { class: 'banner-grid' }, left, glass)));
+
+  root.append(h('div', { class: 'stat-row' },
+    statCard({ label: 'Disciplinas', icon: 'stack', value: String(loaded.length) }),
+    statCard({ label: 'Questões', icon: 'file-text', value: total.toLocaleString('pt-PT') }),
+    statCard({ label: 'Respondidas', icon: 'target', value: seen.toLocaleString('pt-PT'), sub: total ? `${pct(seen / total)} do total` : null }),
+    statCard({ label: 'Certas', icon: 'check-circle', value: attempts.length ? pct(ok / attempts.length) : '–', sub: attempts.length ? plural(attempts.length, 'resposta', 'respostas') : 'Ainda sem respostas' })));
 
   /* coluna principal */
   const mainCol = h('div');
   mainCol.append(h('section', { 'aria-labelledby': 'h-subjects' },
-    h('div', { class: 'section-head' }, h('div', null, h('h2', { class: 'section-title', id: 'h-subjects' }, icon('book-open'), 'Disciplinas'), h('p', { class: 'section-sub' }, 'Escolha uma disciplina para ver tópicos, predefinições e progresso.'))),
+    sectionHead({ title: 'Disciplinas', id: 'h-subjects', sub: 'Escolha uma disciplina para ver tópicos, predefinições e progresso.' }),
     loaded.length
-      ? h('div', { class: 'subject-list' }, loaded.map((s) => subjectRow(s, active.find((a) => a.subject === s.id))))
-      : h('p', { class: 'notice error' }, icon('triangle-alert'), 'Não foi possível carregar as disciplinas. Verifique a ligação e recarregue a página.'),
+      ? h('div', { class: 'subject-list' }, loaded.map((s) => subjectCard(s, active.find((a) => a.subject === s.id))))
+      : kbanner({ variant: 'error', icon: 'warning' }, 'Não foi possível carregar as disciplinas. Verifique a ligação e recarregue a página.'),
     dropzone(ctx)));
 
   const presets = [];
   for (const s of loaded) for (const p of [...(s.presets || []), ...store.userPresets(s.id)]) presets.push({ s, p });
   if (presets.length) {
     mainCol.append(h('section', { class: 'section', 'aria-labelledby': 'h-presets' },
-      h('div', { class: 'section-head' }, h('div', null, h('h2', { class: 'section-title', id: 'h-presets' }, icon('star'), 'Predefinições'), h('p', { class: 'section-sub' }, 'Testes prontos a começar. Toque no nome para os ajustar antes.'))),
+      sectionHead({ title: 'Predefinições', id: 'h-presets', sub: 'Testes prontos a começar. Toque no nome para os ajustar antes.' }),
       h('div', { class: 'preset-grid' }, presets.map(({ s, p }) => presetCard(ctx, s, p)))));
   }
 
   /* coluna lateral */
-  const aside = h('aside');
-  aside.append(h('div', { class: 'side-card' },
-    h('h2', null, icon('sliders-horizontal'), 'Criar teste personalizado'),
-    h('p', null, 'Escolha a disciplina, os tópicos, o número de questões e o formato do teste.'),
-    h('button', { class: 'btn btn-primary lg', type: 'button', onclick: () => chooseSubject(ctx, loaded) }, icon('plus', 'sm'), 'Criar teste')));
-  aside.append(h('div', { class: 'side-card' },
-    h('h2', null, icon('chart-column'), 'O seu progresso'),
+  const aside = h('aside', { class: 'side-col' });
+  aside.append(layerCard({ title: h('span', { class: 'kcard-title' }, icon('chart-bar'), 'O seu progresso'), class: 'side-card' },
     attempts.length
-      ? h('div', { class: 'mini-stats' },
-        h('div', null, h('b', null, String(seen)), h('span', null, `de ${total} respondidas`)),
-        h('div', null, h('b', null, pct(ok / attempts.length)), h('span', null, 'respostas certas')),
-        h('div', null, h('b', null, String(streakDays())), h('span', null, streakDays() === 1 ? 'dia seguido' : 'dias seguidos')),
-        h('div', null, h('b', null, String(store.finishedSessions().length)), h('span', null, 'testes terminados')))
-      : h('p', null, 'Ainda não respondeu a nenhuma questão. O progresso fica guardado neste browser.')));
-  aside.append(h('div', { class: 'side-card' },
-    h('h2', null, icon('shuffle'), 'Teste aleatório'),
-    h('p', null, 'Deixe o Véspera escolher 20 questões de todas as disciplinas, com correção imediata.'),
-    h('button', { class: 'btn btn-outline', type: 'button', onclick: randomTest }, 'Gerar teste aleatório', icon('arrow-right', 'sm'))));
+      ? h('dl', { class: 'mini-stats' },
+        h('div', null, h('dt', null, 'Dias seguidos'), h('dd', null, String(streakDays()))),
+        h('div', null, h('dt', null, 'Testes terminados'), h('dd', null, String(store.finishedSessions().length))))
+      : h('p', { class: K.text.secondary }, 'Ainda não respondeu a nenhuma questão. O progresso fica guardado neste browser.'),
+    button({ variant: 'secondary', class: 'block', href: '#/estatisticas', iconEnd: 'arrow-right' }, 'Ver estatísticas')));
+  aside.append(layerCard({ title: h('span', { class: 'kcard-title' }, icon('shuffle'), 'Teste aleatório'), class: 'side-card' },
+    h('p', { class: K.text.secondary }, 'Vinte questões de todas as disciplinas, com correção imediata.'),
+    button({ variant: 'secondary', class: 'block', onclick: randomTest, disabled: !total, iconEnd: 'arrow-right' }, 'Gerar teste')));
   const wrongIds = loaded.flatMap((s) => s.questions.filter((q) => store.statusOf(q.id) === 'wrong').map((q) => q.id));
   if (wrongIds.length) {
-    aside.append(h('div', { class: 'side-card' },
-      h('h2', null, icon('rotate-ccw'), 'Rever as que errei'),
-      h('p', null, `${plural(wrongIds.length, 'questão errada', 'questões erradas')} na última tentativa.`),
-      h('button', { class: 'btn btn-outline', type: 'button', onclick: () => startMixed(ctx, 'Revisão de erros', pickIds(wrongIds.map((id) => ({ id })), Math.min(40, wrongIds.length), newSeed())) }, 'Rever agora', icon('arrow-right', 'sm'))));
+    aside.append(layerCard({ title: h('span', { class: 'kcard-title' }, icon('arrow-counter-clockwise'), 'Rever as que errei'), class: 'side-card' },
+      h('p', { class: K.text.secondary }, `${plural(wrongIds.length, 'questão errada', 'questões erradas')} na última tentativa.`),
+      button({ variant: 'secondary', class: 'block', iconEnd: 'arrow-right', onclick: () => startMixed(ctx, 'Revisão de erros', pickIds(wrongIds.map((id) => ({ id })), Math.min(40, wrongIds.length), newSeed())) }, 'Rever agora')));
   }
   const done = store.finishedSessions().slice(0, 3);
   if (done.length) {
-    aside.append(h('div', { class: 'side-card' },
-      h('h2', null, icon('history'), 'Últimos testes'),
-      h('div', { class: 'group', style: { marginTop: 'var(--s3)', boxShadow: 'none', background: 'var(--surface-2)' } }, done.map((s) => {
+    aside.append(layerCard({ title: h('span', { class: 'kcard-title' }, icon('clock-counter-clockwise'), 'Últimos testes'), class: 'side-card', bodyClass: 'flush' },
+      list(done.map((s) => {
         const sc = sessionScore(s);
-        return h('a', { class: 'row', href: `#/resultado/${s.id}` },
-          h('span', { class: 'grow' }, h('span', { class: 'row-title' }, s.title), h('span', { class: 'row-sub' }, fmtDate(s.finished))),
-          h('span', { class: 'count' }, `${sc.correct}/${sc.total}`), icon('chevron-right', 'chev'));
+        return listRow({ href: `#/resultado/${s.id}`, title: s.title, sub: fmtDate(s.finished), trail: badge('secondary', `${sc.correct}/${sc.total}`) });
       }))));
   }
 
@@ -118,42 +111,28 @@ export default async function home(ctx) {
   return root;
 }
 
-function glassStat(ic, value, text) {
-  return h('div', { class: 'glass-stat' }, icon(ic), h('b', null, value), h('span', null, text));
-}
-
-export function waveSVG() {
-  const NS = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(NS, 'svg');
-  svg.setAttribute('class', 'wave'); svg.setAttribute('viewBox', '0 0 600 300'); svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('aria-hidden', 'true');
-  for (const [d, o] of [['M0 260 C 150 170 300 330 600 150 L600 300 L0 300 Z', 0.55], ['M120 300 C 260 200 420 290 600 210 L600 300 Z', 0.8]]) {
-    const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('fill', '#fff'); p.setAttribute('opacity', o); svg.append(p);
-  }
-  return svg;
-}
-
-function subjectRow(s, activeSession) {
+function subjectCard(s, activeSession) {
   const p = subjectProgress(s);
   const topics = s.taxonomy.facets.find((f) => f.id === 'topic')?.values.length || 0;
-  const state = !p.seen ? ['new', 'Por começar', 'circle'] : p.seen >= p.total ? ['done', 'Concluída', 'circle-check'] : ['going', 'Em progresso', 'activity'];
+  const done = p.total ? p.seen / p.total : 0;
+  const state = !p.seen ? ['secondary', 'Por começar'] : p.seen >= p.total ? ['primary', 'Concluída'] : ['outline', 'Em progresso'];
   const action = activeSession
-    ? h('a', { class: 'btn btn-primary', href: `#/teste/${activeSession.id}` }, icon('play', 'sm'), 'Continuar teste')
-    : h('a', { class: 'btn btn-primary', href: `#/d/${s.id}/novo` }, icon('play', 'sm'), p.seen ? 'Continuar' : 'Começar');
-  return h('article', { class: 'subject-row', style: { '--c': s.color } },
-    h('span', { class: 'gtile', style: { '--c': s.color } }, icon(s.icon)),
-    h('div', null,
-      h('h3', null, h('a', { href: `#/d/${s.id}` }, s.name)),
-      h('span', { class: `status-pill ${state[0]}` }, icon(state[2]), state[1]),
-      h('div', { class: 'meta-line' },
-        h('span', null, icon('list-checks'), plural(s.questions.length, 'questão', 'questões')),
-        topics ? h('span', null, icon('layers'), plural(topics, 'tópico', 'tópicos')) : null,
-        h('span', null, icon('circle-check'), `${p.total ? Math.round((p.seen / p.total) * 100) : 0}% respondido`),
-        p.accuracy != null ? h('span', null, icon('target'), `${pct(p.accuracy)} certas`) : null),
-      h('div', { class: 'progress' }, bar(p.total ? p.seen / p.total : 0)),
-      h('div', { class: 'btn-row' }, action)),
-    h('div', { class: 'side' },
-      h('span', { class: 'count-pill' }, s.local ? 'Importado' : plural(s.questions.length, 'questão', 'questões'), icon('chevron-right', 'sm')),
-      h('span', { class: 'deco', 'aria-hidden': 'true' }, icon(s.icon))));
+    ? button({ variant: 'primary', icon: 'play', href: `#/teste/${activeSession.id}` }, 'Continuar teste')
+    : button({ variant: 'primary', icon: 'play', href: `#/d/${s.id}/novo` }, p.seen ? 'Continuar' : 'Começar');
+  return layerCard({
+    tag: 'article', class: 'subject-card', style: accentStyle(s.color), 'aria-labelledby': `sc-${s.id}`,
+    title: h('div', { class: 'subject-card-head' },
+      subjectTile(s),
+      h('h3', { id: `sc-${s.id}` }, h('a', { href: `#/d/${s.id}` }, s.name)),
+      badge(state[0], state[1])),
+  },
+  h('div', { class: 'meta-line' },
+    h('span', null, icon('list-checks'), s.local ? 'Importado' : plural(s.questions.length, 'questão', 'questões')),
+    topics ? h('span', null, icon('stack'), plural(topics, 'tópico', 'tópicos')) : null,
+    p.accuracy != null ? h('span', null, icon('target'), `${pct(p.accuracy)} certas`) : null),
+  meter({ value: Math.round(done * 100), max: 100, label: 'Respondidas', valueText: `${p.seen} de ${p.total}` }),
+  h('div', { class: 'card-actions' }, action,
+    button({ variant: 'ghost', href: `#/d/${s.id}`, iconEnd: 'caret-right' }, 'Ver disciplina')));
 }
 
 export function presetCard(ctx, s, p) {
@@ -170,20 +149,19 @@ export function presetCard(ctx, s, p) {
   };
   const parts = [`${n} questões`, p.mode === 'exame' ? 'modo exame' : 'modo treino'];
   if (p.timer) parts.push(`${p.timer} min`);
-  return h('article', { class: 'preset-card', style: { '--accent': s.color } },
-    h('span', { class: 'gtile', style: { '--c': s.color } }, icon(s.icon)),
-    h('h3', null, h('a', { href: `#/d/${s.id}/novo?preset=${encodeURIComponent(p.id)}`, style: { color: 'inherit', textDecoration: 'none' } }, p.name)),
-    h('p', { class: 'meta' }, parts.join(', ')),
-    h('p', { class: 'meta' }, s.name),
-    h('div', { class: 'foot' },
-      h('button', { class: 'btn btn-outline', type: 'button', onclick: start, disabled: !count }, icon('play', 'sm'), 'Iniciar')));
+  return layerCard({ tag: 'article', class: 'preset-card', style: accentStyle(s.color),
+    title: h('span', { class: 'preset-subject' }, icon(s.icon, 'subject-icon'), s.name) },
+  h('h3', null, h('a', { href: `#/d/${s.id}/novo?preset=${encodeURIComponent(p.id)}` }, p.name)),
+  h('p', { class: 'meta' }, parts.join(' · ')),
+  h('div', { class: 'foot' },
+    button({ variant: 'secondary', icon: 'play', onclick: start, disabled: !count }, 'Iniciar')));
 }
 
 function dropzone(ctx) {
-  const zone = h('div', { class: 'dropzone section', style: { marginTop: 'var(--s4)' } },
-    icon('file-up'),
+  const zone = h('div', { class: 'dropzone' },
+    icon('file-arrow-up'),
     h('div', { class: 'grow' }, h('b', null, 'Importar ficheiro JSON'), h('span', null, 'Arraste um ficheiro .json para aqui, ou escolha-o no dispositivo. Fica só neste browser.')),
-    h('button', { class: 'btn btn-primary', type: 'button', onclick: () => importBankFlow(ctx) }, icon('upload', 'sm'), 'Escolher ficheiro'));
+    button({ variant: 'secondary', icon: 'upload-simple', onclick: () => importBankFlow(ctx) }, 'Escolher ficheiro'));
   zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('over'); });
   zone.addEventListener('dragleave', () => zone.classList.remove('over'));
   zone.addEventListener('drop', (e) => {
@@ -198,11 +176,10 @@ function chooseSubject(ctx, subjects) {
   if (subjects.length === 1) { ctx.navigate(`#/d/${subjects[0].id}/novo`); return; }
   const sh = sheet({
     title: 'Escolha a disciplina', grouped: true, closeLabel: 'Cancelar',
-    body: h('div', { class: 'group' }, subjects.map((s) => h('button', {
-      class: 'row has-tile', type: 'button', onclick: () => { sh.close(); ctx.navigate(`#/d/${s.id}/novo`); },
-    }, h('span', { class: 'gtile sm', style: { '--c': s.color } }, icon(s.icon)),
-    h('span', { class: 'grow' }, h('span', { class: 'row-title' }, s.name), h('span', { class: 'row-sub' }, plural(s.questions.length, 'questão', 'questões'))),
-    icon('chevron-right', 'chev')))),
+    body: list(subjects.map((s) => listRow({
+      onclick: () => { sh.close(); ctx.navigate(`#/d/${s.id}/novo`); },
+      lead: subjectTile(s, 'sm'), title: s.name, sub: plural(s.questions.length, 'questão', 'questões'),
+    })), 'in-dialog'),
   });
 }
 

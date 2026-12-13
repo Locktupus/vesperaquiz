@@ -17,22 +17,27 @@ repositório é exatamente o que é servido. JavaScript em módulos ES nativos.
 |---|---|
 | `index.html` | A aplicação inteira (rotas por `#/`). |
 | `quiz.html` | Só redireciona endereços antigos (`quiz.html?bank=...`). Não apagar. |
-| `assets/app.css` | Todo o estilo. Cores por papel em variáveis CSS, só modo claro. |
-| `assets/fonts/` | Source Serif 4 (títulos e enunciados), licença OFL. |
-| `assets/icons.svg` | Ícones Lucide usados no site (licença em `assets/LICENSE-lucide.txt`). |
-| `js/main.js` | Arranque, moldura (barra lateral, barra de separadores) e rotas. |
+| `assets/kumo/kumo.css` | CSS do Kumo (Cloudflare, MIT), copiado tal como vem. Não editar. |
+| `assets/app.css` | Moldura e partes próprias do site, sobre os tokens do Kumo. Só modo claro. |
+| `assets/icons.svg` | Sprite de ícones Phosphor (licença em `assets/LICENSE-phosphor.txt`). |
+| `js/kumo-classes.js` | Classes exatas de cada componente do Kumo, geradas. Não editar à mão. |
+| `js/kumo.js` | Componentes do Kumo em DOM simples: botão, cartão, separadores… |
+| `js/color.js` | Cores derivadas da cor de cada disciplina (desvio de matiz). |
+| `js/main.js` | Arranque, moldura (barra lateral recolhível, barra de separadores) e rotas. |
 | `js/data.js` | Carrega disciplinas, taxonomias e questões. |
 | `js/engine.js` | Filtros, sorteio, sessões de teste, correção. |
 | `js/match.js` | Correção tolerante das respostas abertas. |
 | `js/store.js` | Tudo o que é guardado no browser (localStorage). |
 | `js/legacy.js` | Importação de ficheiros e recuperação do progresso da versão antiga. |
-| `js/components/` | Questão (todos os formatos) e painel de filtros. |
+| `js/components/` | Questão (todos os formatos), caso clínico, filtros e blocos de página. |
 | `js/views/` | Um ficheiro por ecrã. |
 | `data/subjects.json` | Catálogo de disciplinas. |
 | `data/<disciplina>/taxonomy.json` | Tópicos, áreas e origens permitidos nessa disciplina. |
 | `data/<disciplina>/*.json` | Questões, em ficheiros de arrumação («shards»). |
 | `data/legacy-map.json` | Usado só para recuperar progresso antigo. Não editar. |
 | `tools/validate_quizzes.py` | Validador. Corre também no GitHub a cada push. |
+| `tools/icons.py` | Acrescenta ícones Phosphor ao sprite. |
+| `tools/kumo/` | Como atualizar o Kumo (só para quem mantém o site; nada corre no browser). |
 
 Rotas: `#/`, `#/d/<disciplina>`, `#/d/<disciplina>/novo` (construtor, aceita
 filtros no endereço), `#/questoes`, `#/teste/<id>`, `#/resultado/<id>`,
@@ -64,8 +69,9 @@ liste-o em `shards` em `subjects.json` e corra o validador com `--fix`.
 ```
 
 - `prefix`: 2 a 4 letras, único, usado em todos os IDs dessa disciplina.
-- `icon`: nome de um ícone presente em `assets/icons.svg`. Para um ícone novo,
-  acrescentar o `<symbol>` do Lucide a esse ficheiro.
+- `icon`: nome de um ícone [Phosphor](https://phosphoricons.com/) presente em
+  `assets/icons.svg`. Para um ícone novo: `python3 tools/icons.py <nome>`. O
+  validador recusa nomes que não estejam no sprite.
 - `color`: cor da disciplina; o ícone é branco por cima, por isso tem de ter
   contraste de pelo menos 3:1 com branco.
 - `count`: nunca à mão. `python3 tools/validate_quizzes.py --fix` atualiza-o.
@@ -183,38 +189,58 @@ IDs estáveis, tentativas com data, importação por união.
 
 ## Design
 
-Baseado nas maquetas do utilizador (faixas com gradiente azul-marinho, azulejos de
-ícone com gradiente, cartões de disciplina com tom suave da cor, títulos com
-serifa), com macOS no computador e iOS no telemóvel. **Só modo claro.**
+Tudo usa os estilos do [Kumo](https://kumo-ui.com/) (sistema de design da
+Cloudflare), **sem React e sem passo de compilação**, e ícones
+[Phosphor](https://phosphoricons.com/). Manter assim: é escolha do utilizador.
+**Só modo claro** (`data-mode="light"` em `index.html`).
 
-- Cor da marca: o cobalto original `#1548E8`; gradiente da marca de azul-marinho
-  `#0B1F4A` para cobalto e cerúleo `#0094CF`. Fundo azulado `#EEF3FF`.
-- **Gradientes são pedido explícito do utilizador**, nas faixas, botões
-  principais, azulejos de ícone e barras de progresso. Evitar só os gradientes
-  roxo/rosa típicos de IA.
+- **Componentes do Kumo**: montar com `js/kumo.js` (`button`, `badge`,
+  `layerCard`, `meter`, `tabs`, `switchControl`, `checkbox`, `input`, `field`,
+  `banner`, `empty`) ou, para estruturas maiores, com as classes de
+  `js/kumo-classes.js` (`K.layerCard.root`, `K.table.table`, `K.sidebar.*`…).
+  Não inventar botões, cartões ou campos com classes próprias. As classes
+  utilitárias do Kumo só existem se algum componente as usar, por isso o layout
+  da página vai para `assets/app.css`, com os tokens do Kumo
+  (`--color-kumo-base`, `--color-kumo-hairline`, `--text-color-kumo-subtle`…).
+- Atualizar o Kumo: seguir `tools/kumo/README.md`.
+- **Ícones**: só Phosphor, peso «regular» (e «fill» para estados como a estrela
+  marcada, `star-fill`). Nada de Lucide, emojis ou SVG soltos.
+- **Barra lateral**: a Sidebar do Kumo, recolhível para só ícones (botão no
+  topo ou Ctrl/Cmd+B). O estado fica em `settings.sidebar`. No telemóvel há a
+  barra de separadores em baixo.
+- **Gradientes: poucos.** Só nos azulejos de ícone (`.gtile`, marca e
+  disciplinas) e no leve gradiente vertical que o próprio botão principal do
+  Kumo traz. Nada de faixas, fundos, barras de progresso ou cartões com
+  gradiente. As paragens calculam-se com **desvio de matiz** (`js/color.js`):
+  o tom claro clareia e puxa a matiz para o amarelo, o escuro escurece e
+  afasta-se dele; os azuis escurecem para marinho, nunca para violeta.
+- Cor da marca: o cobalto `#1548E8` (`--color-kumo-brand`). Fundo e superfícies
+  são os neutros do Kumo.
 - Cada disciplina tem uma cor saturada em `subjects.json` (Histologia e
   Embriologia `#D3125B`, Bioquímica Nutricional `#A35C00`, Fisiologia
   `#CC3D0A`). Evitar índigo, violeta, turquesa, verde-esmeralda e verde.
   Texto branco tem de ter contraste de pelo menos 4,5:1 sobre a cor.
-- `--accent` é a cor da disciplina; `--accent-deep`, `--accent-soft`,
-  `--accent-mid`, `--grad-accent` derivam dela **em cada elemento** (bloco
-  `*, *::before, *::after` no CSS). Para pintar um cartão com a cor de uma
-  disciplina basta `style="--accent: <cor>"` nele. Nunca usar `var(--tint)` em
-  componentes dentro de uma disciplina, senão aparece azul por baixo.
-- Letra: sistema (SF) no texto; Source Serif 4 (OFL, em `assets/fonts/`) nos
-  títulos, no enunciado e no texto dos casos clínicos.
-- Tamanhos em `rem`; no computador o tamanho base acompanha o ecrã. Não usar px
-  fixos em layout.
+- Para pintar um elemento com a cor de uma disciplina:
+  `style: accentStyle(cor)` (de `js/color.js`). Define `--accent`,
+  `--accent-hi`, `--accent-lo`, `--accent-soft`, `--accent-mid`,
+  `--accent-ink`, `--grad-accent` e também `--color-kumo-brand`, para os botões
+  do Kumo seguirem a cor. Dentro de uma disciplina nunca usar o cobalto fixo,
+  senão aparece azul por baixo.
+- Cartões de disciplina: LayerCard do Kumo, sem faixa colorida lateral.
+- Letra: a do sistema (a do Kumo). Tamanhos do Kumo passados a `rem` em
+  `app.css`; no computador o tamanho base acompanha o ecrã. Não usar px fixos
+  em layout.
 - Teste: cabeçalho com azulejo da disciplina, anel de progresso, barra com
   «5 / 20»; na horizontal, enunciado à esquerda e respostas à direita.
-- Casos clínicos (`js/components/case.js`): doente, sinais vitais e análises são
-  lidos do texto e destacados, com valores fora do intervalo assinalados por
-  seta e texto, nunca só por cor.
+- Casos clínicos (`js/components/case.js`): doente, sinais vitais e análises
+  lidos do texto. Os sinais vitais mostram só ícone e valor (sem «alto» ou
+  «baixo»). Nas análises, valores fora do intervalo levam seta e texto, nunca
+  só cor.
 - Foco: só se move o foco por código quando a pessoa usa o teclado
-  (`focusIfKeyboard`), para o Safari não desenhar anéis azuis depois de um clique.
-- Desfoque (vidro) só em barras de navegação e nas caixas da faixa inicial.
-- Alvos de toque de pelo menos 44 px; estado nunca só por cor.
-- Sem emojis como ícones; ícones só do sprite.
+  (`focusIfKeyboard`), para o Safari não desenhar anéis depois de um clique.
+- Desfoque (vidro) só nas barras fixas (separadores, rodapé do teste).
+- Alvos de toque de pelo menos 44 px (`app.css` alarga os do Kumo em ecrãs
+  tácteis); estado nunca só por cor.
 - Sem números inventados: todas as estatísticas vêm das respostas reais.
 - O teste guarda o tempo de cada questão (`session.times`), mostrado no resultado.
 

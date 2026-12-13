@@ -1,23 +1,19 @@
 // Caso clínico: doente, sinais vitais e análises destacados a partir do texto.
-// Os valores só são sinalizados quando o número se lê sem ambiguidade; o texto
-// original aparece sempre completo.
+// Os sinais vitais aparecem só com o valor. Nas análises, um valor fora do
+// intervalo de referência é assinalado com seta e texto, nunca só pela cor.
 import { h, icon, esc } from '../ui.js';
+import { K } from '../kumo.js';
 import { md } from '../md.js';
 
 const num = (s) => parseFloat(String(s).replace(',', '.'));
 
-/* Limites habituais no adulto em repouso. */
+/* Sinais vitais lidos do texto. Só se mostram os valores: o texto do caso diz o resto. */
 const VITALS = [
-  { key: 'PA', label: 'Pressão arterial', ic: 'gauge', re: /\bPA\s*(?:de\s*)?(\d{2,3})\s*\/\s*(\d{2,3})\s*(?:mmHg)?/i,
-    show: (m) => [`${m[1]}/${m[2]}`, 'mmHg'], flag: (m) => (+m[1] >= 140 || +m[2] >= 90 ? 'high' : +m[1] < 90 ? 'low' : null) },
-  { key: 'FC', label: 'Freq. cardíaca', ic: 'heart-pulse', re: /\bFC\s*(?:de\s*)?(\d{2,3})\s*(?:\/\s*min|bpm|b\.?p\.?m\.?)?/i,
-    show: (m) => [m[1], '/min'], flag: (m) => (+m[1] > 100 ? 'high' : +m[1] < 60 ? 'low' : null) },
-  { key: 'FR', label: 'Freq. respiratória', ic: 'wind', re: /\bFR\s*(?:de\s*)?(\d{1,2})\s*(?:\/\s*min|cpm)?/i,
-    show: (m) => [m[1], '/min'], flag: (m) => (+m[1] > 20 ? 'high' : +m[1] < 12 ? 'low' : null) },
-  { key: 'T', label: 'Temperatura', ic: 'thermometer', re: /\bT\s*(?:de\s*)?(\d{2}(?:[.,]\d)?)\s*[ºo°]\s*C/i,
-    show: (m) => [m[1], '°C'], flag: (m) => (num(m[1]) >= 38 ? 'high' : num(m[1]) < 36 ? 'low' : null) },
-  { key: 'SpO₂', label: 'Saturação O₂', ic: 'activity', re: /\bSp\s?O[₂2]\s*(?:de\s*)?(\d{2,3})\s*%/i,
-    show: (m) => [m[1], '%'], flag: (m) => (+m[1] < 94 ? 'low' : null) },
+  { key: 'PA', label: 'Pressão arterial', ic: 'gauge', re: /\bPA\s*(?:de\s*)?(\d{2,3})\s*\/\s*(\d{2,3})\s*(?:mmHg)?/i, show: (m) => [`${m[1]}/${m[2]}`, 'mmHg'] },
+  { key: 'FC', label: 'Frequência cardíaca', ic: 'heartbeat', re: /\bFC\s*(?:de\s*)?(\d{2,3})\s*(?:\/\s*min|bpm|b\.?p\.?m\.?)?/i, show: (m) => [m[1], '/min'] },
+  { key: 'FR', label: 'Frequência respiratória', ic: 'wind', re: /\bFR\s*(?:de\s*)?(\d{1,2})\s*(?:\/\s*min|cpm)?/i, show: (m) => [m[1], '/min'] },
+  { key: 'T', label: 'Temperatura', ic: 'thermometer', re: /\bT\s*(?:de\s*)?(\d{2}(?:[.,]\d)?)\s*[ºo°]\s*C/i, show: (m) => [m[1], '°C'] },
+  { key: 'SpO₂', label: 'Saturação de O₂', ic: 'drop', re: /\bSp\s?O[₂2]\s*(?:de\s*)?(\d{2,3})\s*%/i, show: (m) => [m[1], '%'] },
 ];
 
 const PATIENT = /\b(?:um|uma)\s+(homem|mulher|rapaz|rapariga|criança|menino|menina|jovem|adolescente|lactente|recém-nascido|recém-nascida|idoso|idosa|doente)\s+(?:de\s+)?(\d{1,3})\s+(anos|meses|semanas|dias)\b/i;
@@ -35,7 +31,7 @@ export function vitalsOf(text) {
   const out = [];
   for (const v of VITALS) {
     const m = String(text || '').match(v.re);
-    if (m) { const [value, unit] = v.show(m); out.push({ ...v, value, unit, state: v.flag(m), raw: m[0] }); }
+    if (m) { const [value, unit] = v.show(m); out.push({ ...v, value, unit, raw: m[0] }); }
   }
   return out;
 }
@@ -91,16 +87,14 @@ function caseHTML(text, vitals) {
 export function caseCard(q) {
   const vitals = vitalsOf(q.case);
   const who = patientOf(q.case);
-  const body = h('div', { class: 'case-body' });
+  const body = h('div', { class: `${K.layerCard.primary} case-body` });
 
   if (vitals.length) {
-    body.append(h('div', { class: 'vitals', role: 'list', 'aria-label': 'Sinais vitais' }, vitals.map((v) => {
-      const stateTxt = v.state === 'high' ? ', acima do habitual' : v.state === 'low' ? ', abaixo do habitual' : '';
-      return h('div', { class: `vital${v.state ? ` ${v.state}` : ''}`, role: 'listitem', 'aria-label': `${v.label}: ${v.value} ${v.unit}${stateTxt}` },
+    body.append(h('dl', { class: 'vitals', 'aria-label': 'Sinais vitais' }, vitals.map((v) =>
+      h('div', { class: 'vital' },
         icon(v.ic),
-        h('small', null, v.key, ' ', v.state ? flag(v.state) : null),
-        h('b', null, v.value, h('em', null, v.unit)));
-    })));
+        h('dt', null, h('abbr', { title: v.label }, v.key)),
+        h('dd', null, v.value, h('small', null, v.unit))))));
   }
   if (q.case) body.append(h('div', { class: 'case-text md', html: caseHTML(q.case, vitals) }));
 
@@ -108,12 +102,12 @@ export function caseCard(q) {
     const rows = q.labs.map((r) => ({ r, st: labState(r) }));
     const anyRange = rows.some((x) => x.st && x.st.lo != null && x.st.hi != null);
     body.append(h('div', { class: 'labs-card' },
-      h('div', { class: 'labs-title' }, icon('test-tube-diagonal'), 'Análises'),
-      h('table', { class: 'labs' },
+      h('div', { class: 'labs-title' }, icon('test-tube'), 'Análises'),
+      h('table', { class: `${K.table.table} labs` },
         h('thead', null, h('tr', null,
           h('th', { scope: 'col' }, 'Parâmetro'), h('th', { scope: 'col' }, 'Valor'),
           anyRange ? h('th', { scope: 'col', class: 'col-range' }, 'Intervalo de referência') : h('th', { scope: 'col' }, 'Referência'))),
-        h('tbody', null, rows.map(({ r, st }) => h('tr', { class: st?.state || '' },
+        h('tbody', null, rows.map(({ r, st }) => h('tr', { class: `${K.table.row} ${st?.state || ''}` },
           h('td', { class: 'param' }, r.param),
           h('td', { class: 'val' }, h('b', null, r.value ?? ''), ' ', st ? flag(st.state) : null),
           anyRange
@@ -121,9 +115,10 @@ export function caseCard(q) {
             : h('td', null, r.ref ?? '')))))));
   }
 
-  return h('section', { class: 'case', 'aria-label': 'Caso clínico' },
-    h('header', { class: 'case-head' },
-      h('span', { class: 'gtile' }, icon('stethoscope')),
-      h('div', null, h('b', null, 'Caso clínico'), who ? h('span', { class: 'who' }, icon('user-round'), who) : null)),
+  return h('section', { class: `${K.layerCard.root} case`, 'aria-label': 'Caso clínico', 'data-kumo-component': 'LayerCard' },
+    h('header', { class: `${K.layerCard.secondary} case-head` },
+      icon('stethoscope'),
+      h('span', null, 'Caso clínico'),
+      who ? h('span', { class: 'who' }, icon('user'), who) : null),
     body);
 }

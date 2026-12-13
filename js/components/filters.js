@@ -1,5 +1,6 @@
 // Painel de filtros partilhado pelo construtor de testes e pelo explorador.
-import { h, icon, segmented } from '../ui.js';
+import { h, icon, segmented, button } from '../ui.js';
+import { K, layerCard, badge } from '../kumo.js';
 import { FORMATS, formatOf } from '../data.js';
 import { matches, EMPTY_FILTERS } from '../engine.js';
 
@@ -23,7 +24,7 @@ export function filterPanel(o) {
   };
 
   const draw = () => {
-    const scroller = root.closest('aside, .sheet-body');
+    const scroller = root.closest('aside, .kdialog-body');
     const top = scroller?.scrollTop;
     root.replaceChildren();
     const facets = o.subject?.taxonomy?.facets || [];
@@ -37,7 +38,7 @@ export function filterPanel(o) {
       const vals = facet.values.map((v) => ({ v, n: countWith({ [facet.id]: [v.id] }) })).filter((x) => x.n > 0 || f[facet.id]?.includes(x.v.id));
       if (vals.length < 2 && !f[facet.id]?.length) continue;
       if (facet.id === 'area') {
-        root.append(group(facet.label, h('div', { class: 'chips', style: { padding: 'var(--s3) var(--s4)' } }, vals.map(({ v, n }) => chip(v.label, n, f.area.includes(v.id), () => toggle('area', v.id))))));
+        root.append(group(facet.label, h('div', { class: 'chips' }, vals.map(({ v, n }) => chip(v.label, n, f.area.includes(v.id), () => toggle('area', v.id))))));
       } else {
         root.append(group(facet.label, vals.map(({ v, n }) => h('div', { class: 'row-wrap' }, checkRow(v.label, n, f[facet.id].includes(v.id) ? 'true' : 'false', () => toggle(facet.id, v.id))))));
       }
@@ -48,15 +49,15 @@ export function filterPanel(o) {
     if (o.questions.some((q) => q.case)) present.add('case');
     const formats = Object.entries(FORMATS).filter(([k]) => present.has(k));
     if (formats.length > 1) {
-      root.append(group('Formato', h('div', { class: 'chips', style: { padding: 'var(--s3) var(--s4)' } },
+      root.append(group('Formato', h('div', { class: 'chips' },
         formats.map(([k, text]) => ({ k, text, n: countWith({ format: [k] }) })).filter((x) => x.n > 0 || f.format.includes(x.k))
           .map(({ k, text, n }) => chip(text, n, f.format.includes(k), () => toggle('format', k))))));
     }
 
     /* estado */
     if (o.showStatus !== false) {
-      root.append(h('div', { class: 'group-wrap', style: { marginTop: 'var(--s6)' } },
-        h('p', { class: 'group-label', id: 'lbl-status' }, 'Estado'),
+      root.append(h('div', { class: 'filter-group' },
+        h('p', { class: 'filter-label', id: 'lbl-status' }, 'Estado'),
         segmented({
           label: 'Estado', value: f.status || 'all',
           options: [['all', 'Todas'], ['new', 'Novas'], ['wrong', 'Erradas'], ['starred', 'Marcadas']],
@@ -65,7 +66,7 @@ export function filterPanel(o) {
     }
 
     const any = ['topic', 'area', 'source', 'format'].some((k) => f[k]?.length) || (f.status && f.status !== 'all');
-    if (any) root.append(h('button', { class: 'btn btn-plain', style: { marginTop: 'var(--s4)' }, type: 'button', onclick: () => { Object.assign(f, structuredClone({ ...EMPTY_FILTERS, q: f.q })); changed(); } }, 'Limpar filtros'));
+    if (any) root.append(button({ variant: 'ghost', icon: 'x', class: 'clear-filters', onclick: () => { Object.assign(f, structuredClone({ ...EMPTY_FILTERS, q: f.q })); changed(); } }, 'Limpar filtros'));
     if (scroller && top != null) scroller.scrollTop = top;
   };
 
@@ -96,15 +97,15 @@ export function filterPanel(o) {
       });
       if (!kids.length) { rows.push(h('div', { class: 'row-wrap' }, parentRow)); continue; }
       const kidsId = `kids-${node.id}`;
-      const exp = h('button', {
-        class: 'icon-btn', type: 'button', 'aria-expanded': String(isOpen), 'aria-controls': kidsId,
+      const exp = button({
+        variant: 'ghost', square: true, size: 'sm', class: 'expander', icon: 'caret-down', 'aria-expanded': String(isOpen), 'aria-controls': kidsId,
         'aria-label': `${isOpen ? 'Esconder' : 'Mostrar'} subtópicos de ${node.label}`,
         onclick: () => {
           if (isOpen) { expanded.delete(node.id); expanded.add(`closed:${node.id}`); }
           else { expanded.add(node.id); expanded.delete(`closed:${node.id}`); }
           draw();
         },
-      }, icon('chevron-down'));
+      });
       rows.push(h('div', { class: 'row-wrap tree-row' }, parentRow, exp));
       if (isOpen) {
         rows.push(h('div', { class: 'tree-kids', id: kidsId }, kids.map((k) => {
@@ -131,19 +132,26 @@ export function filterPanel(o) {
 
 function group(title, content) {
   const id = `g-${Math.random().toString(36).slice(2, 7)}`;
-  return h('div', { class: 'group-wrap', style: { marginTop: 'var(--s6)' } },
-    h('p', { class: 'group-label', id }, title),
-    h('div', { class: 'group', role: 'group', 'aria-labelledby': id }, content));
+  return layerCard({ tag: 'div', class: 'filter-card', bodyClass: 'flush', title: h('span', { id }, title), role: 'group', 'aria-labelledby': id }, content);
+}
+
+/** Aspeto da caixa de verificação do Kumo; o papel de checkbox fica na linha inteira. */
+function checkVisual(state) {
+  const on = state === 'true', mixed = state === 'mixed';
+  const box = h('span', { class: K.checkbox.box, 'aria-hidden': 'true', 'data-kumo-component': 'Checkbox' },
+    h('span', { class: K.checkbox.indicator, dataset: on || mixed ? { checked: '' } : { unchecked: '' } }, icon(mixed ? 'minus' : 'check')));
+  if (on) box.dataset.checked = ''; else if (mixed) box.dataset.indeterminate = ''; else box.dataset.unchecked = '';
+  return box;
 }
 
 function checkRow(text, n, state, onclick) {
-  return h('button', { type: 'button', class: 'row', role: 'checkbox', 'aria-checked': state, onclick },
-    h('span', { class: 'check' }, state === 'mixed' ? icon('minus') : icon('check')),
+  return h('button', { type: 'button', class: 'klist-row check-row', role: 'checkbox', 'aria-checked': state, onclick },
+    checkVisual(state),
     h('span', { class: 'grow' }, text),
     h('span', { class: 'count' }, n));
 }
 
 function chip(text, n, on, onclick) {
-  return h('button', { type: 'button', class: 'chip', 'aria-pressed': String(on), onclick },
-    on ? icon('check') : null, text, h('span', { class: 'count' }, n));
+  return button({ variant: 'secondary', size: 'sm', class: 'toggle', 'aria-pressed': String(on), onclick },
+    text, h('span', { class: 'count' }, n));
 }

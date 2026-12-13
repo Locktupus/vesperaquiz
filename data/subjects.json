@@ -61,7 +61,7 @@
       "name": "Bioquímica Nutricional",
       "description": "Metabolismo dos glícidos, lípidos e compostos azotados, e vitaminas, a partir da compilação de exames de Luisa Pinto.",
       "prefix": "bq",
-      "icon": "flask-conical",
+      "icon": "flask",
       "color": "#A35C00",
       "count": 147,
       "shards": [
@@ -106,7 +106,7 @@
       "name": "Fisiologia",
       "description": "Fisiologia renal em casos clínicos, com análises, baseada no capítulo 6 do Costanzo.",
       "prefix": "fi",
-      "icon": "activity",
+      "icon": "heartbeat",
       "color": "#CC3D0A",
       "count": 22,
       "shards": [

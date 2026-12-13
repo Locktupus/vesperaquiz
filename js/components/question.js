@@ -1,5 +1,6 @@
 // Uma questão, em qualquer formato, no modo de responder ou de rever.
 import { h, icon, focusIfKeyboard, usingKeyboard } from '../ui.js';
+import { button, badge, input as kinput } from '../kumo.js';
 import { md } from '../md.js';
 import { caseCard } from './case.js';
 import { FORMATS, formatOf, label, topicPath } from '../data.js';
@@ -34,9 +35,9 @@ export function renderQuestion(o) {
   }
   if (o.showMeta !== false) {
     left.append(h('div', { class: 'q-head' },
-      ...(q.tags?.topic || []).map((t) => h('span', null, topicPath(subject, t))),
-      ...(q.tags?.source || []).map((x) => h('span', null, label(subject, 'source', x))),
-      h('span', null, FORMATS[formatOf(q)])));
+      ...(q.tags?.topic || []).map((t) => badge('secondary', topicPath(subject, t))),
+      ...(q.tags?.source || []).map((x) => badge('outline', label(subject, 'source', x))),
+      badge('outline', FORMATS[formatOf(q)])));
   }
   if (q.case || q.labs?.length) left.append(caseCard(q));
   left.append(h('div', { class: 'q-prompt md', id: `p-${q.id}`, html: md(q.prompt) }));
@@ -64,9 +65,9 @@ function choiceBody(o, locked) {
     let cls = `choice${multi ? ' multi' : ''}`, markIcon = null, srState = '';
     if (locked) {
       const showUser = !!o.result;
-      if (c.correct && (picked || !showUser)) { cls += ' is-correct'; markIcon = 'circle-check'; srState = 'Correta'; }
-      else if (c.correct) { cls += ' is-missed'; markIcon = 'circle-check'; srState = 'Correta, não escolhida'; }
-      else if (picked) { cls += ' is-wrong'; markIcon = 'circle-x'; srState = 'Errada, escolhida'; }
+      if (c.correct && (picked || !showUser)) { cls += ' is-correct'; markIcon = 'check-circle'; srState = 'Correta'; }
+      else if (c.correct) { cls += ' is-missed'; markIcon = 'check-circle'; srState = 'Correta, não escolhida'; }
+      else if (picked) { cls += ' is-wrong'; markIcon = 'x-circle'; srState = 'Errada, escolhida'; }
     }
     const btn = h('button', {
       type: 'button', class: cls, disabled: locked, dataset: { pos },
@@ -95,7 +96,7 @@ function choiceBody(o, locked) {
 
 function confirmButton(enabled, onClick, text = 'Confirmar resposta') {
   return h('div', { style: { marginTop: 'var(--s4)' } },
-    h('button', { type: 'button', class: 'btn btn-primary block lg', disabled: !enabled, 'data-confirm': '', onclick: onClick }, text));
+    button({ variant: 'primary', size: 'lg', class: 'block', disabled: !enabled, 'data-confirm': '', onclick: onClick }, text));
 }
 
 /* ---------- completar frases ---------- */
@@ -141,8 +142,8 @@ function clozeBody(o, locked) {
       answer.forEach((a) => a && used.set(a, (used.get(a) || 0) + 1));
       root.append(h('p', { class: 'bank-label', id: `bank-${q.id}` }, `Toque num espaço e depois na palavra. Há ${words.length - q.sentences.length > 0 ? 'mais palavras do que espaços' : 'uma palavra por espaço'}.`));
       root.append(h('div', { class: 'bank', role: 'group', 'aria-labelledby': `bank-${q.id}` }, words.map((w) =>
-        h('button', {
-          type: 'button', class: `chip${used.has(w) ? ' used' : ''}`,
+        button({
+          variant: 'secondary', class: `word${used.has(w) ? ' used' : ''}`,
           'aria-label': `${w}${used.has(w) ? ' (já usada)' : ''}`,
           onclick: () => {
             answer[active] = w;
@@ -169,12 +170,12 @@ function openBody(o, locked) {
     if (o.result) {
       const d = o.result.detail || {};
       const cls = o.result.correct ? 'ok' : 'bad';
-      frag.append(h('div', { class: 'open-form' }, h('input', { class: `field ${cls}`, value: text || '(sem resposta)', disabled: true, 'aria-label': 'A sua resposta' })));
+      frag.append(h('div', { class: 'open-form' }, kinput({ size: 'lg', class: `open-input ${cls}`, value: text || '(sem resposta)', disabled: true, 'aria-label': 'A sua resposta' })));
       if (d.result === 'fuzzy') frag.append(h('p', { class: 'answer-key muted' }, `Aceite como «${d.matched}», com um pequeno erro de escrita.`));
       if (d.override) frag.append(h('p', { class: 'answer-key muted' }, 'Contada como certa por si.'));
       if (!o.result.correct) {
         frag.append(h('p', { class: 'answer-key' }, h('b', null, 'Resposta: '), q.answers[0]));
-        if (o.onOverride && text.trim()) frag.append(h('button', { type: 'button', class: 'btn btn-plain', style: { marginTop: 'var(--s2)', marginLeft: '-8px' }, onclick: o.onOverride }, 'A minha resposta também está certa'));
+        if (o.onOverride && text.trim()) frag.append(button({ variant: 'ghost', class: 'override', onclick: o.onOverride }, 'A minha resposta também está certa'));
       }
     } else {
       frag.append(h('p', { class: 'answer-key' }, h('b', null, 'Resposta: '), q.answers[0]));
@@ -182,8 +183,8 @@ function openBody(o, locked) {
     if (q.answers.length > 1) frag.append(h('p', { class: 'answer-key muted small' }, `Também aceite: ${q.answers.slice(1).join(', ')}`));
     return frag;
   }
-  const input = h('input', {
-    class: 'field', type: 'text', value: text, autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false',
+  const input = kinput({
+    size: 'lg', class: 'open-input', type: 'text', value: text, autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false',
     enterkeyhint: o.immediate ? 'done' : 'next', 'aria-label': 'A sua resposta', placeholder: 'Escreva a resposta',
   });
   let t;
@@ -191,7 +192,7 @@ function openBody(o, locked) {
   const submit = () => { clearTimeout(t); if (input.value.trim()) o.onAnswer({ text: input.value }, { submit: !!o.immediate }); };
   input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); submit(); } });
   const form = h('div', { class: 'open-form' }, input,
-    o.immediate ? h('button', { type: 'button', class: 'btn btn-primary lg', onclick: submit }, 'Responder') : null);
+    o.immediate ? button({ variant: 'primary', size: 'lg', onclick: submit }, 'Responder') : null);
   const note = h('p', { class: 'answer-key muted small' }, 'Uma ou duas palavras. Pequenos erros de escrita são aceites.');
   queueMicrotask(() => { if ((usingKeyboard() || matchMedia('(pointer: fine)').matches) && (document.activeElement === document.body || !document.activeElement)) input.focus({ preventScroll: true }); });
   return h('div', null, form, note);
@@ -216,17 +217,17 @@ function orderBody(o, locked) {
         h('span', { class: 'pos', 'aria-hidden': 'true' }, pos + 1),
         h('span', null, q.items[orig],
           locked && o.result && !ok?.[pos] ? h('span', { class: 'should' }, ` (posição correta: ${orig + 1})`) : null),
-        locked ? icon(((o.reveal && !o.result) || ok?.[pos]) ? 'circle-check' : 'circle-x', 'mark', ((o.reveal && !o.result) || ok?.[pos]) ? 'Na posição certa' : 'Fora de posição')
+        locked ? icon(((o.reveal && !o.result) || ok?.[pos]) ? 'check-circle' : 'x-circle', 'mark', ((o.reveal && !o.result) || ok?.[pos]) ? 'Na posição certa' : 'Fora de posição')
           : h('span', { class: 'moves' },
-            h('button', { type: 'button', class: 'icon-btn', 'aria-label': `Subir ${q.items[orig]}`, disabled: pos === 0, onclick: () => move(pos, -1) }, icon('arrow-up')),
-            h('button', { type: 'button', class: 'icon-btn', 'aria-label': `Descer ${q.items[orig]}`, disabled: pos === seq.length - 1, onclick: () => move(pos, 1) }, icon('arrow-down'))));
+            button({ variant: 'ghost', square: true, icon: 'arrow-up', 'aria-label': `Subir ${q.items[orig]}`, disabled: pos === 0, onclick: () => move(pos, -1) }),
+            button({ variant: 'ghost', square: true, icon: 'arrow-down', 'aria-label': `Descer ${q.items[orig]}`, disabled: pos === seq.length - 1, onclick: () => move(pos, 1) })));
       list.append(item);
     });
     root.append(list);
     if (!locked && o.immediate) root.append(confirmButton(true, () => o.onAnswer(current.slice(), { submit: true })));
     if (!locked && !o.immediate && !Array.isArray(o.answer) && !touched) {
       root.append(h('div', { style: { marginTop: 'var(--s4)' } },
-        h('button', { type: 'button', class: 'btn btn-tinted', onclick: () => { touched = true; o.onAnswer(current.slice(), { submit: false }); } }, 'Esta é a minha ordem')));
+        button({ variant: 'secondary', onclick: () => { touched = true; o.onAnswer(current.slice(), { submit: false }); } }, 'Esta é a minha ordem')));
     }
   };
   let touched = false;
@@ -251,12 +252,12 @@ function explanation(o) {
     const unanswered = result.detail?.unanswered;
     const cls = result.correct ? 'ok' : part ? 'part' : 'bad';
     const text = unanswered ? 'Sem resposta' : result.correct ? 'Certa' : part ? `Parcialmente certa (${Math.round(result.score * 100)}%)` : 'Errada';
-    out.push(h('p', { class: `verdict ${cls}`, role: 'status' }, icon(result.correct ? 'circle-check' : unanswered || part ? 'circle-alert' : 'circle-x'), text));
+    out.push(h('p', { class: `verdict ${cls}`, role: 'status' }, icon(result.correct ? 'check-circle' : unanswered || part ? 'warning-circle' : 'x-circle'), text));
   } else {
     out.push(h('div', { style: { height: 'var(--s4)' } }));
   }
   if (q.explanation) out.push(h('section', { class: 'explain' }, h('h3', null, icon('book-open', 'sm'), 'Explicação'), h('div', { class: 'md', html: md(q.explanation) })));
-  if (q.reasoning) out.push(h('section', { class: 'explain' }, h('h3', null, icon('arrow-up-down', 'sm'), 'Raciocínio'), h('div', { class: 'md', html: md(q.reasoning) })));
+  if (q.reasoning) out.push(h('section', { class: 'explain' }, h('h3', null, icon('arrows-down-up', 'sm'), 'Raciocínio'), h('div', { class: 'md', html: md(q.reasoning) })));
   const refs = [q.ref].filter(Boolean);
   if (refs.length) out.push(h('p', { class: 'ref muted small' }, `Fonte: ${refs.join('; ')}`));
   return out;

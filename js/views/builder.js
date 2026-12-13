@@ -1,4 +1,6 @@
-import { h, icon, segmented, stepper, toggleSwitch, plural, sheet, toast, copyText } from '../ui.js';
+import { h, icon, segmented, stepper, toggleSwitch, plural, sheet, toast, copyText, button, subjectTile } from '../ui.js';
+import { K, layerCard, input as kinput, field } from '../kumo.js';
+import { pageHeader } from '../components/blocks.js';
 import * as store from '../store.js';
 import { loadSubject, label, topicPath } from '../data.js';
 import { filterQuestions, filtersFromParams, filtersToParams, createSession, pickIds, newSeed, EMPTY_FILTERS } from '../engine.js';
@@ -48,10 +50,11 @@ export default async function builder(ctx) {
   };
 
   const root = h('div');
-  root.append(h('a', { class: 'backlink', href: `#/d/${s.id}` }, icon('chevron-left'), s.name));
-  root.append(h('div', { class: 'titlebar' }, h('div', null,
-    h('h1', { class: 'large-title' }, presetName || 'Novo teste'),
-    h('p', { class: 'title-sub' }, `Escolha o que entra no teste. Há ${plural(s.questions.length, 'questão', 'questões')} em ${s.name}.`))));
+  root.append(button({ variant: 'ghost', size: 'sm', icon: 'caret-left', href: `#/d/${s.id}`, class: 'backlink' }, s.name));
+  root.append(pageHeader({
+    tile: subjectTile(s, 'lg'), kicker: s.name, title: presetName || 'Novo teste',
+    sub: `Escolha o que entra no teste. Há ${plural(s.questions.length, 'questão', 'questões')} nesta disciplina.`,
+  }));
 
   const countEl = h('span', { class: 'summary-num', 'aria-live': 'polite' });
   const countLabel = h('span', { class: 'muted' });
@@ -67,11 +70,11 @@ export default async function builder(ctx) {
     countLabel.textContent = n === 1 ? 'questão corresponde aos filtros' : 'questões correspondem aos filtros';
     nStepper.setMax(Math.max(1, n));
     const take = Math.min(cfg.n, n);
-    quick.replaceChildren(...[...[10, 20, 40].filter((x) => x < n).map((x) => h('button', { type: 'button', class: 'chip', 'aria-pressed': String(cfg.n === x), onclick: () => { nStepper.setValue(x); } }, String(x))),
-      n ? h('button', { type: 'button', class: 'chip', 'aria-pressed': String(cfg.n >= n), onclick: () => nStepper.setValue(n) }, `Todas (${n})`) : null].filter(Boolean));
+    quick.replaceChildren(...[...[10, 20, 40].filter((x) => x < n).map((x) => button({ variant: 'secondary', size: 'sm', class: 'toggle', 'aria-pressed': String(cfg.n === x), onclick: () => { nStepper.setValue(x); } }, String(x))),
+      n ? button({ variant: 'secondary', size: 'sm', class: 'toggle', 'aria-pressed': String(cfg.n >= n), onclick: () => nStepper.setValue(n) }, `Todas (${n})`) : null].filter(Boolean));
     startBtns.forEach((b) => {
       b.disabled = n === 0;
-      b.lastChild.textContent = n === 0 ? 'Nenhuma questão' : `Começar com ${plural(take, 'questão', 'questões')}`;
+      b.querySelector('.start-label').textContent = n === 0 ? 'Nenhuma questão' : `Começar com ${plural(take, 'questão', 'questões')}`;
     });
     drawTimer();
     syncUrl();
@@ -79,7 +82,7 @@ export default async function builder(ctx) {
 
   function drawTimer() {
     timerRow.replaceChildren(...[
-      h('div', { class: 'option-row' }, h('label', { id: 'lbl-timer' }, 'Tempo limite'),
+      h('div', { class: 'option-row' }, h('span', { id: 'lbl-timer' }, 'Tempo limite'),
         toggleSwitch({ checked: cfg.timer > 0, label: 'Tempo limite', onChange: (on) => { cfg.timer = on ? defaultTimer(Math.min(cfg.n, pool().length)) : 0; update(); } })),
       cfg.timer > 0 ? h('div', { class: 'option-row' }, h('span', null, 'Minutos'),
         stepper({ value: cfg.timer, min: 1, max: 600, step: 5, label: 'Minutos', format: (v) => `${v}`, onChange: (v) => { cfg.timer = v; syncUrl(); } })) : null].filter(Boolean));
@@ -98,13 +101,12 @@ export default async function builder(ctx) {
     });
     ctx.navigate(`#/teste/${sess.id}`);
   };
-  const makeStart = (cls) => { const b = h('button', { class: `btn btn-primary ${cls}`, type: 'button', onclick: start }, icon('play', 'sm'), h('span')); startBtns.push(b); return b; };
+  const makeStart = (cls) => { const b = button({ variant: 'primary', size: 'lg', icon: 'play', class: cls, onclick: start }, h('span', { class: 'start-label' })); startBtns.push(b); return b; };
 
-  const options = h('div', null,
-    h('div', { class: 'card', style: { display: 'flex', alignItems: 'baseline', gap: 'var(--s3)', flexWrap: 'wrap' } }, countEl, countLabel),
-    h('div', { class: 'group-wrap', style: { marginTop: 'var(--s6)' } },
-      h('p', { class: 'group-label' }, 'Teste'),
-      h('div', { class: 'group' },
+  const options = h('div', { class: 'builder-side' },
+    layerCard({ tag: 'div', title: h('span', { class: 'kcard-title' }, icon('funnel'), 'Questões disponíveis'), class: 'count-card' }, h('div', { class: 'count-line' }, countEl, countLabel)),
+    layerCard({ tag: 'div', title: h('span', { class: 'kcard-title' }, icon('sliders-horizontal'), 'Teste'), class: 'options-card', bodyClass: 'flush' },
+      h('div', { class: 'options' },
         h('div', { class: 'option-row' }, h('span', null, 'Número de questões'), nStepper),
         quick,
         h('div', { class: 'option-row' }, h('span', null, 'Modo'),
@@ -118,20 +120,20 @@ export default async function builder(ctx) {
           })),
         h('div', { id: 'fb-row' }),
         timerRow),
-      h('p', { class: 'group-foot', id: 'mode-help' })),
-    h('div', { style: { marginTop: 'var(--s6)', display: 'grid', gap: 'var(--s3)' } },
-      makeStart('lg block'),
+      h('p', { class: 'options-help', id: 'mode-help' })),
+    h('div', { class: 'start-stack' },
+      makeStart('block'),
       h('div', { class: 'btn-row' },
-        h('button', { class: 'btn btn-gray', style: { flex: 1 }, type: 'button', onclick: () => savePreset(s, f, cfg, (name) => { presetName = name; syncUrl(); }) }, icon('star', 'sm'), 'Guardar predefinição'),
-        h('button', {
-          class: 'btn btn-gray', style: { flex: 1 }, type: 'button',
+        button({ variant: 'secondary', icon: 'star', class: 'grow', onclick: () => savePreset(s, f, cfg, (name) => { presetName = name; syncUrl(); }) }, 'Guardar predefinição'),
+        button({
+          variant: 'secondary', icon: 'link', class: 'grow',
           onclick: async () => {
             if (cfg.seed == null) cfg.seed = newSeed();
             syncUrl();
             const ok = await copyText(location.href);
             toast(ok ? (f.status === 'all' ? 'Ligação copiada. Quem a abrir recebe as mesmas questões.' : 'Ligação copiada, com os mesmos filtros.') : 'Não foi possível copiar a ligação.');
           },
-        }, icon('link', 'sm'), 'Copiar ligação'))));
+        }, 'Copiar ligação'))));
 
   function drawFeedback() {
     const row = options.querySelector('#fb-row');
@@ -145,7 +147,7 @@ export default async function builder(ctx) {
       : 'Cada resposta é corrigida logo, com a explicação de cada opção.';
   }
 
-  const actionBar = h('div', { class: 'action-bar' }, makeStart('lg'));
+  const actionBar = h('div', { class: 'action-bar' }, makeStart('grow'));
   root.append(h('div', { class: 'builder' }, h('div', null, panel), h('aside', null, options)), actionBar);
   drawFeedback();
   update();
@@ -162,8 +164,8 @@ function titleFor(s, f) {
 }
 
 function savePreset(s, f, cfg, onSaved) {
-  const input = h('input', { class: 'field', id: 'preset-name', maxlength: 60, autocomplete: 'off', value: titleFor(s, f) === 'Teste personalizado' ? '' : titleFor(s, f), style: { background: 'var(--surface)' } });
-  const error = h('p', { class: 'small', style: { color: 'var(--danger)', marginTop: 'var(--s2)' }, role: 'alert' });
+  const input = kinput({ id: 'preset-name', maxlength: 60, autocomplete: 'off', value: titleFor(s, f) === 'Teste personalizado' ? '' : titleFor(s, f) });
+  const error = h('p', { class: `${K.text.error} field-error`, role: 'alert' });
   const save = () => {
     const name = input.value.trim();
     if (!name) { error.textContent = 'Dê um nome à predefinição.'; input.focus(); return; }
@@ -175,9 +177,8 @@ function savePreset(s, f, cfg, onSaved) {
   input.addEventListener('input', () => { error.textContent = ''; });
   const sh = sheet({
     title: 'Guardar predefinição', grouped: true, closeLabel: 'Cancelar',
-    body: h('div', null, h('label', { class: 'group-label', for: 'preset-name', style: { display: 'block' } }, 'Nome'), input, error,
-      h('p', { class: 'group-foot' }, 'Guarda os filtros, o número de questões e o modo.')),
-    foot: h('button', { class: 'btn btn-primary lg', type: 'button', onclick: save }, 'Guardar'),
+    body: h('div', null, field({ label: 'Nome', control: input, description: 'Guarda os filtros, o número de questões e o modo.' }), error),
+    foot: button({ variant: 'primary', onclick: save }, 'Guardar'),
   });
   setTimeout(() => input.focus(), 50);
 }

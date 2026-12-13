@@ -197,6 +197,17 @@ def check_question(where, q, facets):
                 err(tag, f"item repetido: {t!r}")
 
 
+def sprite_icons():
+    try:
+        with open(os.path.join(ROOT, "assets", "icons.svg"), encoding="utf-8") as f:
+            return set(re.findall(r'<symbol id="i-([a-z0-9-]+)"', f.read()))
+    except OSError:
+        return set()
+
+
+SPRITE = sprite_icons()
+
+
 def main():
     fix = "--fix" in sys.argv
     catalog_path = os.path.join(DATA, "subjects.json")
@@ -223,6 +234,9 @@ def main():
                 err(where, f"falta '{key}'")
         if s(subj.get("color")) and not re.fullmatch(r"#[0-9A-Fa-f]{6}", subj["color"]):
             err(where, "'color' tem de ser hexadecimal, como #128078")
+        if s(subj.get("icon")) and subj["icon"] not in SPRITE:
+            err(where, f"o ícone {subj['icon']!r} não está em assets/icons.svg "
+                       f"(acrescentar com: python3 tools/icons.py {subj['icon']})")
 
         folder = os.path.join(DATA, sid)
         taxonomy = load(os.path.join(folder, "taxonomy.json")) or {}

@@ -1,4 +1,6 @@
-import { h, icon, plural, sheet, toast } from '../ui.js';
+import { h, icon, plural, sheet, toast, button } from '../ui.js';
+import { K, input as kinput, banner as kbanner, empty as kempty } from '../kumo.js';
+import { pageHeader } from '../components/blocks.js';
 import * as store from '../store.js';
 import { loadCatalog, loadSubject, FORMATS, formatOf, topicPath } from '../data.js';
 import { filterQuestions, filtersFromParams, filtersToParams, normQuery, createSession, pickIds, newSeed } from '../engine.js';
@@ -17,21 +19,22 @@ export default async function browse(ctx) {
   let subject = null, questions = [], all = [];
 
   const root = h('div');
-  const titleSub = h('p', { class: 'title-sub' });
-  root.append(h('div', { class: 'titlebar' }, h('div', null, h('h1', { class: 'large-title' }, 'Questões'), titleSub)));
+  const head = pageHeader({ title: 'Questões', sub: ' ' });
+  const titleSub = head.querySelector('.page-sub');
+  root.append(head);
 
-  const subjectSelect = h('select', { class: 'field', 'aria-label': 'Disciplina', style: { width: 'auto', minWidth: '14rem' } },
+  const subjectSelect = h('select', { class: `${K.input.base} kselect`, 'aria-label': 'Disciplina' },
     h('option', { value: '' }, 'Todas as disciplinas'),
     catalog.map((c) => h('option', { value: c.id, selected: c.id === subjectId }, c.name)));
-  const search = h('input', { type: 'search', placeholder: 'Pesquisar no texto das questões', value: f.q || '', autocomplete: 'off', 'aria-label': 'Pesquisar no texto das questões' });
-  const filterBtn = h('button', { class: 'btn btn-gray filter-btn', type: 'button', onclick: () => openFilterSheet() }, icon('sliders-horizontal', 'sm'), 'Filtros');
+  const search = kinput({ type: 'search', placeholder: 'Pesquisar no texto das questões', value: f.q || '', autocomplete: 'off', 'aria-label': 'Pesquisar no texto das questões' });
+  const filterBtn = button({ variant: 'secondary', icon: 'sliders-horizontal', class: 'filter-btn', onclick: () => openFilterSheet() }, 'Filtros');
   const listWrap = h('div');
   const aside = h('aside');
   const startRow = h('div');
 
   root.append(h('div', { class: 'toolbar' },
-    h('label', { class: 'search' }, icon('search', 'sm'), search),
-    subjectSelect, filterBtn));
+    h('label', { class: 'search-field' }, icon('magnifying-glass'), search),
+    h('span', { class: 'select-field' }, subjectSelect, icon('caret-down')), filterBtn));
   root.append(h('div', { class: 'browse' }, aside, h('div', null, startRow, listWrap)));
 
   let limit = PAGE;
@@ -54,7 +57,7 @@ export default async function browse(ctx) {
       for (const k of ['topic', 'area', 'source']) f[k] = [];
     }
     aside.replaceChildren(subject ? filterPanel({ subject, questions, filters: f, onChange: () => { limit = PAGE; drawList(); } }) : h('div', null,
-      h('p', { class: 'muted small', style: { padding: 'var(--s4)' } }, 'Escolha uma disciplina para filtrar por tópico e origem.'),
+      kbanner({ icon: 'info', class: 'scope-note' }, 'Escolha uma disciplina para filtrar por tópico e origem.'),
       filterPanel({ subject: null, questions, filters: f, onChange: () => { limit = PAGE; drawList(); } })));
     drawList();
   }
@@ -65,25 +68,25 @@ export default async function browse(ctx) {
     syncUrl();
     const found = filterQuestions(questions, f);
     titleSub.textContent = `${plural(found.length, 'questão', 'questões')}${found.length !== questions.length ? ` de ${questions.length}` : ''}`;
-    startRow.replaceChildren(...[found.length && subject ? h('div', { class: 'card', style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--s3)', marginBottom: 'var(--s3)', flexWrap: 'wrap' } },
+    startRow.replaceChildren(...[found.length && subject ? h('div', { class: 'start-strip' },
       h('span', null, `Fazer um teste com ${found.length > 40 ? '40 destas' : found.length === 1 ? 'esta questão' : `estas ${found.length}`}`),
-      h('button', {
-        class: 'btn btn-primary', type: 'button', onclick: () => {
+      button({
+        variant: 'primary', icon: 'play', onclick: () => {
           const ids = pickIds(found, Math.min(40, found.length), newSeed());
           const sess = createSession({ subject: subject.id, title: f.q ? `Pesquisa: ${f.q}` : 'Teste do explorador', ids, config: { filters: structuredClone(f), n: ids.length, mode: 'treino', feedback: 'imediato', timer: 0 } });
           ctx.navigate(`#/teste/${sess.id}`);
         },
-      }, icon('play', 'sm'), 'Começar')) : null].filter(Boolean));
+      }, 'Começar')) : null].filter(Boolean));
     if (!found.length) {
-      listWrap.replaceChildren(h('div', { class: 'empty' }, icon('search'), h('h3', null, 'Nenhuma questão encontrada'), h('p', null, f.q ? 'Experimente outras palavras ou limpe os filtros.' : 'Experimente limpar alguns filtros.')));
+      listWrap.replaceChildren(kempty({ icon: 'magnifying-glass', heading: 'h2', title: 'Nenhuma questão encontrada', text: f.q ? 'Experimente outras palavras ou limpe os filtros.' : 'Experimente limpar alguns filtros.' }));
       return;
     }
     const terms = normQuery(f.q).split(/\s+/).filter((t) => t.length > 1);
-    const group = h('div', { class: 'group qlist' }, found.slice(0, limit).map((q) => qRow(q, subjectOf(q), terms)));
+    const group = h('div', { class: `${K.layerCard.root} qlist` }, found.slice(0, limit).map((q) => qRow(q, subjectOf(q), terms)));
     listWrap.replaceChildren(...[group,
-      found.length > limit ? h('div', { style: { textAlign: 'center', marginTop: 'var(--s4)' } },
-        h('button', { class: 'btn btn-gray', type: 'button', onclick: () => { limit += PAGE; drawList(); } }, `Mostrar mais ${Math.min(PAGE, found.length - limit)}`),
-        h('p', { class: 'muted small', style: { marginTop: 'var(--s2)' } }, `A mostrar ${limit} de ${found.length}`)) : null].filter(Boolean));
+      found.length > limit ? h('div', { class: 'more' },
+        button({ variant: 'secondary', onclick: () => { limit += PAGE; drawList(); } }, `Mostrar mais ${Math.min(PAGE, found.length - limit)}`),
+        h('p', { class: K.text.secondary }, `A mostrar ${limit} de ${found.length}`)) : null].filter(Boolean));
   }
 
   function qRow(q, s, terms) {
@@ -91,29 +94,29 @@ export default async function browse(ctx) {
     const starred = store.isStarred(q.id);
     const body = h('div', { class: 'qdetail' });
     let revealed = false;
-    const det = h('details', { class: 'row-wrap' },
-      h('summary', { class: 'row', style: { cursor: 'pointer', listStyle: 'none' } },
+    const det = h('details', { class: 'qitem' },
+      h('summary', { class: 'klist-row' },
         h('span', { class: 'grow' },
           h('span', { class: 'qrow-text', html: highlight(plain(q.prompt), terms) }),
           h('span', { class: 'qrow-meta' },
             !subject ? h('span', null, s.name) : null,
             h('span', null, (q.tags.topic || []).map((t) => topicPath(s, t)).join('; ')),
             h('span', null, FORMATS[formatOf(q)]),
-            st === 'right' ? h('span', { class: 'state ok' }, icon('circle-check'), 'Certa') : st === 'wrong' ? h('span', { class: 'state bad' }, icon('circle-x'), 'Errada') : null,
-            starred ? h('span', { class: 'state', style: { color: 'var(--warning)' } }, icon('star'), 'Marcada') : null)),
-        icon('chevron-down', 'chev')),
+            st === 'right' ? h('span', { class: 'state ok' }, icon('check-circle'), 'Certa') : st === 'wrong' ? h('span', { class: 'state bad' }, icon('x-circle'), 'Errada') : null,
+            starred ? h('span', { class: 'state star' }, icon('star-fill'), 'Marcada') : null)),
+        icon('caret-down', 'chev')),
       body);
     const drawBody = () => {
       body.replaceChildren(
         renderQuestion({ q, subject: s, seed: 0, reveal: revealed, showMeta: false, immediate: false, onAnswer: () => {} }),
-        h('div', { class: 'btn-row', style: { marginTop: 'var(--s4)' } },
-          revealed ? null : h('button', { class: 'btn btn-tinted', type: 'button', onclick: () => { revealed = true; drawBody(); } }, icon('eye', 'sm'), 'Mostrar resposta'),
-          h('button', {
-            class: 'btn btn-gray', type: 'button', 'aria-pressed': String(store.isStarred(q.id)),
+        h('div', { class: 'btn-row qdetail-actions' },
+          revealed ? null : button({ variant: 'secondary', icon: 'eye', onclick: () => { revealed = true; drawBody(); } }, 'Mostrar resposta'),
+          button({
+            variant: 'secondary', icon: store.isStarred(q.id) ? 'star-fill' : 'star', class: 'star-btn', 'aria-pressed': String(store.isStarred(q.id)),
             onclick: () => { const on = store.toggleStar(q.id); toast(on ? 'Marcada.' : 'Desmarcada.'); drawBody(); },
-          }, icon('star', 'sm'), store.isStarred(q.id) ? 'Desmarcar' : 'Marcar'),
-          h('span', { class: 'muted small', style: { alignSelf: 'center' } }, q.id)));
-      body.querySelectorAll('.choice, .blank, .order button, input.field').forEach((el) => { el.disabled = true; });
+          }, store.isStarred(q.id) ? 'Desmarcar' : 'Marcar'),
+          h('span', { class: `${K.text['mono-secondary']} qid` }, q.id)));
+      body.querySelectorAll('.choice, .blank, .order button, input.open-input, .word').forEach((el) => { el.disabled = true; });
     };
     det.addEventListener('toggle', () => { if (det.open && !body.childElementCount) drawBody(); });
     return det;
@@ -124,7 +127,7 @@ export default async function browse(ctx) {
     sheet({
       title: 'Filtros', grouped: true, closeLabel: 'OK',
       body: subject ? filterPanel({ subject, questions: scopeQs, filters: f, onChange: () => { limit = PAGE; } })
-        : h('div', null, h('p', { class: 'muted small' }, 'Escolha uma disciplina para filtrar por tópico e origem.'), filterPanel({ subject: null, questions: scopeQs, filters: f, onChange: () => { limit = PAGE; } })),
+        : h('div', null, kbanner({ icon: 'info', class: 'scope-note' }, 'Escolha uma disciplina para filtrar por tópico e origem.'), filterPanel({ subject: null, questions: scopeQs, filters: f, onChange: () => { limit = PAGE; } })),
       onClose: () => { aside.replaceChildren(); loadScope(); },
     });
   }

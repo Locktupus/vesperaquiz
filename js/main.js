@@ -1,5 +1,7 @@
 // Arranque, navegação e moldura da aplicação.
-import { h, icon, toast, emptyState, subjectTile } from './ui.js';
+import { h, icon, toast, emptyState, subjectTile, button } from './ui.js';
+import { K, input as kinput } from './kumo.js';
+import { applyAccent } from './color.js';
 import * as store from './store.js';
 import { loadCatalog } from './data.js';
 import { migrateOldProgress } from './legacy.js';
@@ -17,9 +19,9 @@ const ROUTES = [
 
 const NAV = [
   ['#/', 'house', 'Início', 'home'],
-  ['#/questoes', 'search', 'Questões', 'browse'],
-  ['#/estatisticas', 'chart-column', 'Estatísticas', 'stats'],
-  ['#/definicoes', 'settings', 'Definições', 'settings'],
+  ['#/questoes', 'magnifying-glass', 'Questões', 'browse'],
+  ['#/estatisticas', 'chart-bar', 'Estatísticas', 'stats'],
+  ['#/definicoes', 'gear-six', 'Definições', 'settings'],
 ];
 
 const app = document.getElementById('app');
@@ -29,33 +31,89 @@ let cleanup = [];
 let renderToken = 0;
 
 /* ---------- cor da disciplina aberta ---------- */
-function setAccent(color) {
-  const root = document.documentElement.style;
-  if (color) root.setProperty('--accent', color); else root.removeProperty('--accent');
+function setAccent(color) { applyAccent(document.documentElement, color); }
+
+/* ---------- moldura: barra lateral do Kumo, recolhível ---------- */
+const SB = K.sidebar;
+const TRIGGER_BAR = 'transition-transform duration-(--sidebar-animation-duration) ease-(--sidebar-easing)';
+
+function menuButton({ href, ic, text, key, color }) {
+  const iconEl = icon(ic, SB.buttonIcon);
+  if (color) { iconEl.classList.add('subject-icon'); iconEl.style.color = color; }
+  const a = h('a', {
+    href, class: SB.button, title: text, dataset: { nav: key || '', sidebar: 'menu-button', kumoComponent: 'Sidebar', kumoPart: 'menu-button' },
+  }, h('div', { class: SB.buttonInner }, iconEl, h('span', { class: SB.buttonText }, h('span', { class: SB.buttonTextInner }, text))));
+  return h('li', { class: SB.menuItem, dataset: { sidebar: 'menu-item' } }, a);
 }
 
-/* ---------- moldura ---------- */
+function group(label, items, id) {
+  return h('div', { class: SB.group, dataset: { sidebar: 'group' } },
+    label ? h('div', { class: SB.groupLabel, dataset: { sidebar: 'group-label' } },
+      h('div', { class: SB.groupLabelInner }, h('div', { class: SB.groupLabelText, id: id ? `${id}-label` : null }, label))) : null,
+    h('ul', { class: SB.menu, dataset: { sidebar: 'menu' }, id: id || null, 'aria-labelledby': id ? `${id}-label` : null }, items));
+}
+
+function sidebarState() { return store.settings().sidebar === 'collapsed' ? 'collapsed' : 'expanded'; }
+
+function setSidebar(state, save = true) {
+  const aside = document.getElementById('sidebar');
+  if (!aside) return;
+  const open = state !== 'collapsed';
+  for (const el of [aside, app]) el.dataset.state = open ? 'expanded' : 'collapsed';
+  aside.style.width = open ? 'var(--sidebar-width)' : 'var(--sidebar-width-icon)';
+  aside.querySelector('[data-sidebar="content-container"]').style.width = aside.style.width;
+  const trigger = aside.querySelector('[data-sidebar="trigger"]');
+  trigger.setAttribute('aria-expanded', String(open));
+  trigger.setAttribute('aria-label', open ? 'Recolher a barra lateral' : 'Expandir a barra lateral');
+  trigger.title = `${open ? 'Recolher' : 'Expandir'} (Ctrl+B)`;
+  trigger.querySelector('path:last-child')?.setAttribute('class', `${TRIGGER_BAR} ${open ? 'translate-x-px' : 'translate-x-[10.5px]'}`);
+  if (save) store.setSetting('sidebar', open ? 'expanded' : 'collapsed');
+}
+
 function buildShell() {
-  const sidebar = h('nav', { class: 'sidebar', 'aria-label': 'Navegação principal' },
-    h('a', { class: 'brand', href: '#/', 'aria-label': 'Véspera, início' },
-      h('span', { class: 'brand-mark' }, icon('book-open')),
-      h('span', { class: 'brand-text' }, h('b', null, 'Véspera'), h('span', null, 'Banco de questões'))),
-    h('form', {
-      class: 'side-search', role: 'search',
-      onsubmit: (e) => { e.preventDefault(); const v = e.target.q.value.trim(); location.hash = `#/questoes${v ? `?q=${encodeURIComponent(v)}` : ''}`; },
-    }, h('label', { class: 'search' }, icon('search', 'sm'), h('span', { class: 'sr-only' }, 'Pesquisar questões'),
-      h('input', { name: 'q', type: 'search', placeholder: 'Pesquisar questões', autocomplete: 'off' }))),
-    h('div', { class: 'side-nav' }, NAV.map(([href, ic, text, key]) => h('a', { href, dataset: { nav: key } }, icon(ic), text))),
-    h('div', { class: 'side-label', id: 'side-subjects-label' }, 'Disciplinas'),
-    h('div', { class: 'side-nav', id: 'side-subjects', 'aria-labelledby': 'side-subjects-label' }),
-    h('p', { class: 'side-foot' }, 'O progresso fica guardado neste browser.'));
+  const trigger = h('button', {
+    type: 'button', class: SB.trigger, dataset: { sidebar: 'trigger', kumoComponent: 'Sidebar', kumoPart: 'trigger' },
+    'aria-controls': 'sidebar', html: SB.triggerSvg,
+    onclick: () => setSidebar(app.dataset.state === 'collapsed' ? 'expanded' : 'collapsed'),
+  });
+  const search = h('form', {
+    class: 'side-search', role: 'search',
+    onsubmit: (e) => { e.preventDefault(); const v = e.target.q.value.trim(); location.hash = `#/questoes${v ? `?q=${encodeURIComponent(v)}` : ''}`; },
+  }, h('label', { class: 'sr-only', for: 'side-q' }, 'Pesquisar questões'),
+  icon('magnifying-glass', 'side-search-icon'),
+  kinput({ id: 'side-q', name: 'q', type: 'search', placeholder: 'Pesquisar questões', autocomplete: 'off' }));
+
+  const sidebar = h('aside', {
+    id: 'sidebar', class: `${SB.aside} app-sidebar`, 'aria-label': 'Navegação principal',
+    dataset: { side: 'left', variant: 'sidebar', collapsible: 'icon', sidebar: 'sidebar' },
+  }, h('div', { class: SB.container, dataset: { sidebar: 'content-container' } },
+    h('div', { class: SB.header, dataset: { sidebar: 'header' } },
+      h('a', { class: 'side-brand', href: '#/', 'aria-label': 'Véspera, início' },
+        h('span', { class: 'brand-mark' }, icon('book-open')), h('b', null, 'Véspera')),
+      trigger),
+    h('div', { class: SB.content, dataset: { sidebar: 'content' } },
+      h('div', { class: `${SB.viewport} side-scroll`, dataset: { sidebar: 'viewport' } },
+        h('div', { class: SB.viewportInner },
+          search,
+          group(null, NAV.map(([href, ic, text, key]) => menuButton({ href, ic, text, key }))),
+          group('Disciplinas', [], 'side-subjects')))),
+    h('div', { class: `${SB.footer} side-foot`, dataset: { sidebar: 'footer' } },
+      icon('hard-drives', SB.buttonIcon), h('span', null, 'Progresso guardado neste browser'))));
+
   const tabbar = h('nav', { class: 'tabbar', 'aria-label': 'Navegação principal' },
-    NAV.map(([href, ic, text, key]) => h('a', { href, dataset: { nav: key } }, icon(ic), text)));
-  const offline = h('div', { class: 'offline', id: 'offline', hidden: navigator.onLine }, icon('wifi-off', 'sm'), 'Sem ligação. As disciplinas já abertas continuam disponíveis.');
+    NAV.map(([href, ic, text, key]) => h('a', { href, dataset: { nav: key } }, icon(ic), h('span', null, text))));
+  const offline = h('div', { class: 'offline', id: 'offline', hidden: navigator.onLine }, icon('wifi-slash', 'sm'), 'Sem ligação. As disciplinas já abertas continuam disponíveis.');
   app.prepend(offline, sidebar);
   app.append(tabbar);
+  setSidebar(sidebarState(), false);
   addEventListener('online', () => { offline.hidden = true; });
   addEventListener('offline', () => { offline.hidden = false; });
+  addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'b') {
+      e.preventDefault();
+      setSidebar(app.dataset.state === 'collapsed' ? 'expanded' : 'collapsed');
+    }
+  });
 }
 
 async function fillSidebarSubjects(currentId) {
@@ -63,14 +121,21 @@ async function fillSidebarSubjects(currentId) {
   if (!box) return;
   try {
     const list = await loadCatalog();
-    box.replaceChildren(...list.map((s) => h('a', { class: 'subject-link', href: `#/d/${s.id}`, 'aria-current': s.id === currentId ? 'page' : null },
-      h('span', { class: 'dot', style: { '--c': s.color } }, icon(s.icon)), s.name)));
+    box.replaceChildren(...list.map((s) => menuButton({ href: `#/d/${s.id}`, ic: s.icon, text: s.name, key: `subject:${s.id}`, color: s.color })));
+    markNav(currentNav, currentId);
   } catch { box.replaceChildren(); }
 }
 
-function markNav(key) {
+let currentNav = null;
+function markNav(key, subjectId) {
+  currentNav = key;
   document.querySelectorAll('[data-nav]').forEach((a) => {
-    if (a.dataset.nav === key) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    const on = a.dataset.nav === key || (subjectId && a.dataset.nav === `subject:${subjectId}`);
+    if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    if (a.dataset.sidebar === 'menu-button') {
+      a.className = on ? SB.buttonActive : SB.button;
+      if (on) a.dataset.active = ''; else delete a.dataset.active;
+    }
   });
 }
 
@@ -106,13 +171,14 @@ async function render() {
     setAccent,
     isCurrent: () => token === renderToken,
   };
-  markNav(route ? route[2] : null);
-  fillSidebarSubjects(route && route[2] === 'subject' ? ctx.params[0] : null);
+  const subjectId = route && route[2] === 'subject' ? ctx.params[0] : null;
+  markNav(route ? route[2] : null, subjectId);
+  fillSidebarSubjects(subjectId);
 
   const page = h('div', { class: 'page' });
   if (!route) {
     ctx.setTitle('Página não encontrada');
-    page.append(emptyState({ heading: 'h1', iconName: 'circle-help', title: 'Esta página não existe', text: 'O endereço pode estar incompleto.', action: h('a', { class: 'btn btn-tinted', href: '#/' }, 'Ir para o início') }));
+    page.append(emptyState({ heading: 'h1', iconName: 'question', title: 'Esta página não existe', text: 'O endereço pode estar incompleto.', action: button({ variant: 'secondary', href: '#/' }, 'Ir para o início') }));
     main.replaceChildren(page);
     return;
   }
@@ -132,10 +198,10 @@ async function render() {
     ctx.setTitle('Erro');
     const offline = !navigator.onLine;
     page.append(emptyState({
-      heading: 'h1', iconName: offline ? 'wifi-off' : 'triangle-alert',
+      heading: 'h1', iconName: offline ? 'wifi-slash' : 'warning',
       title: offline ? 'Sem ligação à internet' : 'Não foi possível abrir esta página',
       text: offline ? 'Ligue-se à internet para carregar as questões.' : String(err.message || err),
-      action: h('button', { class: 'btn btn-tinted', onclick: render }, icon('refresh-cw', 'sm'), 'Tentar de novo'),
+      action: button({ variant: 'secondary', onclick: render }, icon('arrows-clockwise', 'sm'), 'Tentar de novo'),
     }));
     main.replaceChildren(page);
   }

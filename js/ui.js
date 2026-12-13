@@ -1,4 +1,8 @@
 // Pequenas ferramentas de interface partilhadas por todas as vistas.
+import { K, button, tabs, switchControl, empty } from './kumo.js';
+import { accentStyle } from './color.js';
+
+export { button };
 
 const SVG = 'http://www.w3.org/2000/svg';
 
@@ -44,7 +48,7 @@ function append(el, children) {
   }
 }
 
-/** Ícone do sprite Lucide (assets/icons.svg, injetado no arranque). Decorativo por omissão. */
+/** Ícone do sprite Phosphor (assets/icons.svg, injetado no arranque). Decorativo por omissão. */
 export function icon(name, cls = '', label) {
   const s = document.createElementNS(SVG, 'svg');
   s.setAttribute('class', `icon ${cls}`.trim());
@@ -84,29 +88,40 @@ export function fmtDate(ts) {
   return d.toLocaleDateString('pt-PT', { day: 'numeric', month: 'short', year: d.getFullYear() === now.getFullYear() ? undefined : 'numeric' });
 }
 
-/* ---------- toast ---------- */
+/* ---------- aviso (Toast do Kumo) ---------- */
 let toastTimer;
 export function toast(msg) {
   const t = document.getElementById('toast');
   if (!t) return;
-  t.textContent = msg;
+  t.className = `${K.toast.root} toast`;
+  t.replaceChildren(h('p', { class: K.toast.title }, msg));
   t.classList.add('show');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
 }
 
-/* ---------- sheets and alerts (dialog nativo) ---------- */
+/* ---------- diálogos (Dialog do Kumo sobre <dialog> nativo) ---------- */
+function kdialog({ size = 'base', role = 'dialog', labelledby, label }) {
+  const dlg = h('dialog', {
+    class: `${K.dialog.popup} ${K.dialog.size[size] || K.dialog.size.base} kdialog`,
+    role: role === 'alertdialog' ? 'alertdialog' : null,
+    'aria-labelledby': labelledby || null, 'aria-label': label || null,
+    'data-kumo-component': 'Dialog',
+  });
+  return dlg;
+}
+
+/** Folha com título, corpo e rodapé opcional. Fecha com Esc, com o botão ou fora dela. */
 export function sheet({ title, body, foot, grouped = false, closeLabel = 'Fechar', onClose, wide = false }) {
   const titleId = `sh-${Math.random().toString(36).slice(2, 8)}`;
-  const dlg = h('dialog', { class: 'sheet', 'aria-labelledby': titleId, style: wide ? { width: 'min(760px, 100%)' } : null });
+  const dlg = kdialog({ size: wide ? 'xl' : 'lg', labelledby: titleId });
   const close = () => dlg.close();
   dlg.append(...[
-    h('div', { class: 'sheet-head' },
-      h('span'),
-      h('h2', { id: titleId }, title),
-      h('button', { class: 'btn btn-plain end', onclick: close }, closeLabel)),
-    h('div', { class: `sheet-body${grouped ? ' grouped' : ''}` }, body),
-    foot ? h('div', { class: 'sheet-foot' }, foot) : null,
+    h('div', { class: 'kdialog-head' },
+      h('h2', { id: titleId, class: K.text.heading3 }, title),
+      button({ variant: 'ghost', square: true, icon: 'x', 'aria-label': closeLabel, onclick: close })),
+    h('div', { class: `kdialog-body${grouped ? ' grouped' : ''}` }, body),
+    foot ? h('div', { class: 'kdialog-foot' }, foot) : null,
   ].filter(Boolean));
   dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
   dlg.addEventListener('close', () => { onClose?.(); dlg.remove(); });
@@ -115,16 +130,20 @@ export function sheet({ title, body, foot, grouped = false, closeLabel = 'Fechar
   return { el: dlg, close };
 }
 
-/** Alerta ao estilo iOS. Devolve uma Promise com true (confirmar) ou false. */
+/** Confirmação. Devolve uma Promise com true (confirmar) ou false. */
 export function confirmDialog({ title, message, confirm = 'OK', cancel = 'Cancelar', destructive = false }) {
   return new Promise((resolve) => {
-    const dlg = h('dialog', { class: 'alert', role: 'alertdialog', 'aria-label': title });
+    const titleId = `al-${Math.random().toString(36).slice(2, 8)}`;
+    const dlg = kdialog({ size: 'sm', role: 'alertdialog', labelledby: titleId });
     let answer = false;
     const done = (v) => { answer = v; dlg.close(); };
-    const actions = h('div', { class: `alert-actions${cancel ? ' two' : ''}` },
-      cancel ? h('button', { onclick: () => done(false) }, cancel) : null,
-      h('button', { class: destructive ? 'destructive strong' : 'strong', onclick: () => done(true) }, confirm));
-    dlg.append(h('div', { class: 'alert-body' }, h('h2', null, title), message ? h('p', null, message) : null), actions);
+    dlg.append(
+      h('div', { class: 'kdialog-alert' },
+        h('h2', { id: titleId, class: K.text.heading3 }, title),
+        message ? h('p', { class: K.text.secondary }, message) : null),
+      h('div', { class: 'kdialog-foot' },
+        cancel ? button({ variant: 'secondary', onclick: () => done(false) }, cancel) : null,
+        button({ variant: destructive ? 'destructive' : 'primary', onclick: () => done(true) }, confirm)));
     dlg.addEventListener('close', () => { dlg.remove(); resolve(answer); });
     document.body.append(dlg);
     dlg.showModal();
@@ -158,38 +177,21 @@ export async function copyText(text) {
 }
 
 /* ---------- controlos ---------- */
+/** Escolha única em separadores segmentados do Kumo. */
 export function segmented({ options, value, onChange, label }) {
-  const wrap = h('div', { class: 'segmented', role: 'radiogroup', 'aria-label': label });
-  const btns = options.map(([v, text]) => {
-    const b = h('button', { type: 'button', role: 'radio', 'aria-checked': String(v === value) }, text);
-    b.addEventListener('click', () => {
-      btns.forEach((x) => x.setAttribute('aria-checked', String(x === b)));
-      onChange(v);
-    });
-    return b;
-  });
-  wrap.append(...btns);
-  wrap.addEventListener('keydown', (e) => {
-    if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
-    const i = btns.indexOf(document.activeElement);
-    if (i < 0) return;
-    const next = btns[(i + (e.key === 'ArrowRight' ? 1 : btns.length - 1)) % btns.length];
-    next.focus(); next.click(); e.preventDefault();
-  });
-  return wrap;
+  return tabs({ options, value, onChange, label });
 }
 
+/** Interruptor do Kumo. */
 export function toggleSwitch({ checked, onChange, label }) {
-  const input = h('input', { type: 'checkbox', role: 'switch', 'aria-label': label });
-  input.checked = !!checked;
-  input.addEventListener('change', () => onChange(input.checked));
-  return h('span', { class: 'switch' }, input, h('span'));
+  return switchControl({ checked, onChange, label });
 }
 
+/** Contador com − e + (botões do Kumo). */
 export function stepper({ value, min = 1, max = 999, step = 1, onChange, label, format = (v) => v }) {
   const out = h('output', { 'aria-live': 'polite' }, format(value));
-  const minus = h('button', { type: 'button', 'aria-label': `Menos (${label})` }, icon('minus'));
-  const plus = h('button', { type: 'button', 'aria-label': `Mais (${label})` }, icon('plus'));
+  const minus = button({ variant: 'secondary', square: true, size: 'base', icon: 'minus', 'aria-label': `Menos (${label})` });
+  const plus = button({ variant: 'secondary', square: true, size: 'base', icon: 'plus', 'aria-label': `Mais (${label})` });
   const set = (v) => {
     value = Math.min(max, Math.max(min, v));
     out.textContent = format(value);
@@ -199,20 +201,23 @@ export function stepper({ value, min = 1, max = 999, step = 1, onChange, label, 
   minus.addEventListener('click', () => set(value - step));
   plus.addEventListener('click', () => set(value + step));
   minus.disabled = value <= min; plus.disabled = value >= max;
-  const el = h('div', { class: 'stepper', role: 'group', 'aria-label': label }, minus, h('span', { class: 'sep' }), out, h('span', { class: 'sep' }), plus);
+  const el = h('div', { class: 'stepper', role: 'group', 'aria-label': label }, minus, out, plus);
   el.setMax = (m) => { max = m; if (value > max) set(max); plus.disabled = value >= max; };
   el.setValue = (v) => set(v);
   return el;
 }
 
+/** Barra de progresso simples (pista e preenchimento do Meter do Kumo). */
 export function bar(frac, cls = '') {
-  return h('div', { class: `bar ${cls}`, role: 'presentation' }, h('i', { style: { width: `${Math.round(Math.max(0, Math.min(1, frac)) * 100)}%` } }));
+  return h('div', { class: `${K.meter.track} bar ${cls}`.trim(), role: 'presentation' },
+    h('div', { class: K.meter.fill, style: { width: `${Math.round(Math.max(0, Math.min(1, frac)) * 100)}%` } }));
 }
 
 export function emptyState({ iconName = 'info', title, text, action, heading = 'h3' }) {
-  return h('div', { class: 'empty' }, icon(iconName), h(heading, { class: heading === 'h1' ? 'section-title' : null }, title), text ? h('p', null, text) : null, action || null);
+  return empty({ icon: iconName, title, text, action, heading });
 }
 
-export function subjectTile(subject, large = false) {
-  return h('span', { class: `tile${large ? ' lg' : ''}`, style: { background: subject.color } }, icon(subject.icon));
+/** Azulejo com o ícone da disciplina, num gradiente com desvio de matiz da sua cor. */
+export function subjectTile(subject, size = '') {
+  return h('span', { class: `gtile ${size === true ? 'lg' : size || ''}`.trim(), style: accentStyle(subject.color) }, icon(subject.icon));
 }
