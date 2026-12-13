@@ -64,7 +64,7 @@ async function fillSidebarSubjects(currentId) {
   try {
     const list = await loadCatalog();
     box.replaceChildren(...list.map((s) => h('a', { class: 'subject-link', href: `#/d/${s.id}`, 'aria-current': s.id === currentId ? 'page' : null },
-      h('span', { class: 'dot', style: { background: s.color } }, icon(s.icon)), s.name)));
+      h('span', { class: 'dot', style: { '--c': s.color } }, icon(s.icon)), s.name)));
   } catch { box.replaceChildren(); }
 }
 

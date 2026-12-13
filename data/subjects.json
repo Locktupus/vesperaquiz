@@ -4,6 +4,7 @@
     {
       "id": "histologia-embriologia",
       "name": "Histologia e Embriologia",
+      "description": "Tecidos, órgãos e sistemas ao microscópio, e o desenvolvimento embrionário de cada um. Inclui exames de anos anteriores e questões do manual Muito Convenientemente H&E.",
       "prefix": "he",
       "icon": "microscope",
       "color": "#D3125B",
@@ -58,6 +59,7 @@
     {
       "id": "bioquimica-nutricional",
       "name": "Bioquímica Nutricional",
+      "description": "Metabolismo dos glícidos, lípidos e compostos azotados, e vitaminas, a partir da compilação de exames de Luisa Pinto.",
       "prefix": "bq",
       "icon": "flask-conical",
       "color": "#A35C00",
@@ -102,6 +104,7 @@
     {
       "id": "fisiologia",
       "name": "Fisiologia",
+      "description": "Fisiologia renal em casos clínicos, com análises, baseada no capítulo 6 do Costanzo.",
       "prefix": "fi",
       "icon": "activity",
       "color": "#CC3D0A",

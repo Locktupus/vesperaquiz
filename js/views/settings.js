@@ -71,7 +71,10 @@ export default async function settingsView(ctx) {
 
 export async function importBankFlow(ctx) {
   const file = await pickFile();
-  if (!file) return;
+  if (file) await importBankFile(ctx, file);
+}
+
+export async function importBankFile(ctx, file) {
   try {
     const json = JSON.parse(await file.text());
     const { bank, skipped } = await buildImport(json, file.name.replace(/\.json$/i, ''));

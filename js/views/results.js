@@ -1,4 +1,4 @@
-import { h, icon, segmented, plural, fmtDate, fmtClock, toast } from '../ui.js';
+import { h, icon, segmented, plural, fmtDate, fmtClock, toast, focusIfKeyboard } from '../ui.js';
 import * as store from '../store.js';
 import { questionsByIds, subjectMeta, label } from '../data.js';
 import { sessionScore, createSession, grade, filtersToParams } from '../engine.js';
@@ -176,7 +176,7 @@ export default async function results(ctx) {
     if (!det) return;
     det.open = true;
     det.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-    det.querySelector('summary')?.focus({ preventScroll: true });
+    focusIfKeyboard(det.querySelector('summary'));
   }
   return root;
 }

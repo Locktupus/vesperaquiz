@@ -1,6 +1,7 @@
 // Uma questão, em qualquer formato, no modo de responder ou de rever.
-import { h, icon } from '../ui.js';
+import { h, icon, focusIfKeyboard, usingKeyboard } from '../ui.js';
 import { md } from '../md.js';
+import { caseCard } from './case.js';
 import { FORMATS, formatOf, label, topicPath } from '../data.js';
 import { choiceOrder, clozeBank, orderStart, grade, isAnswered } from '../engine.js';
 
@@ -26,10 +27,10 @@ export function renderQuestion(o) {
   const left = h('div', { class: 'q-left' });
   const right = h('div', { class: 'q-right' });
 
-  if (o.number) {
-    left.append(h('div', { class: 'q-num' },
-      `Questão ${o.number}${o.total ? ` de ${o.total}` : ''}`,
-      q.case ? h('span', { class: 'pill' }, icon('activity', 'sm'), 'Caso clínico') : null));
+  if (o.number || o.topRight) {
+    left.append(h('div', { class: 'q-topline' },
+      o.number ? h('span', { class: 'q-pill' }, `Questão ${o.number}${o.total ? ` de ${o.total}` : ''}`) : h('span'),
+      o.topRight || null));
   }
   if (o.showMeta !== false) {
     left.append(h('div', { class: 'q-head' },
@@ -37,12 +38,7 @@ export function renderQuestion(o) {
       ...(q.tags?.source || []).map((x) => h('span', null, label(subject, 'source', x))),
       h('span', null, FORMATS[formatOf(q)])));
   }
-  if (q.case || q.labs?.length) {
-    left.append(h('div', { class: 'q-case' },
-      h('div', { class: 'label' }, 'Caso clínico'),
-      q.case ? h('div', { class: 'md', html: md(q.case) }) : null,
-      q.labs?.length ? labsTable(q.labs) : null));
-  }
+  if (q.case || q.labs?.length) left.append(caseCard(q));
   left.append(h('div', { class: 'q-prompt md', id: `p-${q.id}`, html: md(q.prompt) }));
 
   const body = { choice: choiceBody, cloze: clozeBody, open: openBody, order: orderBody }[q.type];
@@ -50,12 +46,6 @@ export function renderQuestion(o) {
   if (locked) right.append(...explanation(o));
   wrap.append(left, right);
   return wrap;
-}
-
-function labsTable(rows) {
-  return h('table', { class: 'labs' },
-    h('thead', null, h('tr', null, h('th', { scope: 'col' }, 'Parâmetro'), h('th', { scope: 'col' }, 'Valor'), h('th', { scope: 'col' }, 'Referência'))),
-    h('tbody', null, rows.map((r) => h('tr', null, h('td', null, r.param), h('td', null, r.value ?? ''), h('td', null, r.ref ?? '')))));
 }
 
 /* ---------- escolha múltipla ---------- */
@@ -139,7 +129,7 @@ function clozeBody(o, locked) {
           onclick: () => {
             if (answer[i] && i === active) { answer[i] = null; save(false); }
             active = i; draw();
-            root.querySelector('.blank.active')?.focus();
+            focusIfKeyboard(root.querySelector('.blank.active'));
           },
         }, answer[i] || ' ');
         box.append(h('p', { class: 'cloze-s' }, before, blank, after));
@@ -203,7 +193,7 @@ function openBody(o, locked) {
   const form = h('div', { class: 'open-form' }, input,
     o.immediate ? h('button', { type: 'button', class: 'btn btn-primary lg', onclick: submit }, 'Responder') : null);
   const note = h('p', { class: 'answer-key muted small' }, 'Uma ou duas palavras. Pequenos erros de escrita são aceites.');
-  queueMicrotask(() => { if (document.activeElement === document.body || !document.activeElement) input.focus({ preventScroll: true }); });
+  queueMicrotask(() => { if ((usingKeyboard() || matchMedia('(pointer: fine)').matches) && (document.activeElement === document.body || !document.activeElement)) input.focus({ preventScroll: true }); });
   return h('div', null, form, note);
 }
 
@@ -246,7 +236,7 @@ function orderBody(o, locked) {
     moved = to; touched = true;
     o.onAnswer(current.slice(), { submit: false, keepView: true });
     draw();
-    root.querySelectorAll('.order-item')[to]?.querySelector(`[aria-label^="${dir < 0 ? 'Subir' : 'Descer'}"]:not([disabled])`)?.focus();
+    focusIfKeyboard(root.querySelectorAll('.order-item')[to]?.querySelector(`[aria-label^="${dir < 0 ? 'Subir' : 'Descer'}"]:not([disabled])`));
   };
   draw();
   return root;

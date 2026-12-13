@@ -17,7 +17,8 @@ repositório é exatamente o que é servido. JavaScript em módulos ES nativos.
 |---|---|
 | `index.html` | A aplicação inteira (rotas por `#/`). |
 | `quiz.html` | Só redireciona endereços antigos (`quiz.html?bank=...`). Não apagar. |
-| `assets/app.css` | Todo o estilo. Cores por papel em variáveis CSS, modo claro e escuro. |
+| `assets/app.css` | Todo o estilo. Cores por papel em variáveis CSS, só modo claro. |
+| `assets/fonts/` | Source Serif 4 (títulos e enunciados), licença OFL. |
 | `assets/icons.svg` | Ícones Lucide usados no site (licença em `assets/LICENSE-lucide.txt`). |
 | `js/main.js` | Arranque, moldura (barra lateral, barra de separadores) e rotas. |
 | `js/data.js` | Carrega disciplinas, taxonomias e questões. |
@@ -182,32 +183,40 @@ IDs estáveis, tentativas com data, importação por união.
 
 ## Design
 
-macOS no computador, iOS no telemóvel (pedido explícito do utilizador), com cor
-e saturação. **Só modo claro**: o utilizador não quer modo escuro por agora.
+Baseado nas maquetas do utilizador (faixas com gradiente azul-marinho, azulejos de
+ícone com gradiente, cartões de disciplina com tom suave da cor, títulos com
+serifa), com macOS no computador e iOS no telemóvel. **Só modo claro.**
 
-- Cor da marca: o cobalto original `#1548E8`, sobre o fundo azulado `#EEF3FF`.
-- Cada disciplina tem uma cor saturada própria em `subjects.json`
-  (Histologia e Embriologia `#D3125B`, Bioquímica Nutricional `#A35C00`,
-  Fisiologia `#CC3D0A`). Evitar as cores típicas de IA (índigo, violeta,
-  turquesa, verde-esmeralda) e o verde, que num teste parece «certa».
+- Cor da marca: o cobalto original `#1548E8`; gradiente da marca de azul-marinho
+  `#0B1F4A` para cobalto e cerúleo `#0094CF`. Fundo azulado `#EEF3FF`.
+- **Gradientes são pedido explícito do utilizador**, nas faixas, botões
+  principais, azulejos de ícone e barras de progresso. Evitar só os gradientes
+  roxo/rosa típicos de IA.
+- Cada disciplina tem uma cor saturada em `subjects.json` (Histologia e
+  Embriologia `#D3125B`, Bioquímica Nutricional `#A35C00`, Fisiologia
+  `#CC3D0A`). Evitar índigo, violeta, turquesa, verde-esmeralda e verde.
   Texto branco tem de ter contraste de pelo menos 4,5:1 sobre a cor.
-- Nas páginas de uma disciplina (e no teste) a variável `--accent` passa a ser
-  a cor dessa disciplina (`ctx.setAccent`). A resposta selecionada usa sempre
-  o cobalto, para nunca se confundir com certa ou errada.
-- Tamanhos em `rem`: no computador o tamanho base acompanha o ecrã (largura e
-  altura), por isso funciona em monitores grandes e na vertical. Não usar px
+- `--accent` é a cor da disciplina; `--accent-deep`, `--accent-soft`,
+  `--accent-mid`, `--grad-accent` derivam dela **em cada elemento** (bloco
+  `*, *::before, *::after` no CSS). Para pintar um cartão com a cor de uma
+  disciplina basta `style="--accent: <cor>"` nele. Nunca usar `var(--tint)` em
+  componentes dentro de uma disciplina, senão aparece azul por baixo.
+- Letra: sistema (SF) no texto; Source Serif 4 (OFL, em `assets/fonts/`) nos
+  títulos, no enunciado e no texto dos casos clínicos.
+- Tamanhos em `rem`; no computador o tamanho base acompanha o ecrã. Não usar px
   fixos em layout.
-- No teste, com o ecrã na horizontal (≥ 900 px), enunciado à esquerda e
-  respostas à direita; na vertical, empilhado.
-- Letra do sistema (SF nos aparelhos Apple), listas agrupadas, títulos grandes,
-  barra de separadores no telemóvel, barra lateral a partir de 1000 px.
-- Desfoque (vidro) só em barras de navegação, nunca em conteúdo.
-- Alvos de toque de pelo menos 44 px; foco visível; estado nunca só por cor
-  (há sempre ícone ou texto).
+- Teste: cabeçalho com azulejo da disciplina, anel de progresso, barra com
+  «5 / 20»; na horizontal, enunciado à esquerda e respostas à direita.
+- Casos clínicos (`js/components/case.js`): doente, sinais vitais e análises são
+  lidos do texto e destacados, com valores fora do intervalo assinalados por
+  seta e texto, nunca só por cor.
+- Foco: só se move o foco por código quando a pessoa usa o teclado
+  (`focusIfKeyboard`), para o Safari não desenhar anéis azuis depois de um clique.
+- Desfoque (vidro) só em barras de navegação e nas caixas da faixa inicial.
+- Alvos de toque de pelo menos 44 px; estado nunca só por cor.
 - Sem emojis como ícones; ícones só do sprite.
 - Sem números inventados: todas as estatísticas vêm das respostas reais.
-- O teste guarda o tempo gasto em cada questão (`session.times`), mostrado no
-  resultado.
+- O teste guarda o tempo de cada questão (`session.times`), mostrado no resultado.
 
 ## Convenções de trabalho
 

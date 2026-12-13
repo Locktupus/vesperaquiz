@@ -2,6 +2,17 @@
 
 const SVG = 'http://www.w3.org/2000/svg';
 
+/* Só movemos o foco por código quando a pessoa está a usar o teclado.
+   Depois de um clique ou toque, mover o foco faz o Safari desenhar o anel azul
+   à volta do botão seguinte. */
+let keyboardMode = false;
+if (typeof window !== 'undefined') {
+  window.addEventListener('keydown', (e) => { if (!e.metaKey && !e.ctrlKey) keyboardMode = true; }, true);
+  window.addEventListener('pointerdown', () => { keyboardMode = false; }, true);
+}
+export function usingKeyboard() { return keyboardMode; }
+export function focusIfKeyboard(el, opts = { preventScroll: true }) { if (el && keyboardMode) el.focus(opts); }
+
 /** Cria elementos: h('button', { class: 'btn', onclick }, 'Texto', filho, [lista]) */
 export function h(tag, attrs, ...children) {
   const el = document.createElement(tag);

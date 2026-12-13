@@ -1,4 +1,4 @@
-import { h, icon, sheet, confirmDialog, toast, fmtClock } from '../ui.js';
+import { h, icon, sheet, confirmDialog, toast, fmtClock, focusIfKeyboard } from '../ui.js';
 import * as store from '../store.js';
 import { questionsByIds, subjectMeta } from '../data.js';
 import { commit, grade, isAnswered, choiceOrder } from '../engine.js';
@@ -27,31 +27,47 @@ export default async function quiz(ctx) {
 
   const root = h('div');
   const qBox = h('div', { class: 'q-wrap' });
-  const countBtn = h('button', { class: 'runner-count', type: 'button', 'aria-haspopup': 'dialog', onclick: () => openNav() });
-  const subjectLabel = h('span', { class: 'runner-subject' });
+  const modeTxt = immediate ? 'Correção imediata' : 'Correção no fim';
+  const headTile = h('span', { class: 'gtile' });
+  const headTitle = h('h1');
+  const headSub = h('p', { class: 'sub' });
+  const headMark = h('span', { class: 'wm', 'aria-hidden': 'true' });
+  const ring = h('div', { class: 'ring-mini', role: 'img' }, h('b'));
   const progressFill = h('i', { style: { transform: 'scaleX(0)' } });
-  const progress = h('div', { class: 'runner-progress', role: 'progressbar', 'aria-label': 'Progresso no teste', 'aria-valuemin': '0', 'aria-valuemax': String(s.ids.length) }, progressFill);
+  const track = h('div', { class: 'track', role: 'progressbar', 'aria-label': 'Questões respondidas', 'aria-valuemin': '0', 'aria-valuemax': String(s.ids.length) }, progressFill);
+  const countEl = h('span', { class: 'count', 'aria-hidden': 'true' });
   s.times = s.times || {};
   const timerEl = h('span', { class: 'timer', role: 'timer', 'aria-live': 'off' });
   const starBtn = h('button', { class: 'icon-btn star', type: 'button', onclick: () => toggleStar() }, icon('star'));
-  const prevBtn = h('button', { class: 'icon-btn filled', type: 'button', 'aria-label': 'Questão anterior', onclick: () => go(s.cur - 1) }, icon('chevron-left'));
-  const mainBtn = h('button', { class: 'btn btn-primary lg', type: 'button' });
-  const gridBtn = h('button', { class: 'icon-btn filled', type: 'button', 'aria-label': 'Mapa de questões', 'aria-haspopup': 'dialog', onclick: () => openNav() }, icon('layout-grid'));
+  const prevBtn = h('button', { class: 'btn btn-outline lg', type: 'button', 'aria-label': 'Questão anterior', onclick: () => go(s.cur - 1) }, icon('chevron-left', 'sm'), h('span', { class: 'prev-label' }, 'Anterior'));
+  const mainBtn = h('button', { class: 'btn btn-primary lg next', type: 'button' });
+  const gridBtn = h('button', { class: 'btn btn-outline lg', type: 'button', 'aria-label': 'Mapa de questões', 'aria-haspopup': 'dialog', onclick: () => openNav() }, icon('layout-grid', 'sm'));
+
+  const chips = [h('span', null, icon('list-checks'), `${s.ids.length} questões`), h('span', null, icon(immediate ? 'circle-check' : 'clipboard-list'), modeTxt)];
+  if (s.config.timer) chips.unshift(h('span', null, icon('timer'), `${s.config.timer} min`));
 
   root.append(...[
-    h('div', { class: 'runner-top' }, h('div', { class: 'runner-bar' },
-      h('a', { class: 'icon-btn', href: exitHref, 'aria-label': 'Sair do teste (o progresso fica guardado)', onclick: () => { save(); toast('Progresso guardado. Pode continuar mais tarde.'); } }, icon('x')),
-      h('div', { class: 'runner-mid' }, subjectLabel, countBtn),
-      h('div', { class: 'runner-tools' }, timerEl, starBtn)), progress),
-    h('h1', { class: 'sr-only' }, s.title),
+    h('div', { class: 'runner-nav' },
+      h('a', { class: 'backlink', href: exitHref, onclick: () => { save(); toast('Progresso guardado. Pode continuar mais tarde.'); } }, icon('chevron-left'), 'Sair', h('span', { class: 'sr-only' }, ' do teste (o progresso fica guardado)')),
+      h('div', { class: 'tools' }, starBtn)),
+    h('section', { class: 'quiz-head', 'aria-labelledby': 'quiz-title' },
+      headMark, headTile,
+      h('div', null, h('div', { id: 'quiz-title' }, headTitle), headSub, h('div', { class: 'quiz-chips' }, chips)),
+      ring),
+    h('div', { class: 'quiz-progress' }, track, countEl),
     missing.length ? h('p', { class: 'notice', style: { maxWidth: '50rem', margin: '0 auto var(--s4)' } }, icon('info'), `${missing.length === 1 ? 'Uma questão foi removida' : `${missing.length} questões foram removidas`} do banco desde que este teste começou.`) : null,
     qBox,
-    h('div', { class: 'runner-foot' }, h('div', { class: 'runner-foot-in' }, prevBtn, mainBtn, gridBtn))].filter(Boolean));
+    h('div', { class: 'runner-foot' }, h('div', { class: 'runner-foot-in' }, prevBtn, gridBtn, mainBtn))].filter(Boolean));
 
   const current = () => map.get(s.ids[s.cur]);
   const setProgress = (n) => {
     progressFill.style.transform = `scaleX(${n / s.ids.length})`;
-    progress.setAttribute('aria-valuenow', String(n));
+    track.setAttribute('aria-valuenow', String(n));
+    countEl.textContent = `${n} / ${s.ids.length}`;
+    const p = Math.round((n / s.ids.length) * 100);
+    ring.style.setProperty('--p', p);
+    ring.firstChild.textContent = `${p}%`;
+    ring.setAttribute('aria-label', `${p}% respondido`);
   };
   const save = () => store.saveSession(s);
 
@@ -59,18 +75,19 @@ export default async function quiz(ctx) {
     const { q, subject } = current();
     const result = immediate ? s.results[q.id] : undefined;
     const answered = s.ids.filter((id) => (immediate ? s.results[id] : isAnswered(map.get(id).q, s.answers[id]))).length;
-    countBtn.replaceChildren(`${s.cur + 1} de ${s.ids.length}`, icon('chevron-down', 'sm'));
-    countBtn.setAttribute('aria-label', `Questão ${s.cur + 1} de ${s.ids.length}. Abrir o mapa de questões`);
     setProgress(answered);
     ctx.setAccent(subject.color);
-    subjectLabel.replaceChildren(icon(subject.icon), subject.name);
+    headTile.replaceChildren(icon(subject.icon));
+    headMark.replaceChildren(icon(subject.icon, 'watermark'));
+    headTitle.textContent = subject.name;
+    headSub.textContent = s.subject ? s.title : `${s.title}, várias disciplinas`;
     const starred = store.isStarred(q.id);
     starBtn.setAttribute('aria-pressed', String(starred));
     starBtn.setAttribute('aria-label', starred ? 'Desmarcar questão' : 'Marcar questão para rever');
     prevBtn.disabled = s.cur === 0;
 
     const node = renderQuestion({
-      q, subject, seed: s.seed, answer: s.answers[q.id], result, immediate, number: s.cur + 1, total: s.ids.length,
+      q, subject, seed: s.seed, answer: s.answers[q.id], result, immediate, number: s.cur + 1, total: s.ids.length, topRight: timerEl,
       onAnswer: (a, opts = {}) => onAnswer(q, a, opts),
       onOverride: () => override(q),
     });
@@ -78,10 +95,10 @@ export default async function quiz(ctx) {
 
     const last = s.cur === s.ids.length - 1;
     const done = immediate ? !!result : isAnswered(q, s.answers[q.id]);
-    mainBtn.className = `btn lg ${done ? 'btn-primary' : 'btn-gray'}`;
+    mainBtn.className = `btn lg next ${done ? 'btn-primary' : 'btn-outline'}`;
     mainBtn.replaceChildren(...[last ? (done ? 'Ver resultado' : 'Terminar') : done ? 'Seguinte' : 'Saltar', last ? null : icon('chevron-right', 'sm')].filter(Boolean));
     mainBtn.onclick = () => (last ? finish() : go(s.cur + 1));
-    if (!keepFocus) qBox.querySelector('.choice:not([disabled]), .blank, input.field, .order button:not([disabled])')?.focus({ preventScroll: true });
+    if (!keepFocus) focusIfKeyboard(qBox.querySelector('.choice:not([disabled]), .blank, input.field, .order button:not([disabled])'));
   }
 
   function onAnswer(q, a, { submit = false, keepView = false } = {}) {
@@ -91,7 +108,7 @@ export default async function quiz(ctx) {
       save();
       draw({ keepFocus: true });
       qBox.querySelector('.verdict')?.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-      mainBtn.focus({ preventScroll: true });
+      focusIfKeyboard(mainBtn);
       return;
     }
     save();
@@ -100,7 +117,7 @@ export default async function quiz(ctx) {
       setProgress(s.ids.filter((id) => (immediate ? s.results[id] : isAnswered(map.get(id).q, s.answers[id]))).length);
       const done = !immediate && isAnswered(q, a);
       const last = s.cur === s.ids.length - 1;
-      mainBtn.className = `btn lg ${done ? 'btn-primary' : 'btn-gray'}`;
+      mainBtn.className = `btn lg next ${done ? 'btn-primary' : 'btn-outline'}`;
       mainBtn.replaceChildren(...[last ? (done ? 'Ver resultado' : 'Terminar') : done ? 'Seguinte' : 'Saltar', last ? null : icon('chevron-right', 'sm')].filter(Boolean));
     }
   }
@@ -146,7 +163,7 @@ export default async function quiz(ctx) {
           immediate ? [
             h('span', null, h('i', { style: { background: 'var(--success-soft)', boxShadow: 'inset 0 0 0 1px var(--success)' } }), 'Certa'),
             h('span', null, h('i', { style: { background: 'var(--danger-soft)', boxShadow: 'inset 0 0 0 1px var(--danger)' } }), 'Errada'),
-          ] : h('span', null, h('i', { style: { background: 'var(--tint-soft)', boxShadow: 'inset 0 0 0 1px var(--tint)' } }), 'Respondida'),
+          ] : h('span', null, h('i', { style: { background: 'var(--accent-soft)', boxShadow: 'inset 0 0 0 1px var(--accent)' } }), 'Respondida'),
           h('span', null, h('i', { style: { background: 'var(--fill)' } }), 'Por responder'),
           h('span', null, icon('star', 'sm'), 'Marcada')),
         unanswered ? h('p', { class: 'muted small', style: { marginTop: 'var(--s4)' } }, `Faltam ${unanswered} por responder.`) : null),
@@ -193,7 +210,7 @@ export default async function quiz(ctx) {
         timerEl.setAttribute('aria-label', `Faltam ${fmtClock(left)}`);
         if (left <= 0) { stop(); finish({ timeUp: true }); return; }
       } else {
-        timerEl.replaceChildren(fmtClock(s.elapsed));
+        timerEl.replaceChildren(icon('timer', 'sm'), fmtClock(s.elapsed));
         timerEl.setAttribute('aria-label', `Tempo decorrido ${fmtClock(s.elapsed)}`);
       }
       if (now - saveAt > 5000) { saveAt = now; save(); }
