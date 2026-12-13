@@ -1,0 +1,128 @@
+{
+  "version": 2,
+  "subjects": [
+    {
+      "id": "histologia-embriologia",
+      "name": "Histologia e Embriologia",
+      "prefix": "he",
+      "icon": "microscope",
+      "color": "#910D39",
+      "count": 400,
+      "shards": [
+        "exames.json",
+        "embriologia-sistemas.json",
+        "gastro-genital-urinario.json",
+        "endocrino-a-linfoide.json",
+        "pele-musculo-mama-nervoso.json",
+        "novos-formatos.json"
+      ],
+      "presets": [
+        {
+          "id": "exames",
+          "name": "Simulação com exames anteriores",
+          "filters": {
+            "source": [
+              "exame-2223-1f",
+              "exame-2223-2f",
+              "exame-2324-1f"
+            ]
+          },
+          "n": 40,
+          "mode": "exame",
+          "timer": 60
+        },
+        {
+          "id": "embriologia",
+          "name": "Só embriologia",
+          "filters": {
+            "area": [
+              "embriologia"
+            ]
+          },
+          "n": 20,
+          "mode": "treino"
+        },
+        {
+          "id": "histologia",
+          "name": "Só histologia",
+          "filters": {
+            "area": [
+              "histologia"
+            ]
+          },
+          "n": 20,
+          "mode": "treino"
+        }
+      ]
+    },
+    {
+      "id": "bioquimica-nutricional",
+      "name": "Bioquímica Nutricional",
+      "prefix": "bq",
+      "icon": "flask-conical",
+      "color": "#3E7D35",
+      "count": 147,
+      "shards": [
+        "compilacao-luisa-pinto.json",
+        "novos-formatos.json"
+      ],
+      "presets": [
+        {
+          "id": "exame",
+          "name": "Simulação de exame",
+          "filters": {},
+          "n": 40,
+          "mode": "exame",
+          "timer": 60
+        },
+        {
+          "id": "glicidos",
+          "name": "Glícidos",
+          "filters": {
+            "topic": [
+              "glicidos"
+            ]
+          },
+          "n": 20,
+          "mode": "treino"
+        },
+        {
+          "id": "lipidos",
+          "name": "Lípidos",
+          "filters": {
+            "topic": [
+              "lipidos"
+            ]
+          },
+          "n": 20,
+          "mode": "treino"
+        }
+      ]
+    },
+    {
+      "id": "fisiologia",
+      "name": "Fisiologia",
+      "prefix": "fi",
+      "icon": "activity",
+      "color": "#128078",
+      "count": 22,
+      "shards": [
+        "renal-casos-clinicos.json",
+        "novos-formatos.json"
+      ],
+      "presets": [
+        {
+          "id": "casos",
+          "name": "Casos clínicos renais",
+          "filters": {
+            "source": [
+              "costanzo-cap6"
+            ]
+          },
+          "n": 20,
+          "mode": "treino"
+        }
+      ]
+    }
+  ]
+}

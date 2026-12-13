@@ -1,27 +1,34 @@
 #!/usr/bin/env python3
-"""Validador dos bancos de questões do VésperaQUIZ.
+"""Validador dos dados do Véspera (formato v2).
 
 Uso:
-    python3 tools/validate_quizzes.py
+    python3 tools/validate_quizzes.py          # valida
+    python3 tools/validate_quizzes.py --fix    # valida e corrige as contagens em subjects.json
 
-Sem dependências externas. Código de saída 1 se houver erros, 0 caso contrário.
-Avisos não fazem falhar a validação.
+Sem dependências. Código de saída 1 se houver erros, 0 caso contrário.
 """
 
 import json
 import os
+import re
 import sys
+import unicodedata
 from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
-INDEX = os.path.join(DATA, "index.json")
 
-REQUIRED_Q = ("id", "question", "options", "correct", "explanation")
-NULLABLE = ("vignette", "labTable", "logic", "domain", "source", "level")
+TYPES = {"choice", "cloze", "open", "order"}
+COMMON = {"id", "type", "tags", "prompt", "explanation", "case", "labs", "reasoning", "ref"}
+PER_TYPE = {
+    "choice": {"choices", "shuffle"},
+    "cloze": {"sentences", "decoys"},
+    "open": {"answers", "reject"},
+    "order": {"items"},
+}
+BLANK = "___"
 
-errors = []
-warnings = []
+errors, warnings = [], []
 
 
 def err(where, msg):
@@ -33,220 +40,276 @@ def warn(where, msg):
 
 
 def load(path):
-    """Devolve (dados, erro)."""
     try:
         with open(path, encoding="utf-8") as fh:
-            return json.load(fh), None
+            raw = fh.read()
+        if raw.startswith("﻿"):
+            err(os.path.relpath(path, ROOT), "o ficheiro tem BOM; guardar como UTF-8 sem BOM")
+        return json.loads(raw)
     except json.JSONDecodeError as exc:
-        return None, f"JSON inválido na linha {exc.lineno}, coluna {exc.colno}: {exc.msg}"
+        err(os.path.relpath(path, ROOT), f"JSON inválido na linha {exc.lineno}, coluna {exc.colno}: {exc.msg}")
     except OSError as exc:
-        return None, f"não foi possível ler: {exc}"
+        err(os.path.relpath(path, ROOT), f"não foi possível ler: {exc}")
+    return None
 
 
-def text_of(value):
-    return value if isinstance(value, str) else ""
+def s(v):
+    return v.strip() if isinstance(v, str) else ""
 
 
-def check_question(where, q, seen_ids):
-    qid = q.get("id")
-    tag = f"{where} q{qid if qid is not None else '?'}"
+def norm(text):
+    """Igual à normalização usada no site para respostas abertas."""
+    t = unicodedata.normalize("NFKD", text.lower())
+    t = "".join(c for c in t if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9]+", "", t)
 
-    for field in REQUIRED_Q:
-        if field not in q:
-            err(tag, f"falta o campo obrigatório '{field}'")
 
-    if qid is None:
-        err(tag, "'id' ausente ou nulo")
-    elif qid in seen_ids:
-        err(tag, f"'id' {qid!r} duplicado")
-    else:
-        seen_ids.add(qid)
-
-    if not text_of(q.get("question")).strip():
-        err(tag, "enunciado ('question') vazio")
-    if not text_of(q.get("explanation")).strip():
-        err(tag, "explicação ('explanation') vazia")
-
-    options = q.get("options")
-    if not isinstance(options, list) or not options:
-        err(tag, "'options' tem de ser uma lista não vazia")
-        return
-
-    letters = []
-    texts = []
-    for i, opt in enumerate(options):
-        if not isinstance(opt, dict):
-            err(tag, f"opção {i} não é um objecto")
-            continue
-        letter = opt.get("letter")
-        if not isinstance(letter, str) or not letter.strip():
-            err(tag, f"opção {i} sem 'letter'")
-        else:
-            letters.append(letter)
-        body = text_of(opt.get("text")).strip()
-        if not body:
-            err(tag, f"opção {letter!r} com texto vazio")
-        else:
-            texts.append(body)
-
-    for letter, n in Counter(letters).items():
-        if n > 1:
-            err(tag, f"letra de opção {letter!r} repetida {n} vezes")
-
-    for body, n in Counter(texts).items():
-        if n > 1:
-            err(tag, f"texto de opção repetido {n} vezes: {body[:60]!r}")
-
-    expected = [chr(ord("A") + i) for i in range(len(letters))]
-    if letters and letters != expected:
-        warn(tag, f"letras {letters} não são sequenciais a partir de 'A'")
-
-    correct = q.get("correct")
-    if not isinstance(correct, str):
-        err(tag, f"'correct' tem de ser uma string, não {type(correct).__name__}")
-    elif correct not in letters:
-        err(tag, f"'correct' {correct!r} não corresponde a nenhuma opção ({', '.join(letters)})")
-
-    distractors = q.get("distractors")
-    if distractors is not None:
-        if not isinstance(distractors, list):
-            err(tag, "'distractors' tem de ser uma lista ou nulo")
-        else:
-            # Duas convenções coexistem no repositório e ambas são válidas:
-            #  (a) 'distractors' cobre apenas as opções erradas;
-            #  (b) cobre todas as opções, marcando a correcta ("Opção correta.").
-            # Por isso uma entrada para a letra correcta não é erro.
-            d_letters = []
-            for d in distractors:
-                if not isinstance(d, dict):
-                    err(tag, "entrada de 'distractors' não é um objecto")
+def facet_values(taxonomy):
+    """Devolve {faceta: set(valores)} a partir de taxonomy.json."""
+    out = {}
+    for facet in taxonomy.get("facets", []):
+        values = set()
+        def walk(nodes, parent=None):
+            for n in nodes:
+                vid = n.get("id")
+                if not vid or not s(n.get("label")):
+                    err("taxonomy", f"valor sem 'id' ou 'label' na faceta {facet.get('id')!r}")
                     continue
-                dl = d.get("letter")
-                d_letters.append(dl)
-                if dl not in letters:
-                    err(tag, f"distractor {dl!r} não corresponde a nenhuma opção")
-                if not text_of(d.get("text")).strip():
-                    warn(tag, f"distractor {dl!r} sem explicação")
-            for dl, n in Counter(d_letters).items():
-                if n > 1:
-                    err(tag, f"distractor {dl!r} repetido {n} vezes")
-            uncovered = [l for l in letters if l != correct and l not in d_letters]
-            if d_letters and uncovered:
-                warn(tag, f"opções erradas sem distractor: {', '.join(uncovered)}")
+                if parent and not vid.startswith(parent + "/"):
+                    err("taxonomy", f"{vid!r} devia começar por {parent + '/'!r}")
+                if vid in values:
+                    err("taxonomy", f"valor repetido {vid!r} na faceta {facet.get('id')!r}")
+                values.add(vid)
+                walk(n.get("children", []), vid)
+        walk(facet.get("values", []))
+        out[facet.get("id")] = values
+    return out
 
-    lab = q.get("labTable")
-    if lab is not None:
-        if not isinstance(lab, list):
-            err(tag, "'labTable' tem de ser uma lista ou nulo")
+
+def check_question(where, q, facets):
+    qtype = q.get("type")
+    tag = f"{where} {q.get('id', '?')}"
+
+    if qtype not in TYPES:
+        err(tag, f"'type' {qtype!r} desconhecido (usar {', '.join(sorted(TYPES))})")
+        return
+    for key in q:
+        if key not in COMMON | PER_TYPE[qtype]:
+            warn(tag, f"campo {key!r} não é usado pelo tipo {qtype!r}")
+
+    if not s(q.get("prompt")):
+        err(tag, "enunciado ('prompt') vazio")
+    if not s(q.get("explanation")):
+        err(tag, "explicação ('explanation') vazia")
+    for key in ("case", "reasoning", "ref"):
+        if key in q and not isinstance(q[key], str):
+            err(tag, f"'{key}' tem de ser texto")
+
+    tags = q.get("tags")
+    if not isinstance(tags, dict) or not tags.get("topic"):
+        err(tag, "falta pelo menos um tópico em tags.topic")
+    else:
+        for fid, vals in tags.items():
+            if fid not in facets:
+                err(tag, f"faceta {fid!r} não existe em taxonomy.json")
+                continue
+            if not isinstance(vals, list) or not vals:
+                err(tag, f"tags.{fid} tem de ser uma lista não vazia")
+                continue
+            for v in vals:
+                if v not in facets[fid]:
+                    err(tag, f"tag {fid}={v!r} não existe em taxonomy.json")
+
+    labs = q.get("labs")
+    if labs is not None:
+        if not isinstance(labs, list) or any(not isinstance(r, dict) or not s(r.get("param")) for r in labs):
+            err(tag, "'labs' tem de ser uma lista de {param, value, ref}")
+
+    if qtype == "choice":
+        choices = q.get("choices")
+        if not isinstance(choices, list) or len(choices) < 2:
+            err(tag, "'choices' precisa de pelo menos 2 opções")
+            return
+        texts = [s(c.get("text")) for c in choices if isinstance(c, dict)]
+        if len(texts) != len(choices) or not all(texts):
+            err(tag, "todas as opções precisam de 'text'")
+        for t, n in Counter(texts).items():
+            if t and n > 1:
+                err(tag, f"opção repetida {n} vezes: {t[:60]!r}")
+        if not any(isinstance(c, dict) and c.get("correct") is True for c in choices):
+            err(tag, "nenhuma opção marcada com \"correct\": true")
+        for c in choices:
+            if isinstance(c, dict) and "correct" in c and not isinstance(c["correct"], bool):
+                err(tag, "'correct' tem de ser true ou false")
+        if "shuffle" in q and not isinstance(q["shuffle"], bool):
+            err(tag, "'shuffle' tem de ser true ou false")
+        if q.get("shuffle", True) and any(
+            re.search(r"(anteriores|\b[A-E] e [A-E]\b|opções [A-E])", t, re.I) for t in texts
+        ):
+            warn(tag, "uma opção depende da ordem (\"anteriores\", \"A e B\"); considere \"shuffle\": false")
+
+    elif qtype == "cloze":
+        sentences = q.get("sentences")
+        if not isinstance(sentences, list) or len(sentences) < 2:
+            err(tag, "'sentences' precisa de pelo menos 2 frases")
+            return
+        answers = []
+        for i, item in enumerate(sentences, 1):
+            text = s(item.get("text")) if isinstance(item, dict) else ""
+            ans = s(item.get("answer")) if isinstance(item, dict) else ""
+            if text.count(BLANK) != 1:
+                err(tag, f"a frase {i} tem de ter exatamente um espaço '{BLANK}'")
+            if not ans:
+                err(tag, f"a frase {i} não tem 'answer'")
+            answers.append(ans)
+        decoys = q.get("decoys", [])
+        if not isinstance(decoys, list) or any(not s(d) for d in decoys):
+            err(tag, "'decoys' tem de ser uma lista de textos")
         else:
-            for row in lab:
-                if not isinstance(row, dict):
-                    err(tag, "linha de 'labTable' não é um objecto")
-                elif not text_of(row.get("param")).strip():
-                    err(tag, "linha de 'labTable' sem 'param'")
+            if not decoys:
+                warn(tag, "sem 'decoys': a última frase fica resolvida por eliminação")
+            for d in decoys:
+                if norm(d) in {norm(a) for a in answers}:
+                    err(tag, f"o distrator {d!r} é também uma resposta")
 
-    for field in NULLABLE:
-        if field in q and q[field] is not None and not isinstance(q[field], (str, list)):
-            warn(tag, f"'{field}' tem tipo inesperado ({type(q[field]).__name__})")
+    elif qtype == "open":
+        answers = q.get("answers")
+        if not isinstance(answers, list) or not answers or any(not s(a) for a in answers):
+            err(tag, "'answers' tem de ser uma lista não vazia de textos")
+            return
+        reject = q.get("reject", [])
+        if not isinstance(reject, list) or any(not s(r) for r in reject):
+            err(tag, "'reject' tem de ser uma lista de textos")
+            return
+        clash = {norm(a) for a in answers} & {norm(r) for r in reject}
+        if clash:
+            err(tag, f"o mesmo termo aparece em 'answers' e em 'reject': {sorted(clash)}")
+        if not reject:
+            warn(tag, "sem 'reject': a correção tolerante pode aceitar termos parecidos mas errados")
+
+    elif qtype == "order":
+        items = q.get("items")
+        if not isinstance(items, list) or len(items) < 3 or any(not s(i) for i in items):
+            err(tag, "'items' precisa de pelo menos 3 textos, pela ordem correta")
+            return
+        for t, n in Counter(items).items():
+            if n > 1:
+                err(tag, f"item repetido: {t!r}")
 
 
 def main():
-    index, load_err = load(INDEX)
-    if load_err:
-        print(f"ERRO  data/index.json: {load_err}")
-        return 1
+    fix = "--fix" in sys.argv
+    catalog_path = os.path.join(DATA, "subjects.json")
+    catalog = load(catalog_path)
+    if not catalog:
+        return report()
 
-    types = index.get("_types", {})
-    quizzes = index.get("quizzes")
-    if not isinstance(quizzes, list) or not quizzes:
-        err("data/index.json", "'quizzes' tem de ser uma lista não vazia")
-        quizzes = []
+    subjects = catalog.get("subjects", [])
+    seen_subjects, all_ids, used_files, seen_prefixes = set(), {}, set(), set()
+    changed = False
 
-    listed, seen_quiz_ids = set(), set()
+    for subj in subjects:
+        sid = subj.get("id")
+        where = f"subjects.json[{sid}]"
+        if not sid or sid in seen_subjects:
+            err("subjects.json", f"disciplina sem 'id' ou repetida: {sid!r}")
+            continue
+        seen_subjects.add(sid)
+        if subj.get("prefix") in seen_prefixes:
+            err(where, f"o prefixo {subj.get('prefix')!r} já é usado por outra disciplina")
+        seen_prefixes.add(subj.get("prefix"))
+        for key in ("name", "icon", "color"):
+            if not s(subj.get(key)):
+                err(where, f"falta '{key}'")
+        if s(subj.get("color")) and not re.fullmatch(r"#[0-9A-Fa-f]{6}", subj["color"]):
+            err(where, "'color' tem de ser hexadecimal, como #128078")
 
-    for entry in quizzes:
-        where = "data/index.json"
-        qid = entry.get("id")
-        fname = entry.get("file")
+        folder = os.path.join(DATA, sid)
+        taxonomy = load(os.path.join(folder, "taxonomy.json")) or {}
+        facets = facet_values(taxonomy)
+        if "topic" not in facets:
+            err(f"data/{sid}/taxonomy.json", "falta a faceta 'topic'")
 
-        if not qid:
-            err(where, f"entrada sem 'id': {entry!r}")
-        elif qid in seen_quiz_ids:
-            err(where, f"'id' de quiz duplicado: {qid!r}")
+        total, prefixes = 0, Counter()
+        for shard in subj.get("shards", []):
+            rel = f"data/{sid}/{shard}"
+            used_files.add(os.path.join(folder, shard))
+            bank = load(os.path.join(folder, shard))
+            if bank is None:
+                continue
+            questions = bank.get("questions") if isinstance(bank, dict) else None
+            if not isinstance(questions, list):
+                err(rel, "o ficheiro tem de ter uma lista 'questions'")
+                continue
+            for q in questions:
+                if not isinstance(q, dict):
+                    err(rel, "entrada de 'questions' não é um objeto")
+                    continue
+                qid = q.get("id")
+                if not isinstance(qid, str) or not re.fullmatch(r"[a-z]{2,4}-\d{4,}", qid):
+                    err(rel, f"id {qid!r} inválido (usar prefixo-0000, como he-0123)")
+                elif qid in all_ids:
+                    err(rel, f"id {qid!r} repetido (também em {all_ids[qid]})")
+                else:
+                    all_ids[qid] = rel
+                    prefixes[qid.split("-")[0]] += 1
+                check_question(rel, q, facets)
+                total += 1
+
+        prefix = subj.get("prefix")
+        if not isinstance(prefix, str) or not re.fullmatch(r"[a-z]{2,4}", prefix):
+            err(where, "'prefix' tem de ter 2 a 4 letras minúsculas, como 'he'")
         else:
-            seen_quiz_ids.add(qid)
-
-        if not fname:
-            err(where, f"entrada {qid!r} sem 'file'")
-            continue
-        listed.add(fname)
-
-        qtype = entry.get("type")
-        if qtype not in types:
-            err(where, f"{fname}: 'type' {qtype!r} não está definido em '_types'")
-
-        path = os.path.join(DATA, fname)
-        if not os.path.exists(path):
-            err(where, f"{fname}: ficheiro referenciado não existe")
-            continue
-
-        bank, load_err = load(path)
-        if load_err:
-            err(f"data/{fname}", load_err)
-            continue
-        if not isinstance(bank, dict):
-            err(f"data/{fname}", "o banco tem de ser um objecto com 'questions'")
-            continue
-
-        questions = bank.get("questions")
-        if not isinstance(questions, list) or not questions:
-            err(f"data/{fname}", "'questions' tem de ser uma lista não vazia")
-            continue
-
-        declared = entry.get("questionCount")
-        if declared != len(questions):
-            err(
-                where,
-                f"{fname}: 'questionCount' diz {declared}, o banco tem {len(questions)}",
-            )
-
-        meta = bank.get("meta", {})
-        if isinstance(meta, dict):
-            if meta.get("id") and meta["id"] != qid:
-                warn(f"data/{fname}", f"meta.id {meta['id']!r} difere do catálogo {qid!r} (meta não é lido)")
-            if meta.get("type") and meta["type"] != qtype:
-                warn(f"data/{fname}", f"meta.type {meta['type']!r} difere do catálogo {qtype!r} (meta não é lido)")
-
-        seen_ids = set()
-        for q in questions:
-            if isinstance(q, dict):
-                check_question(f"data/{fname}", q, seen_ids)
+            other = [p for p in prefixes if p != prefix]
+            if other:
+                err(where, f"há questões com prefixo diferente de {prefix!r}: {other}")
+        for preset in subj.get("presets", []):
+            pw = f"{where} predefinição {preset.get('id')!r}"
+            if not s(preset.get("name")):
+                err(pw, "falta 'name'")
+            if preset.get("mode") not in (None, "treino", "exame"):
+                err(pw, "'mode' tem de ser 'treino' ou 'exame'")
+            for fid, vals in (preset.get("filters") or {}).items():
+                for v in vals:
+                    if fid not in facets or v not in facets[fid]:
+                        err(pw, f"filtro {fid}={v!r} não existe em taxonomy.json")
+        if subj.get("count") != total:
+            if fix:
+                subj["count"] = total
+                changed = True
+                print(f"CORRIGIDO {where}: count = {total}")
             else:
-                err(f"data/{fname}", "entrada de 'questions' não é um objecto")
+                err(where, f"'count' diz {subj.get('count')}, há {total} questões (correr com --fix)")
 
-    on_disk = {
-        f for f in os.listdir(DATA)
-        if f.endswith(".json") and f != "index.json"
-    }
-    for orphan in sorted(on_disk - listed):
-        bank, load_err = load(os.path.join(DATA, orphan))
-        if load_err:
-            warn(f"data/{orphan}", f"não está no catálogo e {load_err}")
-        else:
-            n = len(bank.get("questions", [])) if isinstance(bank, dict) else 0
-            plural = "questão" if n == 1 else "questões"
-            warn(f"data/{orphan}", f"não está em index.json, logo não aparece no site ({n} {plural})")
+    for sid in seen_subjects:
+        folder = os.path.join(DATA, sid)
+        for f in sorted(os.listdir(folder)):
+            path = os.path.join(folder, f)
+            if f.endswith(".json") and f != "taxonomy.json" and path not in used_files:
+                warn(f"data/{sid}/{f}", "não está listado em 'shards', por isso não aparece no site")
 
+    legacy = load(os.path.join(DATA, "legacy-map.json"))
+    if legacy:
+        for bank, rows in legacy.get("banks", {}).items():
+            for row in rows:
+                if row and row[0] is not None and row[0] not in all_ids:
+                    err("data/legacy-map.json", f"{bank}: aponta para {row[0]!r}, que já não existe")
+
+    if changed:
+        with open(catalog_path, "w", encoding="utf-8") as fh:
+            json.dump(catalog, fh, ensure_ascii=False, indent=2)
+            fh.write("\n")
+
+    print(f"{len(seen_subjects)} disciplina(s), {len(all_ids)} questões")
+    return report()
+
+
+def report():
     for w in warnings:
         print(f"AVISO {w}")
     for e in errors:
         print(f"ERRO  {e}")
-
-    n_banks = len(listed)
-    print(
-        f"\n{n_banks} banco(s) no catálogo · "
-        f"{len(errors)} erro(s) · {len(warnings)} aviso(s)"
-    )
+    print(f"{len(errors)} erro(s), {len(warnings)} aviso(s)")
     if errors:
         print("Validação falhou.")
         return 1

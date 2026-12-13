@@ -1,0 +1,76 @@
+{
+  "title": "Exemplos dos novos formatos de questão",
+  "questions": [
+    {
+      "type": "cloze",
+      "tags": {
+        "topic": [
+          "glicidos",
+          "lipidos",
+          "azotados"
+        ],
+        "source": [
+          "novos-formatos"
+        ]
+      },
+      "prompt": "Complete cada frase com a enzima que catalisa o passo regulador da via.",
+      "sentences": [
+        {
+          "text": "O passo limitante da glicólise é catalisado pela ___.",
+          "answer": "fosfofrutocinase-1"
+        },
+        {
+          "text": "O passo limitante da síntese de colesterol é catalisado pela ___.",
+          "answer": "HMG-CoA redutase"
+        },
+        {
+          "text": "A entrada de ácidos gordos de cadeia longa na mitocôndria, para a β-oxidação, é controlada pela ___.",
+          "answer": "carnitina palmitoiltransferase I"
+        },
+        {
+          "text": "O passo limitante do ciclo da ureia é catalisado pela ___.",
+          "answer": "carbamoil-fosfato sintetase I"
+        },
+        {
+          "text": "A síntese de glicogénio é regulada sobretudo pela ___.",
+          "answer": "glicogénio sintase"
+        }
+      ],
+      "decoys": [
+        "acetil-CoA carboxilase",
+        "piruvato carboxilase",
+        "hexocinase"
+      ],
+      "explanation": "Cada via tem uma enzima reguladora principal: PFK-1 na glicólise, HMG-CoA redutase na síntese de colesterol, CPT-I na entrada dos ácidos gordos na mitocôndria, CPS-I no ciclo da ureia e glicogénio sintase na glicogénese. A acetil-CoA carboxilase regula a síntese de ácidos gordos, que nenhuma frase refere.",
+      "id": "bq-0146"
+    },
+    {
+      "type": "open",
+      "tags": {
+        "topic": [
+          "glicidos/regulacao-da-glicolise-gliconeogenese-e-vpp"
+        ],
+        "source": [
+          "novos-formatos"
+        ]
+      },
+      "prompt": "No fígado, qual é o ativador alostérico mais potente da fosfofrutocinase-1?",
+      "answers": [
+        "frutose-2,6-bisfosfato",
+        "frutose 2,6-bisfosfato",
+        "frutose-2,6-bifosfato",
+        "F2,6BP",
+        "F-2,6-BP"
+      ],
+      "reject": [
+        "frutose-1,6-bisfosfato",
+        "frutose 1,6-bisfosfato",
+        "frutose-1,6-bifosfato",
+        "F1,6BP",
+        "frutose-6-fosfato"
+      ],
+      "explanation": "A frutose-2,6-bisfosfato, produzida pela PFK-2 em resposta à insulina, ativa a PFK-1 e inibe a frutose-1,6-bisfosfatase, favorecendo a glicólise. Não confundir com a frutose-1,6-bisfosfato, que é o produto da reação da PFK-1.",
+      "id": "bq-0147"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "facets": [
+    {
+      "id": "topic",
+      "label": "Tópicos",
+      "values": [
+        {
+          "id": "glicidos",
+          "label": "Glícidos",
+          "children": [
+            {
+              "id": "glicidos/absorcao-das-oses",
+              "label": "Absorção das oses"
+            },
+            {
+              "id": "glicidos/digestao",
+              "label": "Digestão"
+            },
+            {
+              "id": "glicidos/glicogenio",
+              "label": "Glicogénio"
+            },
+            {
+              "id": "glicidos/gliconeogenese",
+              "label": "Gliconeogénese"
+            },
+            {
+              "id": "glicidos/oxidacao-da-glicose",
+              "label": "Oxidação da glicose"
+            },
+            {
+              "id": "glicidos/regulacao-da-glicolise-gliconeogenese-e-vpp",
+              "label": "Regulação da glicólise, gliconeogénese e VPP"
+            }
+          ]
+        },
+        {
+          "id": "lipidos",
+          "label": "Lípidos",
+          "children": [
+            {
+              "id": "lipidos/colesterol",
+              "label": "Colesterol"
+            },
+            {
+              "id": "lipidos/lipogenese-e-lipolise",
+              "label": "Lipogénese e lipólise"
+            },
+            {
+              "id": "lipidos/acidos-gordos-e-corpos-cetonicos",
+              "label": "Ácidos gordos e corpos cetónicos"
+            }
+          ]
+        },
+        {
+          "id": "azotados",
+          "label": "Compostos azotados",
+          "children": [
+            {
+              "id": "azotados/aminoacidos-e-ciclo-da-ureia",
+              "label": "Aminoácidos e ciclo da ureia"
+            },
+            {
+              "id": "azotados/purinas-e-pirimidinas",
+              "label": "Purinas e pirimidinas"
+            }
+          ]
+        },
+        {
+          "id": "vitaminas",
+          "label": "Vitaminas"
+        },
+        {
+          "id": "outros",
+          "label": "Outros temas"
+        }
+      ]
+    },
+    {
+      "id": "source",
+      "label": "Origem",
+      "values": [
+        {
+          "id": "compilacao-luisa-pinto",
+          "label": "Compilação de exames de Luisa Pinto (adaptada)"
+        },
+        {
+          "id": "novos-formatos",
+          "label": "Exemplos dos novos formatos"
+        }
+      ]
+    }
+  ]
+}

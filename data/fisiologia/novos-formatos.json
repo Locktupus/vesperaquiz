@@ -1,0 +1,49 @@
+{
+  "title": "Exemplos dos novos formatos de questão",
+  "questions": [
+    {
+      "type": "open",
+      "tags": {
+        "topic": [
+          "renal"
+        ],
+        "source": [
+          "novos-formatos"
+        ]
+      },
+      "prompt": "Quando a TFG aumenta, o feedback tubuloglomerular provoca a constrição de que arteríola?",
+      "answers": [
+        "aferente",
+        "arteríola aferente"
+      ],
+      "reject": [
+        "eferente",
+        "arteríola eferente"
+      ],
+      "explanation": "O aumento do aporte de NaCl à mácula densa leva à libertação de mediadores locais, como a adenosina, que contraem a arteríola aferente. Isso reduz o fluxo sanguíneo renal e a TFG.",
+      "id": "fi-0021"
+    },
+    {
+      "type": "order",
+      "tags": {
+        "topic": [
+          "renal"
+        ],
+        "source": [
+          "novos-formatos"
+        ]
+      },
+      "prompt": "Ordene os segmentos pelo percurso do filtrado ao longo do nefrónio.",
+      "items": [
+        "Cápsula de Bowman",
+        "Túbulo contornado proximal",
+        "Ramo descendente fino da ansa de Henle",
+        "Ramo ascendente espesso da ansa de Henle",
+        "Túbulo contornado distal",
+        "Ducto coletor"
+      ],
+      "explanation": "O filtrado passa da cápsula de Bowman para o túbulo contornado proximal, desce e sobe a ansa de Henle, segue para o túbulo contornado distal e termina no ducto coletor.",
+      "id": "fi-0022"
+    }
+  ]
+}

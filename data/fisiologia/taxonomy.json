@@ -1,0 +1,28 @@
+{
+  "facets": [
+    {
+      "id": "topic",
+      "label": "Tópicos",
+      "values": [
+        {
+          "id": "renal",
+          "label": "Fisiologia renal"
+        }
+      ]
+    },
+    {
+      "id": "source",
+      "label": "Origem",
+      "values": [
+        {
+          "id": "costanzo-cap6",
+          "label": "Casos clínicos, Costanzo, Fisiologia (5.ª ed.), cap. 6"
+        },
+        {
+          "id": "novos-formatos",
+          "label": "Exemplos dos novos formatos"
+        }
+      ]
+    }
+  ]
+}
