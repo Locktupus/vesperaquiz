@@ -51,7 +51,7 @@ export default async function home(ctx) {
         h('span', null, `${subj ? `${subj.name}, ` : ''}${answered} de ${s.ids.length} respondidas`)),
       h('div', { class: 'resume-actions' },
         button({
-          variant: 'ghost', onclick: async () => {
+          variant: 'ghost', icon: 'trash', class: 'discard', onclick: async () => {
             if (await confirmDialog({ title: 'Descartar este teste?', message: 'As respostas já corrigidas continuam nas estatísticas.', confirm: 'Descartar', destructive: true })) {
               store.deleteSession(s.id); ctx.navigate('#/', { replace: true });
             }

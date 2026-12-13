@@ -83,9 +83,9 @@ function shiftHue(h, amount) {
 /** Tom mais claro: mais luz, matiz para o amarelo, croma um pouco menor. */
 export function highlight(hex, step = 1) {
   const o = toOklch(hex);
-  // Nos tons quentes perto do amarelo (40–110°) o croma mantém-se, senão o
+  // Nos tons perto do amarelo (âmbar a verde, 40–160°) o croma mantém-se, senão o
   // claro fica baço (âmbar a passar a azeitona).
-  const warm = o.h >= 40 && o.h <= 110;
+  const warm = o.h >= 40 && o.h <= 160;
   return toHex({ l: Math.min(0.97, o.l + 0.075 * step), c: o.c * (warm ? 1 + 0.06 * step : 1 - 0.08 * step), h: shiftHue(o.h, (warm ? 8 : 16) * step) });
 }
 

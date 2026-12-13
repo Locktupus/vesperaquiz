@@ -90,8 +90,10 @@ o 4.º ano, juntar mais um objeto a `years`.
 - `year`, `semester`: onde a disciplina vive no curso (`semester` pode ser
   `null`). `unit`: o nome da unidade curricular em `curriculum` (só se for
   diferente de `name`, como «Fisiologia 2» para «Fisiologia»).
-- `pattern`: o padrão da disciplina (`ondas`, `seda`, `nevoa` ou `feixes`).
-  `ondas` é o da marca; cada disciplina deve ter um diferente das do mesmo
+- `pattern`: o padrão da disciplina, um dos nove de `js/pattern.js` (ver
+  Design). `ondas` é o da marca. **Disciplina nova: escolher um padrão que
+  nenhuma outra use** (por ordem: `colinas`, `relevo`, `veus`, `riscas`,
+  `arcos`); só repetir quando estiverem todos usados, e nunca no mesmo
   semestre.
 - `icon`: nome de um ícone [Phosphor](https://phosphoricons.com/) presente em
   `assets/icons.svg`. Para um ícone novo: `python3 tools/icons.py <nome>`. O
@@ -245,7 +247,7 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
      (`pageHeader({ cover })`, início e página da disciplina) e nos azulejos de
      ícone (`.gtile`).
   2. *Estrutura*: o topo de cada cartão do Kumo (`.kcard-head`, cabeçalho do
-     caso clínico, faixa no topo de cada infográfico) leva uma lavagem clara
+     caso clínico, cabeçalho da tabela de valores) leva uma lavagem clara
      do gradiente do sítio (`--accent-wash`): a da marca fora das disciplinas,
      a da disciplina dentro dela. O título e o ícone do topo vão na cor.
   3. *Conteúdo*: corpo branco e neutro.
@@ -261,20 +263,26 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
   o escuro escurece e afasta-se dele; os azuis escurecem para marinho, nunca
   para violeta.
 - **Padrões** (`js/pattern.js`): cada gradiente tem um padrão minimalista
-  desenhado com as suas próprias paragens, inspirado nas texturas do
-  utilizador: `ondas` (camadas onduladas), `seda` (dobras desfocadas com
-  brilho), `nevoa` (manchas em remoinho com grão), `feixes` (faixas diagonais
-  com linhas de luz). Usar `paintStyle(cor, padrão)` para pôr os dois num
-  elemento; o padrão nunca aparece sem o seu gradiente.
+  desenhado com as suas próprias paragens, a partir das texturas que o
+  utilizador enviou: `ondas` (camadas onduladas, marca), `seda` (dobras
+  desfocadas com brilho), `nevoa` (manchas em remoinho com grão), `feixes`
+  (faixas diagonais com linhas de luz), `colinas` (colinas em camadas sobre um
+  horizonte com brilho), `relevo` (formas orgânicas em relevo com aresta de luz
+  e grão), `veus` (fitas translúcidas sobrepostas), `riscas` (riscas onduladas
+  em diagonal, repetidas) e `arcos` (arcos largos concêntricos). Os cinco
+  últimos estão por usar, para as próximas disciplinas. Usar
+  `paintStyle(cor, padrão)` para pôr os dois num elemento; o padrão nunca
+  aparece sem o seu gradiente.
 - **Anos e semestres** em todo o lado: o início mostra o curso em pastas
   (separadores por ano, um bloco por semestre, pastas vazias fechadas), a
   barra lateral agrupa as disciplinas por «1.º ano · 2.º sem.», a página da
   disciplina e o construtor mostram o ano e o semestre, e o explorador e as
   estatísticas agrupam por semestre.
 - Cada disciplina tem uma cor saturada em `subjects.json` (Histologia e
-  Embriologia `#D3125B`, Bioquímica Nutricional `#A35C00`, Fisiologia
-  `#CC3D0A`). Evitar índigo, violeta, turquesa, verde-esmeralda e verde.
-  Texto branco tem de ter contraste de pelo menos 4,5:1 sobre a cor.
+  Embriologia `#D3125B` framboesa, Bioquímica Nutricional `#2E7D32` verde com
+  ícone de comida `bowl-food`, Fisiologia `#A8102E` bordéus vivo). Escolher
+  cores bem distintas entre si e da marca; evitar índigo, violeta e azuis (são
+  da marca). Texto branco tem de ter contraste de pelo menos 4,5:1 sobre a cor.
 - Para pintar um elemento com a cor de uma disciplina:
   `style: accentStyle(cor)` (de `js/color.js`). Define `--accent`,
   `--accent-hi`, `--accent-lo`, `--accent-soft`, `--accent-mid`,
@@ -287,19 +295,33 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
   em layout.
 - Teste: cabeçalho com azulejo da disciplina, anel de progresso, barra com
   «5 / 20»; na horizontal, enunciado à esquerda e respostas à direita.
-- Casos clínicos (`js/components/case.js`): doente e valores lidos do texto
-  com o índice de `js/components/clinical.js` (sinais vitais, avaliação à
-  cabeceira, antropometria, análises escritas no texto), em infográficos
-  agrupados com ícone, sigla, valor, unidade e nota (ar ambiente, axilar,
-  ortostatismo…). Só os valores, sem «alto» ou «baixo». Na tabela do campo
-  `labs`, valores fora do intervalo levam seta e texto, nunca só cor.
+- Casos clínicos (`js/components/case.js`): doente, texto e **uma só tabela
+  de valores** com tudo junto: o que se lê do texto com o índice de
+  `js/components/clinical.js` (sinais vitais, avaliação à cabeceira,
+  antropometria, análises escritas no texto) e as análises do campo `labs`,
+  em grupos separados por uma linha discreta. Cada linha: ícone, sigla, valor,
+  unidade e nota (ar ambiente, axilar, ortostatismo…). Um interruptor
+  «Referências» mostra ou esconde a coluna de referência e o «alto/baixo» das
+  análises (fica em `settings.caseRefs`). Nos sinais vitais nunca há «alto» ou
+  «baixo». No telemóvel a tabela desliza na horizontal.
+- Depois de responder, a altura da questão acompanha a mudança e a correção,
+  as explicações e a referência entram por ordem com um desvanecer curto
+  (`smoothRedraw` em `quiz.js`; nada com movimento reduzido).
+- Construtor: só um «Começar» visível; a barra fixa em baixo some quando o
+  botão do painel está no ecrã.
+- Um teste em curso pode ser descartado no próprio teste (cabeçalho e mapa de
+  questões) e nas faixas «Teste em curso» do início e da disciplina.
+- O modo escuro do sistema não pode trazer cores: o gerador do Kumo retira as
+  variantes `dark:` das classes, e `-webkit-tap-highlight-color` está desligado
+  (o realce azul do toque aparecia por baixo da cor da disciplina).
 - Foco: só se move o foco por código quando a pessoa usa o teclado
   (`focusIfKeyboard`), para o Safari não desenhar anéis depois de um clique.
 - Desfoque (vidro) só nas barras fixas (separadores, rodapé do teste).
 - Alvos de toque de pelo menos 44 px (`app.css` alarga os do Kumo em ecrãs
   tácteis); estado nunca só por cor.
 - Sem números inventados: todas as estatísticas vêm das respostas reais.
-- O teste guarda o tempo de cada questão (`session.times`), mostrado no resultado.
+- O teste guarda o tempo de cada questão (`session.times`); o resultado mostra
+  o tempo médio por resposta (sem gráfico).
 
 ## Convenções de trabalho
 

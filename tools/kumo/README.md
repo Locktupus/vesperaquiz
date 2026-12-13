@@ -23,4 +23,4 @@ node gen.mjs > <repo>/js/kumo-classes.js
 cp node_modules/@cloudflare/kumo/dist/styles/kumo-standalone.css <repo>/assets/kumo/kumo.css
 ```
 
-Depois, abrir o site e confirmar que nada mudou de forma inesperada.
+O gerador retira as variantes `dark:` (o site é só claro). Depois, abrir o site e confirmar que nada mudou de forma inesperada.

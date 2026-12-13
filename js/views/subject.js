@@ -50,7 +50,15 @@ export default async function subjectView(ctx) {
     const answered = a.ids.filter((qid) => a.answers[qid] != null).length;
     root.append(kbanner({ variant: 'default', icon: 'play', class: 'resume' },
       h('div', { class: 'resume-text' }, h('b', null, `Teste em curso: ${a.title}`), h('span', null, `${answered} de ${a.ids.length} respondidas`)),
-      h('div', { class: 'resume-actions' }, button({ variant: 'primary', icon: 'play', href: `#/teste/${a.id}` }, 'Continuar'))));
+      h('div', { class: 'resume-actions' },
+        button({
+          variant: 'ghost', icon: 'trash', class: 'discard', onclick: async () => {
+            if (await confirmDialog({ title: 'Descartar este teste?', message: 'As respostas já corrigidas continuam nas estatísticas.', confirm: 'Descartar', destructive: true })) {
+              store.deleteSession(a.id); toast('Teste descartado.'); ctx.navigate(`#/d/${s.id}`, { replace: true });
+            }
+          },
+        }, 'Descartar'),
+        button({ variant: 'primary', icon: 'play', href: `#/teste/${a.id}` }, 'Continuar'))));
   }
 
   /* números */

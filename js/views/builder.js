@@ -150,6 +150,17 @@ export default async function builder(ctx) {
 
   const actionBar = h('div', { class: 'action-bar' }, makeStart('grow'));
   root.append(h('div', { class: 'builder' }, h('div', null, panel), h('aside', null, options)), actionBar);
+  // Só um «Começar» no ecrã: a barra fixa em baixo some quando o botão do
+  // painel aparece, e volta quando ele sai de vista.
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(([e]) => {
+      const hide = e.isIntersecting;
+      actionBar.classList.toggle('is-hidden', hide);
+      actionBar.inert = hide;
+    }, { rootMargin: `0px 0px -${Math.round(4.5 * parseFloat(getComputedStyle(document.documentElement).fontSize))}px 0px`, threshold: 0.6 });
+    io.observe(startBtns[0]);
+    ctx.onLeave(() => io.disconnect());
+  }
   drawFeedback();
   update();
   return root;

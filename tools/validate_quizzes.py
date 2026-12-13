@@ -206,7 +206,7 @@ def sprite_icons():
 
 
 SPRITE = sprite_icons()
-PATTERNS = ("ondas", "seda", "nevoa", "feixes")
+PATTERNS = ("ondas", "seda", "nevoa", "feixes", "colinas", "relevo", "veus", "riscas", "arcos")
 CURRICULUM = {}
 
 

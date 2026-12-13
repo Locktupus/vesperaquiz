@@ -18,7 +18,7 @@ export const GROUPS = [
   { id: 'vitais', label: 'Sinais vitais' },
   { id: 'cabeceira', label: 'Avaliação à cabeceira' },
   { id: 'corpo', label: 'Antropometria' },
-  { id: 'analises', label: 'Análises no texto' },
+  { id: 'analises', label: 'Análises' },
 ];
 
 const N = '(\\d+(?:[.,]\\d+)?)';
@@ -33,7 +33,8 @@ const rx = (s) => new RegExp(s, 'iu');
 /**
  * Cada parâmetro: id, sigla (key), nome (label), grupo, ícone, regras (res),
  * leitura (read: devolve [valor, unidade, nota]), formas de escrita (writes)
- * e referência no adulto (ref, com a fonte) quando há uma norma clara.
+ * e referência no adulto (ref: short para a tabela, text para o índice, src
+ * para a fonte) quando há uma norma clara.
  */
 export const METRICS = [
   /* ---------- sinais vitais ---------- */
@@ -45,7 +46,7 @@ export const METRICS = [
     ],
     read: (m, i) => (i === 0 ? [`${m[1]}/${m[2]}`, 'mmHg', m[3]?.trim().replace(/^(em|no|na)\s+/i, '')] : [m[1], 'mmHg', 'sistólica']),
     writes: ['PA 120/80 mmHg', 'TA: 98 x 62 mmHg', 'pressão arterial de 142/90 mmHg', 'tensão arterial 88/56 mmHg em ortostatismo', 'pressão arterial de 160 mmHg (sistólica)'],
-    ref: { text: 'Não elevada < 120/70; elevada 120–139/70–89; hipertensão ≥ 140/90 mmHg (consultório).', src: 'esc' },
+    ref: { short: '< 120/70 mmHg', text: 'Não elevada < 120/70; elevada 120–139/70–89; hipertensão ≥ 140/90 mmHg (consultório).', src: 'esc' },
   },
   {
     id: 'pam', key: 'PAM', label: 'Pressão arterial média', group: 'vitais', ic: 'gauge', unit: 'mmHg',
@@ -61,14 +62,14 @@ export const METRICS = [
     ],
     read: (m, i) => [m[1], '/min', i === 1 ? 'pulso' : null],
     writes: ['FC 88/min', 'FC: 114 bpm', 'frequência cardíaca de 110 bpm', 'pulso 92/min'],
-    ref: { text: 'NEWS2 pontua 0 entre 51 e 90/min.', src: 'news2' },
+    ref: { short: '51–90/min', text: 'NEWS2 pontua 0 entre 51 e 90/min.', src: 'news2' },
   },
   {
     id: 'fr', key: 'FR', label: 'Frequência respiratória', group: 'vitais', ic: 'wind', unit: '/min',
     res: [rx(`\\b(?:FR|frequência respiratória|freq\\.? respiratória)${SEP}(\\d{1,2})\\s*(?:\\/\\s*min|cpm|ciclos(?:\\s*por minuto|\\/min)?|irpm|ipm|rpm)?`)],
     read: (m) => [m[1], '/min'],
     writes: ['FR 20/min', 'FR 24 cpm', 'frequência respiratória de 22 ciclos/min', 'FR: 26 irpm'],
-    ref: { text: 'NEWS2 pontua 0 entre 12 e 20/min.', src: 'news2' },
+    ref: { short: '12–20/min', text: 'NEWS2 pontua 0 entre 12 e 20/min.', src: 'news2' },
   },
   {
     id: 't', key: 'T', label: 'Temperatura', group: 'vitais', ic: 'thermometer', unit: '°C',
@@ -82,7 +83,7 @@ export const METRICS = [
       return [m[2], '°C', site];
     },
     writes: ['T 36,8 ºC', 'Tax 38,5 °C', 'temperatura axilar de 37,9 °C', 'febril (39,6 °C)'],
-    ref: { text: 'NEWS2 pontua 0 entre 36,1 e 38,0 °C.', src: 'news2' },
+    ref: { short: '36,1–38,0 °C', text: 'NEWS2 pontua 0 entre 36,1 e 38,0 °C.', src: 'news2' },
   },
   {
     id: 'spo2', key: 'SpO₂', label: 'Saturação periférica de O₂', group: 'vitais', ic: 'drop', unit: '%',
@@ -92,7 +93,7 @@ export const METRICS = [
       return [m[1], '%', note];
     },
     writes: ['SpO₂ 97%', 'SpO2 94% (aa)', 'Sat O2 89% em ar ambiente', 'saturação periférica de O₂ de 92% com O₂ a 2 L/min'],
-    ref: { text: 'NEWS2 (escala 1) pontua 0 a partir de 96%.', src: 'news2' },
+    ref: { short: '≥ 96%', text: 'NEWS2 (escala 1) pontua 0 a partir de 96%.', src: 'news2' },
   },
 
   /* ---------- avaliação à cabeceira ---------- */
@@ -101,7 +102,7 @@ export const METRICS = [
     res: [rx(`\\b(?:dor|EVA|EN|escala (?:numérica|visual analógica)(?: da dor)?)\\b[^.;\\d]{0,30}?(\\d{1,2})\\s*\\/\\s*10\\b`)],
     read: (m) => [m[1], '/10'],
     writes: ['dor 7/10', 'EVA 8/10', 'dor de intensidade 6/10 na escala numérica'],
-    ref: { text: 'Registo de 0 (sem dor) a 10 (dor máxima), sempre na mesma escala.', src: 'dgs' },
+    ref: { short: '0/10 (sem dor)', text: 'Registo de 0 (sem dor) a 10 (dor máxima), sempre na mesma escala.', src: 'dgs' },
   },
   {
     id: 'gcs', key: 'Glasgow', label: 'Escala de Coma de Glasgow', group: 'cabeceira', ic: 'brain', unit: '/15',
@@ -116,7 +117,7 @@ export const METRICS = [
       return [m[1], '/15', m[2]?.replace(/\s/g, '').replace(/([OE]\d)(V\d)(M\d)/i, '$1 $2 $3') || null];
     },
     writes: ['ECG 14', 'GCS 13 (O3V4M6)', 'escala de coma de Glasgow de 9', 'Glasgow 15/15'],
-    ref: { text: 'De 3 (sem resposta) a 15; registar também os componentes O (ou E), V e M.', src: 'gcs' },
+    ref: { short: '15/15', text: 'De 3 (sem resposta) a 15; registar também os componentes O (ou E), V e M.', src: 'gcs' },
   },
   {
     id: 'glic-cap', key: 'Glic. cap.', label: 'Glicemia capilar', group: 'cabeceira', ic: 'drop-half', unit: 'mg/dL',
@@ -149,7 +150,7 @@ export const METRICS = [
     res: [rx(`(?:\\bIMC|índice de massa corporal)${SEP}${N}\\s*(?:kg\\/m[²2])?`)],
     read: (m) => [m[1], 'kg/m²'],
     writes: ['IMC 32 kg/m²', 'índice de massa corporal de 17,8 kg/m2'],
-    ref: { text: 'Baixo peso < 18,5; normal 18,5–24,9; excesso de peso 25,0–29,9; obesidade ≥ 30 (classes I, II, III a partir de 30, 35 e 40) kg/m².', src: 'who' },
+    ref: { short: '18,5–24,9 kg/m²', text: 'Baixo peso < 18,5; normal 18,5–24,9; excesso de peso 25,0–29,9; obesidade ≥ 30 (classes I, II, III a partir de 30, 35 e 40) kg/m².', src: 'who' },
   },
   {
     id: 'pabd', key: 'P. abd.', label: 'Perímetro abdominal', group: 'corpo', ic: 'circle-dashed', unit: 'cm',

@@ -1,10 +1,12 @@
-// Caso clínico: doente, valores clínicos e análises destacados a partir do texto.
-// Os valores lidos do texto (índice em clinical.js) aparecem só com o valor. Nas análises, um valor fora do
-// intervalo de referência é assinalado com seta e texto, nunca só pela cor.
+// Caso clínico: doente e todos os valores numa só tabela, em grupos.
+// Os valores lidos do texto (índice em clinical.js) e as análises do campo labs
+// ficam juntos. As referências mostram-se ou não com um interruptor; quando
+// aparecem, uma análise fora do intervalo leva seta e texto, nunca só cor.
 import { h, icon, esc } from '../ui.js';
-import { K } from '../kumo.js';
+import { K, switchControl } from '../kumo.js';
+import * as store from '../store.js';
 import { md } from '../md.js';
-import { findMetrics, GROUPS } from './clinical.js';
+import { findMetrics, GROUPS, SOURCES } from './clinical.js';
 
 const num = (s) => parseFloat(String(s).replace(',', '.'));
 
@@ -21,15 +23,6 @@ export function patientOf(text) {
 
 /** Valores clínicos lidos do texto (ver js/components/clinical.js). */
 export const vitalsOf = (text) => findMetrics(String(text || ''));
-
-/** Pequeno infográfico de um valor: ícone, sigla, valor e unidade (e nota, se houver). */
-export function metricTile(m) {
-  return h('div', { class: `vital g-${m.group}` },
-    icon(m.ic),
-    h('dt', null, h('abbr', { title: m.label }, m.key)),
-    h('dd', null, m.value, m.unit ? h('small', null, m.unit) : null),
-    m.note ? h('span', { class: 'vital-note' }, m.note) : null);
-}
 
 /** Lê "N: 7–20", "7-20", "< 5", "> 60". */
 export function parseRange(ref) {
@@ -79,35 +72,66 @@ function caseHTML(text, vitals) {
   return html;
 }
 
+/* ---------- tabela única de valores ---------- */
+/** Linhas da tabela: valores lidos do texto mais as análises do campo labs. */
+export function valueRows(q, metrics = vitalsOf(q.case)) {
+  const rows = metrics.map((m) => ({
+    group: m.group, ic: m.ic, key: m.key, label: m.label, value: m.value, unit: m.unit, note: m.note,
+    ref: m.ref?.short || null, src: m.ref ? SOURCES[m.ref.src]?.short : null, st: null,
+  }));
+  for (const r of q.labs || []) {
+    rows.push({ group: 'analises', ic: 'test-tube', key: r.param, label: null, value: r.value ?? '', unit: '', note: null, ref: r.ref ?? null, src: null, st: labState(r), lab: true });
+  }
+  return rows;
+}
+
+/**
+ * Tabela com todos os valores do caso, em grupos separados por uma linha
+ * discreta. A coluna de referência (e o «alto/baixo» das análises) só aparece
+ * com o interruptor ligado; a escolha fica guardada.
+ */
+export function valuesTable(rows, { toggle = true, title = 'Valores', compact = false } = {}) {
+  if (!rows.length) return null;
+  let refs = toggle ? store.settings().caseRefs !== false : true;
+  const groups = GROUPS.map((g) => ({ ...g, items: rows.filter((r) => r.group === g.id) })).filter((g) => g.items.length);
+  const many = groups.length > 1;
+  const table = h('table', { class: `${K.table.table} values` },
+    h('thead', null, h('tr', null,
+      h('th', { scope: 'col' }, 'Parâmetro'),
+      h('th', { scope: 'col' }, 'Valor'),
+      h('th', { scope: 'col', class: 'col-ref' }, 'Referência'))),
+    ...groups.map((g) => h('tbody', null,
+      many ? h('tr', { class: 'sep' }, h('th', { scope: 'rowgroup', colspan: 3 }, g.label)) : null,
+      g.items.map((r) => h('tr', { class: `${K.table.row} ${r.st?.state || ''}` },
+        h('th', { scope: 'row', class: 'param' },
+          h('span', { class: 'param-in' }, icon(r.ic), r.label ? h('abbr', { title: r.label }, r.key) : h('span', null, r.key))),
+        h('td', { class: 'val' },
+          h('span', { class: 'val-num' }, h('b', null, r.value), r.unit ? h('small', null, r.unit) : null),
+          r.note ? h('span', { class: 'val-note' }, r.note) : null,
+          r.st ? h('span', { class: 'col-ref flag-wrap' }, flag(r.st.state)) : null),
+        h('td', { class: 'col-ref refcell' },
+          r.lab && r.st?.lo != null && r.st?.hi != null ? rangeBar(r.st) : null,
+          h('span', { class: 'range-txt' }, r.ref || '—'),
+          r.src ? h('span', { class: 'ref-src' }, r.src) : null))))));
+  const wrap = h('div', { class: `values-card${refs ? '' : ' no-refs'}${compact ? ' compact' : ''}` });
+  const sw = toggle ? switchControl({
+    checked: refs, label: 'Mostrar valores de referência',
+    onChange: (on) => { refs = on; wrap.classList.toggle('no-refs', !on); store.setSetting('caseRefs', on); },
+  }) : null;
+  wrap.append(
+    title ? h('div', { class: 'values-head' }, icon('list-checks'), h('span', null, title),
+      sw ? h('label', { class: 'ref-toggle' }, h('span', null, 'Referências'), sw) : null) : null,
+    h('div', { class: 'table-scroll', tabindex: '0', role: 'region', 'aria-label': 'Valores do caso clínico' }, table));
+  return wrap;
+}
+
 export function caseCard(q) {
-  const vitals = vitalsOf(q.case);
+  const metrics = vitalsOf(q.case);
   const who = patientOf(q.case);
   const body = h('div', { class: `${K.layerCard.primary} case-body` });
-
-  if (vitals.length) {
-    const groups = GROUPS.map((g) => ({ ...g, items: vitals.filter((v) => v.group === g.id) })).filter((g) => g.items.length);
-    body.append(h('div', { class: 'metrics' }, groups.map((g) => h('div', { class: 'metric-group' },
-      groups.length > 1 ? h('p', { class: 'metric-group-label' }, g.label) : null,
-      h('dl', { class: 'vitals', 'aria-label': g.label }, g.items.map(metricTile))))));
-  }
-  if (q.case) body.append(h('div', { class: 'case-text md', html: caseHTML(q.case, vitals) }));
-
-  if (q.labs?.length) {
-    const rows = q.labs.map((r) => ({ r, st: labState(r) }));
-    const anyRange = rows.some((x) => x.st && x.st.lo != null && x.st.hi != null);
-    body.append(h('div', { class: 'labs-card' },
-      h('div', { class: 'labs-title' }, icon('test-tube'), 'Análises'),
-      h('table', { class: `${K.table.table} labs` },
-        h('thead', null, h('tr', null,
-          h('th', { scope: 'col' }, 'Parâmetro'), h('th', { scope: 'col' }, 'Valor'),
-          anyRange ? h('th', { scope: 'col', class: 'col-range' }, 'Intervalo de referência') : h('th', { scope: 'col' }, 'Referência'))),
-        h('tbody', null, rows.map(({ r, st }) => h('tr', { class: `${K.table.row} ${st?.state || ''}` },
-          h('td', { class: 'param' }, r.param),
-          h('td', { class: 'val' }, h('b', null, r.value ?? ''), ' ', st ? flag(st.state) : null),
-          anyRange
-            ? h('td', { class: 'col-range' }, rangeBar(st), h('span', { class: 'range-txt' }, r.ref ?? ''))
-            : h('td', null, r.ref ?? '')))))));
-  }
+  if (q.case) body.append(h('div', { class: 'case-text md', html: caseHTML(q.case, metrics) }));
+  const table = valuesTable(valueRows(q, metrics));
+  if (table) body.append(table);
 
   return h('section', { class: `${K.layerCard.root} case`, 'aria-label': 'Caso clínico', 'data-kumo-component': 'LayerCard' },
     h('header', { class: `${K.layerCard.secondary} case-head` },

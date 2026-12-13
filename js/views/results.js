@@ -70,31 +70,6 @@ export default async function results(ctx) {
     button({ variant: 'secondary', href: meta ? `#/d/${meta.id}` : '#/' }, 'Concluir'));
   root.append(actions);
 
-  /* tempo por questão */
-  if (hasTimes) {
-    const max = Math.max(...ids.map((id) => timeOf(id) || 0), 1);
-    const slow = ids.reduce((best, id, i) => ((timeOf(id) || 0) > (best.t || 0) ? { i, t: timeOf(id) } : best), {});
-    root.append(h('section', { class: 'section', 'aria-labelledby': 'h-time' },
-      sectionHead({ title: 'Tempo por questão', id: 'h-time', sub: avg != null ? `Média ${fmtClock(avg)}, mais demorada a ${slow.i + 1} (${fmtClock(slow.t)}).` : null }),
-      layerCard({ tag: 'div' },
-        h('div', { class: 'timechart', role: 'list', 'aria-label': 'Tempo gasto em cada questão' }, ids.map((id, i) => {
-          const t = timeOf(id) || 0;
-          const st = stateOf(id);
-          return h('div', { class: 'cell', role: 'listitem' },
-            h('button', {
-              type: 'button', class: `t-${st}`,
-              style: { height: `${Math.max(3, (t / max) * 100)}%` },
-              title: `Questão ${i + 1}: ${STATE[st][0].toLowerCase()}, ${fmtClock(t)}`,
-              'aria-label': `Questão ${i + 1}: ${STATE[st][0].toLowerCase()}, ${fmtClock(t)}`,
-              onclick: () => openQuestion(i),
-            }),
-            ids.length <= 40 ? h('span', { class: 'n', 'aria-hidden': 'true' }, String(i + 1)) : null);
-        })),
-        h('div', { class: 'legend-inline', 'aria-hidden': 'true' },
-          Object.entries(STATE).filter(([k]) => counts[k]).map(([k, [text]]) => h('span', null, h('i', { style: { background: STATE[k][1] } }), text)),
-          h('span', null, `Barra mais alta: ${fmtClock(max)}`)))));
-  }
-
   /* por tópico */
   const byTopic = new Map();
   for (const id of ids) {

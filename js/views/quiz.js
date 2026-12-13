@@ -38,6 +38,7 @@ export default async function quiz(ctx) {
   s.times = s.times || {};
   const timerEl = h('span', { class: 'timer', role: 'timer', 'aria-live': 'off' });
   const starBtn = button({ variant: 'ghost', square: true, class: 'star', onclick: () => toggleStar() }, icon('star'));
+  const discardBtn = button({ variant: 'ghost', icon: 'trash', class: 'discard', onclick: () => discard() }, h('span', { class: 'discard-label' }, 'Descartar teste'));
   const prevBtn = button({ variant: 'secondary', size: 'lg', icon: 'caret-left', 'aria-label': 'Questão anterior', onclick: () => go(s.cur - 1) }, h('span', { class: 'prev-label' }, 'Anterior'));
   let mainBtn = button({ variant: 'primary', size: 'lg', class: 'next' });
   const gridBtn = button({ variant: 'secondary', size: 'lg', square: true, icon: 'squares-four', 'aria-label': 'Mapa de questões', 'aria-haspopup': 'dialog', onclick: () => openNav() });
@@ -48,7 +49,7 @@ export default async function quiz(ctx) {
   root.append(...[
     h('div', { class: 'runner-nav' },
       button({ variant: 'ghost', size: 'sm', icon: 'caret-left', href: exitHref, class: 'backlink', onclick: () => { save(); toast('Progresso guardado. Pode continuar mais tarde.'); } }, 'Sair', h('span', { class: 'sr-only' }, ' do teste (o progresso fica guardado)')),
-      h('div', { class: 'tools' }, starBtn)),
+      h('div', { class: 'tools' }, discardBtn, starBtn)),
     h('section', { class: `${K.layerCard.root} quiz-head`, 'aria-labelledby': 'quiz-title' },
       h('div', { class: `${K.layerCard.primary} quiz-head-in` },
         headTile,
@@ -115,17 +116,63 @@ export default async function quiz(ctx) {
     if (immediate && submit) {
       commit(s, q);
       save();
-      draw({ keepFocus: true });
+      smoothRedraw(() => draw({ keepFocus: true }));
       qBox.querySelector('.verdict')?.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       focusIfKeyboard(mainBtn);
       return;
     }
     save();
-    if (!keepView) draw({ keepFocus: true });
+    if (!keepView) smoothRedraw(() => draw({ keepFocus: true }), 'just-changed');
     else {
       setProgress(s.ids.filter((id) => (immediate ? s.results[id] : isAnswered(map.get(id).q, s.answers[id]))).length);
       setMain(!immediate && isAnswered(q, a));
     }
+  }
+
+  /* Redesenho suave: a altura acompanha a mudança e o que aparece entra com
+     um desvanecer curto, em vez de saltar. */
+  let revealTimer;
+  function smoothRedraw(fn, cls = 'just-graded') {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { fn(); return; }
+    const before = qBox.offsetHeight;
+    fn();
+    qBox.classList.remove('just-graded', 'just-changed');
+    void qBox.offsetWidth;
+    qBox.classList.add(cls);
+    clearTimeout(revealTimer);
+    revealTimer = setTimeout(() => qBox.classList.remove(cls), 1400);
+    const after = qBox.offsetHeight;
+    if (Math.abs(after - before) < 6) return;
+    qBox.style.height = `${before}px`;
+    qBox.style.overflow = 'clip';
+    qBox.style.overflowClipMargin = '0.5rem';
+    requestAnimationFrame(() => {
+      qBox.style.transition = 'height 0.42s cubic-bezier(0.2, 0.8, 0.2, 1)';
+      qBox.style.height = `${after}px`;
+    });
+    const done = (e) => {
+      if (e && e.target !== qBox) return;
+      qBox.style.height = ''; qBox.style.overflow = ''; qBox.style.transition = ''; qBox.style.overflowClipMargin = '';
+      qBox.removeEventListener('transitionend', done);
+    };
+    qBox.addEventListener('transitionend', done);
+    setTimeout(done, 700);
+  }
+
+  let discarded = false;
+  async function discard() {
+    const answered = s.ids.filter((id) => s.answers[id] != null).length;
+    const ok = await confirmDialog({
+      title: 'Descartar este teste?',
+      message: answered ? `Tem ${answered} de ${s.ids.length} respondidas. As respostas já corrigidas continuam nas estatísticas.` : 'Ainda não respondeu a nenhuma questão.',
+      confirm: 'Descartar', destructive: true,
+    });
+    if (!ok) return;
+    discarded = true;
+    tick.stop();
+    store.deleteSession(s.id);
+    toast('Teste descartado.');
+    ctx.navigate(exitHref, { replace: true });
   }
 
   function override(q) {
@@ -173,7 +220,10 @@ export default async function quiz(ctx) {
           h('span', null, h('i', { class: 'lg-none' }), 'Por responder'),
           h('span', null, icon('star-fill', 'lg-star'), 'Marcada')),
         unanswered ? h('p', { class: `${K.text.secondary} nav-left` }, `Faltam ${unanswered} por responder.`) : null),
-      foot: button({ variant: 'primary', onclick: () => { sh.close(); finish(); } }, 'Terminar teste'),
+      foot: [
+        button({ variant: 'ghost', icon: 'trash', class: 'discard', onclick: () => { sh.close(); discard(); } }, 'Descartar teste'),
+        button({ variant: 'primary', onclick: () => { sh.close(); finish(); } }, 'Terminar teste'),
+      ],
     });
   }
 
@@ -228,7 +278,7 @@ export default async function quiz(ctx) {
     function stop() { clearInterval(handle); document.removeEventListener('visibilitychange', vis); }
     return { stop };
   })();
-  ctx.onLeave(() => { tick.stop(); if (!s.finished) save(); });
+  ctx.onLeave(() => { tick.stop(); if (!s.finished && !discarded) save(); });
 
   ctx.setKeys((e) => {
     const { q } = current();

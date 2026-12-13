@@ -121,6 +121,14 @@ out.dialog = {
 out.toast = { root: 'rounded-lg border border-kumo-fill bg-kumo-control p-4 shadow-lg text-kumo-default', title: 'text-[0.975rem] leading-5 font-medium text-kumo-default', description: 'text-[0.925rem] leading-5 text-kumo-subtle' };
 
 
+/* O site é só claro: as variantes dark: do Kumo ligam-se com o modo escuro do
+   sistema (prefers-color-scheme) e pintariam o interruptor de azul. Saem todas. */
+const stripDark = (x) => (typeof x === 'string'
+  ? x.replace(/(^|\s)dark:[^\s"]+/g, '').replace(/\s{2,}/g, ' ').trim()
+  : Array.isArray(x) ? x.map(stripDark)
+    : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, stripDark(v)])) : x);
+for (const k of Object.keys(out)) out[k] = stripDark(out[k]);
+
 console.log(`// Gerado a partir de @cloudflare/kumo ${JSON.parse((await import('fs')).readFileSync(new URL('./node_modules/@cloudflare/kumo/package.json', import.meta.url),'utf8')).version} (MIT).
 // Classes exatas que os componentes React do Kumo produzem, para usar sem React.
 // Não editar à mão: regenerar com tools/kumo/gen.mjs (ver tools/kumo/README.md).

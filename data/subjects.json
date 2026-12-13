@@ -151,8 +151,8 @@
       "year": 1,
       "semester": 2,
       "unit": "Bioquímica Nutricional",
-      "icon": "flask",
-      "color": "#A35C00",
+      "icon": "bowl-food",
+      "color": "#2E7D32",
       "pattern": "feixes",
       "count": 147,
       "shards": [
@@ -201,7 +201,7 @@
       "semester": 2,
       "unit": "Fisiologia 2",
       "icon": "heartbeat",
-      "color": "#CC3D0A",
+      "color": "#A8102E",
       "pattern": "nevoa",
       "count": 22,
       "shards": [
