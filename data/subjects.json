@@ -6,7 +6,7 @@
       "name": "Histologia e Embriologia",
       "prefix": "he",
       "icon": "microscope",
-      "color": "#910D39",
+      "color": "#D3125B",
       "count": 400,
       "shards": [
         "exames.json",
@@ -60,7 +60,7 @@
       "name": "Bioquímica Nutricional",
       "prefix": "bq",
       "icon": "flask-conical",
-      "color": "#3E7D35",
+      "color": "#A35C00",
       "count": 147,
       "shards": [
         "compilacao-luisa-pinto.json",
@@ -104,7 +104,7 @@
       "name": "Fisiologia",
       "prefix": "fi",
       "icon": "activity",
-      "color": "#128078",
+      "color": "#CC3D0A",
       "count": 22,
       "shards": [
         "renal-casos-clinicos.json",

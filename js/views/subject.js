@@ -1,4 +1,4 @@
-import { h, icon, bar, plural, pct, subjectTile, confirmDialog, toast } from '../ui.js';
+import { h, icon, bar, plural, pct, confirmDialog, toast } from '../ui.js';
 import * as store from '../store.js';
 import { loadSubject, resetCatalog, forget } from '../data.js';
 import { createSession, pickIds, newSeed, subjectProgress, filterQuestions, EMPTY_FILTERS } from '../engine.js';
@@ -8,18 +8,24 @@ export default async function subjectView(ctx) {
   const [id] = ctx.params;
   const s = await loadSubject(id);
   ctx.setTitle(s.name);
+  ctx.setAccent(s.color);
   const root = h('div');
   const p = subjectProgress(s);
   const stats = store.questionStats();
+  const wrongCount = s.questions.filter((q) => store.statusOf(q.id) === 'wrong').length;
 
   root.append(h('a', { class: 'backlink', href: '#/' }, icon('chevron-left'), 'Início'));
-  root.append(h('div', { class: 'titlebar' },
-    h('div', { style: { display: 'flex', gap: 'var(--s4)', alignItems: 'center' } },
-      subjectTile(s, true),
-      h('div', null, h('h1', { class: 'large-title' }, s.name), h('p', { class: 'title-sub' }, plural(s.questions.length, 'questão', 'questões'), s.local ? ', banco importado' : ''))),
+  root.append(h('section', { class: 'subject-hero' },
+    icon(s.icon, 'watermark'),
+    h('h1', { class: 'large-title' }, s.name),
+    h('p', { class: 'title-sub' }, plural(s.questions.length, 'questão', 'questões'), s.local ? ', banco importado' : ''),
+    p.seen ? h('div', { class: 'hero-stats' },
+      h('span', { class: 'hero-stat' }, h('b', null, String(p.seen)), `de ${p.total} respondidas`),
+      h('span', { class: 'hero-stat' }, h('b', null, pct(p.accuracy)), 'certas'),
+      wrongCount ? h('span', { class: 'hero-stat' }, h('b', null, String(wrongCount)), 'por rever') : null) : null,
     h('div', { class: 'btn-row' },
-      h('a', { class: 'btn btn-gray', href: `#/questoes?d=${s.id}` }, icon('search', 'sm'), 'Explorar questões'),
-      h('a', { class: 'btn btn-primary', href: `#/d/${s.id}/novo` }, icon('plus', 'sm'), 'Criar teste'))));
+      h('a', { class: 'btn btn-white lg', href: `#/d/${s.id}/novo` }, icon('plus', 'sm'), 'Criar teste'),
+      h('a', { class: 'btn btn-glass lg', href: `#/questoes?d=${s.id}` }, icon('search', 'sm'), 'Explorar questões'))));
 
   const active = store.activeSessions().filter((x) => x.subject === s.id);
   for (const a of active) {
@@ -79,25 +85,15 @@ export default async function subjectView(ctx) {
           h('span', { class: 'grow' },
             h('span', { class: 'row-title' }, t.label),
             h('span', { class: 'row-sub' }, `${plural(qs.length, 'questão', 'questões')}${seen.length ? `, ${right} certas na última tentativa` : ''}`),
-            seen.length ? h('div', { style: { marginTop: '6px', maxWidth: '260px' } }, bar(right / qs.length, 'success')) : null),
+            h('div', { style: { marginTop: '0.4rem', maxWidth: '20rem' } }, bar(seen.length ? right / qs.length : 0))),
           icon('chevron-right', 'chev'));
       })),
       h('p', { class: 'group-foot' }, 'Toque num tópico para criar um teste só com ele.')));
   }
 
-  aside.append(h('section', { 'aria-labelledby': 'h-prog' },
-    h('div', { class: 'section-head' }, h('h2', { class: 'section-title', id: 'h-prog' }, 'Progresso')),
-    p.seen
-      ? h('div', { class: 'stats' },
-        h('div', { class: 'stat' }, h('b', null, `${p.seen}`), h('span', null, `de ${p.total} respondidas`)),
-        h('div', { class: 'stat' }, h('b', null, pct(p.accuracy)), h('span', null, 'respostas certas')),
-        h('div', { class: 'stat' }, h('b', null, `${p.mastered}`), h('span', null, 'certas na última tentativa')),
-        h('div', { class: 'stat' }, h('b', null, `${wrong.length}`), h('span', null, 'por rever')))
-      : h('div', { class: 'card' }, h('p', null, 'Ainda sem respostas nesta disciplina.'))));
-
   const sourceFacet = s.taxonomy.facets.find((f) => f.id === 'source');
   if (sourceFacet) {
-    aside.append(h('section', { class: 'section', 'aria-labelledby': 'h-src' },
+    aside.append(h('section', { 'aria-labelledby': 'h-src' },
       h('div', { class: 'section-head' }, h('h2', { class: 'section-title', id: 'h-src' }, 'Origem das questões')),
       h('div', { class: 'group' }, sourceFacet.values.map((v) => {
         const n = s.questions.filter((q) => (q.tags.source || []).includes(v.id)).length;
@@ -123,7 +119,7 @@ export default async function subjectView(ctx) {
 
 function row(ic, title, sub, onclick) {
   return h('button', { class: 'row has-tile', type: 'button', onclick },
-    h('span', { class: 'tile tint' }, icon(ic)),
+    h('span', { class: 'tile', style: { background: 'var(--accent)' } }, icon(ic)),
     h('span', { class: 'grow' }, h('span', { class: 'row-title' }, title), h('span', { class: 'row-sub' }, sub)),
     icon('chevron-right', 'chev'));
 }

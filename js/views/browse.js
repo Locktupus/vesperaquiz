@@ -20,7 +20,7 @@ export default async function browse(ctx) {
   const titleSub = h('p', { class: 'title-sub' });
   root.append(h('div', { class: 'titlebar' }, h('div', null, h('h1', { class: 'large-title' }, 'Questões'), titleSub)));
 
-  const subjectSelect = h('select', { class: 'field', 'aria-label': 'Disciplina', style: { width: 'auto', minWidth: '220px' } },
+  const subjectSelect = h('select', { class: 'field', 'aria-label': 'Disciplina', style: { width: 'auto', minWidth: '14rem' } },
     h('option', { value: '' }, 'Todas as disciplinas'),
     catalog.map((c) => h('option', { value: c.id, selected: c.id === subjectId }, c.name)));
   const search = h('input', { type: 'search', placeholder: 'Pesquisar no texto das questões', value: f.q || '', autocomplete: 'off', 'aria-label': 'Pesquisar no texto das questões' });

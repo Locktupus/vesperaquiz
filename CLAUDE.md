@@ -172,7 +172,7 @@ Também corre automaticamente no GitHub em cada push que toque em `data/`.
 
 Tudo em `localStorage`, chaves `vq2.*`: tentativas (`[id, data, pontuação]`),
 questões marcadas, testes em curso e terminados, predefinições do utilizador,
-bancos importados e o tema. Está pensado para sincronização futura com contas:
+bancos importados e as definições. Está pensado para sincronização futura com contas:
 IDs estáveis, tentativas com data, importação por união.
 
 - **Não mudar os nomes das chaves nem o formato das tentativas** sem uma
@@ -182,18 +182,32 @@ IDs estáveis, tentativas com data, importação por união.
 
 ## Design
 
-Inspirado no iOS, adaptado à web (pedido explícito do utilizador):
-letra do sistema (SF nos aparelhos Apple), listas agrupadas, títulos grandes,
-barra de separadores no telemóvel e barra lateral a partir de 1000 px,
-uma cor de destaque (`--tint`, #0A6A8C no claro e #5AB4E5 no escuro).
+macOS no computador, iOS no telemóvel (pedido explícito do utilizador), com cor
+e saturação. **Só modo claro**: o utilizador não quer modo escuro por agora.
 
-- Cores sempre por variável (`--text`, `--surface`, `--success`, …), nunca
-  hexadecimais soltos nos componentes. Testar claro e escuro.
+- Cor da marca: o cobalto original `#1548E8`, sobre o fundo azulado `#EEF3FF`.
+- Cada disciplina tem uma cor saturada própria em `subjects.json`
+  (Histologia e Embriologia `#D3125B`, Bioquímica Nutricional `#A35C00`,
+  Fisiologia `#CC3D0A`). Evitar as cores típicas de IA (índigo, violeta,
+  turquesa, verde-esmeralda) e o verde, que num teste parece «certa».
+  Texto branco tem de ter contraste de pelo menos 4,5:1 sobre a cor.
+- Nas páginas de uma disciplina (e no teste) a variável `--accent` passa a ser
+  a cor dessa disciplina (`ctx.setAccent`). A resposta selecionada usa sempre
+  o cobalto, para nunca se confundir com certa ou errada.
+- Tamanhos em `rem`: no computador o tamanho base acompanha o ecrã (largura e
+  altura), por isso funciona em monitores grandes e na vertical. Não usar px
+  fixos em layout.
+- No teste, com o ecrã na horizontal (≥ 900 px), enunciado à esquerda e
+  respostas à direita; na vertical, empilhado.
+- Letra do sistema (SF nos aparelhos Apple), listas agrupadas, títulos grandes,
+  barra de separadores no telemóvel, barra lateral a partir de 1000 px.
 - Desfoque (vidro) só em barras de navegação, nunca em conteúdo.
 - Alvos de toque de pelo menos 44 px; foco visível; estado nunca só por cor
   (há sempre ícone ou texto).
 - Sem emojis como ícones; ícones só do sprite.
 - Sem números inventados: todas as estatísticas vêm das respostas reais.
+- O teste guarda o tempo gasto em cada questão (`session.times`), mostrado no
+  resultado.
 
 ## Convenções de trabalho
 

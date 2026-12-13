@@ -1,4 +1,4 @@
-import { h, icon, sheet, confirmDialog, toast, fmtClock, bar } from '../ui.js';
+import { h, icon, sheet, confirmDialog, toast, fmtClock } from '../ui.js';
 import * as store from '../store.js';
 import { questionsByIds, subjectMeta } from '../data.js';
 import { commit, grade, isAnswered, choiceOrder } from '../engine.js';
@@ -28,7 +28,10 @@ export default async function quiz(ctx) {
   const root = h('div');
   const qBox = h('div', { class: 'q-wrap' });
   const countBtn = h('button', { class: 'runner-count', type: 'button', 'aria-haspopup': 'dialog', onclick: () => openNav() });
-  const progress = h('div', { class: 'runner-progress' });
+  const subjectLabel = h('span', { class: 'runner-subject' });
+  const progressFill = h('i', { style: { width: '0%' } });
+  const progress = h('div', { class: 'runner-progress', role: 'progressbar', 'aria-label': 'Progresso no teste', 'aria-valuemin': '0', 'aria-valuemax': String(s.ids.length) }, progressFill);
+  s.times = s.times || {};
   const timerEl = h('span', { class: 'timer', role: 'timer', 'aria-live': 'off' });
   const starBtn = h('button', { class: 'icon-btn star', type: 'button', onclick: () => toggleStar() }, icon('star'));
   const prevBtn = h('button', { class: 'icon-btn filled', type: 'button', 'aria-label': 'Questão anterior', onclick: () => go(s.cur - 1) }, icon('chevron-left'));
@@ -38,14 +41,18 @@ export default async function quiz(ctx) {
   root.append(...[
     h('div', { class: 'runner-top' }, h('div', { class: 'runner-bar' },
       h('a', { class: 'icon-btn', href: exitHref, 'aria-label': 'Sair do teste (o progresso fica guardado)', onclick: () => { save(); toast('Progresso guardado. Pode continuar mais tarde.'); } }, icon('x')),
-      h('div', { class: 'runner-mid' }, countBtn, progress),
-      h('div', { class: 'runner-tools' }, timerEl, starBtn))),
+      h('div', { class: 'runner-mid' }, subjectLabel, countBtn),
+      h('div', { class: 'runner-tools' }, timerEl, starBtn)), progress),
     h('h1', { class: 'sr-only' }, s.title),
-    missing.length ? h('p', { class: 'notice', style: { maxWidth: '760px', margin: '0 auto var(--s4)' } }, icon('info'), `${missing.length === 1 ? 'Uma questão foi removida' : `${missing.length} questões foram removidas`} do banco desde que este teste começou.`) : null,
+    missing.length ? h('p', { class: 'notice', style: { maxWidth: '50rem', margin: '0 auto var(--s4)' } }, icon('info'), `${missing.length === 1 ? 'Uma questão foi removida' : `${missing.length} questões foram removidas`} do banco desde que este teste começou.`) : null,
     qBox,
     h('div', { class: 'runner-foot' }, h('div', { class: 'runner-foot-in' }, prevBtn, mainBtn, gridBtn))].filter(Boolean));
 
   const current = () => map.get(s.ids[s.cur]);
+  const setProgress = (n) => {
+    progressFill.style.width = `${(n / s.ids.length) * 100}%`;
+    progress.setAttribute('aria-valuenow', String(n));
+  };
   const save = () => store.saveSession(s);
 
   function draw({ keepFocus = false } = {}) {
@@ -54,14 +61,16 @@ export default async function quiz(ctx) {
     const answered = s.ids.filter((id) => (immediate ? s.results[id] : isAnswered(map.get(id).q, s.answers[id]))).length;
     countBtn.replaceChildren(`${s.cur + 1} de ${s.ids.length}`, icon('chevron-down', 'sm'));
     countBtn.setAttribute('aria-label', `Questão ${s.cur + 1} de ${s.ids.length}. Abrir o mapa de questões`);
-    progress.replaceChildren(bar(answered / s.ids.length));
+    setProgress(answered);
+    ctx.setAccent(subject.color);
+    subjectLabel.replaceChildren(h('i'), subject.name);
     const starred = store.isStarred(q.id);
     starBtn.setAttribute('aria-pressed', String(starred));
     starBtn.setAttribute('aria-label', starred ? 'Desmarcar questão' : 'Marcar questão para rever');
     prevBtn.disabled = s.cur === 0;
 
     const node = renderQuestion({
-      q, subject, seed: s.seed, answer: s.answers[q.id], result, immediate,
+      q, subject, seed: s.seed, answer: s.answers[q.id], result, immediate, number: s.cur + 1, total: s.ids.length,
       onAnswer: (a, opts = {}) => onAnswer(q, a, opts),
       onOverride: () => override(q),
     });
@@ -88,8 +97,7 @@ export default async function quiz(ctx) {
     save();
     if (!keepView) draw({ keepFocus: true });
     else {
-      const answered = s.ids.filter((id) => (immediate ? s.results[id] : isAnswered(map.get(id).q, s.answers[id]))).length;
-      progress.replaceChildren(bar(answered / s.ids.length));
+      setProgress(s.ids.filter((id) => (immediate ? s.results[id] : isAnswered(map.get(id).q, s.answers[id]))).length);
       const done = !immediate && isAnswered(q, a);
       const last = s.cur === s.ids.length - 1;
       mainBtn.className = `btn lg ${done ? 'btn-primary' : 'btn-gray'}`;
@@ -169,7 +177,13 @@ export default async function quiz(ctx) {
     let last = performance.now(), saveAt = 0, handle = null;
     const step = () => {
       const now = performance.now();
-      if (!document.hidden) s.elapsed += (now - last) / 1000;
+      if (!document.hidden) {
+        const dt = (now - last) / 1000;
+        s.elapsed += dt;
+        // tempo por questão: conta enquanto a questão está aberta e ainda não foi corrigida
+        const qid = s.ids[s.cur];
+        if (!(immediate && s.results[qid])) s.times[qid] = (s.times[qid] || 0) + dt;
+      }
       last = now;
       const limit = s.config.timer * 60;
       if (limit) {

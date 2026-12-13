@@ -11,6 +11,7 @@ export default async function builder(ctx) {
   const s = await loadSubject(id);
   ctx.setTitle(`Novo teste, ${s.name}`);
   ctx.actionBar(true);
+  ctx.setAccent(s.color);
 
   /* estado inicial: predefinição, ligação partilhada ou vazio */
   let q = ctx.query;

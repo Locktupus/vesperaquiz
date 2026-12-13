@@ -36,10 +36,10 @@ export default async function stats(ctx) {
     if (e) { e.n++; if (score >= 1) e.ok++; }
   }
   const max = Math.max(1, ...days.map((d) => d.n));
-  const chart = h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(14, 1fr)', gap: '6px', alignItems: 'end', height: '120px' }, 'aria-hidden': 'true' },
+  const chart = h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(14, 1fr)', gap: '0.375rem', alignItems: 'end', height: '8rem' }, 'aria-hidden': 'true' },
     days.map((d) => h('div', { title: `${d.d.toLocaleDateString('pt-PT')}: ${d.n} respostas`, style: { display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', height: '100%' } },
       h('div', { style: { height: `${(d.n / max) * 100}%`, minHeight: d.n ? '3px' : '0', background: 'var(--tint)', borderRadius: '4px 4px 0 0' } }))));
-  const axis = h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(14, 1fr)', gap: '6px', marginTop: '6px' }, 'aria-hidden': 'true' },
+  const axis = h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(14, 1fr)', gap: '0.375rem', marginTop: '0.4rem' }, 'aria-hidden': 'true' },
     days.map((d, i) => h('span', { class: 'muted', style: { fontSize: '0.75rem', textAlign: 'center' } }, i % 2 === 1 || i === 13 ? String(d.d.getDate()) : '')));
   const table = h('table', { class: 'sr-only' }, h('caption', null, 'Respostas por dia nas últimas duas semanas'),
     h('tbody', null, days.map((d) => h('tr', null, h('th', { scope: 'row' }, d.d.toLocaleDateString('pt-PT')), h('td', null, `${d.n} respostas, ${d.ok} certas`)))));
@@ -65,10 +65,10 @@ export default async function stats(ctx) {
         h('h2', { class: 'section-title', id: `h-${s.id}`, style: { display: 'flex', alignItems: 'center', gap: 'var(--s3)' } }, subjectTile(s), s.name),
         h('a', { href: `#/d/${s.id}`, class: 'small' }, 'Abrir')),
       h('div', { class: 'group' },
-        h('div', { class: 'row' }, h('span', { class: 'grow' }, h('span', { class: 'row-title' }, 'Respondidas'), h('div', { style: { marginTop: '6px', maxWidth: '320px' } }, bar(p.seen / p.total))), h('span', { class: 'count' }, `${p.seen} de ${p.total}`)),
+        h('div', { class: 'row' }, h('span', { class: 'grow' }, h('span', { class: 'row-title' }, 'Respondidas'), h('div', { style: { marginTop: '0.4rem', maxWidth: '20rem' } }, bar(p.seen / p.total))), h('span', { class: 'count' }, `${p.seen} de ${p.total}`)),
         ...rows.map((r) => h('a', { class: 'row', href: `#/d/${s.id}/novo?t=${encodeURIComponent(r.t.id)}&e=wrong` },
           h('span', { class: 'grow' }, h('span', { class: 'row-title' }, r.t.label), h('span', { class: 'row-sub' }, `${r.right} de ${r.seen} certas na última tentativa, ${r.total - r.seen} por responder`),
-            h('div', { style: { marginTop: '6px', maxWidth: '320px' } }, bar(r.right / r.seen, 'success'))),
+            h('div', { style: { marginTop: '0.4rem', maxWidth: '20rem' } }, bar(r.right / r.seen, 'success'))),
           h('span', { class: 'count' }, pct(r.right / r.seen)), icon('chevron-right', 'chev')))),
       h('p', { class: 'group-foot' }, 'Do tópico mais fraco para o mais forte. Toque num tópico para rever as que errou.')));
   }

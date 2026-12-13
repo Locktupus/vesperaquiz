@@ -23,28 +23,32 @@ export function renderQuestion(o) {
   const { q, subject } = o;
   const locked = !!o.result || !!o.reveal;
   const wrap = h('article', { class: 'q', 'aria-labelledby': `p-${q.id}` });
+  const left = h('div', { class: 'q-left' });
+  const right = h('div', { class: 'q-right' });
 
-  if (o.showMeta !== false) {
-    const meta = h('div', { class: 'q-head' },
-      ...(q.tags?.topic || []).map((t) => h('span', null, topicPath(subject, t))),
-      ...(q.tags?.source || []).map((s) => h('span', null, label(subject, 'source', s))),
-      h('span', null, FORMATS[formatOf(q)]));
-    wrap.append(meta);
+  if (o.number) {
+    left.append(h('div', { class: 'q-num' },
+      `Questão ${o.number}${o.total ? ` de ${o.total}` : ''}`,
+      q.case ? h('span', { class: 'pill' }, icon('activity', 'sm'), 'Caso clínico') : null));
   }
-
+  if (o.showMeta !== false) {
+    left.append(h('div', { class: 'q-head' },
+      ...(q.tags?.topic || []).map((t) => h('span', null, topicPath(subject, t))),
+      ...(q.tags?.source || []).map((x) => h('span', null, label(subject, 'source', x))),
+      h('span', null, FORMATS[formatOf(q)])));
+  }
   if (q.case || q.labs?.length) {
-    wrap.append(h('div', { class: 'q-case' },
+    left.append(h('div', { class: 'q-case' },
       h('div', { class: 'label' }, 'Caso clínico'),
       q.case ? h('div', { class: 'md', html: md(q.case) }) : null,
       q.labs?.length ? labsTable(q.labs) : null));
   }
-
-  wrap.append(h('div', { class: 'q-prompt md', id: `p-${q.id}`, html: md(q.prompt) }));
+  left.append(h('div', { class: 'q-prompt md', id: `p-${q.id}`, html: md(q.prompt) }));
 
   const body = { choice: choiceBody, cloze: clozeBody, open: openBody, order: orderBody }[q.type];
-  wrap.append(body(o, locked));
-
-  if (locked) wrap.append(...explanation(o));
+  right.append(body(o, locked));
+  if (locked) right.append(...explanation(o));
+  wrap.append(left, right);
   return wrap;
 }
 
@@ -259,12 +263,12 @@ function explanation(o) {
     const text = unanswered ? 'Sem resposta' : result.correct ? 'Certa' : part ? `Parcialmente certa (${Math.round(result.score * 100)}%)` : 'Errada';
     out.push(h('p', { class: `verdict ${cls}`, role: 'status' }, icon(result.correct ? 'circle-check' : unanswered || part ? 'circle-alert' : 'circle-x'), text));
   } else {
-    out.push(h('div', { style: { height: 'var(--s5)' } }));
+    out.push(h('div', { style: { height: 'var(--s4)' } }));
   }
-  if (q.explanation) out.push(h('section', { class: 'explain' }, h('h3', null, 'Explicação'), h('div', { class: 'md', html: md(q.explanation) })));
-  if (q.reasoning) out.push(h('section', { class: 'explain' }, h('h3', null, 'Raciocínio'), h('div', { class: 'md', html: md(q.reasoning) })));
+  if (q.explanation) out.push(h('section', { class: 'explain' }, h('h3', null, icon('book-open', 'sm'), 'Explicação'), h('div', { class: 'md', html: md(q.explanation) })));
+  if (q.reasoning) out.push(h('section', { class: 'explain' }, h('h3', null, icon('arrow-up-down', 'sm'), 'Raciocínio'), h('div', { class: 'md', html: md(q.reasoning) })));
   const refs = [q.ref].filter(Boolean);
-  if (refs.length) out.push(h('p', { class: 'ref muted small', style: { margin: 'var(--s3) var(--s4) 0' } }, `Fonte: ${refs.join('; ')}`));
+  if (refs.length) out.push(h('p', { class: 'ref muted small' }, `Fonte: ${refs.join('; ')}`));
   return out;
 }
 

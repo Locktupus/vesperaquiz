@@ -1,28 +1,17 @@
-import { h, icon, segmented, confirmDialog, toast, download, pickFile, plural } from '../ui.js';
+import { h, icon, confirmDialog, toast, download, pickFile, plural } from '../ui.js';
 import * as store from '../store.js';
 import { loadCatalog, resetCatalog } from '../data.js';
 import { buildImport } from '../legacy.js';
-import { applyTheme } from '../main.js';
 
 export default async function settingsView(ctx) {
   ctx.setTitle('Definições');
   const root = h('div');
   root.append(h('div', { class: 'titlebar' }, h('div', null, h('h1', { class: 'large-title' }, 'Definições'))));
-  const col = h('div', { style: { maxWidth: '640px' } });
-
-  /* aparência */
-  col.append(h('div', { class: 'group-wrap' },
-    h('p', { class: 'group-label' }, 'Aparência'),
-    h('div', { class: 'card' }, segmented({
-      label: 'Aparência', value: store.settings().theme,
-      options: [['auto', 'Automático'], ['light', 'Claro'], ['dark', 'Escuro']],
-      onChange: (v) => { store.setSetting('theme', v); applyTheme(v); },
-    })),
-    h('p', { class: 'group-foot' }, 'Automático segue o modo claro ou escuro do sistema.')));
+  const col = h('div', { style: { maxWidth: '44rem' } });
 
   /* progresso */
   const n = store.allAttempts().length;
-  col.append(h('div', { class: 'group-wrap', style: { marginTop: 'var(--s8)' } },
+  col.append(h('div', { class: 'group-wrap' },
     h('p', { class: 'group-label' }, 'Progresso'),
     h('div', { class: 'group' },
       h('button', {

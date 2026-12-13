@@ -28,17 +28,18 @@ let keyHandler = null;
 let cleanup = [];
 let renderToken = 0;
 
-/* ---------- tema ---------- */
-export function applyTheme(theme = store.settings().theme) {
-  const root = document.documentElement;
-  if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
-  else delete root.dataset.theme;
+/* ---------- cor da disciplina aberta ---------- */
+function setAccent(color) {
+  const root = document.documentElement.style;
+  if (color) root.setProperty('--accent', color); else root.removeProperty('--accent');
 }
 
 /* ---------- moldura ---------- */
 function buildShell() {
   const sidebar = h('nav', { class: 'sidebar', 'aria-label': 'Navegação principal' },
-    h('a', { class: 'brand', href: '#/', 'aria-label': 'Véspera, início' }, h('b', null, 'Véspera'), h('span', null, 'Banco de questões')),
+    h('a', { class: 'brand', href: '#/', 'aria-label': 'Véspera, início' },
+      h('span', { class: 'brand-mark' }, icon('book-open')),
+      h('span', { class: 'brand-text' }, h('b', null, 'Véspera'), h('span', null, 'Banco de questões'))),
     h('form', {
       class: 'side-search', role: 'search',
       onsubmit: (e) => { e.preventDefault(); const v = e.target.q.value.trim(); location.hash = `#/questoes${v ? `?q=${encodeURIComponent(v)}` : ''}`; },
@@ -62,7 +63,7 @@ async function fillSidebarSubjects(currentId) {
   if (!box) return;
   try {
     const list = await loadCatalog();
-    box.replaceChildren(...list.map((s) => h('a', { href: `#/d/${s.id}`, 'aria-current': s.id === currentId ? 'page' : null },
+    box.replaceChildren(...list.map((s) => h('a', { class: 'subject-link', href: `#/d/${s.id}`, 'aria-current': s.id === currentId ? 'page' : null },
       h('span', { class: 'dot', style: { background: s.color } }, icon(s.icon)), s.name)));
   } catch { box.replaceChildren(); }
 }
@@ -91,6 +92,7 @@ async function render() {
   cleanup.forEach((fn) => { try { fn(); } catch { /* ignorar */ } });
   cleanup = []; keyHandler = null;
   document.body.classList.remove('focus-mode', 'has-action-bar');
+  setAccent(null);
 
   const route = ROUTES.find(([re]) => re.test(path));
   const ctx = {
@@ -101,6 +103,7 @@ async function render() {
     onLeave: (fn) => cleanup.push(fn),
     focusMode: (on) => document.body.classList.toggle('focus-mode', on),
     actionBar: (on) => document.body.classList.toggle('has-action-bar', on),
+    setAccent,
     isCurrent: () => token === renderToken,
   };
   markNav(route ? route[2] : null);
@@ -154,8 +157,6 @@ async function injectIcons() {
 }
 
 async function boot() {
-  applyTheme();
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyTheme());
   await injectIcons();
   buildShell();
   addEventListener('hashchange', render);
