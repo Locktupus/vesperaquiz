@@ -1,5 +1,5 @@
 import { h, icon, confirmDialog, toast, download, pickFile, plural, button, segmented, applyTextSize } from '../ui.js';
-import { badge, layerCard } from '../kumo.js';
+import { K, badge, layerCard } from '../kumo.js';
 import { pageHeader, sectionHead, list, listRow } from '../components/blocks.js';
 import * as store from '../store.js';
 import { loadCatalog, resetCatalog } from '../data.js';
@@ -71,7 +71,7 @@ export default async function settingsView(ctx) {
     ]))));
 
   /* atalhos */
-  const keys = [['1 a 5 ou A a E', 'Escolher uma opção'], ['Enter', 'Confirmar ou passar à seguinte'], ['← →', 'Questão anterior ou seguinte'], ['S', 'Marcar a questão'], ['M', 'Abrir o mapa de questões'], ['Ctrl B', 'Recolher ou expandir a barra lateral']];
+  const keys = [['1 a 5 ou A a E', 'Escolher uma opção'], ['Enter', 'Confirmar ou passar à seguinte'], ['← →', 'Questão anterior ou seguinte'], ['S', 'Marcar a questão (fica em «Questões marcadas»)'], ['F', 'Assinalar a questão só neste teste'], ['M', 'Abrir ou recolher a lista de questões'], ['Ctrl B', 'Recolher ou expandir a barra lateral']];
   col.append(h('section', { class: 'section', 'aria-labelledby': 'h-keys' },
     sectionHead({ title: 'Atalhos de teclado', id: 'h-keys', icon: 'keyboard' }),
     layerCard({ tag: 'div', bodyClass: 'flush' }, list(keys.map(([k, d]) => listRow({ title: d, chevron: false, trail: h('kbd', { class: 'kbd' }, k) }))))));
@@ -87,8 +87,51 @@ export default async function settingsView(ctx) {
         h('span', { class: 'grow' }, h('span', { class: 'row-title' }, 'Código e questões no GitHub')), icon('arrow-square-out', 'chev')),
     ]))));
 
+  /* reiniciar */
+  col.append(h('section', { class: 'section', 'aria-labelledby': 'h-reset' },
+    sectionHead({ title: 'Atualizar e reiniciar', id: 'h-reset', icon: 'arrow-clockwise', sub: 'Se uma novidade do site não aparecer, recarregue a versão mais recente. Reiniciar também apaga tudo o que o site guardou neste browser.' }),
+    layerCard({ tag: 'div' },
+      h('div', { class: 'reset-row' },
+        h('div', { class: 'grow' }, h('b', null, 'Recarregar a versão mais recente'), h('p', { class: K.text.secondary }, 'Volta a descarregar os ficheiros do site. O progresso fica.')),
+        button({ variant: 'secondary', icon: 'arrow-clockwise', onclick: () => refreshSite() }, 'Recarregar')),
+      h('div', { class: 'reset-row danger' },
+        h('div', { class: 'grow' }, h('b', null, 'Apagar tudo e reiniciar'), h('p', { class: K.text.secondary }, 'Apaga respostas, testes, marcadas, predefinições, bancos importados, definições e o progresso da versão antiga, e abre o site de novo como da primeira vez.')),
+        button({
+          variant: 'destructive', icon: 'trash', onclick: async () => {
+            const ok = await confirmDialog({
+              title: 'Apagar tudo e reiniciar o site?',
+              message: 'Apaga todas as respostas, testes, questões marcadas, predefinições, bancos importados, definições e o progresso da versão antiga deste browser. Não pode ser desfeito. Para guardar uma cópia, use antes «Exportar progresso».',
+              confirm: 'Apagar tudo', destructive: true,
+            });
+            if (!ok) return;
+            store.wipeEverything();
+            await refreshSite();
+          },
+        }, 'Apagar tudo')))));
+
   root.append(col);
   return root;
+}
+
+/**
+ * Recarrega o site com os ficheiros mais recentes: pede de novo ao servidor
+ * (sem cache) tudo o que esta página carregou, tira um eventual service worker
+ * deste caminho e abre o início.
+ */
+async function refreshSite() {
+  toast('A recarregar a versão mais recente…');
+  const base = new URL('./', location.href).href;
+  const urls = new Set([new URL('index.html', base).href]);
+  try {
+    for (const e of performance.getEntriesByType('resource')) if (e.name.startsWith(base)) urls.add(e.name.split('#')[0]);
+  } catch { /* ignorar */ }
+  try {
+    const regs = (await navigator.serviceWorker?.getRegistrations?.()) || [];
+    await Promise.all(regs.filter((r) => r.scope.startsWith(base)).map((r) => r.unregister()));
+  } catch { /* ignorar */ }
+  await Promise.all([...urls].map((u) => fetch(u, { cache: 'reload' }).catch(() => null)));
+  history.replaceState(null, '', `${location.pathname}${location.search}#/`);
+  location.reload();
 }
 
 export async function importBankFlow(ctx) {

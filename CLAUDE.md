@@ -338,33 +338,52 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
 - Letra: a do sistema (a do Kumo). Tamanhos do Kumo passados a `rem` em
   `app.css`; no computador o tamanho base acompanha o ecrã. Não usar px fixos
   em layout.
-- Teste: um só cartão de cabeçalho. No topo, «Sair» e as ações «Marcar»
-  (estrela na cor da disciplina; marcada fica com fundo suave e estrela
-  dourada) e «Descartar» (ícone vermelho, sempre com confirmação), botões
-  secundários do Kumo separados (`.qtool`; no telemóvel só ícone, 44 px). No
+- Teste: um só cartão de cabeçalho. No topo, «Sair» e as ações, botões
+  secundários do Kumo separados (`.qtool`; no telemóvel só ícone, 44 px):
+  «Marcar» (estrela dourada; marcada fica com fundo amarelo; guarda-se em
+  «Questões marcadas»), «Assinalar» (bandeira laranja; só neste teste, para
+  voltar a ela e rever no resultado, tecla F) e «Descartar» (ícone vermelho,
+  sempre com confirmação). No
   corpo: azulejo da disciplina e o **relógio**: com tempo limite, contagem
   decrescente num anel que se esvazia (vermelho nos últimos 10 % ou 5 min);
   sem limite, só o tempo decorrido, sem anel. Em baixo, a barra «5 / 20».
 - **Lista de questões** (`qrail` em `quiz.js`): em ecrãs com 1100 px ou mais,
-  coluna à esquerda da questão, fixa ao descer e com deslocamento próprio.
-  Cada linha: número, início do enunciado (duas linhas), estrela se marcada
-  e marca de estado (certa, errada, parcial, respondida, por responder),
-  nunca só por cor. A atual vai com o número no gradiente. Em baixo, quantas
-  faltam e «Terminar teste». Em ecrãs mais estreitos a mesma lista abre numa
-  folha pelo botão do rodapé (tecla M), com legenda, «Descartar» e
-  «Terminar teste».
+  painel encostado à direita, de cima a baixo, como a barra lateral à
+  esquerda mas neutro (sem azul da marca, porque está dentro da cor da
+  disciplina). Recolhe-se até ficar só com os números (tecla M ou botão no
+  topo; fica em `settings.qrail`, recolhido por defeito); o conteúdo e o
+  rodapé do teste afastam-se dele (`--qside`). Expandido, cada linha tem
+  número, início do enunciado (duas linhas), bandeira se assinalada,
+  estrela se marcada e marca de estado (certa, errada, parcial, respondida,
+  por responder), nunca só por cor; recolhido, o número com as marcas nos
+  cantos. A atual vai com o número no gradiente. Em baixo, quantas faltam,
+  a dica do realce e «Terminar teste». Em ecrãs mais estreitos a mesma lista
+  abre numa folha pelo botão do rodapé, do mesmo tamanho que «Anterior».
 - **Questão** (`renderQuestion`): quatro partes, `q-top` (enunciado),
   `q-ctx` (imagem, caso, valores), `q-ans` (respostas) e `q-fb` (correção).
-  O enunciado vai sempre em cima, a toda a largura e em letra grande; é o
-  mais importante. A classe `layout-*` diz o que a questão tem:
-  `stem` (só enunciado: coluna central estreita; opções curtas em duas
-  colunas), `case`, `labs`, `image` e `image-case`. Na horizontal, quando a
-  própria questão tem pelo menos 44 rem de largura (container query em
-  `.q-wrap`, porque a lista e a barra lateral tiram espaço), com
-  contexto: contexto à esquerda, fixo ao descer e com deslocamento próprio,
-  respostas e correção à direita; as proporções mudam com o tipo (imagem
-  mais larga, só análises mais estreita). Na vertical: enunciado, contexto,
-  respostas, correção.
+  Lê-se primeiro o contexto: o enunciado, em letra grande, fica logo antes
+  das opções. A classe `layout-*` diz o que a questão tem: `stem` (só
+  enunciado: coluna central; opções curtas em duas colunas), `case`, `labs`,
+  `image` e `image-case`. Na vertical: contexto, enunciado, respostas,
+  correção. Na horizontal, quando a própria questão tem pelo menos 52 rem
+  de largura (container query em `.q-wrap`, porque as barras laterais tiram
+  espaço): contexto à esquerda, fixo ao descer e com deslocamento próprio;
+  enunciado, respostas e correção à direita; as proporções mudam com o tipo.
+  Mais estreito, empilha como na vertical.
+- **Opções de escolha múltipla**: cada opção é um `div` com papel de rádio
+  (ou caixa), e não um `<button>`, para o texto se poder selecionar; responde
+  a clique, Espaço, Enter e às teclas A–E/1–5, e ignora o clique que termina
+  uma seleção de texto. Cada uma tem um botão para a **riscar** (eliminar
+  mentalmente; texto riscado e esbatido), só enquanto não está corrigida.
+- **Realce** (`js/components/highlight.js`): selecionar texto no enunciado,
+  no caso, na tabela de valores, nas opções, nos porquês, na explicação ou
+  no raciocínio pinta-o a amarelo por trás (`mark.hl`); tocar num realce
+  apaga-o. As zonas têm `data-hl` com uma chave estável e os realces
+  guardam-se como intervalos de caracteres, por isso sobrevivem a cada novo
+  desenho. No ecrã tátil realça-se quando a seleção para de mudar.
+- Sessão de teste: além das respostas, guarda `flags` (assinaladas),
+  `strike` (opções riscadas) e `hl` (realces), só desse teste. O resultado
+  mostra as assinaladas (filtro «Assinaladas») e os realces.
 - **Correção** (`q-fb`): cartão com o veredito como cabeçalho (verde, vermelho
   ou âmbar, com ícone e texto), explicação, raciocínio recolhível e fonte em
   rodapé. Depois de responder, a página desce até o veredito ficar a um
@@ -383,15 +402,20 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
   com disciplinas são pastas que se fecham). Um teste em curso aparece no
   cartão da disciplina, com o título e «X de N respondidas» ao lado de
   «Continuar teste»; só os testes sem disciplina têm faixa própria.
+- Dentro do teste usa-se menos a cor da disciplina: o topo do enunciado, o
+  topo da tabela de valores, as letras das opções, o painel da lista e o
+  relógio sem limite são neutros. A cor fica no cabeçalho do teste, no
+  cabeçalho do caso, na opção escolhida, no número da questão e no anel.
 - Casos clínicos (`js/components/case.js`): doente, texto e **uma só tabela
   de valores** com tudo junto: o que se lê do texto com o índice de
   `js/components/clinical.js` (sinais vitais, avaliação à cabeceira,
   antropometria, análises escritas no texto) e as análises do campo `labs`,
   em grupos separados por uma linha discreta. Cada linha: ícone, sigla, valor,
-  unidade e nota (ar ambiente, axilar, ortostatismo…). Um interruptor
-  «Referências» mostra ou esconde a coluna de referência e o «alto/baixo» das
-  análises (fica em `settings.caseRefs`). Nos sinais vitais nunca há «alto» ou
-  «baixo». No telemóvel a tabela desliza na horizontal.
+  unidade e nota (ar ambiente, axilar, ortostatismo…). A coluna de
+  referência tem só o intervalo, sem cores, ícones nem «alto/baixo» (a fonte
+  fica no título da célula). Um botão que diz o que faz, «Mostrar
+  referências» / «Esconder referências», mostra ou esconde a coluna (fica em
+  `settings.caseRefs`). No telemóvel a tabela desliza na horizontal.
 - Depois de responder, a altura da questão acompanha a mudança e a correção,
   as explicações e a referência entram por ordem com um desvanecer curto
   (`smoothRedraw` em `quiz.js`; nada com movimento reduzido).
@@ -416,6 +440,11 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
 - Alvos de toque de pelo menos 44 px (`app.css` alarga os do Kumo em ecrãs
   tácteis); estado nunca só por cor.
 - Sem números inventados: todas as estatísticas vêm das respostas reais.
+- Definições, «Atualizar e reiniciar»: «Recarregar» volta a pedir ao servidor
+  (sem cache) os ficheiros que a página carregou e recarrega, sem tocar no
+  progresso; «Apagar tudo» (com confirmação) corre `store.wipeEverything()`,
+  que apaga só as chaves do site (`vq2.*` e as antigas `mq_*`; no github.io
+  o localStorage é partilhado com outros projetos), e recarrega.
 - O teste guarda o tempo de cada questão (`session.times`); o resultado mostra
   o tempo médio por resposta (sem gráfico).
 

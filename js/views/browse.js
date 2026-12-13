@@ -119,6 +119,7 @@ export default async function browse(ctx) {
           }, store.isStarred(q.id) ? 'Desmarcar' : 'Marcar'),
           h('span', { class: `${K.text['mono-secondary']} qid` }, q.id)));
       body.querySelectorAll('.choice, .blank, .order button, input.open-input, .word').forEach((el) => { el.disabled = true; });
+      body.querySelectorAll('.choice').forEach((el) => { el.setAttribute('aria-disabled', 'true'); el.removeAttribute('tabindex'); });
     };
     det.addEventListener('toggle', () => { if (det.open && !body.childElementCount) drawBody(); });
     return det;

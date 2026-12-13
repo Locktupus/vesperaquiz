@@ -4,6 +4,7 @@ import * as store from '../store.js';
 import { questionsByIds, subjectMeta } from '../data.js';
 import { commit, grade, isAnswered, choiceOrder } from '../engine.js';
 import { renderQuestion } from '../components/question.js';
+import { applyHighlights, attachHighlighter } from '../components/highlight.js';
 
 export default async function quiz(ctx) {
   const [sid] = ctx.params;
@@ -42,22 +43,42 @@ export default async function quiz(ctx) {
   const track = h('div', { class: `${K.meter.track} track`, role: 'progressbar', 'aria-label': 'Questões respondidas', 'aria-valuemin': '0', 'aria-valuemax': String(s.ids.length) }, progressFill);
   const countEl = h('span', { class: 'count', 'aria-hidden': 'true' });
   s.times = s.times || {};
-  const starBtn = button({ variant: 'secondary', class: 'qtool star', 'aria-pressed': 'false', title: 'Marcar para rever (S)', onclick: () => toggleStar() }, icon('star'), h('span', { class: 'tool-label' }, 'Marcar'));
+  // Só deste teste: assinaladas, opções riscadas e realces. Ficam na sessão
+  // (para o resultado e para continuar mais tarde), não no progresso geral.
+  s.flags = s.flags || [];
+  s.strike = s.strike || {};
+  s.hl = s.hl || {};
+  const starBtn = button({ variant: 'secondary', class: 'qtool star', 'aria-pressed': 'false', title: 'Marcar para rever em «Questões marcadas» (S)', onclick: () => toggleStar() }, icon('star'), h('span', { class: 'tool-label' }, 'Marcar'));
+  const flagBtn = button({ variant: 'secondary', class: 'qtool flag', 'aria-pressed': 'false', title: 'Assinalar só neste teste, para voltar a ela (F)', onclick: () => toggleFlag() }, icon('flag'), h('span', { class: 'tool-label' }, 'Assinalar'));
   const discardBtn = button({ variant: 'secondary', class: 'qtool discard', title: 'Descartar este teste', onclick: () => discard() }, icon('trash'), h('span', { class: 'tool-label' }, 'Descartar'));
-  const prevBtn = button({ variant: 'secondary', size: 'lg', icon: 'caret-left', 'aria-label': 'Questão anterior', onclick: () => go(s.cur - 1) }, h('span', { class: 'prev-label' }, 'Anterior'));
+  const prevBtn = button({ variant: 'secondary', size: 'lg', icon: 'caret-left', class: 'prev', 'aria-label': 'Questão anterior', onclick: () => go(s.cur - 1) }, h('span', { class: 'prev-label' }, 'Anterior'));
   let mainBtn = button({ variant: 'primary', size: 'lg', class: 'next' });
-  const gridBtn = button({ variant: 'secondary', size: 'lg', square: true, icon: 'list-numbers', class: 'nav-btn', 'aria-label': 'Lista de questões', 'aria-haspopup': 'dialog', onclick: () => openNav() });
+  const gridBtn = button({ variant: 'secondary', size: 'lg', icon: 'list-numbers', class: 'nav-btn', 'aria-label': 'Lista de questões', 'aria-haspopup': 'dialog', onclick: () => openNav() }, h('span', { class: 'prev-label' }, 'Questões'));
 
-  /* lista lateral de questões (horizontal larga); no resto abre-se numa folha */
-  const railList = h('ol', { class: 'qr-list', 'aria-label': 'Questões do teste' });
+  /* Lista de questões: painel encostado à direita (como a barra lateral, à
+     esquerda), recolhível até ficar só com os números. Em ecrãs estreitos não
+     aparece; abre-se numa folha pelo botão do rodapé. */
+  const railList = h('ol', { class: 'qr-list', id: 'qrail-list', 'aria-label': 'Questões do teste' });
   const railCount = h('span', { class: 'qr-count' });
   const railLeft = h('p', { class: 'qr-left' });
-  const rail = h('aside', { class: `${K.layerCard.root} qrail`, 'aria-labelledby': 'qrail-title' },
-    h('div', { class: `${K.layerCard.secondary} kcard-head` },
-      h('span', { class: 'kcard-title', id: 'qrail-title' }, icon('list-numbers'), 'Questões'), railCount),
-    h('div', { class: `${K.layerCard.primary} qrail-body` }, railList),
+  const railToggle = h('button', { type: 'button', class: 'qrail-toggle', 'aria-controls': 'qrail-list', onclick: () => setRail(document.body.dataset.qrail !== 'expanded') }, icon('sidebar-simple'));
+  const finishBtn = button({ variant: 'secondary', class: 'block qrail-finish', icon: 'flag-checkered', title: 'Terminar teste', onclick: () => finish() }, h('span', { class: 'qrail-label' }, 'Terminar teste'));
+  const rail = h('aside', { class: 'qrail', 'aria-labelledby': 'qrail-title' },
+    h('div', { class: 'qrail-head' }, railToggle, h('span', { class: 'qrail-title', id: 'qrail-title' }, 'Questões'), railCount),
+    h('div', { class: 'qrail-body' }, railList),
     h('div', { class: 'qrail-foot' }, railLeft,
-      button({ variant: 'secondary', class: 'block', icon: 'flag-checkered', onclick: () => finish() }, 'Terminar teste')));
+      h('p', { class: 'qr-hint' }, icon('highlighter'), 'Selecione texto para o realçar; toque no realce para o apagar.'),
+      finishBtn));
+  function setRail(open, persist = true) {
+    document.body.dataset.qrail = open ? 'expanded' : 'collapsed';
+    railToggle.setAttribute('aria-expanded', String(open));
+    railToggle.setAttribute('aria-label', open ? 'Recolher a lista de questões' : 'Expandir a lista de questões');
+    railToggle.title = `${open ? 'Recolher' : 'Expandir'} (M)`;
+    if (persist) store.setSetting('qrail', open ? 'expanded' : 'collapsed');
+  }
+  document.body.classList.add('has-qrail');
+  setRail(store.settings().qrail === 'expanded', false);
+  ctx.onLeave(() => { document.body.classList.remove('has-qrail'); delete document.body.dataset.qrail; });
 
   const chips = [badge('secondary', icon('list-checks'), `${s.ids.length} questões`), badge('secondary', icon(immediate ? 'check-circle' : 'clipboard-text'), modeTxt)];
   if (s.config.timer) chips.unshift(badge('secondary', icon('timer'), `${s.config.timer} min`));
@@ -66,14 +87,15 @@ export default async function quiz(ctx) {
     h('section', { class: `${K.layerCard.root} quiz-head`, 'aria-labelledby': 'quiz-title' },
       h('div', { class: `${K.layerCard.secondary} kcard-head runner-nav` },
         button({ variant: 'ghost', size: 'sm', icon: 'caret-left', href: exitHref, class: 'backlink', onclick: () => { save(); toast('Progresso guardado. Pode continuar mais tarde.'); } }, 'Sair', h('span', { class: 'sr-only' }, ' do teste (o progresso fica guardado)')),
-        h('div', { class: 'tools', role: 'toolbar', 'aria-label': 'Ações do teste' }, starBtn, discardBtn)),
+        h('div', { class: 'tools', role: 'toolbar', 'aria-label': 'Ações do teste' }, starBtn, flagBtn, discardBtn)),
       h('div', { class: `${K.layerCard.primary} quiz-head-in` },
         headTile,
         h('div', { class: 'quiz-head-text' }, h('div', { id: 'quiz-title' }, headTitle), headSub, h('div', { class: 'quiz-chips' }, chips)),
         clock),
       h('div', { class: 'quiz-progress' }, track, countEl)),
     missing.length ? kbanner({ variant: 'alert', icon: 'info', class: 'quiz-note' }, `${missing.length === 1 ? 'Uma questão foi removida' : `${missing.length} questões foram removidas`} do banco desde que este teste começou.`) : null,
-    h('div', { class: 'runner-body' }, rail, qBox),
+    h('div', { class: 'runner-body' }, qBox),
+    rail,
     h('div', { class: 'runner-foot' }, h('div', { class: 'runner-foot-in' }, prevBtn, gridBtn, mainBtn))].filter(Boolean));
 
   const current = () => map.get(s.ids[s.cur]);
@@ -102,15 +124,18 @@ export default async function quiz(ctx) {
       const { q } = map.get(id);
       const [key, label, ic] = stateOf(id);
       const starred = store.isStarred(id);
+      const flagged = s.flags.includes(id);
       const cur = i === s.cur;
       return h('li', null, h('button', {
         type: 'button', class: `qr-item is-${key}${cur ? ' is-current' : ''}`, 'aria-current': cur ? 'step' : null,
-        'aria-label': `Questão ${i + 1}, ${label}${starred ? ', marcada' : ''}${cur ? ', atual' : ''}: ${snippet(q).slice(0, 90)}`,
+        'aria-label': `Questão ${i + 1}, ${label}${flagged ? ', assinalada' : ''}${starred ? ', marcada' : ''}${cur ? ', atual' : ''}: ${snippet(q).slice(0, 90)}`,
+        title: `${i + 1}. ${snippet(q).slice(0, 120)}`,
         onclick: () => onPick(i),
       },
       h('span', { class: 'qr-num', 'aria-hidden': 'true' }, String(i + 1)),
       h('span', { class: 'qr-text', 'aria-hidden': 'true' }, snippet(q)),
       h('span', { class: 'qr-side', 'aria-hidden': 'true' },
+        flagged ? icon('flag-fill', 'qr-flag') : null,
         starred ? icon('star-fill', 'qr-star') : null,
         h('span', { class: `qr-mark ${key}` }, ic ? icon(ic) : null))));
     });
@@ -132,7 +157,7 @@ export default async function quiz(ctx) {
       else if (r.bottom > lr.bottom - 4) railList.scrollTop += r.bottom - lr.bottom + 8;
     }
   }
-  const railShown = () => rail.offsetParent !== null;
+  const railShown = () => getComputedStyle(rail).display !== 'none';
   const save = () => store.saveSession(s);
 
   function draw({ keepFocus = false } = {}) {
@@ -148,6 +173,10 @@ export default async function quiz(ctx) {
     starBtn.setAttribute('aria-pressed', String(starred));
     starBtn.replaceChildren(icon(starred ? 'star-fill' : 'star'), h('span', { class: 'tool-label' }, starred ? 'Marcada' : 'Marcar'));
     starBtn.setAttribute('aria-label', 'Marcar esta questão para rever');
+    const flagged = s.flags.includes(q.id);
+    flagBtn.setAttribute('aria-pressed', String(flagged));
+    flagBtn.replaceChildren(icon(flagged ? 'flag-fill' : 'flag'), h('span', { class: 'tool-label' }, flagged ? 'Assinalada' : 'Assinalar'));
+    flagBtn.setAttribute('aria-label', 'Assinalar esta questão neste teste');
     prevBtn.disabled = s.cur === 0;
 
     drawRail();
@@ -155,11 +184,14 @@ export default async function quiz(ctx) {
       q, subject, seed: s.seed, answer: s.answers[q.id], result, immediate, number: s.cur + 1, total: s.ids.length,
       onAnswer: (a, opts = {}) => onAnswer(q, a, opts),
       onOverride: () => override(q),
+      struck: new Set(s.strike[q.id] || []),
+      onStrike: (orig) => toggleStrike(q, orig),
     });
     qBox.replaceChildren(node);
+    applyHighlights(qBox, s.hl[q.id]);
 
     setMain(immediate ? !!result : isAnswered(q, s.answers[q.id]));
-    if (!keepFocus) focusIfKeyboard(qBox.querySelector('.choice:not([disabled]), .blank, input.open-input, .order button:not([disabled])'));
+    if (!keepFocus) focusIfKeyboard(qBox.querySelector('.choice:not([aria-disabled="true"]), .blank, input.open-input, .order button:not([disabled])'));
   }
 
   /* botão principal: cheio quando já há resposta, discreto quando é para saltar */
@@ -266,6 +298,22 @@ export default async function quiz(ctx) {
     window.scrollTo({ top: 0 });
   }
 
+  function toggleFlag() {
+    const id = current().q.id;
+    const on = !s.flags.includes(id);
+    s.flags = on ? [...s.flags, id] : s.flags.filter((x) => x !== id);
+    save(); draw({ keepFocus: true });
+    toast(on ? 'Assinalada neste teste.' : 'Já não está assinalada.');
+  }
+
+  function toggleStrike(q, orig) {
+    const cur = new Set(s.strike[q.id] || []);
+    cur.has(orig) ? cur.delete(orig) : cur.add(orig);
+    if (cur.size) s.strike[q.id] = [...cur]; else delete s.strike[q.id];
+    save(); draw({ keepFocus: true });
+    focusIfKeyboard(qBox.querySelector(`.strike-btn[data-orig="${orig}"]`));
+  }
+
   function toggleStar() {
     const on = store.toggleStar(current().q.id);
     draw({ keepFocus: true });
@@ -273,7 +321,6 @@ export default async function quiz(ctx) {
   }
 
   function openNav() {
-    if (railShown()) { railList.querySelector('.is-current')?.focus({ preventScroll: true }); return; }
     const list = h('ol', { class: 'qr-list in-sheet', 'aria-label': 'Questões do teste' }, listItems((i) => { sh.close(); go(i); }));
     const left = s.ids.filter((id) => !answeredAt(id)).length;
     const sh = sheet({
@@ -286,7 +333,9 @@ export default async function quiz(ctx) {
             h('span', null, h('span', { class: 'qr-mark bad' }, icon('x')), 'Errada'),
           ] : h('span', null, h('span', { class: 'qr-mark answered' }), 'Respondida'),
           h('span', null, h('span', { class: 'qr-mark none' }), 'Por responder'),
+          h('span', null, icon('flag-fill', 'qr-flag'), 'Assinalada'),
           h('span', null, icon('star-fill', 'qr-star'), 'Marcada')),
+        h('p', { class: 'qr-hint' }, icon('highlighter'), 'Selecione texto para o realçar; toque no realce para o apagar.'),
         left ? h('p', { class: `${K.text.secondary} nav-left` }, `${left === 1 ? 'Falta 1 questão' : `Faltam ${left} questões`} por responder.`) : null),
       foot: [
         button({ variant: 'secondary', icon: 'trash', class: 'discard', onclick: () => { sh.close(); discard(); } }, 'Descartar'),
@@ -365,8 +414,15 @@ export default async function quiz(ctx) {
       if (confirm && !e.target.closest('button')) { confirm.click(); e.preventDefault(); }
       else if (!e.target.closest('button, a')) { mainBtn.click(); e.preventDefault(); }
     } else if (key === 's') { toggleStar(); e.preventDefault(); }
-    else if (key === 'm') { openNav(); e.preventDefault(); }
+    else if (key === 'f') { toggleFlag(); e.preventDefault(); }
+    else if (key === 'm') { if (railShown()) setRail(document.body.dataset.qrail !== 'expanded'); else openNav(); e.preventDefault(); }
   });
+
+  const detachHl = attachHighlighter(qBox, {
+    get: () => s.hl[current().q.id],
+    set: (d) => { const id = current().q.id; if (Object.keys(d).length) s.hl[id] = d; else delete s.hl[id]; save(); },
+  });
+  ctx.onLeave(detachHl);
 
   draw();
   return root;

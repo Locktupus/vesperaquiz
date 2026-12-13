@@ -146,6 +146,23 @@ export function importAll(data) {
   return { added };
 }
 
+/**
+ * Apaga tudo o que este site guardou no browser: progresso, testes, marcadas,
+ * predefinições, bancos importados, definições e o progresso da versão antiga
+ * (mq_*), para não voltar a ser recuperado. Só toca nas chaves do site: no
+ * github.io o localStorage é partilhado com outros projetos do mesmo utilizador.
+ */
+export function wipeEverything() {
+  let keys = [];
+  try { keys = Object.keys(localStorage); } catch { return; }
+  for (const k of keys) {
+    if (k.startsWith('vq2.') || k.startsWith('mq_progress_') || k === 'mq_imported_bank') {
+      try { localStorage.removeItem(k); } catch { /* ignorar */ }
+    }
+  }
+  attemptsCache = null; starsCache = null; invalidate();
+}
+
 export function clearAll() {
   for (const k of [K.attempts, K.stars, K.sessions, K.presets]) localStorage.removeItem(k);
   attemptsCache = null; starsCache = null; invalidate();
