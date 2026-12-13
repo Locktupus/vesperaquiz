@@ -1,13 +1,100 @@
 {
   "version": 2,
+  "curriculum": {
+    "source": "NOVA Medical School, plano curricular do Mestrado Integrado em Medicina, brochura 2025/2026",
+    "years": [
+      {
+        "year": 1,
+        "terms": [
+          {
+            "semester": 1,
+            "units": [
+              "Anatomia 1",
+              "Biologia Celular e Molecular",
+              "Fisiologia 1",
+              "Suporte Básico de Vida",
+              "Introdução à Medicina"
+            ]
+          },
+          {
+            "semester": 2,
+            "units": [
+              "Histologia e Embriologia",
+              "Anatomia 2",
+              "Bioquímica Nutricional",
+              "Fisiologia 2"
+            ]
+          }
+        ]
+      },
+      {
+        "year": 2,
+        "terms": [
+          {
+            "semester": 1,
+            "units": [
+              "Genética",
+              "Anatomia Patológica 1",
+              "Farmacologia 1",
+              "Fisiopatologia 1",
+              "Fundamentos de Neurociências"
+            ]
+          },
+          {
+            "semester": 2,
+            "units": [
+              "Anatomia Patológica 2",
+              "Fisiopatologia 2",
+              "Introdução à Prática Clínica",
+              "Farmacologia 2",
+              "Microbiologia Básica"
+            ]
+          }
+        ]
+      },
+      {
+        "year": 3,
+        "terms": [
+          {
+            "semester": 1,
+            "units": [
+              "Ética, Medicina e Sociedade"
+            ]
+          },
+          {
+            "semester": 2,
+            "units": [
+              "Imagiologia"
+            ]
+          },
+          {
+            "semester": null,
+            "units": [
+              "Infeção: do diagnóstico laboratorial à clínica",
+              "Imunologia",
+              "Cirurgia Geral",
+              "Saúde Pública e Epidemiologia",
+              "Bioestatística",
+              "Medicina Interna",
+              "Medicina Laboratorial"
+            ]
+          }
+        ]
+      }
+    ]
+  },
   "subjects": [
     {
       "id": "histologia-embriologia",
       "name": "Histologia e Embriologia",
       "description": "Tecidos, órgãos e sistemas ao microscópio, e o desenvolvimento embrionário de cada um. Inclui exames de anos anteriores e questões do manual Muito Convenientemente H&E.",
       "prefix": "he",
+      "year": 1,
+      "semester": 2,
+      "unit": "Histologia e Embriologia",
       "icon": "microscope",
       "color": "#D3125B",
+      "pattern": "seda",
       "count": 400,
       "shards": [
         "exames.json",
@@ -61,8 +148,12 @@
       "name": "Bioquímica Nutricional",
       "description": "Metabolismo dos glícidos, lípidos e compostos azotados, e vitaminas, a partir da compilação de exames de Luisa Pinto.",
       "prefix": "bq",
+      "year": 1,
+      "semester": 2,
+      "unit": "Bioquímica Nutricional",
       "icon": "flask",
       "color": "#A35C00",
+      "pattern": "feixes",
       "count": 147,
       "shards": [
         "compilacao-luisa-pinto.json",
@@ -106,8 +197,12 @@
       "name": "Fisiologia",
       "description": "Fisiologia renal em casos clínicos, com análises, baseada no capítulo 6 do Costanzo.",
       "prefix": "fi",
+      "year": 1,
+      "semester": 2,
+      "unit": "Fisiologia 2",
       "icon": "heartbeat",
       "color": "#CC3D0A",
+      "pattern": "nevoa",
       "count": 22,
       "shards": [
         "renal-casos-clinicos.json",

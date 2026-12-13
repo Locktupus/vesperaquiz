@@ -51,6 +51,13 @@ export default async function settingsView(ctx) {
       listRow({ onclick: () => importBankFlow(ctx), lead: h('span', { class: 'row-icon' }, icon('file-arrow-up')), title: 'Importar ficheiro de questões', chevron: false }),
     ]))));
 
+  /* conteúdo */
+  col.append(h('section', { class: 'section', 'aria-labelledby': 'h-content' },
+    sectionHead({ title: 'Escrever questões', id: 'h-content', sub: 'Referência para quem acrescenta casos clínicos ao banco.' }),
+    layerCard({ tag: 'div', bodyClass: 'flush' }, list([
+      listRow({ href: '#/valores', lead: h('span', { class: 'row-icon' }, icon('stethoscope')), title: 'Índice de valores clínicos', sub: 'Sinais vitais, escalas, antropometria e análises: como escrever e como aparecem.' }),
+    ]))));
+
   /* atalhos */
   const keys = [['1 a 5 ou A a E', 'Escolher uma opção'], ['Enter', 'Confirmar ou passar à seguinte'], ['← →', 'Questão anterior ou seguinte'], ['S', 'Marcar a questão'], ['M', 'Abrir o mapa de questões'], ['Ctrl B', 'Recolher ou expandir a barra lateral']];
   col.append(h('section', { class: 'section', 'aria-labelledby': 'h-keys' },

@@ -1,9 +1,10 @@
 // Arranque, navegação e moldura da aplicação.
 import { h, icon, toast, emptyState, subjectTile, button } from './ui.js';
 import { K, input as kinput } from './kumo.js';
-import { applyAccent } from './color.js';
+import { applyAccent, paintStyle, BRAND, BRAND_PATTERN } from './color.js';
+import { groupSubjects, yearLabel, semesterShort } from './curriculum.js';
 import * as store from './store.js';
-import { loadCatalog } from './data.js';
+import { loadCatalog, loadCurriculum } from './data.js';
 import { migrateOldProgress } from './legacy.js';
 
 const ROUTES = [
@@ -15,6 +16,7 @@ const ROUTES = [
   [/^\/resultado\/([\w-]+)\/?$/, () => import('./views/results.js'), 'results'],
   [/^\/estatisticas\/?$/, () => import('./views/stats.js'), 'stats'],
   [/^\/definicoes\/?$/, () => import('./views/settings.js'), 'settings'],
+  [/^\/valores\/?$/, () => import('./views/clinical.js'), 'settings'],
 ];
 
 const NAV = [
@@ -89,14 +91,14 @@ function buildShell() {
   }, h('div', { class: SB.container, dataset: { sidebar: 'content-container' } },
     h('div', { class: SB.header, dataset: { sidebar: 'header' } },
       h('a', { class: 'side-brand', href: '#/', 'aria-label': 'Véspera, início' },
-        h('span', { class: 'brand-mark' }, icon('book-open')), h('b', null, 'Véspera')),
+        h('span', { class: 'brand-mark gtile sm', style: paintStyle(BRAND, BRAND_PATTERN, false) }, icon('book-open')), h('b', null, 'Véspera')),
       trigger),
     h('div', { class: SB.content, dataset: { sidebar: 'content' } },
       h('div', { class: `${SB.viewport} side-scroll`, dataset: { sidebar: 'viewport' } },
         h('div', { class: SB.viewportInner },
           search,
           group(null, NAV.map(([href, ic, text, key]) => menuButton({ href, ic, text, key }))),
-          group('Disciplinas', [], 'side-subjects')))),
+          h('div', { id: 'side-subjects' })))),
     h('div', { class: `${SB.footer} side-foot`, dataset: { sidebar: 'footer' } },
       icon('hard-drives', SB.buttonIcon), h('span', null, 'Progresso guardado neste browser'))));
 
@@ -120,8 +122,11 @@ async function fillSidebarSubjects(currentId) {
   const box = document.getElementById('side-subjects');
   if (!box) return;
   try {
-    const list = await loadCatalog();
-    box.replaceChildren(...list.map((s) => menuButton({ href: `#/d/${s.id}`, ic: s.icon, text: s.name, key: `subject:${s.id}`, color: s.color })));
+    const [list, curriculum] = await Promise.all([loadCatalog(), loadCurriculum()]);
+    box.replaceChildren(...groupSubjects(curriculum, list).map((g, i) => group(
+      g.year ? `${yearLabel(g.year)} · ${semesterShort(g.semester)}` : g.label,
+      g.subjects.map((s) => menuButton({ href: `#/d/${s.id}`, ic: s.icon, text: s.name, key: `subject:${s.id}`, color: s.color })),
+      `side-g${i}`)));
     markNav(currentNav, currentId);
   } catch { box.replaceChildren(); }
 }

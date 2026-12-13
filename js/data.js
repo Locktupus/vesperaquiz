@@ -34,6 +34,12 @@ export async function loadCatalog() {
   return [...catalog.subjects, ...local];
 }
 
+/** Estrutura do curso (anos, semestres e unidades curriculares), de subjects.json. */
+export async function loadCurriculum() {
+  await loadCatalog();
+  return catalog.curriculum || { years: [] };
+}
+
 export async function subjectMeta(id) {
   return (await loadCatalog()).find((s) => s.id === id) || null;
 }

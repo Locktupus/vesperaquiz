@@ -1,9 +1,11 @@
 import { h, icon, plural, pct, fmtDate, confirmDialog, sheet, toast, button, subjectTile } from '../ui.js';
 import { K, badge, layerCard, meter, banner as kbanner } from '../kumo.js';
-import { accentStyle } from '../color.js';
-import { pageHeader, sectionHead, statCard, list, listRow } from '../components/blocks.js';
+import { accentStyle, BRAND, BRAND_PATTERN } from '../color.js';
+import { buildTree, termLabel, yearLabel } from '../curriculum.js';
+import { tabs } from '../kumo.js';
+import { pageHeader, sectionHead, statCard, list, listRow, iconTile } from '../components/blocks.js';
 import * as store from '../store.js';
-import { loadCatalog, loadAll, loadSubject } from '../data.js';
+import { loadCatalog, loadAll, loadSubject, loadCurriculum } from '../data.js';
 import { createSession, pickIds, newSeed, subjectProgress, streakDays, sessionScore, filterQuestions, EMPTY_FILTERS } from '../engine.js';
 import { importBankFlow, importBankFile } from './settings.js';
 
@@ -28,7 +30,8 @@ export default async function home(ctx) {
   /* cabeçalho */
   const today = new Date().toLocaleDateString('pt-PT', { weekday: 'long', day: 'numeric', month: 'long' });
   root.append(pageHeader({
-    tile: h('span', { class: 'gtile lg brand-tile' }, icon('book-open')),
+    cover: { color: BRAND, pattern: BRAND_PATTERN },
+    tile: iconTile('book-open', BRAND, BRAND_PATTERN, 'xl'),
     kicker: `${greeting()}. ${today.replace(/^./, (c) => c.toUpperCase())}.`,
     title: 'Véspera',
     sub: 'Banco de questões da NOVA Medicina: casos clínicos, exames de anos anteriores e bancos temáticos.',
@@ -65,12 +68,11 @@ export default async function home(ctx) {
 
   /* coluna principal */
   const mainCol = h('div');
-  mainCol.append(h('section', { 'aria-labelledby': 'h-subjects' },
-    sectionHead({ title: 'Disciplinas', id: 'h-subjects', sub: 'Escolha uma disciplina para ver tópicos, predefinições e progresso.' }),
-    loaded.length
-      ? h('div', { class: 'subject-list' }, loaded.map((s) => subjectCard(s, active.find((a) => a.subject === s.id))))
-      : kbanner({ variant: 'error', icon: 'warning' }, 'Não foi possível carregar as disciplinas. Verifique a ligação e recarregue a página.'),
-    dropzone(ctx)));
+  mainCol.append(loaded.length
+    ? courseSection(ctx, await loadCurriculum(), loaded, active)
+    : h('section', null, sectionHead({ title: 'O curso', id: 'h-subjects' }),
+      kbanner({ variant: 'error', icon: 'warning' }, 'Não foi possível carregar as disciplinas. Verifique a ligação e recarregue a página.')));
+  mainCol.append(dropzone(ctx));
 
   const presets = [];
   for (const s of loaded) for (const p of [...(s.presets || []), ...store.userPresets(s.id)]) presets.push({ s, p });
@@ -109,6 +111,66 @@ export default async function home(ctx) {
 
   root.append(h('div', { class: 'layout-2 section' }, mainCol, aside));
   return root;
+}
+
+/* O curso arrumado em pastas: separadores por ano, um bloco por semestre. */
+function courseSection(ctx, curriculum, loaded, active) {
+  const { years, extra } = buildTree(curriculum, loaded);
+  const withSubjects = years.filter((y) => y.terms.some((t) => t.items.some((i) => i.subject)));
+  const asked = Number(ctx.query.get('ano'));
+  const saved = Number(store.settings().year);
+  let year = years.find((y) => y.year === asked)?.year || years.find((y) => y.year === saved)?.year || withSubjects[0]?.year || years[0]?.year;
+  const body = h('div', { class: 'course-body' });
+
+  const draw = () => {
+    const y = years.find((x) => x.year === year);
+    if (!y) { body.replaceChildren(); return; }
+    const empty = !y.terms.some((t) => t.items.some((i) => i.subject));
+    body.replaceChildren(...[
+      empty ? h('p', { class: `${K.text.secondary} year-empty` }, `O ${y.label} ainda não tem questões. Abra um semestre para ver as unidades curriculares do plano de estudos.`) : null,
+      ...y.terms.map((t) => termFolder(y, t, active)),
+    ].filter(Boolean));
+  };
+  const head = sectionHead({
+    title: 'O curso', id: 'h-subjects', sub: 'As disciplinas arrumadas por ano e semestre, como no plano de estudos.',
+    actions: years.length > 1 ? tabs({
+      label: 'Ano', value: year,
+      options: years.map((y) => [y.year, yearLabel(y.year)]),
+      onChange: (v) => {
+        year = Number(v); draw(); store.setSetting('year', year);
+        history.replaceState(null, '', `#/?ano=${year}`);
+      },
+    }) : null,
+  });
+  draw();
+  const section = h('section', { 'aria-labelledby': 'h-subjects' }, head, body);
+  if (extra.length) {
+    section.append(h('div', { class: 'term' },
+      h('div', { class: 'term-head' }, icon('folder-open'), h('h3', null, 'Bancos importados'), badge('secondary', plural(extra.length, 'banco', 'bancos'))),
+      h('div', { class: 'subject-list' }, extra.map((s) => subjectCard(s, active.find((a) => a.subject === s.id))))));
+  }
+  return section;
+}
+
+function termFolder(y, t, active) {
+  const ready = t.items.filter((i) => i.subject);
+  const planned = t.items.filter((i) => !i.subject);
+  const questions = ready.reduce((n, i) => n + i.subject.questions.length, 0);
+  const plannedList = planned.length ? h('ul', { class: 'planned', 'aria-label': `Unidades curriculares sem questões, ${y.label}, ${t.label}` },
+    planned.map((i) => h('li', null, icon('folder-simple'), h('span', null, i.unit)))) : null;
+  if (!ready.length) {
+    // Pasta vazia: fechada, abre-se para ver as unidades curriculares que faltam.
+    return h('details', { class: 'term is-empty' },
+      h('summary', { class: 'term-head' }, icon('folder-simple'), h('h3', null, t.label),
+        badge('outline', `${plural(planned.length, 'unidade', 'unidades')}, ainda sem questões`), icon('caret-down', 'chev')),
+      plannedList);
+  }
+  return h('div', { class: 'term' },
+    h('div', { class: 'term-head' }, icon('folder-open'), h('h3', null, t.label),
+      badge('secondary', `${plural(ready.length, 'disciplina', 'disciplinas')} · ${plural(questions, 'questão', 'questões')}`)),
+    h('div', { class: 'subject-list' }, ready.map((i) => subjectCard(i.subject, active.find((a) => a.subject === i.subject.id)))),
+    plannedList ? h('p', { class: 'planned-label' }, 'Ainda sem questões') : null,
+    plannedList);
 }
 
 function subjectCard(s, activeSession) {
@@ -178,7 +240,7 @@ function chooseSubject(ctx, subjects) {
     title: 'Escolha a disciplina', grouped: true, closeLabel: 'Cancelar',
     body: list(subjects.map((s) => listRow({
       onclick: () => { sh.close(); ctx.navigate(`#/d/${s.id}/novo`); },
-      lead: subjectTile(s, 'sm'), title: s.name, sub: plural(s.questions.length, 'questão', 'questões'),
+      lead: subjectTile(s, 'sm'), title: s.name, sub: [termLabel(s, true), plural(s.questions.length, 'questão', 'questões')].filter(Boolean).join(' · '),
     })), 'in-dialog'),
   });
 }

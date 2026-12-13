@@ -1,6 +1,7 @@
 import { h, icon, bar, plural, pct, confirmDialog, toast, button, subjectTile } from '../ui.js';
 import { K, badge, layerCard, banner as kbanner } from '../kumo.js';
 import { pageHeader, sectionHead, statCard, list, listRow } from '../components/blocks.js';
+import { termLabel, yearLabel } from '../curriculum.js';
 import * as store from '../store.js';
 import { loadSubject, resetCatalog, forget } from '../data.js';
 import { createSession, pickIds, newSeed, subjectProgress, filterQuestions, EMPTY_FILTERS } from '../engine.js';
@@ -24,13 +25,14 @@ export default async function subjectView(ctx) {
     ctx.navigate(`#/teste/${sess.id}`);
   };
 
-  root.append(button({ variant: 'ghost', size: 'sm', icon: 'caret-left', href: '#/', class: 'backlink' }, 'Disciplinas'));
+  root.append(button({ variant: 'ghost', size: 'sm', icon: 'caret-left', href: s.year ? `#/?ano=${s.year}` : '#/', class: 'backlink' }, s.year ? yearLabel(s.year) : 'Início'));
 
   /* cabeçalho */
   root.append(pageHeader({
     id: 'h-subj',
-    tile: subjectTile(s, 'lg'),
-    kicker: s.local ? 'Banco importado' : 'Disciplina',
+    cover: { color: s.color, pattern: s.pattern },
+    tile: subjectTile(s, 'xl'),
+    kicker: termLabel(s) || 'Disciplina',
     title: s.name,
     sub: s.description || null,
     actions: [

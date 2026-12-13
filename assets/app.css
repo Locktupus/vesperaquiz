@@ -21,7 +21,10 @@
   --accent-soft: #EDF4FF;
   --accent-mid: #D0DFF6;
   --accent-ink: #033FBE;
-  --grad-accent: linear-gradient(150deg, #0F7AC9 0%, #1548E8 52%, #003AA1 100%);
+  /* Gradiente da marca, sempre o mesmo: cobalto → azul → verde-azulado → verde. */
+  --grad-brand: linear-gradient(120deg, #1548E8 0%, #0B6FDB 38%, #0A8FA6 72%, #17A47C 100%);
+  --grad-accent: var(--grad-brand);
+  --accent-wash: linear-gradient(90deg, #EEF4FF 0%, #E6F6FC 55%, #E5F8EF 100%);
 
   /* Estados da correção, com texto escuro o bastante para 4,5:1 em branco. */
   --ok: #059669;
@@ -105,9 +108,19 @@ a.kbtn[data-variant="primary"] { color: #fff; }
 .kbtn.toggle[aria-pressed="true"] .count { color: inherit; }
 .btn-row { display: flex; gap: var(--s2); flex-wrap: wrap; align-items: center; }
 
+/* Hierarquia da cor:
+   1. identidade: gradiente completo com padrão (capas e azulejos de ícone);
+   2. estrutura: o topo de cada cartão leva uma lavagem clara do gradiente do
+      sítio onde está (marca fora das disciplinas, a cor da disciplina dentro);
+   3. conteúdo: corpo branco, neutro;
+   4. estado: verde e vermelho só para certo e errado. */
+.kcard-head, .case-head, .quiz-head > [data-kumo-part], [data-kumo-component="LayerCard"] > .kcard-head {
+  background: var(--accent-wash) !important; color: var(--accent-ink);
+}
 .kcard-head { gap: var(--s2); }
-.kcard-title { display: inline-flex; align-items: center; gap: var(--s2); color: var(--text-color-kumo-default); }
-.kcard-title .icon { color: var(--text-color-kumo-subtle); }
+.kcard-title { display: inline-flex; align-items: center; gap: var(--s2); color: var(--accent-ink); font-weight: 500; }
+.kcard-title .icon, .stat-label .icon { color: var(--accent); }
+.stat-label { color: var(--accent-ink); }
 .kcard-actions { margin-left: auto; }
 .kcard-body.flush { padding: 0; gap: 0; }
 .kcard > .kcard-body:last-child { flex: 1; }
@@ -115,6 +128,7 @@ a.kbtn[data-variant="primary"] { color: #fff; }
 
 .ktabs { width: fit-content; max-width: 100%; }
 .ktabs .is-active { color: var(--text-color-kumo-default); }
+.ktabs-list button:focus-visible { outline: 2px solid var(--color-kumo-brand); outline-offset: 1px; }
 .ktabs-list button { min-height: 0; }
 
 .kbanner { align-items: center; }
@@ -161,7 +175,6 @@ a.kbtn[data-variant="primary"] { color: #fff; }
 
 /* barra lateral (Sidebar do Kumo) */
 .side-brand { display: flex; align-items: center; gap: 0.625rem; flex: 1; min-width: 0; padding-left: 0.125rem; text-decoration: none; color: var(--text-color-kumo-strong); font-size: var(--text-lg); font-weight: 600; letter-spacing: -0.01em; }
-.brand-mark { width: 1.75rem; height: 1.75rem; border-radius: 0.45rem; display: grid; place-items: center; flex: none; color: #fff; background: #1548E8; background-image: linear-gradient(150deg, #0F7AC9 0%, #1548E8 52%, #003AA1 100%); }
 .brand-mark .icon { width: 1rem; height: 1rem; }
 .app[data-state="collapsed"] .side-brand { display: none; }
 .side-search { position: relative; margin: 0 0 var(--s3); }
@@ -196,6 +209,14 @@ a.kbtn[data-variant="primary"] { color: #fff; }
 /* ---------- cabeçalhos e secções ---------- */
 .backlink { margin: 0 0 var(--s3) -0.5rem; }
 .page-head { display: flex; align-items: center; gap: var(--s4) var(--s5); flex-wrap: wrap; margin-bottom: var(--s6); }
+/* capa: o gradiente com o padrão; o azulejo assenta na borda de baixo */
+.page-top { margin-bottom: var(--s6); }
+.page-cover { height: clamp(6rem, 10vw, 8.5rem); border-radius: 0.875rem; background-color: var(--accent); background-image: var(--pattern), var(--grad-accent); background-size: cover; background-position: center; box-shadow: inset 0 0 0 1px oklch(0% 0 0 / 0.06); }
+.page-head.has-cover { align-items: flex-start; margin: -2.5rem 0 0; padding: 0 var(--s5); }
+.page-head.has-cover > .gtile { box-shadow: 0 0 0 4px var(--color-kumo-canvas), 0 6px 16px oklch(0% 0 0 / 0.12); }
+.page-head.has-cover .page-head-text { padding-top: 3rem; }
+.page-head.has-cover .page-actions { align-self: flex-end; }
+@media (max-width: 640px) { .page-head.has-cover { padding: 0 var(--s2); margin-top: -2.25rem; } .page-head.has-cover .page-head-text { padding-top: 0; flex-basis: 100%; } .page-head.has-cover .page-actions { align-self: auto; } }
 .page-head-text { flex: 1; min-width: min(100%, 18rem); }
 .page-kicker { font-size: var(--text-sm); margin-bottom: 0.15rem; }
 .page-title { font-size: clamp(1.5rem, 1.25rem + 0.9vw, 1.875rem); line-height: 1.2; letter-spacing: -0.015em; }
@@ -240,14 +261,39 @@ a.kbtn[data-variant="primary"] { color: #fff; }
 .resume-text span { color: var(--text-color-kumo-subtle); font-size: var(--text-sm); }
 .resume-actions { display: flex; gap: var(--s2); }
 
-/* azulejo de ícone: o único gradiente da interface, com desvio de matiz */
+/* azulejo de ícone: gradiente com desvio de matiz e o padrão dessa cor */
 .gtile { width: 2.25rem; height: 2.25rem; border-radius: 0.55rem; display: grid; place-items: center; flex: none; color: #fff;
-  background: var(--accent); background-image: var(--grad-accent); box-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.22), inset 0 0 0 1px oklch(0% 0 0 / 0.06); }
+  background-color: var(--accent); background-image: var(--pattern, none), var(--grad-accent); background-size: cover; background-position: center;
+  box-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.22), inset 0 0 0 1px oklch(0% 0 0 / 0.06); }
+.gtile .icon { filter: drop-shadow(0 1px 1px oklch(0% 0 0 / 0.25)); }
+.gtile.xl { width: 4.5rem; height: 4.5rem; border-radius: 1rem; }
+.gtile.xl .icon { width: 2.4rem; height: 2.4rem; }
 .gtile .icon { width: 1.25rem; height: 1.25rem; }
 .gtile.sm { width: 1.75rem; height: 1.75rem; border-radius: 0.45rem; }
 .gtile.sm .icon { width: 1rem; height: 1rem; }
 .gtile.lg { width: 3.25rem; height: 3.25rem; border-radius: 0.8rem; }
 .gtile.lg .icon { width: 1.75rem; height: 1.75rem; }
+
+/* o curso: um bloco por semestre, como uma pasta */
+.course-body { display: grid; gap: var(--s6); }
+.term { display: grid; gap: var(--s3); }
+.term + .term { padding-top: var(--s6); border-top: 1px solid var(--color-kumo-hairline); }
+.term-head { display: flex; align-items: center; gap: var(--s2); flex-wrap: wrap; }
+.term-head > .icon { width: 1.25rem; height: 1.25rem; color: var(--accent); }
+.term-head h3, .term-head h2 { font-size: var(--text-lg); font-weight: 600; color: var(--text-color-kumo-strong); }
+.term-head .kbadge, .term-head [data-kumo-component="Badge"] { margin-left: var(--s1); }
+.term.is-empty .term-head > .icon { color: var(--text-color-kumo-subtle); }
+details.term > summary { list-style: none; cursor: pointer; min-height: var(--tap); }
+details.term > summary::-webkit-details-marker { display: none; }
+details.term > summary .chev { width: 1rem; height: 1rem; color: var(--text-color-kumo-subtle); margin-left: auto; transition: transform 0.15s; }
+details.term[open] > summary .chev { transform: rotate(180deg); }
+details.term > summary:hover h3 { text-decoration: underline; text-underline-offset: 0.15em; }
+.planned-label { font-size: var(--text-xs); font-weight: 600; color: var(--text-color-kumo-subtle); margin-top: var(--s1); }
+.planned { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); }
+.planned li { display: flex; align-items: center; gap: var(--s2); padding: 0.6rem var(--s3); border-radius: var(--radius); border: 1px dashed var(--color-kumo-fill); color: var(--text-color-kumo-subtle); font-size: var(--text-sm); background: var(--color-kumo-base); }
+.planned li .icon { width: 1rem; height: 1rem; flex: none; }
+.subject-stats { margin-top: var(--s4); }
+.term-head.section { margin-top: var(--s10); }
 
 /* cartões de disciplina */
 .subject-list { display: grid; gap: var(--s4); }
@@ -494,13 +540,30 @@ mark { background: #FEF08A; color: inherit; border-radius: 2px; padding: 0 1px; 
 .case-text { font-size: var(--text-lg); line-height: 1.6; color: var(--text-color-kumo-default); }
 .case-text p + p { margin-top: 0.7em; }
 .case-text .vital-inline { font-weight: 600; padding: 0 0.3em; border-radius: 0.3em; background: var(--color-kumo-recessed); white-space: nowrap; }
-.vitals { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: var(--s2); }
-.vital { display: grid; grid-template-columns: auto 1fr; gap: 0 0.55rem; align-items: center; padding: 0.55rem 0.7rem; border-radius: var(--radius); background: var(--color-kumo-elevated); box-shadow: 0 0 0 1px var(--color-kumo-hairline); }
-.vital > .icon { grid-row: span 2; width: 1.3rem; height: 1.3rem; color: var(--accent); }
+.metrics { display: grid; gap: var(--s3); }
+.metric-group-label { font-size: var(--text-xs); font-weight: 600; color: var(--accent-ink); margin-bottom: 0.35rem; }
+.vitals { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.75rem, 1fr)); gap: var(--s2); margin: 0; }
+.vital { display: grid; grid-template-columns: auto 1fr; gap: 0 0.55rem; align-items: center; align-content: start; padding: 0.55rem 0.7rem; border-radius: var(--radius); background: var(--color-kumo-base); box-shadow: 0 0 0 1px var(--color-kumo-hairline); position: relative; overflow: hidden; }
+.vital::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 0.2rem; background: var(--accent-wash); }
+.vital > .icon { grid-row: span 2; width: 1.35rem; height: 1.35rem; color: var(--accent); }
 .vital dt { font-size: var(--text-xs); font-weight: 600; color: var(--text-color-kumo-subtle); }
 .vital dt abbr { text-decoration: none; }
 .vital dd { margin: 0; font-size: var(--text-lg); font-weight: 600; color: var(--text-color-kumo-strong); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .vital dd small { font-size: var(--text-xs); font-weight: 500; color: var(--text-color-kumo-subtle); margin-left: 0.15rem; }
+.vital-note { grid-column: 1 / -1; margin-top: 0.3rem; font-size: var(--text-xs); color: var(--accent-ink); background: var(--accent-soft); border-radius: 999px; padding: 0.05rem 0.45rem; justify-self: start; }
+.vitals.one { grid-template-columns: minmax(0, 12rem); }
+/* índice de valores clínicos */
+.metric-index { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+.metric-card .kcard-body { gap: var(--s3); }
+.metric-sub { font-size: var(--text-xs); font-weight: 600; color: var(--text-color-kumo-subtle); margin-bottom: 0.3rem; }
+.metric-writes ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.metric-writes code { font-family: var(--font-mono); font-size: var(--text-xs); padding: 0.15rem 0.4rem; border-radius: 0.3rem; background: var(--color-kumo-recessed); box-shadow: inset 0 0 0 1px var(--color-kumo-hairline); }
+.metric-ref { display: flex; gap: 0.4rem; font-size: var(--text-sm); color: var(--text-color-kumo-subtle); }
+.metric-ref .icon { width: 1rem; height: 1rem; flex: none; margin-top: 0.15rem; color: var(--accent); }
+.metric-ref a { color: var(--accent-ink); }
+.source-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
+.source-list li { display: flex; gap: 0.35rem; align-items: center; font-size: var(--text-sm); }
+.source-list a { color: var(--accent-ink); }
 .labs-card { border-radius: var(--radius); overflow: hidden; box-shadow: 0 0 0 1px var(--color-kumo-hairline); }
 .labs-title { display: flex; align-items: center; gap: 0.45rem; padding: 0.5rem var(--s3); font-size: var(--text-sm); font-weight: 600; background: var(--color-kumo-elevated); border-bottom: 1px solid var(--color-kumo-hairline); }
 .labs-title .icon { width: 1rem; height: 1rem; color: var(--accent); }

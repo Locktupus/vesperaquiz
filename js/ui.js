@@ -1,6 +1,6 @@
 // Pequenas ferramentas de interface partilhadas por todas as vistas.
 import { K, button, tabs, switchControl, empty } from './kumo.js';
-import { accentStyle } from './color.js';
+import { paintStyle } from './color.js';
 
 export { button };
 
@@ -217,7 +217,7 @@ export function emptyState({ iconName = 'info', title, text, action, heading = '
   return empty({ icon: iconName, title, text, action, heading });
 }
 
-/** Azulejo com o ícone da disciplina, num gradiente com desvio de matiz da sua cor. */
+/** Azulejo com o ícone da disciplina: o gradiente da sua cor com o padrão associado. */
 export function subjectTile(subject, size = '') {
-  return h('span', { class: `gtile ${size === true ? 'lg' : size || ''}`.trim(), style: accentStyle(subject.color) }, icon(subject.icon));
+  return h('span', { class: `gtile ${size === true ? 'lg' : size || ''}`.trim(), style: paintStyle(subject.color, subject.pattern, false) }, icon(subject.icon));
 }

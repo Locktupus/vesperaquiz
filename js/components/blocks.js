@@ -1,17 +1,25 @@
 // Blocos de página partilhados, montados com componentes do Kumo.
 import { h, icon } from '../ui.js';
 import { K, layerCard } from '../kumo.js';
-import { accentStyle } from '../color.js';
+import { accentStyle, paintStyle } from '../color.js';
 
-/** Cabeçalho de página: linha pequena, título, descrição e ações à direita. */
-export function pageHeader({ kicker, title, sub, actions, tile, id }) {
-  return h('header', { class: 'page-head' },
+/**
+ * Cabeçalho de página: linha pequena, título, descrição e ações à direita.
+ * Com cover: { color, pattern }, leva por cima uma capa com o gradiente e o
+ * padrão dessa cor, e o azulejo assenta na borda de baixo da capa.
+ */
+export function pageHeader({ kicker, title, sub, actions, tile, id, cover, coverExtra }) {
+  const head = h('header', { class: `page-head${cover ? ' has-cover' : ''}` },
     tile || null,
     h('div', { class: 'page-head-text' },
       kicker ? h('p', { class: `${K.text.secondary} page-kicker` }, kicker) : null,
       h('h1', { class: `${K.text.heading1} page-title`, id: id || null }, title),
       sub ? h('p', { class: `${K.text.secondary} page-sub` }, sub) : null),
     actions ? h('div', { class: 'page-actions' }, actions) : null);
+  if (!cover) return head;
+  return h('div', { class: 'page-top' },
+    h('div', { class: 'page-cover', style: paintStyle(cover.color, cover.pattern, true), 'aria-hidden': 'true' }, coverExtra || null),
+    head);
 }
 
 /** Cabeçalho de secção. */
@@ -38,9 +46,9 @@ export function statCard({ label, value, sub, icon: ic, onclick, href }) {
   return card;
 }
 
-/** Azulejo pequeno com gradiente para um ícone genérico na cor da marca ou de uma disciplina. */
-export function iconTile(name, color, size = '') {
-  return h('span', { class: `gtile ${size}`.trim(), style: color ? accentStyle(color) : null }, icon(name));
+/** Azulejo com gradiente e padrão para um ícone genérico, na cor da marca ou de uma disciplina. */
+export function iconTile(name, color, pattern, size = '') {
+  return h('span', { class: `gtile ${size}`.trim(), style: paintStyle(color, pattern, false) }, icon(name));
 }
 
 /** Lista simples dentro de um cartão (linhas com separador do Kumo). */

@@ -206,6 +206,8 @@ def sprite_icons():
 
 
 SPRITE = sprite_icons()
+PATTERNS = ("ondas", "seda", "nevoa", "feixes")
+CURRICULUM = {}
 
 
 def main():
@@ -216,6 +218,15 @@ def main():
         return report()
 
     subjects = catalog.get("subjects", [])
+    CURRICULUM.clear()
+    for y in (catalog.get("curriculum") or {}).get("years", []):
+        for t in y.get("terms", []):
+            key = (y.get("year"), t.get("semester"))
+            if key in CURRICULUM:
+                err("subjects.json", f"curriculum: {key[0]}.º ano, semestre {key[1]} repetido")
+            CURRICULUM[key] = list(t.get("units", []))
+    if not CURRICULUM:
+        err("subjects.json", "falta 'curriculum' (anos, semestres e unidades curriculares)")
     seen_subjects, all_ids, used_files, seen_prefixes = set(), {}, set(), set()
     changed = False
 
@@ -234,6 +245,17 @@ def main():
                 err(where, f"falta '{key}'")
         if s(subj.get("color")) and not re.fullmatch(r"#[0-9A-Fa-f]{6}", subj["color"]):
             err(where, "'color' tem de ser hexadecimal, como #128078")
+        if subj.get("pattern") not in PATTERNS:
+            err(where, f"'pattern' tem de ser um de {', '.join(PATTERNS)}")
+        if not isinstance(subj.get("year"), int) or not 1 <= subj["year"] <= 6:
+            err(where, "'year' tem de ser o ano do curso (1 a 6)")
+        if subj.get("semester") not in (1, 2, None):
+            err(where, "'semester' tem de ser 1, 2 ou null (semestral, em rotação)")
+        units = CURRICULUM.get((subj.get("year"), subj.get("semester")))
+        if units is None:
+            err(where, f"o {subj.get('year')}.º ano, semestre {subj.get('semester')}, não existe em 'curriculum'")
+        elif (subj.get("unit") or subj.get("name")) not in units:
+            warn(where, f"a unidade {(subj.get('unit') or subj.get('name'))!r} não está na lista desse semestre em 'curriculum'")
         if s(subj.get("icon")) and subj["icon"] not in SPRITE:
             err(where, f"o ícone {subj['icon']!r} não está em assets/icons.svg "
                        f"(acrescentar com: python3 tools/icons.py {subj['icon']})")

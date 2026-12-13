@@ -1,6 +1,7 @@
 import { h, icon, segmented, stepper, toggleSwitch, plural, sheet, toast, copyText, button, subjectTile } from '../ui.js';
 import { K, layerCard, input as kinput, field } from '../kumo.js';
 import { pageHeader } from '../components/blocks.js';
+import { termLabel } from '../curriculum.js';
 import * as store from '../store.js';
 import { loadSubject, label, topicPath } from '../data.js';
 import { filterQuestions, filtersFromParams, filtersToParams, createSession, pickIds, newSeed, EMPTY_FILTERS } from '../engine.js';
@@ -52,7 +53,7 @@ export default async function builder(ctx) {
   const root = h('div');
   root.append(button({ variant: 'ghost', size: 'sm', icon: 'caret-left', href: `#/d/${s.id}`, class: 'backlink' }, s.name));
   root.append(pageHeader({
-    tile: subjectTile(s, 'lg'), kicker: s.name, title: presetName || 'Novo teste',
+    tile: subjectTile(s, 'lg'), kicker: [s.name, termLabel(s, true)].filter(Boolean).join(' · '), title: presetName || 'Novo teste',
     sub: `Escolha o que entra no teste. Há ${plural(s.questions.length, 'questão', 'questões')} nesta disciplina.`,
   }));
 

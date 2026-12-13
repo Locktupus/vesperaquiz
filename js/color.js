@@ -6,6 +6,8 @@
 // castanho-avermelhado, e um azul clareia para cerúleo e escurece para marinho.
 // Os azuis nunca escurecem para violeta (o gradiente azul-roxo típico de IA).
 
+import { patternURL } from './pattern.js';
+
 const YELLOW = 90;
 
 /* ---------- sRGB ↔ OKLCH (Björn Ottosson) ---------- */
@@ -81,7 +83,10 @@ function shiftHue(h, amount) {
 /** Tom mais claro: mais luz, matiz para o amarelo, croma um pouco menor. */
 export function highlight(hex, step = 1) {
   const o = toOklch(hex);
-  return toHex({ l: Math.min(0.97, o.l + 0.075 * step), c: o.c * (1 - 0.08 * step), h: shiftHue(o.h, 16 * step) });
+  // Nos tons quentes perto do amarelo (40–110°) o croma mantém-se, senão o
+  // claro fica baço (âmbar a passar a azeitona).
+  const warm = o.h >= 40 && o.h <= 110;
+  return toHex({ l: Math.min(0.97, o.l + 0.075 * step), c: o.c * (warm ? 1 + 0.06 * step : 1 - 0.08 * step), h: shiftHue(o.h, (warm ? 8 : 16) * step) });
 }
 
 /** Tom mais escuro: menos luz, matiz a afastar-se do amarelo, croma mantido. */
@@ -107,6 +112,35 @@ export function ink(hex) {
   return toHex(o);
 }
 
+/* ---------- marca ---------- */
+/**
+ * Gradiente da marca, sempre o mesmo: o cobalto a clarear para azul, verde-azulado
+ * e verde. É o mesmo desvio de matiz das disciplinas (o claro puxa para o
+ * amarelo), levado mais longe; nunca passa pelo violeta.
+ */
+export const BRAND = '#1548E8';
+export const BRAND_STOPS = ['#1548E8', '#0B6FDB', '#0A8FA6', '#17A47C'];
+export const BRAND_PATTERN = 'ondas';
+const BRAND_WASH = 'linear-gradient(90deg, #EEF4FF 0%, #E6F6FC 55%, #E5F8EF 100%)';
+
+/** Quatro paragens (do escuro para o claro) para gradientes e padrões. */
+export function stopsFor(hex) {
+  if (!hex || hex.toUpperCase() === BRAND) return BRAND_STOPS;
+  return [shadow(hex), hex, highlight(hex), highlight(hex, 2)];
+}
+
+/** Lavagem muito clara do gradiente, para o topo dos cartões. */
+export function washFor(hex) {
+  if (!hex || hex.toUpperCase() === BRAND) return BRAND_WASH;
+  return `linear-gradient(90deg, ${soft(hex, 0.958)} 0%, ${soft(highlight(hex), 0.968)} 100%)`;
+}
+
+/** Gradiente completo (escuro à esquerda, claro à direita). */
+export function gradientFor(hex) {
+  const s = stopsFor(hex);
+  return `linear-gradient(120deg, ${s[0]} 0%, ${s[1]} 38%, ${s[2]} 72%, ${s[3]} 100%)`;
+}
+
 /**
  * Variáveis CSS da cor de uma disciplina, para pôr no elemento que a usa:
  * h('div', { style: accentStyle(s.color) }). Os botões principais do Kumo
@@ -122,14 +156,20 @@ export function accentStyle(hex) {
     '--accent-soft': soft(hex),
     '--accent-mid': soft(hex, 0.9),
     '--accent-ink': ink(hex),
-    '--grad-accent': `linear-gradient(150deg, ${hi} 0%, ${hex} 52%, ${lo} 100%)`,
+    '--accent-wash': washFor(hex),
+    '--grad-accent': gradientFor(hex),
     '--color-kumo-brand': hex,
   };
 }
 
+/** accentStyle mais o padrão associado (para azulejos e capas). */
+export function paintStyle(hex, pattern, detail = true) {
+  return { ...accentStyle(hex || BRAND), '--pattern': patternURL(pattern || BRAND_PATTERN, stopsFor(hex), detail) };
+}
+
 /** Aplica accentStyle a um elemento (ou limpa, sem cor). */
 export function applyAccent(el, hex) {
-  const keys = ['--accent', '--accent-hi', '--accent-lo', '--accent-soft', '--accent-mid', '--accent-ink', '--grad-accent', '--color-kumo-brand'];
+  const keys = ['--accent', '--accent-hi', '--accent-lo', '--accent-soft', '--accent-mid', '--accent-ink', '--accent-wash', '--grad-accent', '--color-kumo-brand'];
   if (!hex) { keys.forEach((k) => el.style.removeProperty(k)); return; }
   for (const [k, v] of Object.entries(accentStyle(hex))) el.style.setProperty(k, v);
 }

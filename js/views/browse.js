@@ -2,7 +2,8 @@ import { h, icon, plural, sheet, toast, button } from '../ui.js';
 import { K, input as kinput, banner as kbanner, empty as kempty } from '../kumo.js';
 import { pageHeader } from '../components/blocks.js';
 import * as store from '../store.js';
-import { loadCatalog, loadSubject, FORMATS, formatOf, topicPath } from '../data.js';
+import { loadCatalog, loadSubject, FORMATS, formatOf, topicPath, loadCurriculum } from '../data.js';
+import { groupSubjects } from '../curriculum.js';
 import { filterQuestions, filtersFromParams, filtersToParams, normQuery, createSession, pickIds, newSeed } from '../engine.js';
 import { filterPanel } from '../components/filters.js';
 import { renderQuestion } from '../components/question.js';
@@ -25,7 +26,8 @@ export default async function browse(ctx) {
 
   const subjectSelect = h('select', { class: `${K.input.base} kselect`, 'aria-label': 'Disciplina' },
     h('option', { value: '' }, 'Todas as disciplinas'),
-    catalog.map((c) => h('option', { value: c.id, selected: c.id === subjectId }, c.name)));
+    groupSubjects(await loadCurriculum(), catalog).map((g) => h('optgroup', { label: g.label },
+      g.subjects.map((c) => h('option', { value: c.id, selected: c.id === subjectId }, c.name)))));
   const search = kinput({ type: 'search', placeholder: 'Pesquisar no texto das questões', value: f.q || '', autocomplete: 'off', 'aria-label': 'Pesquisar no texto das questões' });
   const filterBtn = button({ variant: 'secondary', icon: 'sliders-horizontal', class: 'filter-btn', onclick: () => openFilterSheet() }, 'Filtros');
   const listWrap = h('div');

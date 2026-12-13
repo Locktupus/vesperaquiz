@@ -22,7 +22,9 @@ repositório é exatamente o que é servido. JavaScript em módulos ES nativos.
 | `assets/icons.svg` | Sprite de ícones Phosphor (licença em `assets/LICENSE-phosphor.txt`). |
 | `js/kumo-classes.js` | Classes exatas de cada componente do Kumo, geradas. Não editar à mão. |
 | `js/kumo.js` | Componentes do Kumo em DOM simples: botão, cartão, separadores… |
-| `js/color.js` | Cores derivadas da cor de cada disciplina (desvio de matiz). |
+| `js/color.js` | Gradiente da marca e cores derivadas da cor de cada disciplina (desvio de matiz). |
+| `js/pattern.js` | Padrões (ondas, seda, névoa, feixes) gerados em SVG por trás dos gradientes. |
+| `js/curriculum.js` | Anos e semestres: agrupa as disciplinas como no plano de estudos. |
 | `js/main.js` | Arranque, moldura (barra lateral recolhível, barra de separadores) e rotas. |
 | `js/data.js` | Carrega disciplinas, taxonomias e questões. |
 | `js/engine.js` | Filtros, sorteio, sessões de teste, correção. |
@@ -30,6 +32,7 @@ repositório é exatamente o que é servido. JavaScript em módulos ES nativos.
 | `js/store.js` | Tudo o que é guardado no browser (localStorage). |
 | `js/legacy.js` | Importação de ficheiros e recuperação do progresso da versão antiga. |
 | `js/components/` | Questão (todos os formatos), caso clínico, filtros e blocos de página. |
+| `js/components/clinical.js` | Índice de valores clínicos (o que o caso clínico reconhece no texto). |
 | `js/views/` | Um ficheiro por ecrã. |
 | `data/subjects.json` | Catálogo de disciplinas. |
 | `data/<disciplina>/taxonomy.json` | Tópicos, áreas e origens permitidos nessa disciplina. |
@@ -41,7 +44,8 @@ repositório é exatamente o que é servido. JavaScript em módulos ES nativos.
 
 Rotas: `#/`, `#/d/<disciplina>`, `#/d/<disciplina>/novo` (construtor, aceita
 filtros no endereço), `#/questoes`, `#/teste/<id>`, `#/resultado/<id>`,
-`#/estatisticas`, `#/definicoes`.
+`#/estatisticas`, `#/definicoes`, `#/valores` (índice de valores clínicos).
+O início aceita `?ano=2` para abrir num ano.
 
 ## Como os dados estão organizados
 
@@ -52,13 +56,27 @@ liste-o em `shards` em `subjects.json` e corra o validador com `--fix`.
 
 ### `data/subjects.json`
 
+O ficheiro tem duas partes: `curriculum` (a estrutura do curso, a «árvore de
+pastas») e `subjects` (as disciplinas com questões).
+
+`curriculum` segue o plano curricular do Mestrado Integrado em Medicina da NOVA
+Medical School (brochura 2025/2026), por agora até ao 3.º ano. Cada ano tem
+`terms` com `semester` 1, 2 ou `null` (semestral, em rotação, como várias
+unidades do 3.º ano) e a lista `units` com os nomes das unidades curriculares.
+As unidades sem disciplina aparecem no site como pastas vazias. Para acrescentar
+o 4.º ano, juntar mais um objeto a `years`.
+
 ```json
 {
   "id": "histologia-embriologia",
   "name": "Histologia e Embriologia",
   "prefix": "he",
+  "year": 1,
+  "semester": 2,
+  "unit": "Histologia e Embriologia",
   "icon": "microscope",
-  "color": "#910D39",
+  "color": "#D3125B",
+  "pattern": "seda",
   "count": 400,
   "shards": ["exames.json", "..."],
   "presets": [
@@ -69,6 +87,12 @@ liste-o em `shards` em `subjects.json` e corra o validador com `--fix`.
 ```
 
 - `prefix`: 2 a 4 letras, único, usado em todos os IDs dessa disciplina.
+- `year`, `semester`: onde a disciplina vive no curso (`semester` pode ser
+  `null`). `unit`: o nome da unidade curricular em `curriculum` (só se for
+  diferente de `name`, como «Fisiologia 2» para «Fisiologia»).
+- `pattern`: o padrão da disciplina (`ondas`, `seda`, `nevoa` ou `feixes`).
+  `ondas` é o da marca; cada disciplina deve ter um diferente das do mesmo
+  semestre.
 - `icon`: nome de um ícone [Phosphor](https://phosphoricons.com/) presente em
   `assets/icons.svg`. Para um ícone novo: `python3 tools/icons.py <nome>`. O
   validador recusa nomes que não estejam no sprite.
@@ -164,6 +188,14 @@ recusa sozinho mudanças de números, da primeira letra e de prefixos
    `explanation` que ensine, não que repita a resposta.
 5. Indicar a fonte em `ref` e acrescentar um valor a `source` na taxonomia se
    for uma fonte nova (por exemplo um exame de outro ano).
+5a. Nos casos clínicos, escrever os valores numa das formas do índice de
+   valores clínicos (`js/components/clinical.js`, página `#/valores`), para
+   aparecerem como pequenos infográficos: `FC 88/min`, `PA 142/90 mmHg`,
+   `FR 20/min`, `T 36,8 ºC`, `SpO₂ 94% (aa)`, `ECG 14 (O4V4M6)`, `dor 7/10`,
+   `glicemia capilar 58 mg/dL`, `IMC 32 kg/m²`, `Hb 9,8 g/dL`, `K⁺ 6,8 mEq/L`…
+   Análises com intervalo de referência vão no campo `labs`. Um parâmetro novo
+   acrescenta-se ao índice com regras, formas de escrita e, se houver norma
+   clara, a referência e a fonte.
 6. Correr o validador. Não fazer commit com erros.
 
 ## Validação
@@ -208,14 +240,37 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
 - **Barra lateral**: a Sidebar do Kumo, recolhível para só ícones (botão no
   topo ou Ctrl/Cmd+B). O estado fica em `settings.sidebar`. No telemóvel há a
   barra de separadores em baixo.
-- **Gradientes: poucos.** Só nos azulejos de ícone (`.gtile`, marca e
-  disciplinas) e no leve gradiente vertical que o próprio botão principal do
-  Kumo traz. Nada de faixas, fundos, barras de progresso ou cartões com
-  gradiente. As paragens calculam-se com **desvio de matiz** (`js/color.js`):
-  o tom claro clareia e puxa a matiz para o amarelo, o escuro escurece e
-  afasta-se dele; os azuis escurecem para marinho, nunca para violeta.
-- Cor da marca: o cobalto `#1548E8` (`--color-kumo-brand`). Fundo e superfícies
-  são os neutros do Kumo.
+- **Hierarquia da cor**, sempre a mesma:
+  1. *Identidade*: gradiente completo com o seu padrão. Só nas capas
+     (`pageHeader({ cover })`, início e página da disciplina) e nos azulejos de
+     ícone (`.gtile`).
+  2. *Estrutura*: o topo de cada cartão do Kumo (`.kcard-head`, cabeçalho do
+     caso clínico, faixa no topo de cada infográfico) leva uma lavagem clara
+     do gradiente do sítio (`--accent-wash`): a da marca fora das disciplinas,
+     a da disciplina dentro dela. O título e o ícone do topo vão na cor.
+  3. *Conteúdo*: corpo branco e neutro.
+  4. *Estado*: verde e vermelho só para certo e errado.
+  Nada de gradientes em botões (além do leve gradiente do próprio Kumo),
+  barras de progresso ou fundos de página.
+- **Cor da marca**: o cobalto `#1548E8` (`--color-kumo-brand`). O gradiente da
+  marca é sempre o mesmo: cobalto → azul → verde-azulado → verde
+  (`BRAND_STOPS` em `js/color.js`, `--grad-brand` no CSS), com o padrão
+  `ondas`. Fundo e superfícies são os neutros do Kumo.
+- **Gradientes das disciplinas**: as paragens calculam-se com **desvio de
+  matiz** (`js/color.js`): o tom claro clareia e puxa a matiz para o amarelo,
+  o escuro escurece e afasta-se dele; os azuis escurecem para marinho, nunca
+  para violeta.
+- **Padrões** (`js/pattern.js`): cada gradiente tem um padrão minimalista
+  desenhado com as suas próprias paragens, inspirado nas texturas do
+  utilizador: `ondas` (camadas onduladas), `seda` (dobras desfocadas com
+  brilho), `nevoa` (manchas em remoinho com grão), `feixes` (faixas diagonais
+  com linhas de luz). Usar `paintStyle(cor, padrão)` para pôr os dois num
+  elemento; o padrão nunca aparece sem o seu gradiente.
+- **Anos e semestres** em todo o lado: o início mostra o curso em pastas
+  (separadores por ano, um bloco por semestre, pastas vazias fechadas), a
+  barra lateral agrupa as disciplinas por «1.º ano · 2.º sem.», a página da
+  disciplina e o construtor mostram o ano e o semestre, e o explorador e as
+  estatísticas agrupam por semestre.
 - Cada disciplina tem uma cor saturada em `subjects.json` (Histologia e
   Embriologia `#D3125B`, Bioquímica Nutricional `#A35C00`, Fisiologia
   `#CC3D0A`). Evitar índigo, violeta, turquesa, verde-esmeralda e verde.
@@ -223,7 +278,7 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
 - Para pintar um elemento com a cor de uma disciplina:
   `style: accentStyle(cor)` (de `js/color.js`). Define `--accent`,
   `--accent-hi`, `--accent-lo`, `--accent-soft`, `--accent-mid`,
-  `--accent-ink`, `--grad-accent` e também `--color-kumo-brand`, para os botões
+  `--accent-ink`, `--accent-wash`, `--grad-accent` e também `--color-kumo-brand`, para os botões
   do Kumo seguirem a cor. Dentro de uma disciplina nunca usar o cobalto fixo,
   senão aparece azul por baixo.
 - Cartões de disciplina: LayerCard do Kumo, sem faixa colorida lateral.
@@ -232,10 +287,12 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
   em layout.
 - Teste: cabeçalho com azulejo da disciplina, anel de progresso, barra com
   «5 / 20»; na horizontal, enunciado à esquerda e respostas à direita.
-- Casos clínicos (`js/components/case.js`): doente, sinais vitais e análises
-  lidos do texto. Os sinais vitais mostram só ícone e valor (sem «alto» ou
-  «baixo»). Nas análises, valores fora do intervalo levam seta e texto, nunca
-  só cor.
+- Casos clínicos (`js/components/case.js`): doente e valores lidos do texto
+  com o índice de `js/components/clinical.js` (sinais vitais, avaliação à
+  cabeceira, antropometria, análises escritas no texto), em infográficos
+  agrupados com ícone, sigla, valor, unidade e nota (ar ambiente, axilar,
+  ortostatismo…). Só os valores, sem «alto» ou «baixo». Na tabela do campo
+  `labs`, valores fora do intervalo levam seta e texto, nunca só cor.
 - Foco: só se move o foco por código quando a pessoa usa o teclado
   (`focusIfKeyboard`), para o Safari não desenhar anéis depois de um clique.
 - Desfoque (vidro) só nas barras fixas (separadores, rodapé do teste).

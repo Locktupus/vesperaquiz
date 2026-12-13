@@ -1,20 +1,12 @@
-// Caso clínico: doente, sinais vitais e análises destacados a partir do texto.
-// Os sinais vitais aparecem só com o valor. Nas análises, um valor fora do
+// Caso clínico: doente, valores clínicos e análises destacados a partir do texto.
+// Os valores lidos do texto (índice em clinical.js) aparecem só com o valor. Nas análises, um valor fora do
 // intervalo de referência é assinalado com seta e texto, nunca só pela cor.
 import { h, icon, esc } from '../ui.js';
 import { K } from '../kumo.js';
 import { md } from '../md.js';
+import { findMetrics, GROUPS } from './clinical.js';
 
 const num = (s) => parseFloat(String(s).replace(',', '.'));
-
-/* Sinais vitais lidos do texto. Só se mostram os valores: o texto do caso diz o resto. */
-const VITALS = [
-  { key: 'PA', label: 'Pressão arterial', ic: 'gauge', re: /\bPA\s*(?:de\s*)?(\d{2,3})\s*\/\s*(\d{2,3})\s*(?:mmHg)?/i, show: (m) => [`${m[1]}/${m[2]}`, 'mmHg'] },
-  { key: 'FC', label: 'Frequência cardíaca', ic: 'heartbeat', re: /\bFC\s*(?:de\s*)?(\d{2,3})\s*(?:\/\s*min|bpm|b\.?p\.?m\.?)?/i, show: (m) => [m[1], '/min'] },
-  { key: 'FR', label: 'Frequência respiratória', ic: 'wind', re: /\bFR\s*(?:de\s*)?(\d{1,2})\s*(?:\/\s*min|cpm)?/i, show: (m) => [m[1], '/min'] },
-  { key: 'T', label: 'Temperatura', ic: 'thermometer', re: /\bT\s*(?:de\s*)?(\d{2}(?:[.,]\d)?)\s*[ºo°]\s*C/i, show: (m) => [m[1], '°C'] },
-  { key: 'SpO₂', label: 'Saturação de O₂', ic: 'drop', re: /\bSp\s?O[₂2]\s*(?:de\s*)?(\d{2,3})\s*%/i, show: (m) => [m[1], '%'] },
-];
 
 const PATIENT = /\b(?:um|uma)\s+(homem|mulher|rapaz|rapariga|criança|menino|menina|jovem|adolescente|lactente|recém-nascido|recém-nascida|idoso|idosa|doente)\s+(?:de\s+)?(\d{1,3})\s+(anos|meses|semanas|dias)\b/i;
 const PATIENT2 = /sexo\s+(masculino|feminino)[^.]{0,20}?(\d{1,3})\s+anos/i;
@@ -27,13 +19,16 @@ export function patientOf(text) {
   return null;
 }
 
-export function vitalsOf(text) {
-  const out = [];
-  for (const v of VITALS) {
-    const m = String(text || '').match(v.re);
-    if (m) { const [value, unit] = v.show(m); out.push({ ...v, value, unit, raw: m[0] }); }
-  }
-  return out;
+/** Valores clínicos lidos do texto (ver js/components/clinical.js). */
+export const vitalsOf = (text) => findMetrics(String(text || ''));
+
+/** Pequeno infográfico de um valor: ícone, sigla, valor e unidade (e nota, se houver). */
+export function metricTile(m) {
+  return h('div', { class: `vital g-${m.group}` },
+    icon(m.ic),
+    h('dt', null, h('abbr', { title: m.label }, m.key)),
+    h('dd', null, m.value, m.unit ? h('small', null, m.unit) : null),
+    m.note ? h('span', { class: 'vital-note' }, m.note) : null);
 }
 
 /** Lê "N: 7–20", "7-20", "< 5", "> 60". */
@@ -90,11 +85,10 @@ export function caseCard(q) {
   const body = h('div', { class: `${K.layerCard.primary} case-body` });
 
   if (vitals.length) {
-    body.append(h('dl', { class: 'vitals', 'aria-label': 'Sinais vitais' }, vitals.map((v) =>
-      h('div', { class: 'vital' },
-        icon(v.ic),
-        h('dt', null, h('abbr', { title: v.label }, v.key)),
-        h('dd', null, v.value, h('small', null, v.unit))))));
+    const groups = GROUPS.map((g) => ({ ...g, items: vitals.filter((v) => v.group === g.id) })).filter((g) => g.items.length);
+    body.append(h('div', { class: 'metrics' }, groups.map((g) => h('div', { class: 'metric-group' },
+      groups.length > 1 ? h('p', { class: 'metric-group-label' }, g.label) : null,
+      h('dl', { class: 'vitals', 'aria-label': g.label }, g.items.map(metricTile))))));
   }
   if (q.case) body.append(h('div', { class: 'case-text md', html: caseHTML(q.case, vitals) }));
 

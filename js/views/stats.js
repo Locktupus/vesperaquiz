@@ -3,7 +3,8 @@ import { K, layerCard, badge } from '../kumo.js';
 import { accentStyle } from '../color.js';
 import { pageHeader, sectionHead, statCard, list, listRow } from '../components/blocks.js';
 import * as store from '../store.js';
-import { loadCatalog, loadSubject } from '../data.js';
+import { loadCatalog, loadSubject, loadCurriculum } from '../data.js';
+import { groupSubjects } from '../curriculum.js';
 import { subjectProgress, streakDays, sessionScore, filterQuestions, EMPTY_FILTERS } from '../engine.js';
 
 export default async function stats(ctx) {
@@ -52,10 +53,18 @@ export default async function stats(ctx) {
     sectionHead({ title: 'Últimas duas semanas', id: 'h-act', actions: badge('secondary', plural(total14, 'resposta', 'respostas')) }),
     layerCard({ tag: 'div' }, chart, axis, legend, table)));
 
-  /* por disciplina e tópico */
-  for (const s of subjects) {
+  /* por ano e semestre, depois por disciplina e tópico */
+  let lastGroup = null;
+  const groupOf = new Map(groupSubjects(await loadCurriculum(), subjects).flatMap((g) => g.subjects.map((s) => [s.id, g])));
+  const ordered = [...groupOf.values()].flatMap((g) => g.subjects).filter((s, i, a) => a.indexOf(s) === i);
+  for (const s of ordered) {
     const p = subjectProgress(s);
     if (!p.seen) continue;
+    const g = groupOf.get(s.id);
+    if (g !== lastGroup) {
+      lastGroup = g;
+      root.append(h('div', { class: 'term-head section' }, icon('folder-open'), h('h2', null, g.label)));
+    }
     const topic = s.taxonomy.facets.find((f) => f.id === 'topic');
     const rows = (topic?.values || []).map((t) => {
       const qs = filterQuestions(s.questions, { ...EMPTY_FILTERS, topic: [t.id] });
@@ -64,7 +73,7 @@ export default async function stats(ctx) {
       return { t, total: qs.length, seen: seen.length, right };
     }).filter((r) => r.seen);
     rows.sort((a, b) => a.right / a.seen - b.right / b.seen);
-    root.append(h('section', { class: 'section', 'aria-labelledby': `h-${s.id}`, style: accentStyle(s.color) },
+    root.append(h('section', { class: 'subject-stats', 'aria-labelledby': `h-${s.id}`, style: accentStyle(s.color) },
       sectionHead({ title: h('span', { class: 'title-with-tile' }, subjectTile(s, 'sm'), s.name), id: `h-${s.id}`, sub: 'Do tópico mais fraco para o mais forte. Toque num tópico para rever as que errou.',
         actions: button({ variant: 'ghost', href: `#/d/${s.id}`, iconEnd: 'caret-right' }, 'Abrir') }),
       layerCard({ tag: 'div', bodyClass: 'flush' }, list([
