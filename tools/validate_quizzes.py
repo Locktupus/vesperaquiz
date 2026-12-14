@@ -151,6 +151,10 @@ def check_question(where, q, facets):
         if not isinstance(choices, list) or len(choices) < 2:
             err(tag, "'choices' precisa de pelo menos 2 opções")
             return
+        if len(choices) < 5:
+            # Os exames do curso têm 5 opções; só um conjunto fechado (Verdadeiro/Falso,
+            # Aumenta/Diminui/Não se altera) pode ter menos. Ver QUESTION-FORMAT.md §7.1.
+            warn(tag, f"tem {len(choices)} opções; as questões de escolha múltipla têm 5 (acrescentar opções erradas plausíveis)")
         texts = [s(c.get("text")) for c in choices if isinstance(c, dict)]
         if len(texts) != len(choices) or not all(texts):
             err(tag, "todas as opções precisam de 'text'")
