@@ -212,6 +212,28 @@ export function subjectProgress(subject) {
   return { total: subject.questions.length, seen, mastered, attempts, accuracy: attempts ? ok / attempts : null };
 }
 
+/**
+ * Progresso sem carregar as questões: conta as tentativas guardadas pelos IDs
+ * com o prefixo da disciplina (os IDs são «prefixo-0000»). `s.nQ` é o total.
+ */
+export function liteProgress(s) {
+  const pre = `${s.prefix}-`;
+  let seen = 0, attempts = 0, ok = 0;
+  for (const [id, st] of store.questionStats()) {
+    if (!id.startsWith(pre)) continue;
+    seen++; attempts += st.n; ok += st.ok;
+  }
+  return { total: s.nQ, seen: Math.min(seen, s.nQ), attempts, accuracy: attempts ? ok / attempts : null };
+}
+
+/** IDs que se erraram na última tentativa, só das disciplinas dadas (pelo prefixo). */
+export function wrongIdsFor(subjects) {
+  const prefixes = new Set(subjects.map((s) => s.prefix));
+  const out = [];
+  for (const [id, st] of store.questionStats()) if (st.lastScore < 1 && prefixes.has(id.split('-')[0])) out.push(id);
+  return out;
+}
+
 export function streakDays() {
   const days = new Set(store.allAttempts().map((a) => new Date(a[1] * 1000).toDateString()));
   let n = 0; const d = new Date();

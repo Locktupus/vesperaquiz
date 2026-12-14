@@ -1,24 +1,25 @@
-import { h, icon, sheet, confirmDialog, toast, fmtClock, focusIfKeyboard, button, subjectTile } from '../ui.js';
+import { h, icon, notFound, SHORTCUTS, sheet, confirmDialog, toast, fmtClock, focusIfKeyboard, button, subjectTile } from '../ui.js';
 import { K, badge, empty as kempty, banner as kbanner } from '../kumo.js';
 import * as store from '../store.js';
 import { questionsByIds, subjectMeta } from '../data.js';
 import { commit, grade, isAnswered, choiceOrder } from '../engine.js';
 import { renderQuestion } from '../components/question.js';
 import { applyHighlights, attachHighlighter } from '../components/highlight.js';
+import { list, listRow } from '../components/blocks.js';
 
 export default async function quiz(ctx) {
   const [sid] = ctx.params;
   const s = store.getSession(sid);
   if (!s) {
     ctx.setTitle('Teste não encontrado');
-    return kempty({ icon: 'question', heading: 'h1', title: 'Este teste já não existe', text: 'Pode ter sido descartado ou criado noutro browser.', action: button({ variant: 'secondary', href: '#/' }, 'Ir para o início') });
+    return kempty({ icon: 'question', heading: 'h1', title: 'Este teste já não existe', text: 'Pode ter sido descartado ou criado noutro browser.', action: button({ variant: 'primary', icon: 'house', href: '#/' }, 'Ir para o início') });
   }
   if (s.finished) { ctx.navigate(`#/resultado/${s.id}`, { replace: true }); return h('div'); }
 
   const map = await questionsByIds(s.ids);
   const missing = s.ids.filter((id) => !map.has(id));
   if (missing.length) { s.ids = s.ids.filter((id) => map.has(id)); s.cur = Math.min(s.cur, s.ids.length - 1); store.saveSession(s); }
-  if (!s.ids.length) throw new Error('As questões deste teste já não existem.');
+  if (!s.ids.length) throw notFound('As questões deste teste já não existem no banco.');
 
   const meta = s.subject ? await subjectMeta(s.subject) : null;
   const exitHref = meta ? `#/d/${meta.id}` : '#/';
@@ -68,6 +69,7 @@ export default async function quiz(ctx) {
     h('div', { class: 'qrail-body' }, railList),
     h('div', { class: 'qrail-foot' }, railLeft,
       h('p', { class: 'qr-hint' }, icon('highlighter'), 'Selecione texto para o realçar; toque no realce para o apagar.'),
+      matchMedia('(any-pointer: fine)').matches ? h('p', { class: 'qr-hint keys' }, icon('keyboard'), h('span', null, 'Prima ', h('kbd', { class: 'kbd' }, '?'), ' para ver os atalhos.')) : null,
       finishBtn));
   function setRail(open, persist = true) {
     document.body.dataset.qrail = open ? 'expanded' : 'collapsed';
@@ -416,6 +418,10 @@ export default async function quiz(ctx) {
     } else if (key === 's') { toggleStar(); e.preventDefault(); }
     else if (key === 'f') { toggleFlag(); e.preventDefault(); }
     else if (key === 'm') { if (railShown()) setRail(document.body.dataset.qrail !== 'expanded'); else openNav(); e.preventDefault(); }
+    else if (e.key === '?') {
+      sheet({ title: 'Atalhos de teclado', grouped: true, body: list(SHORTCUTS.map(([k, d]) => listRow({ title: d, trail: h('kbd', { class: 'kbd' }, k) })), 'in-dialog') });
+      e.preventDefault();
+    }
   });
 
   const detachHl = attachHighlighter(qBox, {

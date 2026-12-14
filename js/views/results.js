@@ -1,4 +1,4 @@
-import { h, icon, segmented, plural, fmtDate, fmtClock, toast, focusIfKeyboard, button, bar } from '../ui.js';
+import { h, icon, notFound, segmented, plural, fmtDate, fmtClock, toast, focusIfKeyboard, button, bar } from '../ui.js';
 import { K, badge, layerCard } from '../kumo.js';
 import { pageHeader, sectionHead, list as klist, listRow } from '../components/blocks.js';
 import * as store from '../store.js';
@@ -11,7 +11,7 @@ import { plain } from '../md.js';
 export default async function results(ctx) {
   const [sid] = ctx.params;
   const s = store.getSession(sid);
-  if (!s) throw new Error('Este resultado já não existe. Os resultados mais antigos são apagados automaticamente.');
+  if (!s) throw notFound('Este resultado já não existe. Os resultados mais antigos são apagados automaticamente.');
   if (!s.finished) { ctx.navigate(`#/teste/${s.id}`, { replace: true }); return h('div'); }
   const map = await questionsByIds(s.ids);
   const ids = s.ids.filter((id) => map.has(id));

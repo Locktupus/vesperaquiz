@@ -1,4 +1,4 @@
-import { h, icon, confirmDialog, toast, download, pickFile, plural, button, segmented, applyTextSize, sheet, copyText } from '../ui.js';
+import { h, icon, confirmDialog, toast, download, pickFile, plural, button, segmented, applyTextSize, sheet, copyText, SHORTCUTS } from '../ui.js';
 import { K, badge, layerCard } from '../kumo.js';
 import { pageHeader, sectionHead, list, listRow, iconTile } from '../components/blocks.js';
 import { termLabel } from '../curriculum.js';
@@ -10,7 +10,9 @@ export default async function settingsView(ctx) {
   ctx.setTitle('Definições');
   const root = h('div');
   root.append(pageHeader({ title: 'Definições' }));
+  // No computador, duas colunas: o que se usa (esquerda) e informação (direita).
   const col = h('div', { class: 'settings-col' });
+  const side = h('div', { class: 'settings-col' });
 
   /* aparência */
   col.append(h('section', { 'aria-labelledby': 'h-look' },
@@ -73,15 +75,17 @@ export default async function settingsView(ctx) {
     ]))));
 
   /* atalhos */
-  const keys = [['1 a 5 ou A a E', 'Escolher uma opção'], ['Enter', 'Confirmar ou passar à seguinte'], ['← →', 'Questão anterior ou seguinte'], ['S', 'Marcar a questão (fica em «Questões marcadas»)'], ['F', 'Assinalar a questão só neste teste'], ['M', 'Abrir ou recolher a lista de questões'], ['Ctrl B', 'Recolher ou expandir a barra lateral']];
-  col.append(h('section', { class: 'section', 'aria-labelledby': 'h-keys' },
-    sectionHead({ title: 'Atalhos de teclado', id: 'h-keys', icon: 'keyboard' }),
-    layerCard({ tag: 'div', bodyClass: 'flush' }, list(keys.map(([k, d]) => listRow({ title: d, chevron: false, trail: h('kbd', { class: 'kbd' }, k) }))))));
+  // Só onde há rato ou teclado físico: num telemóvel, os atalhos não servem de nada.
+  if (matchMedia('(any-pointer: fine)').matches) {
+    side.append(h('section', { class: 'section', 'aria-labelledby': 'h-keys' },
+      sectionHead({ title: 'Atalhos de teclado', id: 'h-keys', icon: 'keyboard', sub: 'Durante um teste.' }),
+      layerCard({ tag: 'div', bodyClass: 'flush' }, list(SHORTCUTS.map(([k, d]) => listRow({ title: d, chevron: false, trail: h('kbd', { class: 'kbd' }, k) }))))));
+  }
 
   /* sobre */
   const catalog = await loadCatalog();
   const total = catalog.filter((s) => !s.local).reduce((a, s) => a + s.count, 0);
-  col.append(h('section', { class: 'section', 'aria-labelledby': 'h-about' },
+  side.append(h('section', { class: 'section', 'aria-labelledby': 'h-about' },
     sectionHead({ title: 'Sobre', id: 'h-about', icon: 'info', sub: 'Interface com os estilos do Kumo (Cloudflare, MIT) e ícones Phosphor (MIT).' }),
     layerCard({ tag: 'div', bodyClass: 'flush' }, list([
       listRow({ title: 'Questões no banco', chevron: false, trail: badge('secondary', String(total)) }),
@@ -90,7 +94,7 @@ export default async function settingsView(ctx) {
     ]))));
 
   /* reiniciar */
-  col.append(h('section', { class: 'section', 'aria-labelledby': 'h-reset' },
+  side.append(h('section', { class: 'section', 'aria-labelledby': 'h-reset' },
     sectionHead({ title: 'Atualizar e reiniciar', id: 'h-reset', icon: 'arrow-clockwise', sub: 'Se uma novidade do site não aparecer, recarregue a versão mais recente. Reiniciar também apaga tudo o que o site guardou neste browser.' }),
     layerCard({ tag: 'div' },
       h('div', { class: 'reset-row' },
@@ -111,7 +115,7 @@ export default async function settingsView(ctx) {
           },
         }, 'Apagar tudo')))));
 
-  root.append(col);
+  root.append(h('div', { class: 'settings-grid' }, col, side));
   return root;
 }
 

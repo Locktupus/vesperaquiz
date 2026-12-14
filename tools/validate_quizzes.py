@@ -239,8 +239,44 @@ PATTERNS = ("ondas", "seda", "nevoa", "feixes", "colinas", "relevo", "veus", "ri
 CURRICULUM = {}
 
 
+def module_graph(entry):
+    """Módulos que `entry` importa, direta ou indiretamente (só imports estáticos)."""
+    seen, todo = set(), [entry]
+    pat = re.compile(r"^\s*import\s(?:[^;]*?\sfrom\s+)?'([^']+)'", re.M)
+    while todo:
+        rel = todo.pop()
+        if rel in seen:
+            continue
+        seen.add(rel)
+        try:
+            with open(os.path.join(ROOT, rel), encoding="utf-8") as fh:
+                src = fh.read()
+        except OSError:
+            err("index.html", f"o módulo {rel} não existe")
+            continue
+        for dep in pat.findall(src):
+            todo.append(os.path.normpath(os.path.join(os.path.dirname(rel), dep)).replace(os.sep, "/"))
+    return seen
+
+
+def check_preloads():
+    """index.html pede em paralelo («modulepreload») todos os módulos do arranque."""
+    try:
+        with open(os.path.join(ROOT, "index.html"), encoding="utf-8") as fh:
+            html = fh.read()
+    except OSError:
+        return
+    listed = set(re.findall(r'<link rel="modulepreload" href="([^"]+)"', html))
+    needed = module_graph("js/main.js") - {"js/main.js"}
+    for m in sorted(needed - listed):
+        err("index.html", f'falta <link rel="modulepreload" href="{m}"> (js/main.js importa-o)')
+    for m in sorted(listed - needed):
+        warn("index.html", f"modulepreload de {m}, que o arranque já não importa")
+
+
 def main():
     fix = "--fix" in sys.argv
+    check_preloads()
     catalog_path = os.path.join(DATA, "subjects.json")
     catalog = load(catalog_path)
     if not catalog:

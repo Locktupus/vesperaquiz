@@ -3,13 +3,56 @@ import { K, badge, layerCard, banner as kbanner } from '../kumo.js';
 import { pageHeader, sectionHead, list, listRow, progressPanel } from '../components/blocks.js';
 import { termLabel, yearLabel } from '../curriculum.js';
 import * as store from '../store.js';
-import { loadSubject, resetCatalog, forget } from '../data.js';
+import { loadSubject, subjectMeta, isLoaded, resetCatalog, forget } from '../data.js';
 import { createSession, pickIds, newSeed, subjectProgress, filterQuestions, EMPTY_FILTERS } from '../engine.js';
 import { presetCard, resumeNote, discardButton } from './home.js';
 
 export default async function subjectView(ctx) {
   const [id] = ctx.params;
-  const s = await loadSubject(id);
+  const meta = isLoaded(id) ? null : await subjectMeta(id);
+  if (!meta || meta.local || !meta.count) return renderSubject(ctx, await loadSubject(id));
+  // Primeira visita com questões por descarregar: a capa (que só precisa do
+  // catálogo) aparece logo, e o resto entra quando as questões chegarem.
+  ctx.setTitle(meta.name);
+  ctx.setAccent(meta);
+  const holder = h('div', { 'aria-busy': 'true' }, ...subjectHead(meta),
+    h('div', { class: 'skeleton', style: { marginTop: 'var(--s6)', minHeight: '18rem' }, 'aria-label': 'A carregar as questões' }));
+  loadSubject(id).then(async (s) => {
+    if (!ctx.isCurrent()) return;
+    const node = await renderSubject(ctx, s);
+    if (!ctx.isCurrent()) return;
+    const focused = holder.contains(document.activeElement);
+    holder.replaceWith(node);
+    if (focused) node.querySelector('h1')?.focus({ preventScroll: true });
+  }).catch(() => {
+    if (!ctx.isCurrent()) return;
+    holder.lastElementChild.replaceWith(kbanner({ variant: 'error', icon: 'warning' }, 'Não foi possível carregar as questões. Verifique a ligação e recarregue a página.'));
+    holder.removeAttribute('aria-busy');
+  });
+  return holder;
+}
+
+/* Ligação de volta e capa: iguais com e sem as questões carregadas. */
+function subjectHead(s) {
+  const n = s.questions ? s.questions.length : s.count || 0;
+  return [
+    button({ variant: 'ghost', size: 'sm', icon: 'caret-left', href: s.year ? `#/?ano=${s.year}` : '#/', class: 'backlink' }, s.year ? yearLabel(s.year) : 'Início'),
+    pageHeader({
+      id: 'h-subj',
+      cover: { color: s, pattern: s.pattern },
+      tile: subjectTile(s, 'xl'),
+      kicker: termLabel(s) || 'Disciplina',
+      title: s.name,
+      sub: s.description || null,
+      actions: n ? [
+        button({ variant: 'secondary', icon: 'magnifying-glass', href: `#/questoes?d=${s.id}` }, 'Explorar questões'),
+        button({ variant: 'primary', icon: 'sliders-horizontal', href: `#/d/${s.id}/novo` }, 'Criar teste'),
+      ] : null,
+    }),
+  ];
+}
+
+async function renderSubject(ctx, s) {
   ctx.setTitle(s.name);
   ctx.setAccent(s);
   const root = h('div');
@@ -25,21 +68,8 @@ export default async function subjectView(ctx) {
     ctx.navigate(`#/teste/${sess.id}`);
   };
 
-  root.append(button({ variant: 'ghost', size: 'sm', icon: 'caret-left', href: s.year ? `#/?ano=${s.year}` : '#/', class: 'backlink' }, s.year ? yearLabel(s.year) : 'Início'));
-
   /* cabeçalho */
-  root.append(pageHeader({
-    id: 'h-subj',
-    cover: { color: s, pattern: s.pattern },
-    tile: subjectTile(s, 'xl'),
-    kicker: termLabel(s) || 'Disciplina',
-    title: s.name,
-    sub: s.description || null,
-    actions: s.questions.length ? [
-      button({ variant: 'secondary', icon: 'magnifying-glass', href: `#/questoes?d=${s.id}` }, 'Explorar questões'),
-      button({ variant: 'primary', icon: 'sliders-horizontal', href: `#/d/${s.id}/novo` }, 'Criar teste'),
-    ] : null,
-  }));
+  root.append(...subjectHead(s));
   if (!s.questions.length) {
     // Disciplina em preparação: só a identidade e a descrição.
     root.append(h('div', { class: 'section' }, layerCard({ title: h('span', { class: 'kcard-title' }, icon('folder-simple'), 'Em preparação') },

@@ -17,6 +17,10 @@ repositório é exatamente o que é servido. JavaScript em módulos ES nativos.
 |---|---|
 | `index.html` | A aplicação inteira (rotas por `#/`). |
 | `quiz.html` | Só redireciona endereços antigos (`quiz.html?bank=...`). Não apagar. |
+| `404.html` | O GitHub Pages serve-o para caminhos que não existem; volta ao início. |
+| `manifest.webmanifest` | Instalar no ecrã inicial (nome, cores, ícones). |
+| `favicon.png`, `assets/favicon.svg`, `assets/icon-*.png`, `assets/apple-touch-icon.png` | Ícones: o azulejo da marca (gradiente e livro). |
+| `assets/og-image.jpg` | Imagem da pré-visualização quando se partilha a ligação (1200×630). |
 | `assets/kumo/kumo.css` | CSS do Kumo (Cloudflare, MIT), copiado tal como vem. Não editar. |
 | `assets/app.css` | Moldura e partes próprias do site, sobre os tokens do Kumo. Só modo claro. |
 | `assets/icons.svg` | Sprite de ícones Phosphor (licença em `assets/LICENSE-phosphor.txt`). |
@@ -277,6 +281,11 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
 [Phosphor](https://phosphoricons.com/). Manter assim: é escolha do utilizador.
 **Só modo claro** (`data-mode="light"` em `index.html`).
 
+- **Contraste**: o texto secundário do Kumo (`--text-color-kumo-subtle`) está
+  redefinido em `app.css` como `#62656B`, para ter pelo menos 4,5:1 sobre o
+  fundo da página e as superfícies cinzentas.
+- **Atalhos de teclado**: a lista está em `SHORTCUTS` (`ui.js`) e aparece em
+  Definições (só com rato ou teclado) e no teste com a tecla `?`.
 - **Legibilidade**: a escala de letra está em `app.css` (`--text-xs` 13 px,
   `--text-sm` 15 px, `--text-base` 16 px, mais no telemóvel) e, no
   computador, o tamanho base acompanha o ecrã. Em Definições, «Tamanho do
@@ -476,6 +485,30 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
   o localStorage é partilhado com outros projetos), e recarrega.
 - O teste guarda o tempo de cada questão (`session.times`); o resultado mostra
   o tempo médio por resposta (sem gráfico).
+
+## Velocidade
+
+- **O início não descarrega questões**: usa só o catálogo (`count`) e as
+  taxonomias (`loadLite` em `data.js`). O progresso conta as tentativas pelo
+  prefixo do ID (`liteProgress`, `wrongIdsFor` em `engine.js`); as
+  predefinições carregam a disciplina só ao carregar em «Iniciar». Depois de
+  desenhar, descarrega em segundo plano as disciplinas à vista (`prefetch`,
+  nunca com «Poupar dados»).
+- **Página da disciplina**: se as questões ainda não estão carregadas, a capa
+  aparece logo (só precisa do catálogo) e o resto entra quando chegam.
+- **`modulepreload`**: `index.html` lista todos os módulos que `js/main.js`
+  importa, direta ou indiretamente, para o browser os pedir em paralelo. Ao
+  acrescentar um `import` estático a esse grupo, acrescentar a linha; o
+  validador avisa (erro) se faltar alguma. As vistas (`js/views/`) carregam-se
+  por rota e não entram na lista.
+- **Voltar**: cada entrada do histórico guarda a posição da página (`vk` em
+  `history.state`); «Voltar» devolve-a. Quem usar `history.replaceState` deve
+  manter o estado: `{ ...history.state, … }`.
+- **Erros**: uma página que não existe (disciplina, teste ou resultado
+  apagado) lança `notFound(mensagem)` (de `ui.js`), que mostra «Ir para o
+  início» e não suja a consola. Os outros erros mostram «Tentar de novo».
+- Cuidado com `Element.append(null)`: escreve «null» na página. `h()` ignora
+  `null`, o `append` nativo não.
 
 ## Convenções de trabalho
 

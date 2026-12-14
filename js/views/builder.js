@@ -59,7 +59,7 @@ export default async function builder(ctx) {
     if (cfg.timer) p.set('tm', cfg.timer);
     if (cfg.seed != null) p.set('s', cfg.seed);
     if (presetName) p.set('nome', presetName);
-    history.replaceState({ keepScroll: true }, '', `#/d/${s.id}/novo?${p}`);
+    history.replaceState({ ...history.state, keepScroll: true }, '', `#/d/${s.id}/novo?${p}`);
   };
 
   const root = h('div');

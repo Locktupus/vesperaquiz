@@ -2,9 +2,9 @@ name: Validar questões
 
 on:
   push:
-    paths: ["data/**", "tools/validate_quizzes.py"]
+    paths: ["data/**", "js/**", "index.html", "assets/icons.svg", "tools/validate_quizzes.py"]
   pull_request:
-    paths: ["data/**", "tools/validate_quizzes.py"]
+    paths: ["data/**", "js/**", "index.html", "assets/icons.svg", "tools/validate_quizzes.py"]
 
 permissions:
   contents: read

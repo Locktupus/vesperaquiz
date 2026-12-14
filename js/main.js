@@ -189,8 +189,23 @@ export function navigate(hash, { replace = false } = {}) {
   else location.hash = hash;
 }
 
+/* Posição da página por entrada do histórico: «Voltar» devolve-a, uma página nova
+   abre no topo. Cada entrada recebe uma chave (vk) no seu history.state. */
+const scrollMemory = new Map();
+let currentKey = null;
+function entryKey() {
+  const st = history.state || {};
+  if (st.vk) return { key: st.vk, fresh: false };
+  const key = Math.random().toString(36).slice(2, 10);
+  history.replaceState({ ...st, vk: key }, '', location.href);
+  return { key, fresh: true };
+}
+
 async function render() {
   const token = ++renderToken;
+  if (currentKey) scrollMemory.set(currentKey, window.scrollY);
+  const entry = entryKey();
+  currentKey = entry.key;
   const { path, query } = parseHash();
   cleanup.forEach((fn) => { try { fn(); } catch { /* ignorar */ } });
   cleanup = []; keyHandler = null;
@@ -216,7 +231,7 @@ async function render() {
   const page = h('div', { class: 'page' });
   if (!route) {
     ctx.setTitle('Página não encontrada');
-    page.append(emptyState({ heading: 'h1', iconName: 'question', title: 'Esta página não existe', text: 'O endereço pode estar incompleto.', action: button({ variant: 'secondary', href: '#/' }, 'Ir para o início') }));
+    page.append(emptyState({ heading: 'h1', iconName: 'question', title: 'Esta página não existe', text: 'O endereço pode estar incompleto ou ser de uma versão antiga do site.', action: button({ variant: 'primary', href: '#/', icon: 'house' }, 'Ir para o início') }));
     main.replaceChildren(page);
     return;
   }
@@ -232,18 +247,28 @@ async function render() {
   } catch (err) {
     clearTimeout(slow);
     if (token !== renderToken) return;
-    console.error(err);
-    ctx.setTitle('Erro');
-    const offline = !navigator.onLine;
-    page.append(emptyState({
-      heading: 'h1', iconName: offline ? 'wifi-slash' : 'warning',
-      title: offline ? 'Sem ligação à internet' : 'Não foi possível abrir esta página',
-      text: offline ? 'Ligue-se à internet para carregar as questões.' : String(err.message || err),
-      action: button({ variant: 'secondary', onclick: render }, icon('arrows-clockwise', 'sm'), 'Tentar de novo'),
-    }));
+    const home = button({ variant: err?.notFound ? 'primary' : 'ghost', href: '#/', icon: 'house' }, 'Ir para o início');
+    if (err?.notFound) {
+      // Endereço antigo ou teste apagado: não é uma falha, por isso não vai para a consola.
+      ctx.setTitle('Não encontrado');
+      page.append(emptyState({ heading: 'h1', iconName: 'question', title: 'Não encontrámos esta página', text: err.message, action: home }));
+    } else {
+      console.error(err);
+      ctx.setTitle('Erro');
+      const offline = !navigator.onLine;
+      page.append(emptyState({
+        heading: 'h1', iconName: offline ? 'wifi-slash' : 'warning',
+        title: offline ? 'Sem ligação à internet' : 'Não foi possível abrir esta página',
+        text: offline ? 'Ligue-se à internet para carregar as questões. O progresso guardado não se perde.' : `Pode ser uma falha momentânea da ligação. (${err?.message || err})`,
+        action: h('div', { class: 'card-actions center' },
+          button({ variant: 'primary', icon: 'arrows-clockwise', onclick: render }, 'Tentar de novo'), home),
+      }));
+    }
     main.replaceChildren(page);
   }
-  if (!history.state?.keepScroll) window.scrollTo(0, 0);
+  const saved = entry.fresh ? null : scrollMemory.get(entry.key);
+  if (saved != null) window.scrollTo(0, saved);
+  else if (!history.state?.keepScroll) window.scrollTo(0, 0);
   const heading = main.querySelector('h1');
   if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus({ preventScroll: true }); }
 }
@@ -264,6 +289,7 @@ async function boot() {
   await injectIcons();
   applyTextSize(store.settings().textSize);
   buildShell();
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   addEventListener('hashchange', render);
   addEventListener('keydown', (e) => {
     if (!keyHandler || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
