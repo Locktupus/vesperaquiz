@@ -3,7 +3,7 @@ import { K, badge, layerCard } from '../kumo.js';
 import { pageHeader, sectionHead, list as klist, listRow } from '../components/blocks.js';
 import * as store from '../store.js';
 import { questionsByIds, subjectMeta, label } from '../data.js';
-import { sessionScore, createSession, grade, filtersToParams } from '../engine.js';
+import { sessionScore, createSession, grade, filtersToParams, pointsOf } from '../engine.js';
 import { renderQuestion } from '../components/question.js';
 import { applyHighlights } from '../components/highlight.js';
 import { plain } from '../md.js';
@@ -36,6 +36,15 @@ export default async function results(ctx) {
   root.append(button({ variant: 'ghost', size: 'sm', icon: 'caret-left', href: meta ? `#/d/${meta.id}` : '#/', class: 'backlink' }, meta ? meta.name : 'Início'));
   root.append(pageHeader({ title: 'Resultado', sub: `${s.title}, ${fmtDate(s.finished)}` }));
 
+  // Pontos: só se mostram quando o teste tem questões que valem mais de 1 ponto
+  // (várias corretas, completar frases, ordenar); senão seriam iguais às certas.
+  const pts = ids.reduce((acc, id) => {
+    const p = pointsOf(map.get(id).q, s.results[id]);
+    return { points: acc.points + p.points, max: acc.max + p.max };
+  }, { points: 0, max: 0 });
+  const showPoints = pts.max > ids.length;
+  const fmtPts = (n) => (Number.isInteger(n) ? String(n) : n.toLocaleString('pt-PT', { maximumFractionDigits: 1 }));
+
   const counts = { ok: 0, part: 0, bad: 0, none: 0 };
   ids.forEach((id) => counts[stateOf(id)]++);
   const totalTime = hasTimes ? ids.reduce((n, id) => n + (timeOf(id) || 0), 0) : s.elapsed;
@@ -50,6 +59,7 @@ export default async function results(ctx) {
         h('span', null, h('i', { style: { background: color } }), `${text} (${counts[k]})`))),
       h('div', { class: 'score-facts' },
         h('div', { class: 'score-fact ok' }, h('b', null, String(counts.ok)), h('span', null, 'certas')),
+        showPoints ? h('div', { class: 'score-fact' }, h('b', null, `${fmtPts(pts.points)}/${pts.max}`), h('span', null, 'pontos')) : null,
         h('div', { class: 'score-fact bad' }, h('b', null, String(counts.bad + counts.part)), h('span', null, 'erradas')),
         counts.none ? h('div', { class: 'score-fact' }, h('b', null, String(counts.none)), h('span', null, 'sem resposta')) : null,
         h('div', { class: 'score-fact' }, h('b', null, fmtClock(s.elapsed)), h('span', null, s.config.timer ? `de ${s.config.timer} min` : 'tempo total')),

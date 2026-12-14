@@ -185,7 +185,15 @@ Campos por tipo:
 As opções são baralhadas e mostradas com letras A, B, C… pela ordem em que
 aparecem. `why` explica cada opção errada e aparece depois de responder.
 Usar `"shuffle": false` só quando uma opção depende da ordem («Nenhuma das
-anteriores», «A e C»). Com mais de uma `correct`, passa a «selecione todas».
+anteriores», «A e C»). Com mais de uma `correct`, passa a «selecione todas»
+(formato «Várias corretas», em treino e em exame): vale tantos pontos quantas
+as opções corretas; cada certa escolhida dá 1 ponto e cada errada escolhida
+tira 1, nunca abaixo de 0 (2 certas e 1 errada = 1 ponto). Só conta como
+«certa» se escolher exatamente as corretas. A regra aparece antes de
+responder, a conta («2 certas − 1 errada = 1 de 3 pontos») aparece na
+correção, e o resultado mostra o total de pontos quando o teste tem questões
+que valem mais de 1 ponto (`pointsOf` em `engine.js`). Precisa de pelo menos
+uma opção errada.
 
 **`cloze`**: completar frases com palavras de uma lista comum.
 ```json

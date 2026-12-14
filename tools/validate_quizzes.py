@@ -154,6 +154,9 @@ def check_question(where, q, facets):
                 err(tag, f"opção repetida {n} vezes: {t[:60]!r}")
         if not any(isinstance(c, dict) and c.get("correct") is True for c in choices):
             err(tag, "nenhuma opção marcada com \"correct\": true")
+        n_right = sum(1 for c in choices if isinstance(c, dict) and c.get("correct") is True)
+        if n_right > 1 and n_right == len(choices):
+            err(tag, "várias corretas com todas as opções certas: é preciso pelo menos uma errada")
         for c in choices:
             if isinstance(c, dict) and "correct" in c and not isinstance(c["correct"], bool):
                 err(tag, "'correct' tem de ser true ou false")

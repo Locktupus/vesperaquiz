@@ -140,8 +140,13 @@ export function grade(q, a) {
     const hits = [...chosen].filter((i) => right.has(i)).length;
     const misses = chosen.size - hits;
     const exact = hits === right.size && misses === 0;
-    const score = exact ? 1 : right.size > 1 ? Math.max(0, (hits - misses) / right.size) : 0;
-    return { score, correct: exact, detail: {} };
+    if (right.size > 1) {
+      // Várias corretas: cada opção certa escolhida vale 1 ponto e cada errada
+      // escolhida tira 1, nunca abaixo de 0 (2 certas e 1 errada = 1 ponto).
+      const points = Math.max(0, hits - misses);
+      return { score: points / right.size, correct: exact, detail: { points, max: right.size, hits, misses } };
+    }
+    return { score: exact ? 1 : 0, correct: exact, detail: {} };
   }
   if (q.type === 'cloze') {
     const ok = q.sentences.map((s, i) => !!a[i] && a[i] === s.answer);
@@ -177,6 +182,21 @@ export function sessionScore(s) {
   const correct = vals.filter((r) => r.correct).length;
   const answered = vals.filter((r) => !r.detail?.unanswered).length;
   return { correct, answered, total: s.ids.length, wrong: answered - correct };
+}
+
+/**
+ * Pontos de uma questão: cada elemento certo vale 1 ponto. Escolha simples e
+ * resposta curta valem 1; várias corretas valem o número de opções corretas
+ * (com desconto das erradas); completar frases, uma por frase; ordenar, uma
+ * por item no lugar certo.
+ */
+export function pointsOf(q, r) {
+  const max = q.type === 'choice' ? Math.max(1, q.choices.filter((c) => c.correct).length)
+    : q.type === 'cloze' ? q.sentences.length
+    : q.type === 'order' ? q.items.length : 1;
+  if (!r || r.detail?.unanswered) return { points: 0, max };
+  if (r.detail?.points != null) return { points: r.detail.points, max };
+  return { points: Math.round((r.score || 0) * max * 100) / 100, max };
 }
 
 /* ---------- estatística agregada ---------- */

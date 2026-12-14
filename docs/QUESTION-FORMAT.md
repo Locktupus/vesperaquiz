@@ -195,11 +195,18 @@ How these are shown matters for how you write them:
 **Should**
 - `why` on **every** wrong choice: one sentence saying why it's wrong,
   ideally what it would be true of. Never put `why` on the correct choice.
-- One correct answer by default. With several correct, the site switches
-  to "select all that apply" and gives partial credit: (right picks minus
-  wrong picks) divided by the number of correct ones. Use it only when the
-  material calls for it, and make the prompt say so («Selecione todas as
-  corretas.»).
+- One correct answer by default. With **two or more** `correct: true`, it
+  becomes a **"select all that apply"** question, in training and exam mode
+  alike. The site tells the student the rule before they answer. Scoring is
+  in points: the question is worth as many points as it has correct options;
+  each correct option picked earns 1 point and each wrong option picked
+  takes 1 away, never below 0. With 3 correct options, picking 2 right and
+  1 wrong gives 2 − 1 = **1 of 3 points**. Only picking exactly the correct
+  set counts as "right".
+- For "select all" questions: 4–6 options with 2–4 correct, and at least one
+  wrong option (the validator rejects a question where every option is
+  correct). Make the prompt end with «Selecione todas as corretas.» and
+  don't say how many are correct. Write `why` on every wrong option as usual.
 - Options shuffle. If an option refers to others or to its position
   («Todas as anteriores», «Nenhuma das anteriores», «A e C»), set
   `"shuffle": false` and order the choices deliberately. Better still,
