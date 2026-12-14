@@ -1,0 +1,405 @@
+{
+  "title": "Exame de Anatomia Patológica I 2006/07 (afirmações de verdadeiro/falso, p. 128–129)",
+  "questions": [
+    {
+      "id": "apa-0708",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/apoptose",
+          "lesao/mecanismos"
+        ],
+        "source": [
+          "exame-0607-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações são verdadeiras? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "A apoptose pode ocorrer num tecido após lesão cromossómica não reparada",
+          "correct": true
+        },
+        {
+          "text": "O amianto produz doença pulmonar intersticial difusa",
+          "correct": true
+        },
+        {
+          "text": "Defeitos de permeabilidade celular que originam degenerescência hidrópica podem dever-se a proteínas virais e toxinas bacterianas",
+          "correct": true
+        },
+        {
+          "text": "A ativação de macrófagos na inflamação crónica não ocasiona lesão tecidular",
+          "correct": false,
+          "why": "Os macrófagos ativados lesam os tecidos."
+        },
+        {
+          "text": "A via da ubiquitina está alterada na acumulação proteica do hialino de Mallory",
+          "correct": true
+        }
+      ],
+      "explanation": "A p53 induz apoptose quando o dano do DNA não pode ser reparado. A asbestose é uma fibrose intersticial difusa. Os corpos de Mallory contêm queratina ubiquitinada que não é degradada.",
+      "ref": "Exame de 2006/07 (Compilação de AP, p. 128–129), grupo de afirmações 1"
+    },
+    {
+      "id": "apa-0709",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exame-0607-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações são verdadeiras? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "A hiperplasia do fígado é estimulada por fatores de crescimento produzidos exclusivamente por células não parenquimatosas",
+          "correct": false,
+          "why": "Os próprios hepatócitos também os produzem."
+        },
+        {
+          "text": "A hiperplasia endometrial pode preceder uma neoplasia do corpo uterino e manifestar-se por menometrorragias",
+          "correct": true
+        },
+        {
+          "text": "A metaplasia implica uma reprogramação genética de células estaminais adultas",
+          "correct": true
+        },
+        {
+          "text": "A esteatose é sempre irreversível e nunca afeta o músculo estriado",
+          "correct": false,
+          "why": "É reversível e pode afetar o miocárdio."
+        },
+        {
+          "text": "Pode haver esteatose cardíaca em situações de anemia crónica grave",
+          "correct": true
+        }
+      ],
+      "explanation": "A hiperplasia endometrial por excesso de estrogénios causa hemorragias anómalas e pode progredir para carcinoma. A metaplasia resulta da reprogramação de células estaminais, não da transformação de células maduras.",
+      "ref": "Exame de 2006/07 (Compilação de AP, p. 128–129), grupo de afirmações 2"
+    },
+    {
+      "id": "apa-0710",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/acumulacoes",
+          "vascular/enfarte"
+        ],
+        "source": [
+          "exame-0607-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações são verdadeiras? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "A esteatose cardíaca difusa e grave pode ter como causa a miocardite diftérica",
+          "correct": true
+        },
+        {
+          "text": "A pigmentação mais comum da cavidade oral é a tatuagem por amálgama",
+          "correct": true
+        },
+        {
+          "text": "O tumor maligno mais frequente do esófago, a nível mundial, é o adenocarcinoma de Barrett",
+          "correct": false,
+          "why": "A nível mundial predomina o carcinoma pavimentocelular."
+        },
+        {
+          "text": "Os enfartes subendocárdicos afetam sobretudo o ventrículo direito",
+          "correct": false,
+          "why": "Afetam sobretudo o ventrículo esquerdo."
+        },
+        {
+          "text": "Os aneurismas ventriculares formam-se poucos dias após o enfarte",
+          "correct": false,
+          "why": "Formam-se semanas a meses depois, sobre a cicatriz."
+        }
+      ],
+      "explanation": "A toxina diftérica inibe a síntese proteica e causa esteatose miocárdica grave. A tatuagem por amálgama é a pigmentação mais comum da mucosa oral.",
+      "ref": "Exame de 2006/07 (Compilação de AP, p. 128–129), grupo de afirmações 3"
+    },
+    {
+      "id": "apa-0711",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cronica",
+          "lesao/doenca"
+        ],
+        "source": [
+          "exame-0607-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações são verdadeiras? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Os corpos de Aschoff são lesões características da febre reumática",
+          "correct": true
+        },
+        {
+          "text": "A endocardite infeciosa associa-se mais frequentemente a estreptococos beta-hemolíticos",
+          "correct": false,
+          "why": "Associa-se sobretudo a *S. viridans* e a *S. aureus*."
+        },
+        {
+          "text": "Os melanomas são tumores que só ocorrem na pele",
+          "correct": false,
+          "why": "Ocorrem também no olho, nas mucosas e nas meninges."
+        },
+        {
+          "text": "Granuloma é um tumor benigno formado por linfócitos B",
+          "correct": false,
+          "why": "É uma lesão inflamatória de macrófagos."
+        },
+        {
+          "text": "A artrite reumatoide pode complicar-se de amiloidose renal",
+          "correct": true
+        }
+      ],
+      "explanation": "Os corpos de Aschoff, com células de Anitschkow, são patognomónicos da cardite reumática. A inflamação crónica da artrite reumatoide mantém a SAA elevada e pode originar amiloidose AA renal.",
+      "ref": "Exame de 2006/07 (Compilação de AP, p. 128–129), grupo de afirmações 4"
+    },
+    {
+      "id": "apa-0712",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cicatrizacao",
+          "vascular/edema"
+        ],
+        "source": [
+          "exame-0607-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações são verdadeiras? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "As alterações da rejeição aguda de um enxerto ocorrem 1 a 3 semanas após a transplantação",
+          "correct": true
+        },
+        {
+          "text": "O lúpus eritematoso sistémico afeta predominantemente artérias de médio e grande calibre",
+          "correct": false,
+          "why": "Atinge sobretudo pequenos vasos."
+        },
+        {
+          "text": "O aneurisma micótico é quase sempre provocado por fungos",
+          "correct": false,
+          "why": "É habitualmente bacteriano."
+        },
+        {
+          "text": "As metaloproteinases intervêm na cicatrização, remodelando a matriz extracelular",
+          "correct": true
+        },
+        {
+          "text": "A radiação ultravioleta lesa o DNA e, desse modo, causa tumores cutâneos",
+          "correct": true
+        }
+      ],
+      "explanation": "A rejeição aguda ocorre tipicamente nas primeiras semanas, mediada por linfócitos T. As metaloproteinases degradam e remodelam a matriz, permitindo a migração celular e a maturação da cicatriz.",
+      "ref": "Exame de 2006/07 (Compilação de AP, p. 128–129), grupo de afirmações 5"
+    },
+    {
+      "id": "apa-0713",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/adaptacao",
+          "lesao/necrose"
+        ],
+        "source": [
+          "exame-0607-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações são verdadeiras? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "A hiperplasia da tiroide é estimulada por dietas com carência de iodo",
+          "correct": true
+        },
+        {
+          "text": "Na periferia das áreas de necrose de liquefação do cérebro observa-se proliferação das células da glia",
+          "correct": true
+        },
+        {
+          "text": "A necrose fibrinoide das pequenas artérias ocorre na hipertensão essencial de longa duração",
+          "correct": false,
+          "why": "Ocorre na hipertensão maligna."
+        },
+        {
+          "text": "O tecido de granulação é a base da composição dos granulomas",
+          "correct": false,
+          "why": "São entidades diferentes."
+        },
+        {
+          "text": "Os miofibroblastos são elementos essenciais na evolução do tecido de granulação",
+          "correct": true
+        }
+      ],
+      "explanation": "A falta de iodo baixa as hormonas tiroideias, aumenta a TSH e causa hiperplasia (bócio). Após um enfarte cerebral, os astrócitos proliferam e formam gliose em redor da cavidade.",
+      "ref": "Exame de 2006/07 (Compilação de AP, p. 128–129), grupo de afirmações 6"
+    },
+    {
+      "id": "apa-0714",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/edema",
+          "inflamacao/padroes"
+        ],
+        "source": [
+          "exame-0607-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações são verdadeiras? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "O edema linfático pode ser provocado por infestação parasitária",
+          "correct": true
+        },
+        {
+          "text": "O sarcoma de Kaposi só aparece em doentes com síndrome de imunodeficiência adquirida",
+          "correct": false,
+          "why": "Há formas clássica, endémica e associada a transplante."
+        },
+        {
+          "text": "A hematoquézia é uma hemorragia que surge na sequência da rotura do baço",
+          "correct": false,
+          "why": "É a emissão de sangue pelo ânus."
+        },
+        {
+          "text": "As células de Langhans são características dos granulomas tuberculoides",
+          "correct": true
+        },
+        {
+          "text": "A pneumonia de aspiração pode complicar-se de abcesso pulmonar",
+          "correct": true
+        }
+      ],
+      "explanation": "A filaríase obstrui os linfáticos e causa elefantíase. As células gigantes de Langhans, com núcleos em ferradura, são típicas dos granulomas tuberculoides. A aspiração leva anaeróbios ao pulmão e forma abcessos.",
+      "ref": "Exame de 2006/07 (Compilação de AP, p. 128–129), grupo de afirmações 7"
+    },
+    {
+      "id": "apa-0715",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/calcificacao",
+          "lesao/necrose"
+        ],
+        "source": [
+          "exame-0607-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações são verdadeiras? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "A ginecomastia é um tumor benigno que surge durante a lactação",
+          "correct": false,
+          "why": "É uma hiperplasia do tecido mamário masculino, não um tumor."
+        },
+        {
+          "text": "A pneumonia lobar tem mais frequentemente etiologia viral",
+          "correct": false,
+          "why": "É geralmente pneumocócica."
+        },
+        {
+          "text": "A amiloidose de tipo português afeta sobretudo os nervos periféricos",
+          "correct": true
+        },
+        {
+          "text": "A diabetes complica-se de glomerulopatia e hipertensão arterial",
+          "correct": true
+        },
+        {
+          "text": "A picnose é uma alteração nuclear com condensação e aumento da basofilia",
+          "correct": true
+        }
+      ],
+      "explanation": "A polineuropatia amiloidótica familiar afeta sobretudo os nervos periféricos e autonómicos. A nefropatia diabética cursa com hipertensão, não com hipotensão. A picnose é a condensação do núcleo, que fica pequeno e intensamente basófilo.",
+      "ref": "Exame de 2006/07 (Compilação de AP, p. 128–129), grupo de afirmações 8"
+    },
+    {
+      "id": "apa-0716",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/genes",
+          "lesao/acumulacoes"
+        ],
+        "source": [
+          "exame-0607-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações são verdadeiras? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Observam-se calcificações distróficas em válvulas cardíacas lesadas, com calcemia normal",
+          "correct": true
+        },
+        {
+          "text": "Na rejeição crónica de um enxerto, a lesão principal é arteriosclerótica, mediada por citocinas de linfócitos T",
+          "correct": true
+        },
+        {
+          "text": "Os blastomas são tumores malignos que ocorrem a partir da 5.ª década de vida",
+          "correct": false,
+          "why": "São tumores da infância."
+        },
+        {
+          "text": "Os elementos celulares da placa de ateroma incluem macrófagos, células musculares lisas e linfócitos T",
+          "correct": true
+        },
+        {
+          "text": "O síndrome de Li-Fraumeni é uma forma hereditária associada a defeito germinativo de um oncogene",
+          "correct": false,
+          "why": "O TP53 é um gene supressor."
+        }
+      ],
+      "explanation": "A calcificação distrófica das válvulas ocorre em tecido lesado ou envelhecido, com calcemia normal. Na rejeição crónica há fibrose da íntima dos vasos do enxerto, mediada por linfócitos T e citocinas.",
+      "ref": "Exame de 2006/07 (Compilação de AP, p. 128–129), grupo de afirmações 9"
+    },
+    {
+      "id": "apa-0717",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/acumulacoes",
+          "neoplasias/metastizacao"
+        ],
+        "source": [
+          "exame-0607-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações são verdadeiras? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "A hematoidina é um pigmento derivado da hemoglobina, sem ferro",
+          "correct": true
+        },
+        {
+          "text": "No linfoma do tecido linfoide associado às mucosas há quase sempre expressão sistémica da doença",
+          "correct": false,
+          "why": "É habitualmente localizado por longos períodos."
+        },
+        {
+          "text": "As metástases ósseas do carcinoma da mama são quase sempre osteoblásticas",
+          "correct": false,
+          "why": "São habitualmente líticas ou mistas; as osteoblásticas são típicas da próstata."
+        },
+        {
+          "text": "A polipose adenomatosa familiar é uma condição pré-neoplásica",
+          "correct": true
+        },
+        {
+          "text": "A hiperplasia endometrial e os adenomas do cólon são lesões precursoras",
+          "correct": true
+        }
+      ],
+      "explanation": "A hematoidina resulta da degradação da hemoglobina sem ferro, ao contrário da hemossiderina. Na polipose adenomatosa familiar, o risco de carcinoma colorretal é praticamente de 100% sem colectomia.",
+      "ref": "Exame de 2006/07 (Compilação de AP, p. 128–129), grupo de afirmações 10"
+    }
+  ]
+}

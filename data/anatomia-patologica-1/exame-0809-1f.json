@@ -1,0 +1,472 @@
+{
+  "title": "Exame de Anatomia Patológica I 2008/09 (p. 130–136)",
+  "questions": [
+    {
+      "id": "apa-0718",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exame-0809-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações sobre a adaptação celular estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "A hipoplasia é pouco frequente",
+          "correct": true
+        },
+        {
+          "text": "A hiperplasia da próstata é uma das mais frequentes",
+          "correct": true
+        },
+        {
+          "text": "A adaptação pode evoluir para lesão celular quando o estímulo persiste",
+          "correct": true
+        },
+        {
+          "text": "A adaptação é sempre irreversível",
+          "correct": false,
+          "why": "É reversível quando o estímulo cessa."
+        },
+        {
+          "text": "A adaptação ocorre apenas em tecidos lábeis",
+          "correct": false,
+          "why": "Ocorre também em tecidos estáveis e permanentes."
+        }
+      ],
+      "explanation": "As adaptações (hipertrofia, hiperplasia, atrofia, metaplasia) são respostas reversíveis a estímulos. Se o estímulo for excessivo ou persistente, a capacidade adaptativa é ultrapassada e surge lesão celular.",
+      "ref": "Exame de 2008/09 (Compilação de AP, p. 130–136), questão 1"
+    },
+    {
+      "id": "apa-0719",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/epidemiologia"
+        ],
+        "source": [
+          "exame-0809-1f"
+        ]
+      },
+      "prompt": "Para além do melanoma, que outras neoplasias podem regredir espontaneamente? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Coriocarcinoma",
+          "correct": true
+        },
+        {
+          "text": "Sarcoma de Ewing",
+          "correct": false,
+          "why": "Não regride espontaneamente."
+        },
+        {
+          "text": "Linfoma de Hodgkin",
+          "correct": false,
+          "why": "Não regride espontaneamente."
+        },
+        {
+          "text": "Neuroblastoma",
+          "correct": true
+        },
+        {
+          "text": "Carcinoma de células renais",
+          "correct": true
+        }
+      ],
+      "explanation": "A regressão espontânea está descrita no melanoma, no neuroblastoma do lactente (por diferenciação ou apoptose), no carcinoma de células renais e no coriocarcinoma.",
+      "ref": "Exame de 2008/09 (Compilação de AP, p. 130–136), questão 2"
+    },
+    {
+      "id": "apa-0720",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/genes"
+        ],
+        "source": [
+          "exame-0809-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações sobre o gene MYC estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "É expresso em praticamente todas as células",
+          "correct": true
+        },
+        {
+          "text": "Está amplificado nos neuroblastomas",
+          "correct": true
+        },
+        {
+          "text": "Está implicado no controlo da proliferação celular",
+          "correct": true
+        },
+        {
+          "text": "É um gene supressor tumoral",
+          "correct": false,
+          "why": "É um proto-oncogene."
+        },
+        {
+          "text": "A sua ativação no linfoma de Burkitt ocorre por translocação",
+          "correct": true
+        }
+      ],
+      "explanation": "O MYC é um fator de transcrição que regula genes do ciclo celular e do metabolismo. É ativado por translocação no linfoma de Burkitt e amplificado (NMYC) no neuroblastoma.",
+      "ref": "Exame de 2008/09 (Compilação de AP, p. 130–136), questão 3"
+    },
+    {
+      "id": "apa-0721",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cicatrizacao"
+        ],
+        "source": [
+          "exame-0809-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações sobre a cirrose estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "É uma das principais causas de morte no mundo ocidental",
+          "correct": true
+        },
+        {
+          "text": "Caracteriza-se por morte e regeneração de hepatócitos com fibrose",
+          "correct": true
+        },
+        {
+          "text": "O principal achado morfológico são os corpos de Mallory",
+          "correct": false,
+          "why": "Os corpos de Mallory não são específicos nem definem a cirrose."
+        },
+        {
+          "text": "É causa frequente de hipertensão portal, varizes esofágicas e ascite",
+          "correct": true
+        },
+        {
+          "text": "É sempre assintomática até à fase terminal",
+          "correct": false,
+          "why": "Pode dar sintomas inespecíficos mais cedo."
+        }
+      ],
+      "explanation": "A cirrose define-se por fibrose difusa, nódulos de regeneração e reorganização vascular. As complicações decorrem da insuficiência hepatocelular e da hipertensão portal.",
+      "ref": "Exame de 2008/09 (Compilação de AP, p. 130–136), questão 4"
+    },
+    {
+      "id": "apa-0722",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/acumulacoes"
+        ],
+        "source": [
+          "exame-0809-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações sobre a doença de Gaucher estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Tem transmissão autossómica recessiva",
+          "correct": true
+        },
+        {
+          "text": "É a doença de armazenamento lisossomal mais frequente",
+          "correct": true
+        },
+        {
+          "text": "Deve-se a um defeito da glucocerebrosidase",
+          "correct": true
+        },
+        {
+          "text": "Tem transmissão autossómica dominante",
+          "correct": false,
+          "why": "É recessiva."
+        },
+        {
+          "text": "Acumula glucocerebrósido em macrófagos do fígado, do baço e da medula óssea",
+          "correct": true
+        }
+      ],
+      "explanation": "A doença de Gaucher resulta do défice de glucocerebrosidase. O glucocerebrósido acumula-se nos macrófagos, que ficam com citoplasma de aspeto de «papel amarrotado» (células de Gaucher), no baço, fígado e medula óssea.",
+      "ref": "Exame de 2008/09 (Compilação de AP, p. 130–136), questão 5"
+    },
+    {
+      "id": "apa-0723",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/aterosclerose"
+        ],
+        "source": [
+          "exame-0809-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações sobre a estria lipídica estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Ocorre nas artérias coronárias dos jovens",
+          "correct": true
+        },
+        {
+          "text": "Apresenta macrófagos espumosos",
+          "correct": true
+        },
+        {
+          "text": "Nunca precede uma lesão mais grave",
+          "correct": false,
+          "why": "É considerada precursora das placas."
+        },
+        {
+          "text": "Causa perturbações do fluxo sanguíneo",
+          "correct": false,
+          "why": "É plana e não altera o fluxo."
+        },
+        {
+          "text": "É uma lesão da camada íntima das artérias",
+          "correct": true
+        }
+      ],
+      "explanation": "As estrias lipídicas são lesões planas da íntima, formadas por macrófagos espumosos, presentes já no primeiro ano de vida na aorta e na adolescência nas coronárias. São consideradas precursoras das placas.",
+      "ref": "Exame de 2008/09 (Compilação de AP, p. 130–136), questão 6"
+    },
+    {
+      "id": "apa-0724",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/nomenclatura"
+        ],
+        "source": [
+          "exame-0809-1f"
+        ]
+      },
+      "prompt": "Numa úlcera gástrica, qual é o principal critério para avaliar a existência de malignidade?",
+      "choices": [
+        {
+          "text": "Displasia",
+          "correct": false,
+          "why": "É uma lesão precursora, não o critério definitivo."
+        },
+        {
+          "text": "Pleomorfismo",
+          "correct": false,
+          "why": "É um critério auxiliar."
+        },
+        {
+          "text": "Invasão",
+          "correct": true
+        },
+        {
+          "text": "Atipia",
+          "correct": false,
+          "why": "É um critério auxiliar."
+        },
+        {
+          "text": "Número de mitoses",
+          "correct": false,
+          "why": "Define o grau, não a malignidade."
+        }
+      ],
+      "explanation": "A invasão da membrana basal e das camadas da parede é o critério definitivo de malignidade. As restantes características aumentam a suspeita, mas podem ocorrer em lesões reativas junto a úlceras.",
+      "ref": "Exame de 2008/09 (Compilação de AP, p. 130–136), questão 7"
+    },
+    {
+      "id": "apa-0725",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cronica"
+        ],
+        "source": [
+          "exame-0809-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações sobre a inflamação granulomatosa estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Pode ser induzida pelo berílio",
+          "correct": true
+        },
+        {
+          "text": "Pode ser induzida pelo amianto",
+          "correct": false,
+          "why": "O amianto causa fibrose, não granulomas."
+        },
+        {
+          "text": "É composta por granulócitos",
+          "correct": false,
+          "why": "É composta por macrófagos epitelioides e linfócitos."
+        },
+        {
+          "text": "A patogénese difere entre os dois tipos de granuloma",
+          "correct": true
+        },
+        {
+          "text": "Os granulomas imunes dependem de linfócitos T",
+          "correct": true
+        }
+      ],
+      "explanation": "Há dois tipos de granuloma: o de corpo estranho (material inerte, sem resposta imune) e o imune (antigénios persistentes, mediado por linfócitos T e IFN-γ). O berílio causa granulomas imunes.",
+      "ref": "Exame de 2008/09 (Compilação de AP, p. 130–136), questão 8"
+    },
+    {
+      "id": "apa-0726",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cicatrizacao"
+        ],
+        "source": [
+          "exame-0809-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações sobre a angiogénese estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Ocorre a partir de vasos preexistentes",
+          "correct": true
+        },
+        {
+          "text": "Pode envolver precursores endoteliais da medula óssea",
+          "correct": true
+        },
+        {
+          "text": "É um processo exclusivo dos tumores",
+          "correct": false,
+          "why": "Ocorre na cicatrização, no ciclo endometrial e na isquemia."
+        },
+        {
+          "text": "O VEGF é o principal fator de crescimento envolvido",
+          "correct": true
+        },
+        {
+          "text": "As células endoteliais migram e proliferam para formar o broto vascular",
+          "correct": true
+        }
+      ],
+      "explanation": "A angiogénese ocorre sobretudo por brotamento a partir de vasos preexistentes, sob ação do VEGF, e pode envolver o recrutamento de precursores endoteliais da medula óssea.",
+      "ref": "Exame de 2008/09 (Compilação de AP, p. 130–136), questão 9"
+    },
+    {
+      "id": "apa-0727",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exame-0809-1f"
+        ]
+      },
+      "prompt": "Em qual dos seguintes casos ocorre metaplasia epitelial? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Na uretra, devido ao aumento de volume da próstata",
+          "correct": true
+        },
+        {
+          "text": "Na litíase pancreática",
+          "correct": true
+        },
+        {
+          "text": "No músculo após hemorragia intramuscular",
+          "correct": false,
+          "why": "É metaplasia mesenquimatosa, não epitelial."
+        },
+        {
+          "text": "Nos brônquios de um fumador",
+          "correct": true
+        },
+        {
+          "text": "Na hipertrofia do miocárdio",
+          "correct": false,
+          "why": "Não há metaplasia."
+        }
+      ],
+      "explanation": "A irritação crónica provoca metaplasia pavimentosa: na uretra prostática obstruída, nos ductos pancreáticos com cálculos e nos brônquios dos fumadores. A formação de osso no músculo é metaplasia mesenquimatosa.",
+      "ref": "Exame de 2008/09 (Compilação de AP, p. 130–136), questão 10"
+    },
+    {
+      "id": "apa-0728",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/acumulacoes"
+        ],
+        "source": [
+          "exame-0809-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações sobre a deposição de amiloide estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Ocorre por défice de excreção renal",
+          "correct": false,
+          "why": "Resulta de produção excessiva ou de proteínas mal enroladas."
+        },
+        {
+          "text": "Ocorre por défice de enzimas de degradação",
+          "correct": false,
+          "why": "Não é esse o mecanismo."
+        },
+        {
+          "text": "É uma substância quimicamente homogénea",
+          "correct": false,
+          "why": "É quimicamente heterogénea."
+        },
+        {
+          "text": "Contém o componente P do soro",
+          "correct": true
+        },
+        {
+          "text": "Tem aparência homogénea e eosinófila em tecidos corados com H&E",
+          "correct": true
+        }
+      ],
+      "explanation": "A amiloide é um conjunto de proteínas diferentes que partilham a conformação em folha beta pregueada. Todas contêm o componente P do soro e coram com vermelho do Congo, com birrefringência verde-maçã.",
+      "ref": "Exame de 2008/09 (Compilação de AP, p. 130–136), questão 11"
+    },
+    {
+      "id": "apa-0729",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/aterosclerose"
+        ],
+        "source": [
+          "exame-0809-1f"
+        ]
+      },
+      "prompt": "Que alterações podem ser induzidas por placas ateroscleróticas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Ulceração e rotura",
+          "correct": true
+        },
+        {
+          "text": "Aneurisma",
+          "correct": true
+        },
+        {
+          "text": "Embolia",
+          "correct": true
+        },
+        {
+          "text": "Erosão com trombose",
+          "correct": true
+        },
+        {
+          "text": "Varizes dos membros inferiores",
+          "correct": false,
+          "why": "São uma doença venosa."
+        }
+      ],
+      "explanation": "As placas podem romper, ulcerar ou erodir, com trombose sobreposta, libertar êmbolos de colesterol, sangrar internamente e enfraquecer a média, causando aneurismas.",
+      "ref": "Exame de 2008/09 (Compilação de AP, p. 130–136), questão 12"
+    }
+  ]
+}
