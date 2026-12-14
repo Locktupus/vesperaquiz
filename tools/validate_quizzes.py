@@ -299,7 +299,7 @@ def main():
         if "topic" not in facets:
             err(f"data/{sid}/taxonomy.json", "falta a faceta 'topic'")
 
-        total, prefixes = 0, Counter()
+        total, prefixes, top = 0, Counter(), 0
         for shard in subj.get("shards", []):
             rel = f"data/{sid}/{shard}"
             used_files.add(os.path.join(folder, shard))
@@ -322,6 +322,7 @@ def main():
                 else:
                     all_ids[qid] = rel
                     prefixes[qid.split("-")[0]] += 1
+                    top = max(top, int(qid.split("-")[1]))
                 check_question(rel, q, facets)
                 total += 1
 
@@ -342,6 +343,18 @@ def main():
                 for v in vals:
                     if fid not in facets or v not in facets[fid]:
                         err(pw, f"filtro {fid}={v!r} não existe em taxonomy.json")
+        # lastId: o maior número de questão alguma vez usado. Só sobe, para um
+        # número apagado nunca voltar a ser dado (o progresso está guardado por ID).
+        last = subj.get("lastId")
+        if last is not None and (not isinstance(last, int) or last < 0):
+            err(where, "'lastId' tem de ser um número inteiro")
+        elif last is None or last < top:
+            if fix:
+                subj["lastId"] = max(last or 0, top)
+                changed = True
+                print(f"CORRIGIDO {where}: lastId = {subj['lastId']}")
+            else:
+                err(where, f"'lastId' diz {last}, mas já há a questão n.º {top} (correr com --fix)")
         if subj.get("count") != total:
             if fix:
                 subj["count"] = total

@@ -1122,3 +1122,21 @@ mark.hl:hover { background: #FFD43B; }
 .reset-row b { display: block; font-weight: 600; color: var(--text-color-kumo-strong); }
 .reset-row p { font-size: var(--text-sm); margin-top: 0.15rem; }
 .reset-row .grow { flex: 1 1 16rem; min-width: 0; }
+
+/* ---------- definições: dados para gerar questões ---------- */
+.gen-intro { margin-bottom: var(--s4); }
+.gen-list { display: grid; border-radius: 0.75rem; box-shadow: 0 0 0 1px var(--color-kumo-hairline); overflow: hidden; }
+.gen-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: var(--s3) var(--s4); padding: var(--s3) var(--s4); background: var(--color-kumo-base); }
+.gen-row + .gen-row { border-top: 1px solid var(--color-kumo-hairline); }
+.gen-main { display: grid; min-width: 0; line-height: 1.3; }
+.gen-main b { font-weight: 600; color: var(--text-color-kumo-strong); }
+.gen-meta, .gen-term { font-size: var(--text-xs); color: var(--text-color-kumo-subtle); }
+.gen-next { display: grid; justify-items: end; gap: 0.15rem; }
+.gen-next > span { font-size: var(--text-xs); color: var(--text-color-kumo-subtle); }
+.gen-id { font-size: var(--text-base); font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 0.4rem; background: var(--color-kumo-recessed); color: var(--text-color-kumo-strong); font-variant-numeric: tabular-nums; }
+.gen-actions { display: flex; gap: var(--s2); }
+@media (max-width: 720px) {
+  .gen-row { grid-template-columns: auto minmax(0, 1fr); }
+  .gen-next { grid-column: 2; justify-items: start; grid-auto-flow: column; align-items: center; gap: var(--s2); }
+  .gen-actions { grid-column: 2; }
+}

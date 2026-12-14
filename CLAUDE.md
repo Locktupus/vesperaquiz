@@ -111,6 +111,10 @@ o 4.º ano, juntar mais um objeto a `years`.
   paragem ameixa passa a parecer roxo. Ver sempre a capa da disciplina
   depois de mudar.
 - `count`: nunca à mão. `python3 tools/validate_quizzes.py --fix` atualiza-o.
+- `lastId`: o maior número de questão alguma vez usado na disciplina. Só
+  sobe (o `--fix` acerta-o quando aparece uma questão com número maior) e
+  nunca desce quando se apaga uma questão, para o número não voltar a ser
+  dado. O primeiro ID livre é `lastId + 1`.
 - `description`: uma ou duas frases sobre a disciplina; aparece na capa da
   disciplina e, enquanto não houver questões, no cartão do início.
 - **Disciplina em preparação**: `shards: []`, `count: 0` e uma
@@ -207,7 +211,10 @@ está em `docs/QUESTION-FORMAT.md`. Resumo:
 
 1. Ler `taxonomy.json` da disciplina e usar só etiquetas existentes; propor
    ao utilizador as que faltarem antes de as criar.
-2. Ver o maior ID da disciplina e continuar a numeração.
+2. Continuar a numeração a partir do primeiro ID livre (`lastId + 1`). No
+   site: Definições → «Dados para gerar questões», que mostra para cada
+   disciplina o ID, o prefixo e o primeiro ID livre (lidos do site publicado,
+   sem cache) e descarrega a taxonomia e esta especificação.
 3. Variar os formatos quando o conteúdo se presta: sequências pedem `order`,
    termos com vários pares pedem `cloze`, nomes únicos pedem `open`.
 4. Em cada `choice`, escrever `why` para todas as opções erradas e uma

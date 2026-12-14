@@ -96,6 +96,7 @@
       "color": "#D3125B",
       "pattern": "seda",
       "count": 400,
+      "lastId": 400,
       "shards": [
         "exames.json",
         "embriologia-sistemas.json",
@@ -155,6 +156,7 @@
       "color": "#2E7D32",
       "pattern": "feixes",
       "count": 147,
+      "lastId": 147,
       "shards": [
         "compilacao-luisa-pinto.json",
         "novos-formatos.json"
@@ -204,6 +206,7 @@
       "color": "#A8102E",
       "pattern": "nevoa",
       "count": 22,
+      "lastId": 22,
       "shards": [
         "renal-casos-clinicos.json",
         "novos-formatos.json"
@@ -233,6 +236,7 @@
       "color": "#0E7C86",
       "pattern": "colinas",
       "count": 0,
+      "lastId": 0,
       "shards": [],
       "presets": []
     },
@@ -253,6 +257,7 @@
       ],
       "pattern": "relevo",
       "count": 0,
+      "lastId": 0,
       "shards": [],
       "presets": []
     },
@@ -273,6 +278,7 @@
       ],
       "pattern": "veus",
       "count": 0,
+      "lastId": 0,
       "shards": [],
       "presets": []
     },
@@ -293,6 +299,7 @@
       ],
       "pattern": "riscas",
       "count": 0,
+      "lastId": 0,
       "shards": [],
       "presets": []
     },
@@ -307,6 +314,7 @@
       "color": "#A3127F",
       "pattern": "arcos",
       "count": 0,
+      "lastId": 0,
       "shards": [],
       "presets": []
     },
@@ -327,6 +335,7 @@
       ],
       "pattern": "relevo",
       "count": 0,
+      "lastId": 0,
       "shards": [],
       "presets": []
     },
@@ -347,6 +356,7 @@
       ],
       "pattern": "riscas",
       "count": 0,
+      "lastId": 0,
       "shards": [],
       "presets": []
     },
@@ -367,6 +377,7 @@
       ],
       "pattern": "colinas",
       "count": 0,
+      "lastId": 0,
       "shards": [],
       "presets": []
     },
@@ -387,6 +398,7 @@
       ],
       "pattern": "veus",
       "count": 0,
+      "lastId": 0,
       "shards": [],
       "presets": []
     },
@@ -407,6 +419,7 @@
       ],
       "pattern": "arcos",
       "count": 0,
+      "lastId": 0,
       "shards": [],
       "presets": []
     }

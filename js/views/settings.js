@@ -1,6 +1,7 @@
-import { h, icon, confirmDialog, toast, download, pickFile, plural, button, segmented, applyTextSize } from '../ui.js';
+import { h, icon, confirmDialog, toast, download, pickFile, plural, button, segmented, applyTextSize, sheet, copyText } from '../ui.js';
 import { K, badge, layerCard } from '../kumo.js';
-import { pageHeader, sectionHead, list, listRow } from '../components/blocks.js';
+import { pageHeader, sectionHead, list, listRow, iconTile } from '../components/blocks.js';
+import { termLabel } from '../curriculum.js';
 import * as store from '../store.js';
 import { loadCatalog, resetCatalog } from '../data.js';
 import { buildImport } from '../legacy.js';
@@ -67,6 +68,7 @@ export default async function settingsView(ctx) {
   col.append(h('section', { class: 'section', 'aria-labelledby': 'h-content' },
     sectionHead({ title: 'Escrever questões', id: 'h-content', icon: 'stethoscope', sub: 'Referência para quem acrescenta casos clínicos ao banco.' }),
     layerCard({ tag: 'div', bodyClass: 'flush' }, list([
+      listRow({ onclick: () => generatorData(), lead: h('span', { class: 'row-icon' }, icon('file-code')), title: 'Dados para gerar questões', sub: 'Primeiro ID livre de cada disciplina, o ID da disciplina, a taxonomia e a especificação para outra IA.' }),
       listRow({ href: '#/valores', lead: h('span', { class: 'row-icon' }, icon('stethoscope')), title: 'Índice de valores clínicos', sub: 'Sinais vitais, escalas, antropometria e análises: como escrever e como aparecem.' }),
     ]))));
 
@@ -111,6 +113,78 @@ export default async function settingsView(ctx) {
 
   root.append(col);
   return root;
+}
+
+/* ---------- dados para gerar questões ---------- */
+
+// Tudo pedido de novo ao servidor (sem cache), para estar sempre atualizado
+// com o que está publicado, e não com o que esta página carregou antes.
+const fresh = (url) => fetch(url, { cache: 'no-cache' }).then((r) => {
+  if (!r.ok) throw new Error(`${url} respondeu ${r.status}`);
+  return r;
+});
+const pad = (n) => String(n).padStart(4, '0');
+
+/** Primeiro ID livre: a seguir ao maior já usado (lastId) e ao maior existente. */
+async function freeIdOf(subj) {
+  let top = Number.isInteger(subj.lastId) ? subj.lastId : 0;
+  const shards = await Promise.all((subj.shards || []).map((f) => fresh(`data/${subj.id}/${f}`).then((r) => r.json())));
+  let count = 0;
+  for (const sh of shards) {
+    for (const q of sh.questions || []) {
+      count++;
+      const m = /^[a-z]{2,4}-(\d+)$/.exec(q.id || '');
+      if (m) top = Math.max(top, Number(m[1]));
+    }
+  }
+  return { next: `${subj.prefix}-${pad(top + 1)}`, count };
+}
+
+async function generatorData() {
+  const body = h('div', { class: 'gen-data' }, h('p', { class: K.text.secondary }, 'A ler os dados publicados…'));
+  sheet({
+    title: 'Dados para gerar questões', body, wide: true,
+    foot: [button({ variant: 'secondary', icon: 'download-simple', onclick: () => downloadFile('docs/QUESTION-FORMAT.md', 'QUESTION-FORMAT.md', 'text/markdown') }, 'Especificação para a IA')],
+  });
+  let catalog;
+  try { catalog = await fresh('data/subjects.json').then((r) => r.json()); }
+  catch { body.replaceChildren(h('p', null, 'Não foi possível ler as disciplinas. Verifique a ligação e tente de novo.')); return; }
+
+  const rows = catalog.subjects.map((subj) => {
+    const idCell = h('code', { class: 'gen-id' }, '…');
+    const meta = h('span', { class: 'gen-meta' }, `ID da disciplina: ${subj.id} · prefixo: ${subj.prefix}`);
+    const copyBtn = button({ variant: 'secondary', size: 'sm', icon: 'copy', disabled: true }, 'Copiar');
+    const row = h('div', { class: 'gen-row' },
+      iconTile(subj.icon, subj, subj.pattern, 'sm'),
+      h('div', { class: 'gen-main' },
+        h('b', null, subj.name),
+        meta,
+        h('span', { class: 'gen-term' }, termLabel(subj))),
+      h('div', { class: 'gen-next' }, h('span', null, 'Primeiro ID livre'), idCell),
+      h('div', { class: 'gen-actions' },
+        copyBtn,
+        button({ variant: 'secondary', size: 'sm', icon: 'download-simple', onclick: () => downloadFile(`data/${subj.id}/taxonomy.json`, `${subj.id}.taxonomy.json`) }, 'Taxonomia')));
+    freeIdOf(subj).then(({ next, count }) => {
+      idCell.textContent = next;
+      meta.textContent = `ID da disciplina: ${subj.id} · prefixo: ${subj.prefix} · ${plural(count, 'questão', 'questões')}`;
+      copyBtn.disabled = false;
+      copyBtn.addEventListener('click', async () => {
+        const text = `Disciplina: ${subj.name}\nID da disciplina: ${subj.id}\nPrefixo dos IDs: ${subj.prefix}\nPrimeiro ID livre: ${next}`;
+        toast((await copyText(text)) ? `Copiado: ${subj.name}, primeiro ID livre ${next}.` : 'Não foi possível copiar.');
+      });
+    }).catch(() => { idCell.textContent = 'erro'; });
+    return row;
+  });
+  body.replaceChildren(
+    h('p', { class: `${K.text.secondary} gen-intro` }, 'Para gerar questões noutra IA, dê-lhe a especificação, a taxonomia da disciplina e o primeiro ID livre. Os números vêm do site publicado neste momento: questões ainda por publicar não contam.'),
+    h('div', { class: 'gen-list' }, rows));
+}
+
+async function downloadFile(path, name, type = 'application/json') {
+  try {
+    const text = await fresh(path).then((r) => r.text());
+    download(name, text, type);
+  } catch { toast('Não foi possível descarregar o ficheiro.'); }
 }
 
 /**
