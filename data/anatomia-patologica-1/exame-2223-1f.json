@@ -1366,6 +1366,97 @@
       ],
       "explanation": "A imagem característica da síndrome de dificuldade respiratória aguda é a lesão alveolar difusa: membranas hialinas eosinófilas a revestir os alvéolos, formadas por proteínas plasmáticas e restos de células necróticas. Resulta de lesão endotelial e epitelial, por exemplo no choque séptico.",
       "ref": "Exame 2022/23, 1.ª fase, pergunta 41"
+    },
+    {
+      "id": "apa-0226",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/padroes"
+        ],
+        "source": [
+          "exame-2223-1f"
+        ]
+      },
+      "case": "Uma mulher de 54 anos, com antecedentes de carcinoma do ovário tratado com quimioterapia, recorre ao médico por dores abdominais por obstrução intestinal. É ressecado «em bloco» um segmento do intestino, cuja histologia é a da imagem.",
+      "image": {
+        "src": "data/anatomia-patologica-1/img/apa-0226.webp",
+        "alt": "A: corte histológico com uma lesão nodular arredondada, com um centro de células e restos e uma orla de células inflamatórias e tecido fibroso em redor. B: corte de pequena ampliação da parede intestinal, com mucosa à superfície e um nódulo assinalado por um retângulo na parede."
+      },
+      "prompt": "Qual é a causa mais provável?",
+      "choices": [
+        {
+          "text": "Granuloma necrotizante",
+          "correct": false,
+          "why": "Teria macrófagos epitelioides em paliçada e células gigantes à volta da necrose."
+        },
+        {
+          "text": "Recidiva do carcinoma",
+          "correct": false,
+          "why": "Veria células neoplásicas epiteliais atípicas."
+        },
+        {
+          "text": "Abcesso",
+          "correct": true
+        },
+        {
+          "text": "Metaplasia",
+          "correct": false,
+          "why": "Não forma uma lesão nodular obstrutiva."
+        },
+        {
+          "text": "Enfarte intestinal",
+          "correct": false,
+          "why": "Atingiria um segmento extenso da parede, não uma lesão nodular."
+        }
+      ],
+      "explanation": "O abcesso é uma coleção localizada de neutrófilos e tecido necrótico liquefeito, rodeada por tecido de granulação e fibrose. Na parede intestinal, pode surgir após quimioterapia (imunossupressão), cirurgia ou perfuração, e causar obstrução por massa inflamatória e aderências.",
+      "ref": "Exame 2022/23, 1.ª fase, pergunta 29"
+    },
+    {
+      "id": "apa-0227",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/enfarte",
+          "lesao/necrose"
+        ],
+        "source": [
+          "exame-2223-1f"
+        ]
+      },
+      "image": {
+        "src": "data/anatomia-patologica-1/img/apa-0227.webp",
+        "alt": "Fotografia da cavidade abdominal com ansas de intestino delgado de cor vermelho-escura a violácea, distendidas, ao lado de tecido adiposo amarelado."
+      },
+      "prompt": "O que se pode observar na imagem? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Enfarte hemorrágico",
+          "correct": true
+        },
+        {
+          "text": "Necrose gangrenosa",
+          "correct": true
+        },
+        {
+          "text": "Hemorragia",
+          "correct": false,
+          "why": "O sangue está dentro da parede necrosada, não livre na cavidade."
+        },
+        {
+          "text": "Anasarca",
+          "correct": false,
+          "why": "É o edema generalizado do corpo."
+        },
+        {
+          "text": "Choque séptico",
+          "correct": false,
+          "why": "É um quadro clínico, não um aspeto macroscópico."
+        }
+      ],
+      "explanation": "As ansas vermelho-escuras e violáceas correspondem a um enfarte hemorrágico do intestino, típico porque o intestino tem dupla circulação e o sangue continua a chegar ao território necrosado. Com a invasão bacteriana da parede, a necrose evolui para gangrena (húmida).",
+      "ref": "Exame 2022/23, 1.ª fase, pergunta 34"
     }
   ]
 }

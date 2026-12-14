@@ -742,6 +742,137 @@
       ],
       "explanation": "Um trombo pode propagar-se, embolizar, dissolver-se por fibrinólise ou organizar-se e recanalizar. «Reativação» não descreve nenhuma destas evoluções.",
       "ref": "Exame 2023/24, 2.ª fase, pergunta 26"
+    },
+    {
+      "id": "apa-0222",
+      "type": "cloze",
+      "tags": {
+        "topic": [
+          "inflamacao/aguda"
+        ],
+        "source": [
+          "exame-2324-2f"
+        ]
+      },
+      "prompt": "Complete as frases com a causa mais característica de cada inflamação.",
+      "sentences": [
+        {
+          "text": "A colecistite associa-se sobretudo à ___.",
+          "answer": "litíase"
+        },
+        {
+          "text": "A estomatite associa-se sobretudo à ___.",
+          "answer": "placa bacteriana"
+        }
+      ],
+      "decoys": [
+        "sífilis",
+        "corticoides",
+        "causa idiopática"
+      ],
+      "explanation": "A obstrução do canal cístico por cálculos é a causa de 90% das colecistites agudas. Na cavidade oral, a acumulação de placa bacteriana causa gengivite e estomatite. Na pergunta original havia mais pares (gastrite, artrite, úlcera péptica), de que a compilação não guarda a correspondência segura.",
+      "ref": "Exame 2023/24, 2.ª fase, pergunta 4"
+    },
+    {
+      "id": "apa-0223",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/genes"
+        ],
+        "source": [
+          "exame-2324-2f"
+        ]
+      },
+      "prompt": "Quais dos seguintes **NÃO** devem ser inativados por um fármaco antineoplásico que inative os promotores do ciclo celular? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "CDK4",
+          "correct": false,
+          "why": "É um promotor do ciclo (G1/S); é um alvo dos inibidores de CDK4/6."
+        },
+        {
+          "text": "TP53",
+          "correct": true
+        },
+        {
+          "text": "KRAS",
+          "correct": false,
+          "why": "É um oncogene que promove a proliferação."
+        },
+        {
+          "text": "p21",
+          "correct": true
+        },
+        {
+          "text": "p16",
+          "correct": true
+        }
+      ],
+      "explanation": "Um fármaco que inative os promotores do ciclo deve atingir oncoproteínas como o KRAS ou a CDK4. A p53, a p21 (induzida pela p53) e a p16 (INK4a) são travões do ciclo celular: inibem as CDK e impedem a passagem G1/S, pelo que não devem ser inativadas.",
+      "ref": "Exame 2023/24, 2.ª fase, pergunta 6"
+    },
+    {
+      "id": "apa-0224",
+      "type": "order",
+      "tags": {
+        "topic": [
+          "inflamacao/padroes"
+        ],
+        "source": [
+          "exame-2324-2f"
+        ]
+      },
+      "prompt": "Ordene as fases da pneumonia lobar, da mais precoce para a mais tardia.",
+      "items": [
+        "Congestão",
+        "Hepatização vermelha",
+        "Hepatização cinzenta",
+        "Resolução"
+      ],
+      "explanation": "Na congestão, os capilares estão ingurgitados e há edema alveolar com bactérias. Na hepatização vermelha, os alvéolos enchem-se de neutrófilos, eritrócitos e fibrina. Na hepatização cinzenta, os eritrócitos desintegram-se e fica um exsudado fibrinopurulento. Na resolução, o exsudado é digerido e removido pelos macrófagos.",
+      "ref": "Exame 2023/24, 2.ª fase, pergunta 9"
+    },
+    {
+      "id": "apa-0225",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/trombose"
+        ],
+        "source": [
+          "exame-2324-2f"
+        ]
+      },
+      "case": "Depois de uma picada num dedo, sai uma gota de sangue e a hemorragia para.",
+      "prompt": "Quais dos seguintes mecanismos contribuem para parar a hemorragia? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Fibrose",
+          "correct": false,
+          "why": "Faz parte da reparação, dias depois."
+        },
+        {
+          "text": "Vasoconstrição",
+          "correct": true
+        },
+        {
+          "text": "Agregação plaquetária",
+          "correct": true
+        },
+        {
+          "text": "Fibrinólise",
+          "correct": false,
+          "why": "Dissolve o coágulo; atua contra a hemostase."
+        },
+        {
+          "text": "Formação de tecido de granulação",
+          "correct": false,
+          "why": "Faz parte da reparação, dias depois."
+        }
+      ],
+      "explanation": "Logo após a lesão, a vasoconstrição arteriolar reflexa e a endotelina reduzem o fluxo. Na hemostase primária, as plaquetas aderem ao colagénio exposto e agregam-se num rolhão que fecha a pequena lesão. A coagulação estabiliza-o depois com fibrina.",
+      "ref": "Exame 2023/24, 2.ª fase, pergunta 10"
     }
   ]
 }

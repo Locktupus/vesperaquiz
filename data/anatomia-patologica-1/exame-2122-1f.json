@@ -1511,6 +1511,128 @@
       ],
       "explanation": "A diabetes acelera a aterosclerose e é responsável por grande parte da doença arterial periférica e das amputações. A aterosclerose atinge sobretudo a aorta abdominal, as coronárias, as poplíteas, as carótidas e o polígono de Willis.",
       "ref": "Exame 2021/22, 1.ª fase, pergunta 39"
+    },
+    {
+      "id": "apa-0230",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exame-2122-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações sobre a hiperplasia miofibroglandular da próstata estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "A testosterona é o principal ativador, por ter mais afinidade para os recetores de androgénios",
+          "correct": false,
+          "why": "A DHT tem mais afinidade do que a testosterona e é o principal ativador."
+        },
+        {
+          "text": "A di-hidrotestosterona tem como função principal inibir a proliferação celular",
+          "correct": false,
+          "why": "A DHT estimula a produção de fatores de crescimento e a proliferação."
+        },
+        {
+          "text": "A 5-alfa-redutase tipo 2 do tecido promove a hiperplasia",
+          "correct": true
+        },
+        {
+          "text": "Os estrogénios estão relacionados com a proliferação celular e a apoptose",
+          "correct": true
+        },
+        {
+          "text": "Há regulação negativa do TGF-β e do FGF",
+          "correct": false,
+          "why": "Os fatores de crescimento estão aumentados, não diminuídos."
+        }
+      ],
+      "explanation": "A 5-alfa-redutase tipo 2, nas células do estroma, converte a testosterona em DHT. A DHT liga-se aos recetores de androgénios e aumenta fatores de crescimento como o FGF, que estimulam a proliferação do epitélio e do estroma. Os estrogénios aumentam a expressão dos recetores de DHT. Por isso a finasterida reduz o volume da próstata.",
+      "ref": "Exame 2021/22, 1.ª fase, pergunta 14"
+    },
+    {
+      "id": "apa-0231",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/acumulacoes"
+        ],
+        "source": [
+          "exame-2122-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações sobre os tofos gotosos são **FALSAS**? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Para os visualizar é preciso fixar em álcool, que impede a dissolução dos cristais",
+          "correct": false,
+          "why": "Verdadeira: o formol dissolve os cristais de urato."
+        },
+        {
+          "text": "São patognomónicos da gota e podem aparecer no interstício do rim",
+          "correct": false,
+          "why": "Verdadeira."
+        },
+        {
+          "text": "São mais comuns no 1.º dedo do pé e nas proeminências ósseas",
+          "correct": false,
+          "why": "Verdadeira."
+        },
+        {
+          "text": "60% das pessoas com hiperuricemia têm gota",
+          "correct": true
+        },
+        {
+          "text": "Podem chamar-se condrocalcinoses devido à sua localização",
+          "correct": true
+        }
+      ],
+      "explanation": "Os tofos são depósitos de urato monossódico rodeados por macrófagos e células gigantes; são patognomónicos da gota. Apenas uma minoria (cerca de 10%) dos doentes com hiperuricemia desenvolve gota. A condrocalcinose é a deposição de pirofosfato de cálcio na cartilagem (pseudogota), outra doença.",
+      "ref": "Exame 2021/22, 1.ª fase, pergunta 28"
+    },
+    {
+      "id": "apa-0232",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/enfarte",
+          "vascular/trombose"
+        ],
+        "source": [
+          "exame-2122-1f"
+        ]
+      },
+      "prompt": "Qual dos seguintes se poderia administrar para tratar um enfarte agudo do miocárdio?",
+      "choices": [
+        {
+          "text": "Injeção de trombina guiada por eletrocardiograma",
+          "correct": false,
+          "why": "A trombina promove a coagulação e agravaria a oclusão."
+        },
+        {
+          "text": "Selante de fibrina",
+          "correct": false,
+          "why": "É um hemostático local, usado em cirurgia."
+        },
+        {
+          "text": "Ativador do plasminogénio tecidual",
+          "correct": true
+        },
+        {
+          "text": "Transfusão de plaquetas",
+          "correct": false,
+          "why": "Favoreceria a trombose coronária."
+        },
+        {
+          "text": "Vitamina K",
+          "correct": false,
+          "why": "Promove a síntese de fatores da coagulação."
+        }
+      ],
+      "explanation": "O enfarte agudo resulta de um trombo sobre uma placa de ateroma rota. O ativador do plasminogénio tecidual (t-PA) converte o plasminogénio em plasmina, que dissolve a fibrina do trombo e permite a reperfusão. A reperfusão precoce salva miocárdio, embora possa causar lesão de reperfusão.",
+      "ref": "Exame 2021/22, 1.ª fase, pergunta 38"
     }
   ]
 }

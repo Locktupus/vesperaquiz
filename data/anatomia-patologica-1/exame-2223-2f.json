@@ -377,6 +377,91 @@
       ],
       "explanation": "Os tumores sólidos radioinduzidos, como os da mama, da tiroide e do pulmão, têm latências longas, em geral de uma década ou mais. As leucemias surgem mais cedo, com pico por volta de 5–7 anos após a exposição.",
       "ref": "Exame 2022/23, 2.ª fase, pergunta 15"
+    },
+    {
+      "id": "apa-0228",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/diagnostico"
+        ],
+        "source": [
+          "exame-2223-2f"
+        ]
+      },
+      "prompt": "Quais das seguintes **NÃO** são filamentos intermédios? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Vimentina",
+          "correct": false,
+          "why": "É o filamento intermédio das células mesenquimatosas."
+        },
+        {
+          "text": "Queratina",
+          "correct": false,
+          "why": "É o filamento intermédio dos epitélios."
+        },
+        {
+          "text": "Actina",
+          "correct": true
+        },
+        {
+          "text": "Microglia",
+          "correct": true
+        },
+        {
+          "text": "Microtúbulos",
+          "correct": true
+        },
+        {
+          "text": "Desmina",
+          "correct": false,
+          "why": "É o filamento intermédio das células musculares."
+        }
+      ],
+      "explanation": "Os filamentos intermédios (queratinas, vimentina, desmina, GFAP, neurofilamentos) são específicos de cada tipo celular e servem de marcadores em imuno-histoquímica. A actina forma microfilamentos e a tubulina forma microtúbulos. A microglia é um tipo de célula, não um filamento.",
+      "ref": "Exame 2022/23, 2.ª fase, pergunta 1"
+    },
+    {
+      "id": "apa-0229",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/padroes"
+        ],
+        "source": [
+          "exame-2223-2f"
+        ]
+      },
+      "prompt": "Qual das seguintes **NÃO** é uma evolução possível de um abcesso?",
+      "choices": [
+        {
+          "text": "Fistulização",
+          "correct": false,
+          "why": "Um abcesso pode drenar para a pele ou para uma víscera através de uma fístula."
+        },
+        {
+          "text": "Malignização",
+          "correct": true
+        },
+        {
+          "text": "Cicatrização com fibrose",
+          "correct": false,
+          "why": "Após drenagem, a cavidade é preenchida por tecido de granulação e cicatriz."
+        },
+        {
+          "text": "Rotura para uma cavidade adjacente",
+          "correct": false,
+          "why": "Pode romper para a pleura (empiema) ou para o peritoneu."
+        },
+        {
+          "text": "Calcificação distrófica",
+          "correct": false,
+          "why": "Os abcessos antigos e encapsulados podem calcificar."
+        }
+      ],
+      "explanation": "Um abcesso pode ser drenado (espontaneamente por fistulização ou rotura, ou cirurgicamente) e depois cicatriza com fibrose. Se persistir, encapsula-se e pode calcificar. A inflamação aguda não se transforma em neoplasia.",
+      "ref": "Exame 2022/23, 2.ª fase, pergunta 6"
     }
   ]
 }

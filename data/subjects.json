@@ -256,9 +256,16 @@
         "#FBD3E6"
       ],
       "pattern": "relevo",
-      "count": 217,
-      "lastId": 217,
+      "count": 417,
+      "lastId": 417,
       "shards": [
+        "exame-1617-1f.json",
+        "exame-1617-2f.json",
+        "exame-1718-1f.json",
+        "exame-1718-2f.json",
+        "exame-1819-1f.json",
+        "exame-1920-1f.json",
+        "exame-1920-2f.json",
         "exame-2122-1f.json",
         "exame-2223-1f.json",
         "exame-2223-2f.json",

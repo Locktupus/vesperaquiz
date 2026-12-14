@@ -1,0 +1,238 @@
+{
+  "title": "Exame de Anatomia Patológica I 2017/18, 1.ª fase (transcrição de memória)",
+  "questions": [
+    {
+      "id": "apa-0271",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "neoplasias/genes"
+        ],
+        "source": [
+          "exame-1718-1f"
+        ]
+      },
+      "case": "Uma mulher tem múltiplos cancros primários, em órgãos diferentes.",
+      "prompt": "Que gene é mais provável estar mutado na linha germinativa?",
+      "answers": [
+        "TP53",
+        "p53",
+        "P53"
+      ],
+      "reject": [
+        "TP63",
+        "p21",
+        "p16"
+      ],
+      "explanation": "O síndrome de Li-Fraumeni, por mutação germinativa do TP53, predispõe para múltiplos tumores primários em idade jovem: sarcomas, carcinoma da mama, tumores cerebrais, leucemias e carcinoma do córtex suprarrenal.",
+      "ref": "Exame 2017/18, 1.ª fase (Compilação de AP, p. 161–163), pergunta 3"
+    },
+    {
+      "id": "apa-0272",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "vascular/hiperemia"
+        ],
+        "source": [
+          "exame-1718-1f"
+        ]
+      },
+      "prompt": "Após uma picada de mosquito, que processo explica o rubor?",
+      "answers": [
+        "hiperemia",
+        "hiperémia",
+        "hiperemia ativa"
+      ],
+      "reject": [
+        "congestão",
+        "hemorragia",
+        "hipoemia"
+      ],
+      "explanation": "A histamina libertada pelos mastócitos dilata as arteríolas e aumenta o afluxo de sangue arterial: é a hiperemia ativa, que causa rubor e calor. A congestão é passiva, por dificuldade da drenagem venosa.",
+      "ref": "Exame 2017/18, 1.ª fase (Compilação de AP, p. 161–163), pergunta 6"
+    },
+    {
+      "id": "apa-0273",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/aguda",
+          "inflamacao/cicatrizacao"
+        ],
+        "source": [
+          "exame-1718-1f"
+        ]
+      },
+      "case": "Numa experiência sobre a reparação de feridas, os investigadores verificaram que elementos do citoesqueleto, incluindo a actina, interagem com a matriz extracelular para promover a adesão e a migração celular.",
+      "prompt": "Qual das seguintes substâncias é mais provavelmente responsável por esta interação entre o citoesqueleto e a matriz?",
+      "choices": [
+        {
+          "text": "EGF",
+          "correct": false,
+          "why": "É um fator de crescimento."
+        },
+        {
+          "text": "Fibronectina",
+          "correct": false,
+          "why": "É um ligando da matriz, não a ponte transmembranar com o citoesqueleto."
+        },
+        {
+          "text": "Integrina",
+          "correct": true
+        },
+        {
+          "text": "Fator de crescimento derivado das plaquetas",
+          "correct": false,
+          "why": "É um fator de crescimento."
+        },
+        {
+          "text": "Colagénio tipo IV",
+          "correct": false,
+          "why": "É um componente da membrana basal."
+        },
+        {
+          "text": "VEGF",
+          "correct": false,
+          "why": "É um fator de crescimento angiogénico."
+        }
+      ],
+      "explanation": "As integrinas atravessam a membrana: do lado de fora ligam-se a proteínas da matriz (fibronectina, laminina, colagénio) e do lado de dentro, através de adesões focais (talina, vinculina), ao citoesqueleto de actina. Transmitem sinais nos dois sentidos e permitem a adesão e a migração.",
+      "ref": "Exame 2017/18, 1.ª fase (Compilação de AP, p. 161–163), pergunta 7"
+    },
+    {
+      "id": "apa-0274",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "lesao/necrose"
+        ],
+        "source": [
+          "exame-1718-1f"
+        ]
+      },
+      "prompt": "Que processo patológico se encontra no grande epíploon (omento maior) num doente com pancreatite aguda?",
+      "answers": [
+        "esteatonecrose",
+        "necrose gorda",
+        "necrose gordurosa",
+        "citoesteatonecrose",
+        "necrose do tecido adiposo"
+      ],
+      "reject": [
+        "esteatose",
+        "necrose caseosa"
+      ],
+      "explanation": "Na pancreatite aguda, as lipases libertadas digerem o tecido adiposo peripancreático e do omento. Os ácidos gordos combinam-se com o cálcio (saponificação) e formam focos branco-gredosos: é a esteatonecrose. Não confundir com esteatose, que é a acumulação de lípidos nas células.",
+      "ref": "Exame 2017/18, 1.ª fase (Compilação de AP, p. 161–163), pergunta 8"
+    },
+    {
+      "id": "apa-0275",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "vascular/trombose"
+        ],
+        "source": [
+          "exame-1718-1f"
+        ]
+      },
+      "prompt": "Como se chamam as laminações típicas dos trombos?",
+      "answers": [
+        "linhas de Zahn",
+        "Zahn",
+        "estrias de Zahn",
+        "laminações de Zahn"
+      ],
+      "reject": [
+        "linhas de Kerley",
+        "linhas de Harris"
+      ],
+      "explanation": "As linhas de Zahn são camadas alternadas, pálidas (plaquetas e fibrina) e escuras (eritrócitos), que se formam em sangue em movimento e indicam um trombo formado em vida.",
+      "ref": "Exame 2017/18, 1.ª fase (Compilação de AP, p. 161–163), pergunta 15"
+    },
+    {
+      "id": "apa-0276",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/apoptose"
+        ],
+        "source": [
+          "exame-1718-1f"
+        ]
+      },
+      "prompt": "Qual dos seguintes processos de morte celular envolve as caspases 1 e 11?",
+      "choices": [
+        {
+          "text": "Apoptose",
+          "correct": false,
+          "why": "Usa caspases iniciadoras (8, 9) e executoras (3, 6, 7)."
+        },
+        {
+          "text": "Piroptose",
+          "correct": true
+        },
+        {
+          "text": "Necrose",
+          "correct": false,
+          "why": "Não depende de caspases."
+        },
+        {
+          "text": "Necroptose",
+          "correct": false,
+          "why": "É independente de caspases."
+        },
+        {
+          "text": "Ferroptose",
+          "correct": false,
+          "why": "Depende do ferro e da peroxidação lipídica."
+        }
+      ],
+      "explanation": "Na piroptose, o inflamassoma ativa a caspase-1 (e, no ratinho, a caspase-11 por via não canónica). Estas caspases processam a IL-1β e clivam a gasdermina D, que forma poros e lisa a célula com inflamação.",
+      "ref": "Exame 2017/18, 1.ª fase (Compilação de AP, p. 161–163), pergunta 18"
+    },
+    {
+      "id": "apa-0277",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/aterosclerose"
+        ],
+        "source": [
+          "exame-1718-1f"
+        ]
+      },
+      "case": "Um homem com doença coronária fez uma revascularização com um segmento da veia safena, que voltou a ocluir anos depois.",
+      "prompt": "Qual é a causa mais provável?",
+      "choices": [
+        {
+          "text": "Doença do enxerto contra o hospedeiro",
+          "correct": false,
+          "why": "É uma complicação do transplante de medula óssea, mediada por linfócitos T do dador."
+        },
+        {
+          "text": "Aneurisma",
+          "correct": false,
+          "why": "Não é a causa habitual de oclusão do enxerto."
+        },
+        {
+          "text": "Aterosclerose",
+          "correct": true
+        },
+        {
+          "text": "Vasculite",
+          "correct": false,
+          "why": "Não é uma complicação dos enxertos venosos."
+        },
+        {
+          "text": "Calcificação de Mönckeberg",
+          "correct": false,
+          "why": "Não reduz o lúmen."
+        }
+      ],
+      "explanation": "Os enxertos de veia safena sujeitos a pressão arterial desenvolvem espessamento da íntima e, ao fim de alguns anos, aterosclerose acelerada com trombose. Cerca de metade estão ocluídos aos 10 anos.",
+      "ref": "Exame 2017/18, 1.ª fase (Compilação de AP, p. 161–163), pergunta 21"
+    }
+  ]
+}

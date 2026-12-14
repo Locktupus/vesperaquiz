@@ -1139,6 +1139,141 @@
       ],
       "explanation": "A hiperplasia benigna da próstata é uma hiperplasia nodular do epitélio glandular e do estroma da zona de transição, dependente da di-hidrotestosterona. O aumento do número de células aumenta o volume e o peso da glândula e pode comprimir a uretra.",
       "ref": "Exame 2023/24, 1.ª fase, pergunta 42"
+    },
+    {
+      "id": "apa-0218",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/carcinogenese",
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes associações estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Défice de iodo – atrofia da tiroide",
+          "correct": false,
+          "why": "O défice de iodo causa bócio, isto é, hiperplasia."
+        },
+        {
+          "text": "Metaplasia pavimentosa – esófago de Barrett",
+          "correct": false,
+          "why": "O esófago de Barrett é uma metaplasia glandular (intestinal)."
+        },
+        {
+          "text": "Hemólise – hiperplasia da medula óssea",
+          "correct": true
+        },
+        {
+          "text": "Carcinoma da orofaringe – HPV",
+          "correct": true
+        },
+        {
+          "text": "*Helicobacter pylori* – carcinoma do esófago",
+          "correct": false,
+          "why": "O *H. pylori* associa-se ao carcinoma gástrico e ao linfoma MALT."
+        }
+      ],
+      "explanation": "Na hemólise crónica, a eritropoietina estimula a proliferação dos precursores eritroides e a medula fica hiperplásica. O HPV de alto risco causa uma parte crescente dos carcinomas pavimentocelulares da orofaringe. O défice de iodo e o esófago de Barrett estão associados ao tipo de lesão errado.",
+      "ref": "Exame 2023/24, 1.ª fase, pergunta 15"
+    },
+    {
+      "id": "apa-0219",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "neoplasias/genes"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "A translocação t(9;22) forma o cromossoma Filadélfia. Que atividade enzimática tem o produto do gene de fusão?",
+      "answers": [
+        "tirosina-cinase",
+        "tirosina cinase",
+        "tirosina quinase",
+        "tirosina-quinase",
+        "atividade tirosina-cinase",
+        "cinase de tirosina"
+      ],
+      "reject": [
+        "serina-cinase",
+        "serina/treonina-cinase",
+        "fosfatase"
+      ],
+      "explanation": "A t(9;22) funde o BCR com o ABL. A proteína BCR-ABL é uma tirosina-cinase constitutivamente ativa, que estimula a proliferação dos precursores mieloides na leucemia mieloide crónica. É o alvo do imatinib.",
+      "ref": "Exame 2023/24, 1.ª fase, pergunta 20"
+    },
+    {
+      "id": "apa-0220",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "inflamacao/cronica"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "O complexo de Ghon é a lesão característica da forma primária de que doença?",
+      "answers": [
+        "tuberculose",
+        "tuberculose pulmonar",
+        "tuberculose primária",
+        "TB"
+      ],
+      "reject": [
+        "sarcoidose",
+        "silicose"
+      ],
+      "explanation": "O complexo de Ghon é formado por um foco granulomatoso com necrose caseosa no parênquima pulmonar (foco de Ghon), em geral subpleural, e pelo envolvimento dos gânglios hilares. É a lesão da tuberculose primária e pode calcificar (complexo de Ranke).",
+      "ref": "Exame 2023/24, 1.ª fase, pergunta 21"
+    },
+    {
+      "id": "apa-0221",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/regeneracao"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Sobre a regeneração, qual das seguintes afirmações é **FALSA**?",
+      "choices": [
+        {
+          "text": "A trombose é imprescindível",
+          "correct": true
+        },
+        {
+          "text": "Há ativação de recetores com atividade tirosina-cinase",
+          "correct": false,
+          "why": "Verdadeira: os fatores de crescimento atuam sobretudo por recetores tirosina-cinase."
+        },
+        {
+          "text": "Há aumento da atividade de fatores de transcrição",
+          "correct": false,
+          "why": "Verdadeira: a sinalização dos fatores de crescimento ativa fatores de transcrição que levam ao ciclo celular."
+        },
+        {
+          "text": "Depende de células com capacidade proliferativa",
+          "correct": false,
+          "why": "Verdadeira: só tecidos lábeis e estáveis regeneram."
+        },
+        {
+          "text": "Requer um arcabouço de matriz extracelular íntegro",
+          "correct": false,
+          "why": "Verdadeira: sem ele, a reparação faz-se por cicatriz."
+        }
+      ],
+      "explanation": "A regeneração é a reposição das células perdidas por células do mesmo tipo. Depende de fatores de crescimento (com recetores tirosina-cinase e fatores de transcrição), de células capazes de proliferar e de uma matriz íntegra. A trombose não é necessária à regeneração.",
+      "ref": "Exame 2023/24, 1.ª fase, pergunta 24"
     }
   ]
 }

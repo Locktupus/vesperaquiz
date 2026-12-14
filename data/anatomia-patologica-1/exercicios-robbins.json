@@ -1509,6 +1509,48 @@
       ],
       "explanation": "A proteína APC faz parte do complexo que degrada a β-catenina. Sem APC, a β-catenina acumula-se, entra no núcleo e ativa genes de proliferação, como o MYC e a ciclina D1. A célula passa a dividir-se de forma descontrolada, o que na polipose adenomatosa familiar causa centenas a milhares de adenomas.",
       "ref": "Casos clínicos ao estilo do Robbins (Compilação de AP, p. 45–55), caso 40"
+    },
+    {
+      "id": "apa-0236",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/hipertensao"
+        ],
+        "source": [
+          "exercicios-robbins"
+        ]
+      },
+      "case": "Uma mulher de 50 anos, diabética, recorre ao oftalmologista por diminuição da acuidade visual.",
+      "prompt": "Qual das seguintes afirmações sobre as alterações visuais na diabetes é verdadeira?",
+      "choices": [
+        {
+          "text": "O glaucoma é induzido pela hipotensão sistémica",
+          "correct": false,
+          "why": "Na diabetes, o glaucoma resulta sobretudo de neovascularização da íris."
+        },
+        {
+          "text": "Há aumento da espessura da membrana basal dos vasos da retina",
+          "correct": true
+        },
+        {
+          "text": "A retinopatia proliferativa associa-se a diminuição do VEGF",
+          "correct": false,
+          "why": "A isquemia da retina aumenta o VEGF, que estimula a neovascularização."
+        },
+        {
+          "text": "As queixas clínicas surgem habitualmente nos primeiros 5 anos de doença",
+          "correct": false,
+          "why": "A retinopatia surge em geral após 10–15 anos."
+        },
+        {
+          "text": "A catarata associa-se a tumefação aguda das células do cristalino",
+          "correct": false,
+          "why": "A catarata diabética resulta da acumulação lenta de sorbitol e da glicação das proteínas do cristalino."
+        }
+      ],
+      "explanation": "A microangiopatia diabética caracteriza-se pelo espessamento da membrana basal dos capilares, também na retina. Na retina causa microaneurismas, hemorragias e exsudados e, com a isquemia, aumento do VEGF e neovascularização (retinopatia proliferativa).",
+      "ref": "Casos clínicos ao estilo do Robbins (Compilação de AP, p. 45–55), caso 13"
     }
   ]
 }

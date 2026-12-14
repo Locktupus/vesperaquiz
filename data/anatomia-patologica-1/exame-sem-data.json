@@ -920,6 +920,128 @@
       ],
       "explanation": "Na hipertensão maligna, as arteríolas têm arteriolosclerose hiperplásica (proliferação concêntrica de células musculares lisas em «casca de cebola»), muitas vezes com necrose fibrinoide (arteriolite necrotizante). Isto causa isquemia renal e insuficiência renal rápida. A hipertrofia ventricular reflete a sobrecarga de pressão.",
       "ref": "Exame sem data (Compilação de AP, p. 40–44), pergunta 28"
+    },
+    {
+      "id": "apa-0233",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/pre-malignas",
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exame-sem-data"
+        ]
+      },
+      "case": "Um homem tem esófago de Barrett.",
+      "prompt": "Quais das seguintes afirmações são **INCORRETAS**? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "A maior parte dos esófagos de Barrett progride para adenocarcinoma",
+          "correct": true
+        },
+        {
+          "text": "A maior parte dos carcinomas pavimentocelulares do esófago tem origem no esófago de Barrett",
+          "correct": true
+        },
+        {
+          "text": "Corresponde à substituição do epitélio esofágico por epitélio gástrico",
+          "correct": true
+        },
+        {
+          "text": "A causa mais comum de adenocarcinoma do esófago é o esófago de Barrett",
+          "correct": false,
+          "why": "Verdadeira: o adenocarcinoma surge quase sempre sobre Barrett."
+        },
+        {
+          "text": "Associa-se ao refluxo gastroesofágico crónico",
+          "correct": false,
+          "why": "Verdadeira: é uma adaptação à agressão ácida crónica."
+        }
+      ],
+      "explanation": "O esófago de Barrett é uma metaplasia intestinal (com células caliciformes) do esófago distal, causada pelo refluxo crónico. É o principal precursor do adenocarcinoma do esófago, mas só uma pequena minoria (menos de 1% ao ano) progride. O carcinoma pavimentocelular não deriva do Barrett; associa-se ao tabaco e ao álcool.",
+      "ref": "Exame sem data (Compilação de AP, p. 40–44), pergunta 5"
+    },
+    {
+      "id": "apa-0234",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/carcinogenese"
+        ],
+        "source": [
+          "exame-sem-data"
+        ]
+      },
+      "prompt": "Para além do pulmão, a que carcinomas se associa o tabaco? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Cérebro",
+          "correct": false,
+          "why": "Não é um local de cancro associado ao tabaco."
+        },
+        {
+          "text": "Intestino delgado",
+          "correct": false,
+          "why": "Não é um local de cancro associado ao tabaco."
+        },
+        {
+          "text": "Fígado",
+          "correct": true
+        },
+        {
+          "text": "Pâncreas",
+          "correct": true
+        },
+        {
+          "text": "Pele",
+          "correct": false,
+          "why": "O carcinoma cutâneo associa-se sobretudo à radiação UV."
+        }
+      ],
+      "explanation": "O tabaco é carcinogénico para muitos órgãos para além do pulmão: cavidade oral, laringe, esófago, estômago, pâncreas, fígado, rim, bexiga e colo do útero. Os carcinogéneos (hidrocarbonetos aromáticos, nitrosaminas) chegam a estes órgãos pela circulação e pela excreção.",
+      "ref": "Exame sem data (Compilação de AP, p. 40–44), pergunta 6"
+    },
+    {
+      "id": "apa-0235",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/aterosclerose"
+        ],
+        "source": [
+          "exame-sem-data"
+        ]
+      },
+      "case": "Um homem fez uma cirurgia de revascularização coronária com um segmento da veia safena, por oclusão de uma coronária.",
+      "prompt": "Quais das seguintes alterações podem, passados alguns anos, tornar o enxerto ineficaz? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Doença do enxerto da safena",
+          "correct": true
+        },
+        {
+          "text": "Microaneurismas",
+          "correct": false,
+          "why": "Não são uma complicação dos enxertos venosos."
+        },
+        {
+          "text": "Aterosclerose do enxerto",
+          "correct": true
+        },
+        {
+          "text": "Vasculite",
+          "correct": false,
+          "why": "Não é uma complicação dos enxertos venosos."
+        },
+        {
+          "text": "Calcificação de Mönckeberg",
+          "correct": false,
+          "why": "Atinge a média de artérias musculares, sem estenose."
+        }
+      ],
+      "explanation": "Os enxertos venosos sujeitos a pressão arterial desenvolvem espessamento da íntima nos primeiros meses e, após alguns anos, aterosclerose acelerada, muitas vezes com trombose sobreposta. Este conjunto é a doença do enxerto, e cerca de metade dos enxertos de safena está ocluída aos 10 anos.",
+      "ref": "Exame sem data (Compilação de AP, p. 40–44), pergunta 29"
     }
   ]
 }

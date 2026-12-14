@@ -1,0 +1,1255 @@
+{
+  "title": "Exame de Anatomia Patológica I 2019/20, 1.ª fase (transcrição de memória)",
+  "questions": [
+    {
+      "id": "apa-0293",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "inflamacao/padroes"
+        ],
+        "source": [
+          "exame-1920-1f"
+        ]
+      },
+      "prompt": "Como se chama a inflamação da mucosa da cavidade oral?",
+      "answers": [
+        "estomatite",
+        "estomatites"
+      ],
+      "reject": [
+        "gengivite",
+        "glossite",
+        "queilite"
+      ],
+      "explanation": "A estomatite é a inflamação difusa da mucosa oral. Termos mais específicos designam a inflamação de uma estrutura: gengivite (gengivas), glossite (língua), queilite (lábios).",
+      "ref": "Exame 2019/20, 1.ª fase (Compilação de AP, p. 171–177), pergunta de glossário 1"
+    },
+    {
+      "id": "apa-0294",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "lesao/acumulacoes"
+        ],
+        "source": [
+          "exame-1920-1f"
+        ]
+      },
+      "prompt": "Que coloração permite confirmar que um depósito é hemossiderina?",
+      "answers": [
+        "azul da Prússia",
+        "Perls",
+        "coloração de Perls",
+        "azul de Prússia",
+        "reação de Perls"
+      ],
+      "reject": [
+        "Fontana-Masson",
+        "PAS",
+        "vermelho do Congo"
+      ],
+      "explanation": "A reação de Perls (azul da Prússia) cora o ferro férrico da hemossiderina de azul. Distingue-a de outros pigmentos castanhos, como a lipofuscina e a melanina, que não contêm ferro.",
+      "ref": "Exame 2019/20, 1.ª fase (Compilação de AP, p. 171–177), pergunta de glossário 2"
+    },
+    {
+      "id": "apa-0295",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exame-1920-1f"
+        ]
+      },
+      "prompt": "Como se denomina a ausência congénita de células germinativas nos túbulos seminíferos, que ficam revestidos apenas por células de Sertoli?",
+      "answers": [
+        "síndrome de células de Sertoli",
+        "síndrome de Sertoli",
+        "aplasia de células germinativas",
+        "síndrome de Del Castillo",
+        "Sertoli-only",
+        "síndrome de células de Sertoli isoladas"
+      ],
+      "reject": [
+        "síndrome de Klinefelter",
+        "criptorquidia"
+      ],
+      "explanation": "No síndrome de células de Sertoli isoladas (aplasia de células germinativas ou síndrome de Del Castillo), os túbulos seminíferos têm apenas células de Sertoli. Causa azoospermia com caracteres sexuais normais.",
+      "ref": "Exame 2019/20, 1.ª fase (Compilação de AP, p. 171–177), pergunta de glossário 3"
+    },
+    {
+      "id": "apa-0296",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "neoplasias/carcinogenese"
+        ],
+        "source": [
+          "exame-1920-1f"
+        ]
+      },
+      "prompt": "Que agente está implicado no sarcoma de Kaposi?",
+      "answers": [
+        "HHV-8",
+        "HHV8",
+        "herpesvírus humano 8",
+        "KSHV",
+        "herpes vírus humano tipo 8"
+      ],
+      "reject": [
+        "HHV-6",
+        "HHV-7",
+        "HPV",
+        "HIV"
+      ],
+      "explanation": "O herpesvírus humano 8 (KSHV) infeta as células endoteliais e produz proteínas que estimulam a proliferação, como uma ciclina D viral. A imunossupressão, sobretudo pelo VIH, favorece o tumor.",
+      "ref": "Exame 2019/20, 1.ª fase (Compilação de AP, p. 171–177), pergunta de glossário 4"
+    },
+    {
+      "id": "apa-0297",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "lesao/acumulacoes"
+        ],
+        "source": [
+          "exame-1920-1f"
+        ]
+      },
+      "prompt": "Que condição leva à acumulação de proteínas fibrilhares no tecido adiposo abdominal, que se pode biopsar para o diagnóstico?",
+      "answers": [
+        "amiloidose",
+        "amiloidose sistémica"
+      ],
+      "reject": [
+        "amilose",
+        "aterosclerose"
+      ],
+      "explanation": "A biópsia aspirativa da gordura abdominal é um método simples de diagnóstico da amiloidose sistémica: as fibrilhas de amiloide coram com vermelho do Congo e têm birrefringência verde-maçã em luz polarizada.",
+      "ref": "Exame 2019/20, 1.ª fase (Compilação de AP, p. 171–177), pergunta de glossário 5"
+    },
+    {
+      "id": "apa-0298",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exame-1920-1f"
+        ]
+      },
+      "prompt": "Qual é a principal via de degradação proteica na atrofia?",
+      "answers": [
+        "ubiquitina-proteassoma",
+        "via da ubiquitina-proteassoma",
+        "ubiquitina proteassoma",
+        "proteassoma",
+        "sistema ubiquitina-proteassoma"
+      ],
+      "reject": [
+        "autofagia",
+        "lisossomal"
+      ],
+      "explanation": "Na atrofia, ubiquitina-ligases (como a atrogina-1 e a MuRF1) marcam as proteínas do citoesqueleto e as proteínas contráteis com ubiquitina, e estas são degradadas no proteassoma. A autofagia também contribui, mas é secundária.",
+      "ref": "Exame 2019/20, 1.ª fase (Compilação de AP, p. 171–177), pergunta de glossário 6"
+    },
+    {
+      "id": "apa-0299",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/acumulacoes",
+          "inflamacao/sistemicos"
+        ],
+        "source": [
+          "exame-1920-1f"
+        ]
+      },
+      "prompt": "A amiloidose secundária (AA) está associada a qual das seguintes condições?",
+      "choices": [
+        {
+          "text": "Diálise de longa duração",
+          "correct": false,
+          "why": "Associa-se à amiloidose por β2-microglobulina."
+        },
+        {
+          "text": "Diabetes *mellitus* tipo 2",
+          "correct": false,
+          "why": "Associa-se à amiloide dos ilhéus (amilina)."
+        },
+        {
+          "text": "Artrite reumatoide",
+          "correct": true
+        },
+        {
+          "text": "Feocromocitoma",
+          "correct": false,
+          "why": "Não se associa a amiloidose."
+        },
+        {
+          "text": "Mieloma múltiplo",
+          "correct": false,
+          "why": "Associa-se à amiloidose AL."
+        }
+      ],
+      "explanation": "A amiloidose AA complica doenças inflamatórias crónicas, como a artrite reumatoide, as infeções crónicas (tuberculose, bronquiectasias) e a doença inflamatória intestinal. A proteína amiloide sérica A, de fase aguda, é produzida em excesso e deposita-se.",
+      "ref": "Exame 2019/20, 1.ª fase (Compilação de AP, p. 171–177), pergunta 8"
+    },
+    {
+      "id": "apa-0300",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cronica"
+        ],
+        "source": [
+          "exame-1920-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes **NÃO** é uma doença inflamatória granulomatosa crónica?",
+      "choices": [
+        {
+          "text": "Doença da arranhadura do gato",
+          "correct": false,
+          "why": "Forma granulomas necrotizantes (estrelados) nos gânglios."
+        },
+        {
+          "text": "Artrite reumatoide",
+          "correct": true
+        },
+        {
+          "text": "Sífilis",
+          "correct": false,
+          "why": "Forma gomas granulomatosas."
+        },
+        {
+          "text": "Lepra",
+          "correct": false,
+          "why": "Forma granulomas, sobretudo na forma tuberculoide."
+        },
+        {
+          "text": "Doença de Crohn",
+          "correct": false,
+          "why": "Forma granulomas não necrotizantes."
+        }
+      ],
+      "explanation": "As doenças granulomatosas clássicas incluem a tuberculose, a lepra, a sífilis, a doença da arranhadura do gato, a sarcoidose e a doença de Crohn. A artrite reumatoide é uma sinovite crónica autoimune; os nódulos reumatoides têm necrose fibrinoide em paliçada, mas a doença não é classificada como granulomatosa.",
+      "ref": "Exame 2019/20, 1.ª fase (Compilação de AP, p. 171–177), pergunta 9"
+    },
+    {
+      "id": "apa-0301",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/acumulacoes"
+        ],
+        "source": [
+          "exame-1920-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes alterações **NÃO** é expectável encontrar no cérebro de uma pessoa com doença de Alzheimer?",
+      "choices": [
+        {
+          "text": "Corpos de Lewy",
+          "correct": true
+        },
+        {
+          "text": "Depósitos de amiloide (Aβ)",
+          "correct": false,
+          "why": "São característicos: placas e angiopatia amiloide."
+        },
+        {
+          "text": "Tranças neurofibrilhares",
+          "correct": false,
+          "why": "São característicos: agregados de tau hiperfosforilada."
+        },
+        {
+          "text": "Corpos de Hirano",
+          "correct": false,
+          "why": "São inclusões eosinófilas frequentes no hipocampo na doença de Alzheimer."
+        },
+        {
+          "text": "Placas senis",
+          "correct": false,
+          "why": "São características: placas neuríticas com centro de Aβ."
+        }
+      ],
+      "explanation": "A doença de Alzheimer caracteriza-se por placas neuríticas (Aβ), tranças neurofibrilhares (tau), angiopatia amiloide, degenerescência granulovacuolar e corpos de Hirano. Os corpos de Lewy (α-sinucleína) caracterizam a doença de Parkinson e a demência de corpos de Lewy.",
+      "ref": "Exame 2019/20, 1.ª fase (Compilação de AP, p. 171–177), pergunta 12"
+    },
+    {
+      "id": "apa-0302",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/edema"
+        ],
+        "source": [
+          "exame-1920-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes **NÃO** é uma causa de linfedema obstrutivo?",
+      "choices": [
+        {
+          "text": "Cirrose hepática",
+          "correct": true
+        },
+        {
+          "text": "Filaríase",
+          "correct": false,
+          "why": "Os parasitas obstruem os linfáticos (elefantíase)."
+        },
+        {
+          "text": "Radioterapia",
+          "correct": false,
+          "why": "Causa fibrose dos linfáticos."
+        },
+        {
+          "text": "Metástases inguinais de carcinoma gástrico",
+          "correct": false,
+          "why": "As metástases ganglionares obstruem a drenagem linfática."
+        },
+        {
+          "text": "Mastectomia radical",
+          "correct": false,
+          "why": "A linfadenectomia axilar interrompe a drenagem do membro superior."
+        }
+      ],
+      "explanation": "O linfedema resulta da obstrução da drenagem linfática por neoplasia, cirurgia, radioterapia, infeção (filaríase) ou fibrose. Na cirrose, o edema e a ascite devem-se à hipertensão portal e à hipoalbuminemia, não a obstrução linfática.",
+      "ref": "Exame 2019/20, 1.ª fase (Compilação de AP, p. 171–177), pergunta 14"
+    },
+    {
+      "id": "apa-0303",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/genes"
+        ],
+        "source": [
+          "exame-1920-1f"
+        ]
+      },
+      "case": "Um doente tem um melanoma maligno.",
+      "prompt": "Quais dos seguintes genes podem estar mutados? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "CDKN2A",
+          "correct": true
+        },
+        {
+          "text": "APC",
+          "correct": false,
+          "why": "Associa-se à polipose adenomatosa familiar e ao carcinoma colorretal."
+        },
+        {
+          "text": "PTEN",
+          "correct": true
+        },
+        {
+          "text": "VHL",
+          "correct": false,
+          "why": "Associa-se ao carcinoma de células renais e ao hemangioblastoma."
+        },
+        {
+          "text": "RET",
+          "correct": false,
+          "why": "Associa-se ao carcinoma medular e papilar da tiroide."
+        }
+      ],
+      "explanation": "O CDKN2A (p16) é o gene mais frequentemente mutado no melanoma familiar. Nos melanomas esporádicos são frequentes mutações do BRAF e do NRAS e a perda do PTEN, que ativa a via PI3K/AKT.",
+      "ref": "Exame 2019/20, 1.ª fase (Compilação de AP, p. 171–177), pergunta 15"
+    },
+    {
+      "id": "apa-0304",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/diagnostico"
+        ],
+        "source": [
+          "exame-1920-1f"
+        ]
+      },
+      "prompt": "Qual dos seguintes **NÃO** é um tipo de filamento intermédio?",
+      "choices": [
+        {
+          "text": "Vimentina",
+          "correct": false,
+          "why": "É o filamento intermédio das células mesenquimatosas."
+        },
+        {
+          "text": "Desmina",
+          "correct": false,
+          "why": "É o filamento intermédio das células musculares."
+        },
+        {
+          "text": "Actina",
+          "correct": true
+        },
+        {
+          "text": "Filamentos gliais (GFAP)",
+          "correct": false,
+          "why": "São os filamentos intermédios dos astrócitos."
+        },
+        {
+          "text": "Neurofilamentos",
+          "correct": false,
+          "why": "São os filamentos intermédios dos neurónios."
+        }
+      ],
+      "explanation": "A actina forma microfilamentos. Os filamentos intermédios são específicos de cada tipo celular e servem para identificar a linhagem de um tumor por imuno-histoquímica.",
+      "ref": "Exame 2019/20, 1.ª fase (Compilação de AP, p. 171–177), pergunta 16"
+    },
+    {
+      "id": "apa-0305",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "neoplasias/nomenclatura"
+        ],
+        "source": [
+          "exame-1920-1f"
+        ]
+      },
+      "prompt": "Como se denomina a presença de tecido pancreático normal na parede gástrica?",
+      "answers": [
+        "coristoma",
+        "heterotopia",
+        "pâncreas heterotópico",
+        "pâncreas ectópico",
+        "ectopia"
+      ],
+      "reject": [
+        "hamartoma",
+        "teratoma"
+      ],
+      "explanation": "Um coristoma (heterotopia ou ectopia) é tecido normal num local anómalo. O hamartoma, pelo contrário, é uma massa desorganizada de tecidos próprios do órgão.",
+      "ref": "Exame 2019/20, 1.ª fase (Compilação de AP, p. 171–177), pergunta de glossário 17"
+    },
+    {
+      "id": "apa-0306",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "neoplasias/carcinogenese"
+        ],
+        "source": [
+          "exame-1920-1f"
+        ]
+      },
+      "prompt": "Qual é o agente exógeno capaz de provocar angiossarcoma hepático?",
+      "answers": [
+        "cloreto de vinilo",
+        "cloreto de vinil",
+        "cloreto de polivinilo",
+        "PVC"
+      ],
+      "reject": [
+        "cloreto de sódio"
+      ],
+      "explanation": "O angiossarcoma hepático associa-se ao cloreto de vinilo (indústria do PVC), ao arsénio e ao Thorotrast.",
+      "ref": "Exame 2019/20, 1.ª fase (Compilação de AP, p. 171–177), pergunta de glossário 18"
+    },
+    {
+      "id": "apa-0307",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/regeneracao"
+        ],
+        "source": [
+          "exame-1920-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes estruturas **NÃO** é reparada por regeneração?",
+      "choices": [
+        {
+          "text": "Folículos tiroideus",
+          "correct": false,
+          "why": "O epitélio folicular é estável e pode regenerar."
+        },
+        {
+          "text": "Glomérulo",
+          "correct": true
+        },
+        {
+          "text": "Fígado",
+          "correct": false,
+          "why": "Os hepatócitos são estáveis e regeneram."
+        },
+        {
+          "text": "Pele",
+          "correct": false,
+          "why": "A epiderme é um tecido lábil."
+        },
+        {
+          "text": "Mucosa intestinal",
+          "correct": false,
+          "why": "É um tecido lábil, com renovação contínua."
+        }
+      ],
+      "explanation": "O rim tem capacidade regenerativa limitada: as células tubulares podem proliferar após lesão, mas os glomérulos destruídos não são substituídos e cicatrizam (glomerulosclerose). Os epitélios lábeis e os órgãos de células estáveis, como o fígado e a tiroide, regeneram.",
+      "ref": "Exame 2019/20, 1.ª fase (Compilação de AP, p. 171–177), pergunta 20"
+    },
+    {
+      "id": "apa-0308",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/apoptose"
+        ],
+        "source": [
+          "exame-1920-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes vias de morte celular envolve as caspases 1 e 11?",
+      "choices": [
+        {
+          "text": "Necroptose",
+          "correct": false,
+          "why": "É independente de caspases."
+        },
+        {
+          "text": "Piroptose",
+          "correct": true
+        },
+        {
+          "text": "Apoptose",
+          "correct": false,
+          "why": "Usa as caspases 8, 9, 3, 6 e 7."
+        },
+        {
+          "text": "Necrose",
+          "correct": false,
+          "why": "Não depende de caspases."
+        },
+        {
+          "text": "Ferroptose",
+          "correct": false,
+          "why": "Depende do ferro e da peroxidação lipídica."
+        }
+      ],
+      "explanation": "Na piroptose, o inflamassoma ativa a caspase-1 (e, por via não canónica, a caspase-11 no ratinho), que processa a IL-1β e cliva a gasdermina D, que forma poros e lisa a célula.",
+      "ref": "Exame 2019/20, 1.ª fase (Compilação de AP, p. 171–177), pergunta 21"
+    },
+    {
+      "id": "apa-0309",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cicatrizacao",
+          "neoplasias/diagnostico"
+        ],
+        "source": [
+          "exame-1920-1f"
+        ]
+      },
+      "prompt": "Que marcador se deve usar para ver a rede capilar do tecido de granulação?",
+      "choices": [
+        {
+          "text": "Anti-CD31 (PECAM-1)",
+          "correct": true
+        },
+        {
+          "text": "PAS",
+          "correct": false,
+          "why": "Cora glicogénio, mucinas e membranas basais, sem especificidade para o endotélio."
+        },
+        {
+          "text": "Ferro coloidal de Hale",
+          "correct": false,
+          "why": "Cora mucinas ácidas."
+        },
+        {
+          "text": "Anti-vimentina",
+          "correct": false,
+          "why": "Marca todas as células mesenquimatosas, incluindo os fibroblastos."
+        },
+        {
+          "text": "Mucicarmim",
+          "correct": false,
+          "why": "Cora mucinas epiteliais."
+        }
+      ],
+      "explanation": "O CD31 (PECAM-1) é expresso pelas células endoteliais e é um dos melhores marcadores imuno-histoquímicos de vasos, a par do CD34 e do ERG. Permite contar os capilares neoformados do tecido de granulação ou de um tumor.",
+      "ref": "Exame 2019/20, 1.ª fase (Compilação de AP, p. 171–177), pergunta 22"
+    },
+    {
+      "id": "apa-0310",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/epidemiologia"
+        ],
+        "source": [
+          "exame-1920-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes neoplasias pode, embora em poucos casos, regredir espontaneamente?",
+      "choices": [
+        {
+          "text": "Melanoma",
+          "correct": true
+        },
+        {
+          "text": "Hepatoblastoma",
+          "correct": false,
+          "why": "Não é conhecido por regredir espontaneamente."
+        },
+        {
+          "text": "Angiossarcoma",
+          "correct": false,
+          "why": "Não regride espontaneamente."
+        },
+        {
+          "text": "Carcinoma da mama",
+          "correct": false,
+          "why": "Não regride espontaneamente."
+        },
+        {
+          "text": "Adenocarcinoma do pâncreas",
+          "correct": false,
+          "why": "Não regride espontaneamente."
+        }
+      ],
+      "explanation": "A regressão espontânea está descrita sobretudo no melanoma, no neuroblastoma e no carcinoma de células renais. No melanoma deve-se a uma resposta imunitária, e as zonas de regressão mostram fibrose e melanófagos.",
+      "ref": "Exame 2019/20, 1.ª fase (Compilação de AP, p. 171–177), pergunta 25"
+    },
+    {
+      "id": "apa-0311",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/pre-malignas"
+        ],
+        "source": [
+          "exame-1920-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes relações evolutivas é a **MENOS** provável?",
+      "choices": [
+        {
+          "text": "Lipoma – lipossarcoma",
+          "correct": true
+        },
+        {
+          "text": "Fibroadenoma – carcinoma da mama",
+          "correct": false,
+          "why": "É rara, mas pode ocorrer carcinoma num fibroadenoma."
+        },
+        {
+          "text": "Adenoma tubular – adenocarcinoma",
+          "correct": false,
+          "why": "É a sequência adenoma–carcinoma do cólon."
+        },
+        {
+          "text": "Nevo melanocítico displásico – melanoma",
+          "correct": false,
+          "why": "O nevo displásico é um precursor do melanoma."
+        },
+        {
+          "text": "Adenoma pleomórfico – carcinoma ex-adenoma pleomórfico",
+          "correct": false,
+          "why": "O carcinoma surge, por definição, sobre o adenoma."
+        }
+      ],
+      "explanation": "Os lipossarcomas surgem de novo e não da transformação de lipomas, que não têm potencial maligno. Pelo contrário, os adenomas do cólon, os nevos displásicos e os adenomas pleomórficos de longa evolução podem dar origem a neoplasias malignas.",
+      "ref": "Exame 2019/20, 1.ª fase (Compilação de AP, p. 171–177), pergunta 26"
+    },
+    {
+      "id": "apa-0312",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/paraneoplasicos"
+        ],
+        "source": [
+          "exame-1920-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes é uma característica dos síndromes paraneoplásicos?",
+      "choices": [
+        {
+          "text": "Ocorrem em 50% das pessoas com cancro",
+          "correct": false,
+          "why": "Ocorrem em cerca de 10%."
+        },
+        {
+          "text": "Podem ser síndromes autoimunes",
+          "correct": true
+        },
+        {
+          "text": "Surgem normalmente quando o cancro está a regredir",
+          "correct": false,
+          "why": "Muitas vezes surgem antes do diagnóstico do tumor."
+        },
+        {
+          "text": "Relacionam-se diretamente com a localização e o tamanho do tumor",
+          "correct": false,
+          "why": "Por definição, não resultam do efeito local do tumor."
+        },
+        {
+          "text": "A calcitonina tumoral é a principal causa da hipercalcemia paraneoplásica",
+          "correct": false,
+          "why": "A hipercalcemia deve-se sobretudo à PTHrP."
+        }
+      ],
+      "explanation": "Os síndromes paraneoplásicos resultam de hormonas ou citocinas produzidas pelo tumor ou de respostas imunes cruzadas (por exemplo, o síndrome de Lambert-Eaton no carcinoma de pequenas células). Não dependem da invasão local nem das metástases.",
+      "ref": "Exame 2019/20, 1.ª fase (Compilação de AP, p. 171–177), pergunta 27"
+    },
+    {
+      "id": "apa-0313",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/hipertensao"
+        ],
+        "source": [
+          "exame-1920-1f"
+        ]
+      },
+      "case": "Um homem fica cansado e sonolento depois de um dia de jardinagem. A mulher chama o INEM após uma convulsão. Apesar dos esforços, o homem morre, e é encontrada uma hemorragia cerebral.",
+      "prompt": "Qual poderá ter sido a causa em vida?",
+      "choices": [
+        {
+          "text": "Neoplasia cerebral",
+          "correct": false,
+          "why": "Pode sangrar, mas é uma causa menos frequente."
+        },
+        {
+          "text": "Hipertensão arterial sistémica",
+          "correct": true
+        },
+        {
+          "text": "Diabetes *mellitus*",
+          "correct": false,
+          "why": "Associa-se a enfartes lacunares, não é a causa principal de hemorragia."
+        },
+        {
+          "text": "Hipotiroidismo",
+          "correct": false,
+          "why": "Não causa hemorragia cerebral."
+        },
+        {
+          "text": "Anemia ferropénica",
+          "correct": false,
+          "why": "Não causa hemorragia cerebral."
+        }
+      ],
+      "explanation": "A hipertensão é a principal causa de hemorragia intracerebral espontânea. Causa arteriolosclerose hialina e microaneurismas de Charcot-Bouchard nas pequenas artérias penetrantes, sobretudo nos gânglios da base, que rompem.",
+      "ref": "Exame 2019/20, 1.ª fase (Compilação de AP, p. 171–177), pergunta 29"
+    },
+    {
+      "id": "apa-0314",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "neoplasias/genes"
+        ],
+        "source": [
+          "exame-1920-1f"
+        ]
+      },
+      "prompt": "Uma mulher tem antecedentes de leiomiossarcoma, rabdomiossarcoma, carcinoma da mama e astrocitoma de baixo grau, e é-lhe descoberto um novo tumor na face. Que gene é mais provável estar mutado?",
+      "answers": [
+        "TP53",
+        "p53",
+        "P53"
+      ],
+      "reject": [
+        "TP63",
+        "p21",
+        "p16"
+      ],
+      "explanation": "Sarcomas, carcinoma da mama e tumores cerebrais múltiplos numa pessoa jovem sugerem síndrome de Li-Fraumeni, por mutação germinativa do TP53.",
+      "ref": "Exame 2019/20, 1.ª fase (Compilação de AP, p. 171–177), pergunta 30"
+    },
+    {
+      "id": "apa-0315",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/aguda"
+        ],
+        "source": [
+          "exame-1920-1f"
+        ]
+      },
+      "prompt": "Que moléculas, se estiverem mutadas, impedem o rolamento dos leucócitos, mas não a marginação? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Integrinas",
+          "correct": false,
+          "why": "Medeiam a adesão firme, depois do rolamento."
+        },
+        {
+          "text": "L-selectina",
+          "correct": true
+        },
+        {
+          "text": "E-selectina",
+          "correct": true
+        },
+        {
+          "text": "ICAM-1",
+          "correct": false,
+          "why": "É o ligando endotelial das integrinas, na adesão firme."
+        },
+        {
+          "text": "PECAM-1",
+          "correct": false,
+          "why": "Medeia a diapedese."
+        }
+      ],
+      "explanation": "A marginação depende das alterações do fluxo (estase), não de moléculas de adesão. O rolamento é mediado por ligações fracas e transitórias entre as selectinas (L nos leucócitos, E e P no endotélio) e os seus ligandos glicosilados.",
+      "ref": "Exame 2019/20, 1.ª fase (Compilação de AP, p. 171–177), pergunta 31"
+    },
+    {
+      "id": "apa-0316",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/genes"
+        ],
+        "source": [
+          "exame-1920-1f"
+        ]
+      },
+      "prompt": "Uma mutação germinativa do gene da E-caderina predispõe para:",
+      "choices": [
+        {
+          "text": "Carcinoma gástrico difuso hereditário",
+          "correct": true
+        },
+        {
+          "text": "Adenocarcinoma gástrico de tipo intestinal",
+          "correct": false,
+          "why": "Não se associa à perda germinativa da E-caderina."
+        },
+        {
+          "text": "Adenocarcinoma gástrico de tipo hepatoide",
+          "correct": false,
+          "why": "Não se associa ao CDH1."
+        },
+        {
+          "text": "Linfoma MALT gástrico",
+          "correct": false,
+          "why": "Associa-se ao *H. pylori*."
+        },
+        {
+          "text": "Tumor do estroma gastrointestinal",
+          "correct": false,
+          "why": "Associa-se a mutações do KIT ou PDGFRA."
+        }
+      ],
+      "explanation": "As mutações germinativas do CDH1 causam o carcinoma gástrico difuso hereditário (e o carcinoma lobular da mama). Sem E-caderina, as células neoplásicas perdem coesão e infiltram isoladas, como células em anel de sinete.",
+      "ref": "Exame 2019/20, 1.ª fase (Compilação de AP, p. 171–177), pergunta 33"
+    },
+    {
+      "id": "apa-0317",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exame-1920-1f"
+        ]
+      },
+      "case": "Um rapaz sofreu um traumatismo numa perna. Microscopicamente, o músculo atingido tem deposição de tecido ósseo.",
+      "prompt": "A que se deve esta alteração?",
+      "choices": [
+        {
+          "text": "Metaplasia",
+          "correct": true
+        },
+        {
+          "text": "Calcificação distrófica",
+          "correct": false,
+          "why": "Seria um depósito de cálcio sem formação de osso."
+        },
+        {
+          "text": "Calcificação metastática",
+          "correct": false,
+          "why": "Exige hipercalcemia."
+        },
+        {
+          "text": "Hiperplasia",
+          "correct": false,
+          "why": "Seria um aumento do número de células musculares."
+        },
+        {
+          "text": "Hipertrofia",
+          "correct": false,
+          "why": "Seria um aumento do tamanho das fibras musculares."
+        }
+      ],
+      "explanation": "A formação de osso no músculo após traumatismo (miosite ossificante) é uma metaplasia mesenquimatosa, por diferenciação de células estaminais do tecido conjuntivo em osteoblastos.",
+      "ref": "Exame 2019/20, 1.ª fase (Compilação de AP, p. 171–177), pergunta 34"
+    },
+    {
+      "id": "apa-0318",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/aneurismas"
+        ],
+        "source": [
+          "exame-1920-1f"
+        ]
+      },
+      "case": "Um homem de 66 anos, diabético, tem um aneurisma da aorta abdominal.",
+      "prompt": "Qual é o fator de pior prognóstico?",
+      "choices": [
+        {
+          "text": "Tamanho do aneurisma",
+          "correct": true
+        },
+        {
+          "text": "Idade",
+          "correct": false,
+          "why": "Não é o principal determinante do risco de rotura."
+        },
+        {
+          "text": "Sexo",
+          "correct": false,
+          "why": "Não é o principal determinante do risco de rotura."
+        },
+        {
+          "text": "Diabetes",
+          "correct": false,
+          "why": "Curiosamente, associa-se a menor crescimento dos aneurismas."
+        },
+        {
+          "text": "Hipertensão",
+          "correct": false,
+          "why": "Contribui, mas menos do que o diâmetro."
+        }
+      ],
+      "explanation": "O risco de rotura de um aneurisma da aorta abdominal depende sobretudo do diâmetro: é baixo abaixo de 4 cm e aumenta muito acima de 5–5,5 cm, que é o limiar habitual para reparação.",
+      "ref": "Exame 2019/20, 1.ª fase (Compilação de AP, p. 171–177), pergunta 37"
+    },
+    {
+      "id": "apa-0319",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/diagnostico"
+        ],
+        "source": [
+          "exame-1920-1f"
+        ]
+      },
+      "prompt": "Qual dos seguintes **NÃO** é um fator de prognóstico do carcinoma da mama?",
+      "choices": [
+        {
+          "text": "O tamanho do maior eixo do tumor",
+          "correct": false,
+          "why": "É um fator de prognóstico (T)."
+        },
+        {
+          "text": "A expressão de HER2 (ERBB2)",
+          "correct": false,
+          "why": "É um fator de prognóstico e preditivo."
+        },
+        {
+          "text": "As figuras de mitose no estroma fibroso",
+          "correct": true
+        },
+        {
+          "text": "As figuras de mitose no parênquima neoplásico",
+          "correct": false,
+          "why": "Fazem parte do grau histológico (Nottingham)."
+        },
+        {
+          "text": "Todas as anteriores são fatores de prognóstico úteis",
+          "correct": false,
+          "why": "Uma das anteriores não é um fator de prognóstico."
+        }
+      ],
+      "shuffle": false,
+      "explanation": "O grau de Nottingham conta as mitoses das células neoplásicas, a par da formação de túbulos e do pleomorfismo nuclear. As mitoses no estroma (fibroblastos, células inflamatórias) não refletem a proliferação tumoral. O tamanho, os gânglios, os recetores hormonais e o HER2 são fatores de prognóstico.",
+      "ref": "Exame 2019/20, 1.ª fase (Compilação de AP, p. 171–177), pergunta 38"
+    },
+    {
+      "id": "apa-0320",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "vascular/trombose"
+        ],
+        "source": [
+          "exame-1920-1f"
+        ]
+      },
+      "prompt": "Como se chamam as estrias características dos trombos formados em vida?",
+      "answers": [
+        "linhas de Zahn",
+        "Zahn",
+        "estrias de Zahn",
+        "laminações de Zahn"
+      ],
+      "reject": [
+        "linhas de Kerley",
+        "linhas de Harris"
+      ],
+      "explanation": "As linhas de Zahn são camadas alternadas de plaquetas e fibrina e de eritrócitos, que se formam em sangue em movimento e distinguem um trombo de um coágulo pós-morte.",
+      "ref": "Exame 2019/20, 1.ª fase (Compilação de AP, p. 171–177), pergunta de glossário 41"
+    },
+    {
+      "id": "apa-0321",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/enfarte"
+        ],
+        "source": [
+          "exame-1920-1f"
+        ]
+      },
+      "prompt": "Em qual dos seguintes pode surgir um enfarte vermelho?",
+      "choices": [
+        {
+          "text": "Rim",
+          "correct": false,
+          "why": "Os enfartes renais são brancos (circulação terminal, tecido denso)."
+        },
+        {
+          "text": "Cérebro",
+          "correct": false,
+          "why": "O enfarte cerebral é tipicamente pálido e de liquefação; só fica hemorrágico com reperfusão de um êmbolo."
+        },
+        {
+          "text": "Coração após reperfusão",
+          "correct": true
+        },
+        {
+          "text": "Baço",
+          "correct": false,
+          "why": "Os enfartes esplénicos são brancos."
+        },
+        {
+          "text": "Coração sem reperfusão",
+          "correct": false,
+          "why": "O enfarte do miocárdio sem reperfusão é branco."
+        }
+      ],
+      "explanation": "Os enfartes vermelhos ocorrem na oclusão venosa, em tecidos laxos, em órgãos com dupla circulação (pulmão, intestino), em tecidos previamente congestionados e quando o fluxo é restabelecido num território necrosado (reperfusão). Os órgãos sólidos com circulação terminal (rim, baço, coração) fazem enfartes brancos.",
+      "ref": "Exame 2019/20, 1.ª fase (Compilação de AP, p. 171–177), pergunta 44"
+    },
+    {
+      "id": "apa-0322",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/enfarte",
+          "lesao/necrose"
+        ],
+        "source": [
+          "exame-1920-1f"
+        ]
+      },
+      "case": "A microscopia de um tecido enfartado mostra a arquitetura preservada, mas os núcleos perderam a basofilia. Há grandes quantidades de eritrócitos no tecido, sem que tenham sido feitas manobras de suporte básico de vida.",
+      "prompt": "Qual dos seguintes órgãos pode ter sido?",
+      "choices": [
+        {
+          "text": "Rim",
+          "correct": false,
+          "why": "Faz enfartes brancos."
+        },
+        {
+          "text": "Pulmão",
+          "correct": true
+        },
+        {
+          "text": "Baço",
+          "correct": false,
+          "why": "Faz enfartes brancos."
+        },
+        {
+          "text": "Coração",
+          "correct": false,
+          "why": "Sem reperfusão, faz enfartes brancos."
+        },
+        {
+          "text": "Cérebro",
+          "correct": false,
+          "why": "Faz necrose de liquefação, sem preservação da arquitetura."
+        }
+      ],
+      "explanation": "A arquitetura preservada com perda dos núcleos indica necrose de coagulação. A grande quantidade de eritrócitos indica um enfarte vermelho, típico do pulmão, que tem dupla circulação (artérias pulmonares e brônquicas). O pormenor das manobras de SBV exclui hemorragia traumática por reanimação.",
+      "ref": "Exame 2019/20, 1.ª fase (Compilação de AP, p. 171–177), pergunta 45"
+    },
+    {
+      "id": "apa-0323",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/mecanismos"
+        ],
+        "source": [
+          "exame-1920-1f"
+        ]
+      },
+      "case": "Testa-se um fármaco que induz a morte das células em cultura.",
+      "prompt": "Qual das seguintes substâncias aumenta mais no líquido sobrenadante, permitindo avaliar a eficácia do fármaco?",
+      "choices": [
+        {
+          "text": "Sódio",
+          "correct": false,
+          "why": "Entra na célula lesada; diminui no meio."
+        },
+        {
+          "text": "Potássio",
+          "correct": true
+        },
+        {
+          "text": "Cálcio",
+          "correct": false,
+          "why": "Entra na célula lesada."
+        },
+        {
+          "text": "Glicose",
+          "correct": false,
+          "why": "É consumida pelas células, não libertada."
+        },
+        {
+          "text": "Albumina",
+          "correct": false,
+          "why": "Não é produzida por células em cultura em geral."
+        }
+      ],
+      "explanation": "Quando a membrana plasmática perde a integridade, o conteúdo intracelular sai para o meio: potássio (o principal catião intracelular), enzimas como a LDH e outras proteínas. O sódio e o cálcio fazem o movimento contrário, entrando na célula.",
+      "ref": "Exame 2019/20, 1.ª fase (Compilação de AP, p. 171–177), pergunta 46"
+    },
+    {
+      "id": "apa-0324",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/paraneoplasicos",
+          "neoplasias/diagnostico"
+        ],
+        "source": [
+          "exame-1920-1f"
+        ]
+      },
+      "case": "Um doente tem hemoptises e hipercalcemia. A radiografia do tórax mostra uma massa densa no parênquima pulmonar.",
+      "prompt": "Qual é o achado histológico mais provável?",
+      "choices": [
+        {
+          "text": "Células neoplásicas pequenas e azuis",
+          "correct": false,
+          "why": "Descrevem o carcinoma de pequenas células, associado a SIADH e Cushing."
+        },
+        {
+          "text": "Células neoplásicas glandulares produtoras de muco",
+          "correct": false,
+          "why": "Descrevem o adenocarcinoma, sem associação característica com hipercalcemia."
+        },
+        {
+          "text": "Pérolas de queratina",
+          "correct": true
+        },
+        {
+          "text": "Adenoma",
+          "correct": false,
+          "why": "As neoplasias benignas não causam síndromes paraneoplásicos."
+        },
+        {
+          "text": "Granulomas com necrose caseosa",
+          "correct": false,
+          "why": "Descrevem a tuberculose."
+        }
+      ],
+      "explanation": "A hipercalcemia paraneoplásica no pulmão associa-se sobretudo ao carcinoma pavimentocelular, que produz PTHrP. Histologicamente forma ninhos de células pavimentosas com queratinização e pérolas córneas.",
+      "ref": "Exame 2019/20, 1.ª fase (Compilação de AP, p. 171–177), pergunta 47"
+    },
+    {
+      "id": "apa-0325",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/diagnostico"
+        ],
+        "source": [
+          "exame-1920-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes afirmações sobre a citologia aspirativa é correta?",
+      "choices": [
+        {
+          "text": "Permite manter a arquitetura do tecido",
+          "correct": false,
+          "why": "Obtém células soltas, sem arquitetura."
+        },
+        {
+          "text": "Requer anestesia geral por ser dolorosa",
+          "correct": false,
+          "why": "É um procedimento pouco doloroso, feito em ambulatório."
+        },
+        {
+          "text": "É uma técnica com elevada acuidade",
+          "correct": true
+        },
+        {
+          "text": "Permite avaliar a invasão da cápsula",
+          "correct": false,
+          "why": "A invasão capsular exige a análise histológica da peça."
+        },
+        {
+          "text": "É mais invasiva do que a biópsia cirúrgica",
+          "correct": false,
+          "why": "É menos invasiva."
+        }
+      ],
+      "explanation": "A citologia aspirativa por agulha fina é rápida, barata e pouco invasiva, e tem elevada acuidade em lesões palpáveis ou guiadas por imagem (tiroide, mama, gânglios). A sua limitação é não preservar a arquitetura, pelo que não avalia a invasão.",
+      "ref": "Exame 2019/20, 1.ª fase (Compilação de AP, p. 171–177), pergunta 49"
+    },
+    {
+      "id": "apa-0326",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exame-1920-1f"
+        ]
+      },
+      "case": "A parede do ventrículo esquerdo tem 3 cm de espessura.",
+      "prompt": "Qual dos seguintes **NÃO** está envolvido neste processo?",
+      "choices": [
+        {
+          "text": "Aumento da proteólise",
+          "correct": true
+        },
+        {
+          "text": "Aumento da sinalização pelo IGF-1",
+          "correct": false,
+          "why": "Ativa a via PI3K/AKT e a síntese proteica."
+        },
+        {
+          "text": "Aumento da síntese de proteínas contráteis",
+          "correct": false,
+          "why": "É a base da hipertrofia."
+        },
+        {
+          "text": "Reativação de genes fetais",
+          "correct": false,
+          "why": "Por exemplo, a cadeia pesada β da miosina e o ANP."
+        },
+        {
+          "text": "Ativação de mecanorrecetores pelo estiramento",
+          "correct": false,
+          "why": "Desencadeia a sinalização hipertrófica."
+        }
+      ],
+      "explanation": "Na hipertrofia, o estiramento e fatores como o IGF-1, a angiotensina II e os agonistas α-adrenérgicos ativam vias de sinalização (PI3K/AKT, recetores acoplados a proteínas G) que aumentam a síntese de proteínas. O aumento da proteólise caracteriza a atrofia.",
+      "ref": "Exame 2019/20, 1.ª fase (Compilação de AP, p. 171–177), pergunta 50"
+    }
+  ]
+}
