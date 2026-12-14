@@ -268,6 +268,8 @@ está em `docs/QUESTION-FORMAT.md`. Resumo:
    termos com vários pares pedem `cloze`, nomes únicos pedem `open`.
 4. Em cada `choice`, escrever `why` para todas as opções erradas e uma
    `explanation` que ensine, não que repita a resposta.
+4a. Se a questão original tem uma figura, recortá-la e embuti-la em `image`
+   (ver «Imagens»).
 4b. **Transcrever exames** (§10.4 da especificação): mesma pergunta, mesma
    resposta e mesmos valores, mas em linguagem profissional (sem calão nem
    gralhas); completar até 5 opções com opções erradas plausíveis; escrever
@@ -276,8 +278,6 @@ está em `docs/QUESTION-FORMAT.md`. Resumo:
 4c. O ficheiro vem com nome `<disciplina>_<origem>_<primeiro id>-<último n.º>.json`
    (`anatomia-patologica-1_exame-2526-1f_apa-0001-0034.json`). No
    repositório, o shard fica só com a origem (`exame-2526-1f.json`).
-4a. Se a questão original tem uma figura, recortá-la e embuti-la em `image`
-   (ver «Imagens»).
 5. Indicar a fonte em `ref` e acrescentar um valor a `source` na taxonomia se
    for uma fonte nova (por exemplo um exame de outro ano).
 5a. Nos casos clínicos, escrever os valores numa das formas do índice de
