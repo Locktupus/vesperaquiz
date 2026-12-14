@@ -517,7 +517,20 @@ mark { background: #FEF08A; color: inherit; border-radius: 2px; padding: 0 1px; 
 .qdetail .q-prompt { padding: var(--s2) 0; font-size: var(--text-lg); }
 .q-hint { font-size: var(--text-sm); color: var(--text-color-kumo-subtle); margin-bottom: var(--s3); }
 .q-figure { margin: 0 0 var(--s4); border-radius: 0.75rem; overflow: hidden; background: var(--color-kumo-base); box-shadow: 0 0 0 1px var(--color-kumo-hairline); }
-.q-figure img { display: block; width: 100%; height: auto; max-height: 60dvh; object-fit: contain; background: #0B0F17; }
+.q-figure img { display: block; width: 100%; height: auto; max-height: 60dvh; object-fit: contain; background: var(--color-kumo-recessed); }
+/* Tocar na imagem abre-a em tamanho grande. */
+.q-figure-zoom { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.q-figure-zoom:focus-visible { outline: 2px solid var(--color-kumo-focus); outline-offset: -2px; }
+.zoom-hint { position: absolute; right: 0.5rem; bottom: 0.5rem; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 0.5rem; background: oklch(100% 0 0 / 0.88); box-shadow: 0 0 0 1px var(--color-kumo-hairline), 0 1px 3px oklch(0% 0 0 / 0.12); color: var(--text-color-kumo-strong); opacity: 0.85; transition: opacity 0.15s; }
+.zoom-hint .icon { width: 1rem; height: 1rem; }
+.q-figure-zoom:hover .zoom-hint, .q-figure-zoom:focus-visible .zoom-hint { opacity: 1; }
+.q-figure.is-missing { background: var(--color-kumo-elevated); box-shadow: inset 0 0 0 1px var(--color-kumo-hairline); }
+.q-figure-missing { display: flex; gap: var(--s3); align-items: flex-start; padding: var(--s4); color: var(--text-color-kumo-subtle); font-size: var(--text-sm); }
+.q-figure-missing > .icon { width: 1.5rem; height: 1.5rem; flex: none; }
+.q-figure-missing b { display: block; color: var(--text-color-kumo-strong); font-size: var(--text-base); font-weight: 600; }
+.zoom-figure { margin: 0; }
+.zoom-figure img { display: block; width: 100%; height: auto; max-height: 75dvh; object-fit: contain; border-radius: 0.5rem; background: var(--color-kumo-recessed); }
+.zoom-figure figcaption { margin-top: var(--s3); font-size: var(--text-sm); color: var(--text-color-kumo-subtle); }
 .q-figure figcaption { padding: 0.5rem var(--s3); font-size: var(--text-sm); color: var(--text-color-kumo-subtle); border-top: 1px solid var(--color-kumo-hairline); }
 .md p + p, .md p + ol, .md p + ul, .md ol + p, .md ul + p { margin-top: 0.6em; }
 .md ol, .md ul { padding-left: 1.3em; }
@@ -624,7 +637,7 @@ mark { background: #FEF08A; color: inherit; border-radius: 2px; padding: 0 1px; 
 
 /* resposta curta */
 .open-form { display: flex; gap: var(--s2); }
-.open-form .open-input { flex: 1; font-size: var(--text-lg); }
+.open-form .open-input { flex: 1; min-width: 0; width: auto; font-size: var(--text-lg); }
 .open-input.ok { box-shadow: 0 0 0 2px var(--ok); background: var(--ok-soft); color: var(--ok-ink); }
 .open-input.bad { box-shadow: 0 0 0 2px var(--bad); background: var(--bad-soft); color: var(--bad-ink); }
 .answer-key { margin-top: var(--s3); }

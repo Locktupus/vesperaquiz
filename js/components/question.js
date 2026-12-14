@@ -3,6 +3,7 @@ import { h, icon, focusIfKeyboard, usingKeyboard, plural } from '../ui.js';
 import { button, badge, input as kinput } from '../kumo.js';
 import { md } from '../md.js';
 import { caseCard } from './case.js';
+import { questionFigure } from '../images.js';
 import { FORMATS, formatOf, label, topicPath } from '../data.js';
 import { choiceOrder, clozeBank, orderStart, grade, isAnswered } from '../engine.js';
 
@@ -26,7 +27,7 @@ const LETTERS = 'ABCDEFGHIJ';
 export function renderQuestion(o) {
   const { q, subject } = o;
   const locked = !!o.result || !!o.reveal;
-  const hasImage = !!q.image?.src;
+  const hasImage = !!(q.image && (q.image.src || q.image.pending));
   const hasCaseText = !!q.case;
   const hasLabs = !!q.labs?.length;
   const hasCtx = hasImage || hasCaseText || hasLabs;
@@ -55,10 +56,7 @@ export function renderQuestion(o) {
   if (hasCtx) {
     const ctx = h('div', { class: 'q-ctx' });
     if (hasImage) {
-      ctx.append(h('figure', { class: 'q-figure' },
-        h('a', { href: q.image.src, target: '_blank', rel: 'noopener', 'aria-label': `Abrir a imagem: ${q.image.alt || 'imagem da questão'}` },
-          h('img', { src: q.image.src, alt: q.image.alt || '', loading: 'lazy', decoding: 'async' })),
-        q.image.caption ? h('figcaption', null, q.image.caption) : null));
+      ctx.append(questionFigure(q.image));
     }
     if (hasCaseText || hasLabs) ctx.append(caseCard(q));
     wrap.append(ctx);

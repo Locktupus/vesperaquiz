@@ -5,9 +5,15 @@ Uso:
     python3 tools/validate_quizzes.py          # valida
     python3 tools/validate_quizzes.py --fix    # valida e corrige as contagens em subjects.json
 
-Sem dependências. Código de saída 1 se houver erros, 0 caso contrário.
+Com --fix, as imagens que vêm dentro do JSON (data:image/...;base64,...) passam
+para ficheiros em data/<disciplina>/img/<id>.webp e o 'src' passa a esse caminho.
+Se o Pillow estiver instalado, são reduzidas (lado maior até 1600 px) e passadas a WebP.
+
+Sem dependências obrigatórias. Código de saída 1 se houver erros, 0 caso contrário.
 """
 
+import base64
+import io
 import json
 import os
 import re
@@ -27,6 +33,11 @@ PER_TYPE = {
     "order": {"items"},
 }
 BLANK = "___"
+EMBED = re.compile(r"data:image/(webp|png|jpe?g|gif|svg\+xml);base64,(.+)", re.I | re.S)
+IMG_EXT = {".webp", ".jpg", ".jpeg", ".png", ".gif", ".svg"}
+IMG_MAX = 400 * 1024
+IMG_KEYS = {"src", "alt", "caption", "pending"}
+used_images = set()
 
 errors, warnings = [], []
 
@@ -134,12 +145,6 @@ def check_question(where, q, facets):
         if not isinstance(labs, list) or any(not isinstance(r, dict) or not s(r.get("param")) for r in labs):
             err(tag, "'labs' tem de ser uma lista de {param, value, ref}")
 
-    image = q.get("image")
-    if image is not None:
-        if not isinstance(image, dict) or not s(image.get("src")):
-            err(tag, "'image' tem de ser {src, alt, caption?}")
-        elif not s(image.get("alt")):
-            err(tag, "'image' precisa de 'alt' (descrição da imagem para quem não a vê)")
 
     if qtype == "choice":
         choices = q.get("choices")
@@ -214,6 +219,99 @@ def check_question(where, q, facets):
         for t, n in Counter(items).items():
             if n > 1:
                 err(tag, f"item repetido: {t!r}")
+
+
+def extract_image(sid, qid, kind, payload):
+    """Escreve a imagem embutida num ficheiro e devolve o caminho no repositório."""
+    raw = base64.b64decode(re.sub(r"\s+", "", payload))
+    ext = {"jpeg": "jpg", "svg+xml": "svg"}.get(kind.lower(), kind.lower())
+    if ext not in ("svg", "gif"):
+        try:
+            from PIL import Image  # opcional: reduz e passa a WebP
+            im = Image.open(io.BytesIO(raw))
+            im.load()
+            if max(im.size) > 1600:
+                im.thumbnail((1600, 1600))
+            if im.mode not in ("RGB", "RGBA"):
+                im = im.convert("RGBA" if "transparency" in im.info or im.mode in ("LA", "P") else "RGB")
+            buf = io.BytesIO()
+            im.save(buf, "WEBP", quality=82, method=6)
+            if buf.tell() < len(raw) or ext not in ("webp", "jpg", "png"):
+                raw, ext = buf.getvalue(), "webp"
+        except Exception:
+            pass
+    folder = os.path.join(DATA, sid, "img")
+    os.makedirs(folder, exist_ok=True)
+    name, n = f"{qid}.{ext}", 1
+    while os.path.exists(os.path.join(folder, name)):
+        with open(os.path.join(folder, name), "rb") as fh:
+            if fh.read() == raw:
+                break
+        n += 1
+        name = f"{qid}-{n}.{ext}"
+    with open(os.path.join(folder, name), "wb") as fh:
+        fh.write(raw)
+    return f"data/{sid}/img/{name}"
+
+
+def check_image(rel, q, sid, fix):
+    """Valida 'image'. Com --fix, passa uma imagem embutida para ficheiro. Devolve True se mudou a questão."""
+    tag = f"{rel} {q.get('id', '?')}"
+    image = q.get("image")
+    if not isinstance(image, dict):
+        err(tag, "'image' tem de ser {src, alt, caption?}")
+        return False
+    extra = set(image) - IMG_KEYS
+    if extra:
+        err(tag, f"campos desconhecidos em 'image': {', '.join(sorted(extra))} (usar src, alt, caption)")
+    if not s(image.get("alt")):
+        err(tag, "'image' precisa de 'alt' (descrição da imagem para quem não a vê)")
+    if "caption" in image and not s(image.get("caption")):
+        err(tag, "'caption' tem de ser texto (ou não existir)")
+    src = image.get("src")
+    if not s(src):
+        if s(image.get("pending")):
+            err(tag, f"imagem por recortar: {image['pending']} (recortar do original e pôr o ficheiro em 'src')")
+        else:
+            err(tag, "'image' precisa de 'src'")
+        return False
+    changed = False
+    if "pending" in image:
+        if fix:
+            del image["pending"]
+            changed = True
+        else:
+            warn(tag, "'image' tem 'src' e 'pending': apagar 'pending' (correr com --fix)")
+    m = EMBED.fullmatch(src.strip())
+    if m:
+        if not fix:
+            warn(tag, "imagem dentro do JSON: correr com --fix para a passar para um ficheiro em data/<disciplina>/img/")
+            return changed
+        try:
+            image["src"] = extract_image(sid, q.get("id", "img"), m.group(1), m.group(2))
+        except Exception as e:  # base64 estragado
+            err(tag, f"a imagem embutida não se consegue ler ({e})")
+            return changed
+        print(f"CORRIGIDO {tag}: imagem guardada em {image['src']}")
+        src, changed = image["src"], True
+    elif src.startswith("data:"):
+        err(tag, "imagem embutida inválida: usar data:image/webp;base64,… (ou png, jpeg)")
+        return changed
+    if re.match(r"^[a-z][a-z0-9+.-]*://", src, re.I) or src.startswith("//"):
+        err(tag, "a imagem tem de estar no repositório (data/<disciplina>/img/…), não num endereço externo")
+        return changed
+    if os.path.splitext(src)[1].lower() not in IMG_EXT:
+        err(tag, f"formato de imagem não suportado: {src} (usar .webp, .jpg, .png, .gif ou .svg)")
+    path = os.path.normpath(os.path.join(ROOT, src))
+    if not path.startswith(DATA + os.sep):
+        err(tag, f"a imagem tem de estar dentro de data/: {src}")
+    elif not os.path.isfile(path):
+        err(tag, f"a imagem {src} não existe no repositório (nome, pasta, maiúsculas e acentos têm de ser iguais)")
+    else:
+        used_images.add(path)
+        if os.path.getsize(path) > IMG_MAX:
+            warn(tag, f"{src} tem {os.path.getsize(path) // 1024} KB; reduzir para menos de {IMG_MAX // 1024} KB (lado maior até 1600 px, WebP)")
+    return changed
 
 
 def contrast_white(hex_color):
@@ -352,6 +450,7 @@ def main():
             rel = f"data/{sid}/{shard}"
             used_files.add(os.path.join(folder, shard))
             bank = load(os.path.join(folder, shard))
+            shard_changed = False
             if bank is None:
                 continue
             questions = bank.get("questions") if isinstance(bank, dict) else None
@@ -372,7 +471,13 @@ def main():
                     prefixes[qid.split("-")[0]] += 1
                     top = max(top, int(qid.split("-")[1]))
                 check_question(rel, q, facets)
+                if "image" in q:
+                    shard_changed |= check_image(rel, q, sid, fix)
                 total += 1
+            if shard_changed:
+                with open(os.path.join(folder, shard), "w", encoding="utf-8") as fh:
+                    json.dump(bank, fh, ensure_ascii=False, indent=2)
+                    fh.write("\n")
 
         prefix = subj.get("prefix")
         if not isinstance(prefix, str) or not re.fullmatch(r"[a-z]{2,4}", prefix):
@@ -417,6 +522,11 @@ def main():
             path = os.path.join(folder, f)
             if f.endswith(".json") and f != "taxonomy.json" and path not in used_files:
                 warn(f"data/{sid}/{f}", "não está listado em 'shards', por isso não aparece no site")
+        img = os.path.join(folder, "img")
+        if os.path.isdir(img):
+            for f in sorted(os.listdir(img)):
+                if os.path.join(img, f) not in used_images and not f.startswith("."):
+                    warn(f"data/{sid}/img/{f}", "nenhuma questão usa esta imagem")
 
     legacy = load(os.path.join(DATA, "legacy-map.json"))
     if legacy:

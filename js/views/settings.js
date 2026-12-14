@@ -3,6 +3,7 @@ import { K, badge, layerCard } from '../kumo.js';
 import { pageHeader, sectionHead, list, listRow, iconTile } from '../components/blocks.js';
 import { termLabel } from '../curriculum.js';
 import * as store from '../store.js';
+import { storeEmbedded, embedForExport, prune, wipeImages } from '../images.js';
 import { loadCatalog, resetCatalog } from '../data.js';
 import { buildImport } from '../legacy.js';
 
@@ -33,7 +34,13 @@ export default async function settingsView(ctx) {
     layerCard({ tag: 'div', bodyClass: 'flush' }, list([
       listRow({
         lead: h('span', { class: 'row-icon' }, icon('download-simple')), title: 'Exportar progresso', sub: 'Descarrega um ficheiro JSON com tudo o que está guardado.', chevron: false,
-        onclick: () => { download(`vespera-progresso-${new Date().toISOString().slice(0, 10)}.json`, store.exportAll()); toast('Cópia de segurança descarregada.'); },
+        onclick: async () => {
+          // As imagens dos bancos importados vivem no IndexedDB: vão dentro do ficheiro.
+          const data = JSON.parse(store.exportAll());
+          await embedForExport(data.imports);
+          download(`vespera-progresso-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(data));
+          toast('Cópia de segurança descarregada.');
+        },
       }),
       listRow({
         lead: h('span', { class: 'row-icon' }, icon('upload-simple')), title: 'Importar progresso', sub: 'Junta as respostas de um ficheiro exportado.', chevron: false,
@@ -41,7 +48,9 @@ export default async function settingsView(ctx) {
           const file = await pickFile();
           if (!file) return;
           try {
-            const { added } = store.importAll(JSON.parse(await file.text()));
+            const data = JSON.parse(await file.text());
+            for (const b of Array.isArray(data?.imports) ? data.imports : []) await storeEmbedded(b.questions || []);
+            const { added } = store.importAll(data);
             resetCatalog();
             toast(added ? `${plural(added, 'resposta recuperada', 'respostas recuperadas')}. Nada foi apagado.` : 'Este ficheiro não tinha respostas novas.');
             ctx.navigate('#/definicoes', { replace: true });
@@ -111,6 +120,7 @@ export default async function settingsView(ctx) {
             });
             if (!ok) return;
             store.wipeEverything();
+            await wipeImages();
             await refreshSite();
           },
         }, 'Apagar tudo')))));
@@ -224,9 +234,13 @@ export async function importBankFile(ctx, file) {
   try {
     const json = JSON.parse(await file.text());
     const { bank, skipped } = await buildImport(json, file.name.replace(/\.json$/i, ''));
-    if (!store.saveImport(bank)) { toast('Não há espaço no browser para guardar este banco.'); return; }
+    // Imagens que vêm dentro do ficheiro: reduzidas e guardadas à parte (IndexedDB).
+    const images = await storeEmbedded(bank.questions);
+    if (!store.saveImport(bank)) { await prune(store.imports()); toast('Não há espaço no browser para guardar este banco.'); return; }
     resetCatalog();
-    toast(`«${bank.name}» importado: ${plural(bank.questions.length, 'questão', 'questões')}${skipped ? `, ${skipped} ignoradas por estarem incompletas` : ''}.`);
+    const parts = [plural(bank.questions.length, 'questão', 'questões')];
+    if (images) parts.push(plural(images, 'imagem', 'imagens'));
+    toast(`«${bank.name}» importado: ${parts.join(', ')}${skipped ? `; ${skipped} ignoradas por estarem incompletas` : ''}.`);
     ctx.navigate(`#/d/${bank.id}`);
   } catch (e) {
     toast(e instanceof SyntaxError ? 'O ficheiro não é JSON válido.' : e.message);

@@ -35,6 +35,7 @@ repositório é exatamente o que é servido. JavaScript em módulos ES nativos.
 | `js/match.js` | Correção tolerante das respostas abertas. |
 | `js/store.js` | Tudo o que é guardado no browser (localStorage). |
 | `js/legacy.js` | Importação de ficheiros e recuperação do progresso da versão antiga. |
+| `js/images.js` | Imagens das questões: figura com ampliação, imagens embutidas, IndexedDB dos bancos importados. |
 | `js/components/` | Questão (todos os formatos), caso clínico, filtros e blocos de página. |
 | `js/components/clinical.js` | Índice de valores clínicos (o que o caso clínico reconhece no texto). |
 | `js/views/` | Um ficheiro por ecrã. |
@@ -171,10 +172,31 @@ Campos comuns a todos os tipos:
 - Texto com formatação leve: `**negrito**`, `*itálico*`, listas com `1.` ou `-`,
   quebras de linha. Os sublinhados ficam como estão (`_____` é um espaço em branco).
 - Sem dificuldade declarada: o site mede-a pelas respostas de cada pessoa.
-- `image` é opcional: `src` (caminho no repositório, de preferência WebP) e
-  `alt` (obrigatório, descreve o que se vê); `caption` é opcional. A questão
-  arruma-se sozinha conforme tem imagem, caso, análises ou só enunciado (ver
-  Design).
+- `image` é opcional: `src`, `alt` (obrigatório, descreve o que se vê sem dar
+  a resposta) e `caption` (opcional, por baixo). A questão arruma-se sozinha
+  conforme tem imagem, caso, análises ou só enunciado (ver Design). Tocar na
+  imagem abre-a em tamanho grande. Ver «Imagens» abaixo.
+
+### Imagens
+
+Pensado para outra IA que transcreve um exame: **recorta a figura com código e
+põe-na dentro do JSON** (`"src": "data:image/webp;base64,…"`), tudo num só
+ficheiro (`docs/QUESTION-FORMAT.md` §9 tem os passos e o código). Depois:
+
+- **Para o repositório**: `python3 tools/validate_quizzes.py --fix` passa cada
+  imagem embutida para `data/<disciplina>/img/<id>.webp` (reduzida a 1600 px
+  e em WebP, se houver Pillow) e troca o `src` por esse caminho. Sem `--fix`,
+  uma imagem embutida é só um aviso (funciona, mas pesa no shard).
+- **Importada no site** («Importar ficheiro»): cada imagem é reduzida no
+  browser e guardada no IndexedDB (`vespera-images`); o `src` passa a
+  `idb:<chave>`. A cópia de segurança leva as imagens dentro; apagar o banco
+  apaga as suas imagens; «Apagar tudo» apaga a base de dados.
+- **`pending`** (sem `src`): a IA não conseguiu recortar a figura e diz onde
+  está («Página 4, figura ao centro»). O site mostra um aviso no lugar da
+  imagem; o validador dá erro até alguém a recortar.
+- O validador recusa endereços externos, ficheiros que não existem (nome,
+  maiúsculas e acentos têm de bater certo) e campos a mais; avisa acima de
+  400 KB e de imagens em `img/` que nenhuma questão usa.
 
 Campos por tipo:
 
@@ -241,6 +263,8 @@ está em `docs/QUESTION-FORMAT.md`. Resumo:
    termos com vários pares pedem `cloze`, nomes únicos pedem `open`.
 4. Em cada `choice`, escrever `why` para todas as opções erradas e uma
    `explanation` que ensine, não que repita a resposta.
+4a. Se a questão original tem uma figura, recortá-la e embuti-la em `image`
+   (ver «Imagens»).
 5. Indicar a fonte em `ref` e acrescentar um valor a `source` na taxonomia se
    for uma fonte nova (por exemplo um exame de outro ano).
 5a. Nos casos clínicos, escrever os valores numa das formas do índice de

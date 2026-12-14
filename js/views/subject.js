@@ -3,6 +3,7 @@ import { K, badge, layerCard, banner as kbanner } from '../kumo.js';
 import { pageHeader, sectionHead, list, listRow, progressPanel } from '../components/blocks.js';
 import { termLabel, yearLabel } from '../curriculum.js';
 import * as store from '../store.js';
+import { prune } from '../images.js';
 import { loadSubject, subjectMeta, isLoaded, resetCatalog, forget } from '../data.js';
 import { createSession, pickIds, newSeed, subjectProgress, filterQuestions, EMPTY_FILTERS } from '../engine.js';
 import { presetCard, resumeNote, discardButton } from './home.js';
@@ -167,7 +168,7 @@ async function renderSubject(ctx, s) {
       button({
         variant: 'destructive', icon: 'trash', class: 'block', onclick: async () => {
           if (!await confirmDialog({ title: `Apagar «${s.name}»?`, message: 'O banco importado deixa de estar disponível neste browser. Pode voltar a importar o ficheiro.', confirm: 'Apagar', destructive: true })) return;
-          store.removeImport(s.id); forget(s.id); resetCatalog(); toast('Banco importado apagado.'); ctx.navigate('#/');
+          store.removeImport(s.id); forget(s.id); resetCatalog(); prune(store.imports()); toast('Banco importado apagado.'); ctx.navigate('#/');
         },
       }, 'Apagar banco importado')));
   }
