@@ -1,8 +1,9 @@
 // Uma questão, em qualquer formato, no modo de responder ou de rever.
-import { h, icon, focusIfKeyboard, usingKeyboard } from '../ui.js';
+import { h, icon, focusIfKeyboard, usingKeyboard, plural } from '../ui.js';
 import { button, badge, input as kinput } from '../kumo.js';
 import { md } from '../md.js';
 import { caseCard } from './case.js';
+import { questionFigure } from '../images.js';
 import { FORMATS, formatOf, label, topicPath } from '../data.js';
 import { choiceOrder, clozeBank, orderStart, grade, isAnswered } from '../engine.js';
 
@@ -26,7 +27,7 @@ const LETTERS = 'ABCDEFGHIJ';
 export function renderQuestion(o) {
   const { q, subject } = o;
   const locked = !!o.result || !!o.reveal;
-  const hasImage = !!q.image?.src;
+  const hasImage = !!(q.image && (q.image.src || q.image.pending));
   const hasCaseText = !!q.case;
   const hasLabs = !!q.labs?.length;
   const hasCtx = hasImage || hasCaseText || hasLabs;
@@ -55,10 +56,7 @@ export function renderQuestion(o) {
   if (hasCtx) {
     const ctx = h('div', { class: 'q-ctx' });
     if (hasImage) {
-      ctx.append(h('figure', { class: 'q-figure' },
-        h('a', { href: q.image.src, target: '_blank', rel: 'noopener', 'aria-label': `Abrir a imagem: ${q.image.alt || 'imagem da questão'}` },
-          h('img', { src: q.image.src, alt: q.image.alt || '', loading: 'lazy', decoding: 'async' })),
-        q.image.caption ? h('figcaption', null, q.image.caption) : null));
+      ctx.append(questionFigure(q.image));
     }
     if (hasCaseText || hasLabs) ctx.append(caseCard(q));
     wrap.append(ctx);
@@ -83,7 +81,10 @@ function choiceBody(o, locked) {
   const chosen = new Set(o.answer || []);
   const list = h('div', { class: 'choices', role: multi ? 'group' : 'radiogroup', 'aria-labelledby': `p-${q.id}` });
   const frag = [];
-  if (multi && !locked) frag.push(h('p', { class: 'q-hint' }, 'Selecione todas as opções corretas.'));
+  if (multi && !locked) {
+    frag.push(h('p', { class: 'q-hint multi-hint' }, icon('list-checks'),
+      h('span', null, h('b', null, 'Selecione todas as corretas. '), 'Cada opção certa vale 1 ponto e cada errada desconta 1 (nunca abaixo de 0).')));
+  }
 
   const struck = o.struck || new Set();
   order.forEach((orig, pos) => {
@@ -297,12 +298,16 @@ function feedback(o) {
     const part = !result.correct && result.score > 0;
     const unanswered = result.detail?.unanswered;
     cls = result.correct ? 'ok' : part ? 'part' : 'bad';
-    text = unanswered ? 'Sem resposta' : result.correct ? 'Certa' : part ? `Parcialmente certa (${Math.round(result.score * 100)}%)` : 'Errada';
+    text = unanswered ? 'Sem resposta' : result.correct ? 'Certa' : part ? 'Parcialmente certa' : 'Errada';
     ic = result.correct ? 'check-circle' : unanswered || part ? 'warning-circle' : 'x-circle';
   }
+  // Várias corretas: a conta dos pontos, para se perceber o desconto.
+  const d = result?.detail;
+  const pointsLine = d?.max ? h('span', { class: 'verdict-points' },
+    `${plural(d.hits, 'certa', 'certas')}${d.misses ? ` − ${plural(d.misses, 'errada', 'erradas')}` : ''} = ${d.points} de ${d.max} ${d.max === 1 ? 'ponto' : 'pontos'}`) : null;
   if (!result && !q.explanation && !q.reasoning && !q.ref) return null;
   return h('section', { class: `q-fb feedback ${cls}`, 'aria-label': 'Correção' },
-    h('header', { class: 'verdict', role: result ? 'status' : null }, icon(ic), h('span', null, text)),
+    h('header', { class: 'verdict', role: result ? 'status' : null }, icon(ic), h('span', null, text), pointsLine),
     q.explanation ? h('div', { class: 'fb-explain' },
       h('h3', null, icon('lightbulb'), 'Explicação'),
       h('div', { class: 'md', html: md(q.explanation), dataset: { hl: 'e' } })) : null,

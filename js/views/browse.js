@@ -43,7 +43,7 @@ export default async function browse(ctx) {
   const syncUrl = () => {
     const p = filtersToParams(f);
     if (subjectId) p.set('d', subjectId);
-    history.replaceState({ keepScroll: true }, '', `#/questoes${p.toString() ? `?${p}` : ''}`);
+    history.replaceState({ ...history.state, keepScroll: true }, '', `#/questoes${p.toString() ? `?${p}` : ''}`);
   };
 
   async function loadScope() {

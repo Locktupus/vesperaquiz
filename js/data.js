@@ -40,6 +40,35 @@ export async function loadCurriculum() {
   return catalog.curriculum || { years: [] };
 }
 
+/* Taxonomias em cache (pequenas; o início só precisa delas, não das questões). */
+const taxonomies = new Map();
+export function loadTaxonomy(id) {
+  if (!taxonomies.has(id)) {
+    taxonomies.set(id, getJSON(`data/${id}/taxonomy.json`).catch((err) => { taxonomies.delete(id); throw err; }));
+  }
+  return taxonomies.get(id);
+}
+
+/**
+ * Disciplinas sem as questões, para o início: só o catálogo (com `count`) e a
+ * taxonomia das que têm questões. Evita descarregar todos os bancos (mais de
+ * 1 MB) para mostrar a página inicial. Os bancos importados, que estão no
+ * browser, vêm completos. Cada uma traz `nQ` (n.º de questões) e `topicsN`.
+ */
+export async function loadLite() {
+  const list = await loadCatalog();
+  return Promise.all(list.map(async (meta) => {
+    if (meta.local) {
+      const full = await loadSubject(meta.id);
+      return { ...full, nQ: full.questions.length, topicsN: topicCount(full.taxonomy) };
+    }
+    let topicsN = 0;
+    if (meta.count) { try { topicsN = topicCount(await loadTaxonomy(meta.id)); } catch { /* sem taxonomia, sem contagem */ } }
+    return { ...meta, nQ: meta.count || 0, topicsN, lite: true };
+  }));
+}
+const topicCount = (tx) => tx?.facets?.find((f) => f.id === 'topic')?.values.length || 0;
+
 export async function subjectMeta(id) {
   return (await loadCatalog()).find((s) => s.id === id) || null;
 }
@@ -61,14 +90,14 @@ export async function loadSubject(id) {
   if (loading.has(id)) return loading.get(id);
   const p = (async () => {
     const meta = await subjectMeta(id);
-    if (!meta) throw new Error('Esta disciplina não existe.');
+    if (!meta) throw Object.assign(new Error('Esta disciplina não existe. O endereço pode estar incompleto ou ser de uma versão antiga.'), { notFound: true });
     let taxonomy, questions;
     if (meta.local) {
       const bank = store.imports().find((b) => b.id === id);
       taxonomy = bank.taxonomy; questions = bank.questions;
     } else {
       const [tx, ...shards] = await Promise.all([
-        getJSON(`data/${id}/taxonomy.json`),
+        loadTaxonomy(id),
         ...meta.shards.map((s) => getJSON(`data/${id}/${s}`)),
       ]);
       taxonomy = tx; questions = shards.flatMap((s) => s.questions);
@@ -86,6 +115,7 @@ export async function loadAll() {
   return Promise.all(list.map((s) => loadSubject(s.id)));
 }
 
+export const isLoaded = (id) => subjects.has(id);
 export function forget(id) { subjects.delete(id); }
 export function resetCatalog() { catalog = null; for (const [id, s] of subjects) if (s.local) subjects.delete(id); }
 

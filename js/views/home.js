@@ -4,8 +4,8 @@ import { accentStyle, paintStyle, BRAND, BRAND_PATTERN } from '../color.js';
 import { buildTree, termLabel, yearLabel } from '../curriculum.js';
 import { pageHeader, sectionHead, list, listRow, iconTile, progressPanel } from '../components/blocks.js';
 import * as store from '../store.js';
-import { loadCatalog, loadAll, loadSubject, loadCurriculum } from '../data.js';
-import { createSession, pickIds, newSeed, subjectProgress, streakDays, sessionScore, filterQuestions, EMPTY_FILTERS } from '../engine.js';
+import { loadLite, loadSubject, loadCurriculum, questionsByIds } from '../data.js';
+import { createSession, pickIds, newSeed, liteProgress, wrongIdsFor, streakDays, sessionScore, filterQuestions, EMPTY_FILTERS } from '../engine.js';
 import { importBankFlow, importBankFile } from './settings.js';
 
 function greeting() {
@@ -15,12 +15,11 @@ function greeting() {
 
 export default async function home(ctx) {
   ctx.setTitle('');
-  const catalog = await loadCatalog();
-  const loaded = (await Promise.all(catalog.map((s) => loadSubject(s.id).catch(() => null)))).filter(Boolean);
-  const stats = store.questionStats();
+  // Só o catálogo e as taxonomias: as questões carregam-se quando são precisas.
+  const loaded = await loadLite().catch(() => []);
   const attempts = store.allAttempts();
-  const total = loaded.reduce((n, s) => n + s.questions.length, 0);
-  const seen = loaded.reduce((n, s) => n + s.questions.filter((q) => stats.has(q.id)).length, 0);
+  const total = loaded.reduce((n, s) => n + s.nQ, 0);
+  const seen = loaded.reduce((n, s) => n + liteProgress(s).seen, 0);
   const ok = attempts.filter((a) => a[2] >= 1).length;
   const active = store.activeSessions();
   const root = h('div');
@@ -35,7 +34,7 @@ export default async function home(ctx) {
     sub: 'Banco de questões da NOVA Medicina: casos clínicos, exames de anos anteriores e bancos temáticos.',
     actions: total ? [
       button({ variant: 'secondary', icon: 'magnifying-glass', href: '#/questoes' }, 'Explorar questões'),
-      button({ variant: 'primary', icon: 'plus', onclick: () => chooseSubject(ctx, loaded.filter((x) => x.questions.length)) }, 'Criar teste'),
+      button({ variant: 'primary', icon: 'plus', onclick: () => chooseSubject(ctx, loaded.filter((x) => x.nQ)) }, 'Criar teste'),
     ] : null,
   }));
 
@@ -52,7 +51,7 @@ export default async function home(ctx) {
   const mainCol = h('div', { class: 'home-main' });
   const presetBox = h('div');
   mainCol.append(loaded.length
-    ? courseSection(ctx, await loadCurriculum(), loaded, active, (visible) => drawPresets(ctx, presetBox, visible))
+    ? courseSection(ctx, await loadCurriculum(), loaded, active, (visible) => { drawPresets(ctx, presetBox, visible); prefetch(visible); })
     : h('section', null, sectionHead({ title: 'O curso', id: 'h-subjects', icon: 'graduation-cap' }),
       kbanner({ variant: 'error', icon: 'warning' }, 'Não foi possível carregar as disciplinas. Verifique a ligação e recarregue a página.')));
   mainCol.append(dropzone(ctx));
@@ -61,7 +60,7 @@ export default async function home(ctx) {
 
   /* coluna lateral */
   const aside = h('aside', { class: 'side-col' });
-  const wrongIds = loaded.flatMap((s) => s.questions.filter((q) => store.statusOf(q.id) === 'wrong').map((q) => q.id));
+  const wrongIds = wrongIdsFor(loaded);
   if (wrongIds.length) {
     aside.append(layerCard({ title: h('span', { class: 'kcard-title' }, icon('arrow-counter-clockwise'), 'Rever as que errei'), class: 'side-card' },
       h('p', { class: K.text.secondary }, `${plural(wrongIds.length, 'questão errada', 'questões erradas')} na última tentativa.`),
@@ -102,6 +101,19 @@ function drawPresets(ctx, box, visible) {
     h('div', { class: 'preset-grid' }, presets.map(({ s, p }) => presetCard(ctx, s, p)))));
 }
 
+/* Descarrega em segundo plano as disciplinas à vista, quando o browser está
+   livre, para a página da disciplina e o construtor abrirem logo. Não o faz
+   com «Poupar dados» ligado. Uma vez por disciplina e por visita. */
+const prefetched = new Set();
+function prefetch(subjects) {
+  if (navigator.connection?.saveData) return;
+  const ids = subjects.filter((s) => s.nQ && !s.local && !prefetched.has(s.id)).map((s) => s.id);
+  if (!ids.length) return;
+  ids.forEach((id) => prefetched.add(id));
+  const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1200));
+  idle(() => ids.forEach((id) => loadSubject(id).catch(() => prefetched.delete(id))), { timeout: 4000 });
+}
+
 /* O curso arrumado em pastas: separadores por ano, um bloco por semestre. */
 function courseSection(ctx, curriculum, loaded, active, onVisible = () => {}) {
   const { years, extra } = buildTree(curriculum, loaded);
@@ -131,7 +143,7 @@ function courseSection(ctx, curriculum, loaded, active, onVisible = () => {}) {
   });
   const picker = years.length > 1 ? yearPicker(years, year, (v) => {
     year = v; draw(); store.setSetting('year', year);
-    history.replaceState(null, '', `#/?ano=${year}`);
+    history.replaceState({ ...history.state }, '', `#/?ano=${year}`);
   }) : null;
   draw();
   const section = h('section', { 'aria-labelledby': 'h-subjects' }, head, picker, body);
@@ -148,8 +160,8 @@ function courseSection(ctx, curriculum, loaded, active, onVisible = () => {}) {
 function yearPicker(years, value, onChange) {
   const summary = (y) => {
     const subs = y.terms.flatMap((t) => t.items.filter((i) => i.subject).map((i) => i.subject));
-    const ready = subs.filter((x) => x.questions.length);
-    const qs = ready.reduce((n, x) => n + x.questions.length, 0);
+    const ready = subs.filter((x) => x.nQ);
+    const qs = ready.reduce((n, x) => n + x.nQ, 0);
     if (ready.length) return `${plural(ready.length, 'disciplina', 'disciplinas')} · ${plural(qs, 'questão', 'questões')}`;
     if (subs.length) return `${plural(subs.length, 'disciplina', 'disciplinas')} em preparação`;
     return 'Ainda sem disciplinas';
@@ -184,7 +196,7 @@ const closedTerms = new Set();
 function termFolder(y, t, active, onToggle) {
   const ready = t.items.filter((i) => i.subject);
   const planned = t.items.filter((i) => !i.subject);
-  const questions = ready.reduce((n, i) => n + i.subject.questions.length, 0);
+  const questions = ready.reduce((n, i) => n + i.subject.nQ, 0);
   const plannedList = planned.length ? h('ul', { class: 'planned', 'aria-label': `Unidades curriculares sem questões, ${y.label}, ${t.label}` },
     planned.map((i) => h('li', null, icon('folder-simple'), h('span', null, i.unit)))) : null;
   if (!ready.length) {
@@ -212,9 +224,9 @@ function termFolder(y, t, active, onToggle) {
 }
 
 function subjectCard(s, activeSession) {
-  if (!s.questions.length && !s.local) return draftCard(s);
-  const p = subjectProgress(s);
-  const topics = s.taxonomy.facets.find((f) => f.id === 'topic')?.values.length || 0;
+  if (!s.nQ && !s.local) return draftCard(s);
+  const p = liteProgress(s);
+  const topics = s.topicsN;
   const done = p.total ? p.seen / p.total : 0;
   const state = !p.seen ? ['secondary', 'Por começar'] : p.seen >= p.total ? ['primary', 'Concluída'] : ['outline', 'Em progresso'];
   const action = activeSession
@@ -230,7 +242,7 @@ function subjectCard(s, activeSession) {
       badge(state[0], state[1])),
   },
   h('div', { class: 'meta-line' },
-    h('span', null, icon('list-checks'), s.local ? 'Importado' : plural(s.questions.length, 'questão', 'questões')),
+    h('span', null, icon('list-checks'), s.local ? 'Importado' : plural(s.nQ, 'questão', 'questões')),
     topics ? h('span', null, icon('stack'), plural(topics, 'tópico', 'tópicos')) : null,
     p.accuracy != null ? h('span', null, icon('target'), `${pct(p.accuracy)} certas`) : null),
   meter({ value: Math.round(done * 100), max: 100, label: 'Respondidas', valueText: `${p.seen} de ${p.total}` }),
@@ -272,16 +284,28 @@ function draftCard(s) {
 }
 
 export function presetCard(ctx, s, p) {
-  const count = filterQuestions(s.questions, { ...EMPTY_FILTERS, ...p.filters }).length;
-  const n = Math.min(p.n || 20, count);
-  const start = () => {
-    if (!count) { toast('Esta predefinição não tem questões disponíveis.'); return; }
-    const seed = newSeed();
-    const sess = createSession({
-      subject: s.id, title: p.name, ids: pickIds(filterQuestions(s.questions, { ...EMPTY_FILTERS, ...p.filters }), n, seed),
-      config: { filters: { ...EMPTY_FILTERS, ...p.filters }, n, mode: p.mode || 'treino', feedback: p.mode === 'exame' ? 'fim' : 'imediato', timer: p.timer || 0, seed },
-    });
-    ctx.navigate(`#/teste/${sess.id}`);
+  // No início a disciplina vem sem as questões (s.lite): conta-se ao começar.
+  const live = Array.isArray(s.questions);
+  const filters = { ...EMPTY_FILTERS, ...p.filters };
+  const count = live ? filterQuestions(s.questions, filters).length : null;
+  const n = live ? Math.min(p.n || 20, count) : (p.n || 20);
+  let busy = false;
+  const start = async () => {
+    if (busy) return;
+    busy = true;
+    try {
+      const full = live ? s : await loadSubject(s.id);
+      const pool = filterQuestions(full.questions, filters);
+      if (!pool.length) { toast('Esta predefinição não tem questões disponíveis.'); return; }
+      const seed = newSeed();
+      const nn = Math.min(p.n || 20, pool.length);
+      const sess = createSession({
+        subject: s.id, title: p.name, ids: pickIds(pool, nn, seed),
+        config: { filters, n: nn, mode: p.mode || 'treino', feedback: p.mode === 'exame' ? 'fim' : 'imediato', timer: p.timer || 0, seed },
+      });
+      ctx.navigate(`#/teste/${sess.id}`);
+    } catch { toast('Não foi possível carregar as questões. Verifique a ligação.'); }
+    finally { busy = false; }
   };
   const parts = [`${n} questões`, p.mode === 'exame' ? 'modo exame' : 'modo treino'];
   if (p.timer) parts.push(`${p.timer} min`);
@@ -290,7 +314,7 @@ export function presetCard(ctx, s, p) {
   h('h3', null, h('a', { href: `#/d/${s.id}/novo?preset=${encodeURIComponent(p.id)}` }, p.name)),
   h('p', { class: 'meta' }, parts.join(' · ')),
   h('div', { class: 'foot' },
-    button({ variant: 'secondary', icon: 'play', onclick: start, disabled: !count }, 'Iniciar')));
+    button({ variant: 'secondary', icon: 'play', onclick: start, disabled: live && !count }, 'Iniciar')));
 }
 
 function dropzone(ctx) {
@@ -314,7 +338,7 @@ function chooseSubject(ctx, subjects) {
     title: 'Escolha a disciplina', grouped: true, closeLabel: 'Cancelar',
     body: list(subjects.map((s) => listRow({
       onclick: () => { sh.close(); ctx.navigate(`#/d/${s.id}/novo`); },
-      lead: subjectTile(s, 'sm'), title: s.name, sub: [termLabel(s, true), plural(s.questions.length, 'questão', 'questões')].filter(Boolean).join(' · '),
+      lead: subjectTile(s, 'sm'), title: s.name, sub: [termLabel(s, true), plural(s.nQ ?? s.questions.length, 'questão', 'questões')].filter(Boolean).join(' · '),
     })), 'in-dialog'),
   });
 }
@@ -327,7 +351,10 @@ export function presetSummary(p) {
 
 export async function startMixed(ctx, title, ids) {
   if (!ids.length) { toast('Não há questões para este teste.'); return; }
-  await loadAll();
+  // Carrega só as disciplinas destas questões e deixa de fora as que já não existem.
+  const found = await questionsByIds(ids);
+  ids = ids.filter((id) => found.has(id));
+  if (!ids.length) { toast('Estas questões já não existem no banco.'); return; }
   const s = createSession({ subject: null, title, ids, config: { filters: EMPTY_FILTERS, n: ids.length, mode: 'treino', feedback: 'imediato', timer: 0 } });
   ctx.navigate(`#/teste/${s.id}`);
 }

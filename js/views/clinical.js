@@ -14,7 +14,7 @@ export default async function clinicalIndex(ctx) {
     tile: iconTile('stethoscope', BRAND, BRAND_PATTERN, 'lg'),
     kicker: 'Para quem escreve questões',
     title: 'Valores clínicos',
-    sub: 'Os valores que o caso clínico reconhece no texto, as formas de os escrever e como aparecem na tabela de valores, junto com as análises. As referências só se veem com o interruptor ligado.',
+    sub: 'Os valores que o caso clínico reconhece no texto, as formas de os escrever e como aparecem na tabela de valores, junto com as análises. Nas questões, a coluna de referência aparece com «Mostrar referências».',
   }));
 
   for (const g of GROUPS) {

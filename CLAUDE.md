@@ -17,6 +17,10 @@ repositório é exatamente o que é servido. JavaScript em módulos ES nativos.
 |---|---|
 | `index.html` | A aplicação inteira (rotas por `#/`). |
 | `quiz.html` | Só redireciona endereços antigos (`quiz.html?bank=...`). Não apagar. |
+| `404.html` | O GitHub Pages serve-o para caminhos que não existem; volta ao início. |
+| `manifest.webmanifest` | Instalar no ecrã inicial (nome, cores, ícones). |
+| `favicon.png`, `assets/favicon.svg`, `assets/icon-*.png`, `assets/apple-touch-icon.png` | Ícones: o azulejo da marca (gradiente e livro). |
+| `assets/og-image.jpg` | Imagem da pré-visualização quando se partilha a ligação (1200×630). |
 | `assets/kumo/kumo.css` | CSS do Kumo (Cloudflare, MIT), copiado tal como vem. Não editar. |
 | `assets/app.css` | Moldura e partes próprias do site, sobre os tokens do Kumo. Só modo claro. |
 | `assets/icons.svg` | Sprite de ícones Phosphor (licença em `assets/LICENSE-phosphor.txt`). |
@@ -31,6 +35,7 @@ repositório é exatamente o que é servido. JavaScript em módulos ES nativos.
 | `js/match.js` | Correção tolerante das respostas abertas. |
 | `js/store.js` | Tudo o que é guardado no browser (localStorage). |
 | `js/legacy.js` | Importação de ficheiros e recuperação do progresso da versão antiga. |
+| `js/images.js` | Imagens das questões: figura com ampliação, imagens embutidas, IndexedDB dos bancos importados. |
 | `js/components/` | Questão (todos os formatos), caso clínico, filtros e blocos de página. |
 | `js/components/clinical.js` | Índice de valores clínicos (o que o caso clínico reconhece no texto). |
 | `js/views/` | Um ficheiro por ecrã. |
@@ -167,10 +172,31 @@ Campos comuns a todos os tipos:
 - Texto com formatação leve: `**negrito**`, `*itálico*`, listas com `1.` ou `-`,
   quebras de linha. Os sublinhados ficam como estão (`_____` é um espaço em branco).
 - Sem dificuldade declarada: o site mede-a pelas respostas de cada pessoa.
-- `image` é opcional: `src` (caminho no repositório, de preferência WebP) e
-  `alt` (obrigatório, descreve o que se vê); `caption` é opcional. A questão
-  arruma-se sozinha conforme tem imagem, caso, análises ou só enunciado (ver
-  Design).
+- `image` é opcional: `src`, `alt` (obrigatório, descreve o que se vê sem dar
+  a resposta) e `caption` (opcional, por baixo). A questão arruma-se sozinha
+  conforme tem imagem, caso, análises ou só enunciado (ver Design). Tocar na
+  imagem abre-a em tamanho grande. Ver «Imagens» abaixo.
+
+### Imagens
+
+Pensado para outra IA que transcreve um exame: **recorta a figura com código e
+põe-na dentro do JSON** (`"src": "data:image/webp;base64,…"`), tudo num só
+ficheiro (`docs/QUESTION-FORMAT.md` §9 tem os passos e o código). Depois:
+
+- **Para o repositório**: `python3 tools/validate_quizzes.py --fix` passa cada
+  imagem embutida para `data/<disciplina>/img/<id>.webp` (reduzida a 1600 px
+  e em WebP, se houver Pillow) e troca o `src` por esse caminho. Sem `--fix`,
+  uma imagem embutida é só um aviso (funciona, mas pesa no shard).
+- **Importada no site** («Importar ficheiro»): cada imagem é reduzida no
+  browser e guardada no IndexedDB (`vespera-images`); o `src` passa a
+  `idb:<chave>`. A cópia de segurança leva as imagens dentro; apagar o banco
+  apaga as suas imagens; «Apagar tudo» apaga a base de dados.
+- **`pending`** (sem `src`): a IA não conseguiu recortar a figura e diz onde
+  está («Página 4, figura ao centro»). O site mostra um aviso no lugar da
+  imagem; o validador dá erro até alguém a recortar.
+- O validador recusa endereços externos, ficheiros que não existem (nome,
+  maiúsculas e acentos têm de bater certo) e campos a mais; avisa acima de
+  400 KB e de imagens em `img/` que nenhuma questão usa.
 
 Campos por tipo:
 
@@ -185,7 +211,15 @@ Campos por tipo:
 As opções são baralhadas e mostradas com letras A, B, C… pela ordem em que
 aparecem. `why` explica cada opção errada e aparece depois de responder.
 Usar `"shuffle": false` só quando uma opção depende da ordem («Nenhuma das
-anteriores», «A e C»). Com mais de uma `correct`, passa a «selecione todas».
+anteriores», «A e C»). Com mais de uma `correct`, passa a «selecione todas»
+(formato «Várias corretas», em treino e em exame): vale tantos pontos quantas
+as opções corretas; cada certa escolhida dá 1 ponto e cada errada escolhida
+tira 1, nunca abaixo de 0 (2 certas e 1 errada = 1 ponto). Só conta como
+«certa» se escolher exatamente as corretas. A regra aparece antes de
+responder, a conta («2 certas − 1 errada = 1 de 3 pontos») aparece na
+correção, e o resultado mostra o total de pontos quando o teste tem questões
+que valem mais de 1 ponto (`pointsOf` em `engine.js`). Precisa de pelo menos
+uma opção errada.
 
 **`cloze`**: completar frases com palavras de uma lista comum.
 ```json
@@ -229,6 +263,8 @@ está em `docs/QUESTION-FORMAT.md`. Resumo:
    termos com vários pares pedem `cloze`, nomes únicos pedem `open`.
 4. Em cada `choice`, escrever `why` para todas as opções erradas e uma
    `explanation` que ensine, não que repita a resposta.
+4a. Se a questão original tem uma figura, recortá-la e embuti-la em `image`
+   (ver «Imagens»).
 5. Indicar a fonte em `ref` e acrescentar um valor a `source` na taxonomia se
    for uma fonte nova (por exemplo um exame de outro ano).
 5a. Nos casos clínicos, escrever os valores numa das formas do índice de
@@ -269,6 +305,11 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
 [Phosphor](https://phosphoricons.com/). Manter assim: é escolha do utilizador.
 **Só modo claro** (`data-mode="light"` em `index.html`).
 
+- **Contraste**: o texto secundário do Kumo (`--text-color-kumo-subtle`) está
+  redefinido em `app.css` como `#62656B`, para ter pelo menos 4,5:1 sobre o
+  fundo da página e as superfícies cinzentas.
+- **Atalhos de teclado**: a lista está em `SHORTCUTS` (`ui.js`) e aparece em
+  Definições (só com rato ou teclado) e no teste com a tecla `?`.
 - **Legibilidade**: a escala de letra está em `app.css` (`--text-xs` 13 px,
   `--text-sm` 15 px, `--text-base` 16 px, mais no telemóvel) e, no
   computador, o tamanho base acompanha o ecrã. Em Definições, «Tamanho do
@@ -468,6 +509,30 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
   o localStorage é partilhado com outros projetos), e recarrega.
 - O teste guarda o tempo de cada questão (`session.times`); o resultado mostra
   o tempo médio por resposta (sem gráfico).
+
+## Velocidade
+
+- **O início não descarrega questões**: usa só o catálogo (`count`) e as
+  taxonomias (`loadLite` em `data.js`). O progresso conta as tentativas pelo
+  prefixo do ID (`liteProgress`, `wrongIdsFor` em `engine.js`); as
+  predefinições carregam a disciplina só ao carregar em «Iniciar». Depois de
+  desenhar, descarrega em segundo plano as disciplinas à vista (`prefetch`,
+  nunca com «Poupar dados»).
+- **Página da disciplina**: se as questões ainda não estão carregadas, a capa
+  aparece logo (só precisa do catálogo) e o resto entra quando chegam.
+- **`modulepreload`**: `index.html` lista todos os módulos que `js/main.js`
+  importa, direta ou indiretamente, para o browser os pedir em paralelo. Ao
+  acrescentar um `import` estático a esse grupo, acrescentar a linha; o
+  validador avisa (erro) se faltar alguma. As vistas (`js/views/`) carregam-se
+  por rota e não entram na lista.
+- **Voltar**: cada entrada do histórico guarda a posição da página (`vk` em
+  `history.state`); «Voltar» devolve-a. Quem usar `history.replaceState` deve
+  manter o estado: `{ ...history.state, … }`.
+- **Erros**: uma página que não existe (disciplina, teste ou resultado
+  apagado) lança `notFound(mensagem)` (de `ui.js`), que mostra «Ir para o
+  início» e não suja a consola. Os outros erros mostram «Tentar de novo».
+- Cuidado com `Element.append(null)`: escreve «null» na página. `h()` ignora
+  `null`, o `append` nativo não.
 
 ## Convenções de trabalho
 

@@ -3,12 +3,324 @@
     {
       "id": "topic",
       "label": "Tópicos",
-      "values": []
+      "values": [
+        {
+          "id": "lesao",
+          "label": "Adaptação, lesão e morte celular",
+          "description": "Conceito de doença, mecanismos de lesão celular, acumulações, calcificação, adaptação e morte celular. A displasia vai para «Lesões pré-malignas» e a cronologia dos enfartes vai para «Enfarte».",
+          "children": [
+            {
+              "id": "lesao/doenca",
+              "label": "Doença, etiologia e métodos",
+              "description": "Conceito de doença, agentes físicos, químicos e biológicos, doenças iatrogénicas, autópsia, fixação e colorações gerais. O diagnóstico de tumores (imuno-histoquímica, citologia de neoplasias) vai para «Diagnóstico e prognóstico»."
+            },
+            {
+              "id": "lesao/mecanismos",
+              "label": "Mecanismos de lesão celular",
+              "description": "Hipóxia, radicais livres, cálcio, dano de membranas, isquemia-reperfusão e alterações da lesão reversível (tumefação). O quadro clínico do choque vai para «Choque»."
+            },
+            {
+              "id": "lesao/acumulacoes",
+              "label": "Acumulações e pigmentos",
+              "description": "Esteatose, hialino, glicogénio, proteínas, amiloide (tipos e colorações), lipofuscina, hemossiderina, melanina e bilirrubina. A calcificação vai para «Calcificação patológica»; a amiloidose como consequência de inflamação crónica leva também «Efeitos sistémicos da inflamação»."
+            },
+            {
+              "id": "lesao/calcificacao",
+              "label": "Calcificação patológica",
+              "description": "Calcificação distrófica e metastática, causas e localizações. A ossificação no músculo (miosite ossificante) é metaplasia e vai para «Adaptação e envelhecimento celular»."
+            },
+            {
+              "id": "lesao/adaptacao",
+              "label": "Adaptação e envelhecimento celular",
+              "description": "Hipertrofia (incluindo a do miocárdio), hiperplasia, atrofia, metaplasia e envelhecimento/senescência celular. A displasia e a evolução da metaplasia de Barrett para carcinoma vão para «Lesões pré-malignas»; as lesões dos vasos na hipertensão vão para «Hipertensão e arteriolosclerose»; a calcificação vai para «Calcificação patológica»."
+            },
+            {
+              "id": "lesao/necrose",
+              "label": "Necrose",
+              "description": "Tipos de necrose (coagulação, liquefação, caseosa, gorda, fibrinoide, gangrena) e alterações nucleares (picnose, cariorrexis, cariólise). A idade, causa e complicações de um enfarte vão para «Enfarte»."
+            },
+            {
+              "id": "lesao/apoptose",
+              "label": "Apoptose e outras mortes celulares",
+              "description": "Apoptose (vias, BCL-2, BAX, caspases), necroptose, piroptose, ferroptose e autofagia. A resistência das células tumorais à apoptose vai para «Marcas do cancro»."
+            }
+          ]
+        },
+        {
+          "id": "inflamacao",
+          "label": "Inflamação e reparação",
+          "description": "Inflamação aguda e crónica, padrões morfológicos, efeitos sistémicos, regeneração e cicatrização. A angiogénese tumoral vai para «Marcas do cancro» e a classificação de exsudado/transudado vai para «Edema e derrames».",
+          "children": [
+            {
+              "id": "inflamacao/mediadores",
+              "label": "Mediadores e células da inflamação",
+              "description": "Origem e efeito de cada mediador (histamina, prostaglandinas, bradicinina, citocinas, complemento) e de cada célula (mastócitos, eosinófilos, neutrófilos). A sequência de acontecimentos da resposta vai para «Inflamação aguda»; macrófagos e granulomas vão para «Inflamação crónica e granulomatosa»."
+            },
+            {
+              "id": "inflamacao/aguda",
+              "label": "Inflamação aguda",
+              "description": "Alterações vasculares e de permeabilidade, recrutamento de leucócitos (marginação, rolamento, adesão, migração), fagocitose e sinais cardinais. Perguntas sobre um mediador ou célula concretos vão para «Mediadores e células da inflamação»."
+            },
+            {
+              "id": "inflamacao/padroes",
+              "label": "Padrões morfológicos",
+              "description": "Inflamação serosa, fibrinosa, purulenta/supurativa, abcesso e úlcera, macro e microscopia. Granulomas vão para «Inflamação crónica e granulomatosa»."
+            },
+            {
+              "id": "inflamacao/cronica",
+              "label": "Inflamação crónica e granulomatosa",
+              "description": "Macrófagos (M1/M2), linfócitos e plasmócitos, granulomas e doenças granulomatosas (tuberculose, sífilis, sarcoidose, corpo estranho). A diferença entre abcesso e granuloma leva esta etiqueta."
+            },
+            {
+              "id": "inflamacao/sistemicos",
+              "label": "Efeitos sistémicos da inflamação",
+              "description": "Febre, proteínas de fase aguda, anemia, leucocitose, sépsis como resposta inflamatória. A amiloidose AA secundária leva também a etiqueta «Acumulações e pigmentos». O choque séptico como perturbação hemodinâmica vai para «Choque»."
+            },
+            {
+              "id": "inflamacao/regeneracao",
+              "label": "Regeneração",
+              "description": "Capacidade proliferativa dos tecidos, células estaminais e regeneração de órgãos (fígado, osso, nervo). A formação de cicatriz vai para «Cicatrização»."
+            },
+            {
+              "id": "inflamacao/cicatrizacao",
+              "label": "Cicatrização",
+              "description": "Tecido de granulação, fases e cronologia da cicatriz, miofibroblastos, colagénio, queloide, fatores que atrasam a cura e angiogénese da reparação. A capacidade proliferativa dos tecidos vai para «Regeneração»; a angiogénese tumoral vai para «Marcas do cancro»."
+            }
+          ]
+        },
+        {
+          "id": "vascular",
+          "label": "Alterações vasculares",
+          "description": "Perturbações hemodinâmicas e doença dos vasos: congestão, edema, trombose, embolia, enfarte, choque, aterosclerose, hipertensão e aneurismas. O tipo de necrose de um enfarte vai para «Necrose».",
+          "children": [
+            {
+              "id": "vascular/hiperemia",
+              "label": "Hiperemia, congestão e hemorragia",
+              "description": "Hiperemia ativa, congestão passiva (fígado em noz-moscada, pulmão), hemorragia e a sua nomenclatura (hematoma, petéquias, hemotórax)."
+            },
+            {
+              "id": "vascular/edema",
+              "label": "Edema e derrames",
+              "description": "Mecanismos do edema, exsudado vs. transudado, derrames e líquidos nas cavidades (quilotórax, ascite). A permeabilidade vascular na inflamação vai para «Inflamação aguda»."
+            },
+            {
+              "id": "vascular/trombose",
+              "label": "Hemostase e trombose",
+              "description": "Endotélio, plaquetas, coagulação, tríade de Virchow, estados trombofílicos, evolução do trombo e distinção trombo/coágulo pós-morte (linhas de Zahn). O destino de um fragmento que migra vai para «Embolia». A tromboflebite migratória de Trousseau leva também «Síndromes paraneoplásicos e caquexia»."
+            },
+            {
+              "id": "vascular/embolia",
+              "label": "Embolia",
+              "description": "Tromboembolia pulmonar e sistémica, embolia gorda, gasosa, de líquido amniótico e de ateroma. O enfarte resultante vai para «Enfarte»."
+            },
+            {
+              "id": "vascular/enfarte",
+              "label": "Enfarte",
+              "description": "Enfarte vermelho e branco, causas, cronologia macro e microscópica (incluindo há quanto tempo ocorreu) e complicações. O nome do tipo de necrose ou da alteração nuclear vai para «Necrose»; o êmbolo que o causou vai para «Embolia»."
+            },
+            {
+              "id": "vascular/choque",
+              "label": "Choque",
+              "description": "Choque hipovolémico, cardiogénico e séptico, fases e consequências nos órgãos. Os mecanismos celulares da hipóxia vão para «Mecanismos de lesão celular». A sépsis como resposta inflamatória sistémica vai para «Efeitos sistémicos da inflamação»."
+            },
+            {
+              "id": "vascular/aterosclerose",
+              "label": "Aterosclerose",
+              "description": "Estrias lipídicas, placa de ateroma, patogénese, fatores de risco (incluindo hipercolesterolemia familiar) e complicações (claudicação, doença do enxerto). Um aneurisma aterosclerótico leva também «Aneurismas, dissecção e vasculites»."
+            },
+            {
+              "id": "vascular/hipertensao",
+              "label": "Hipertensão e arteriolosclerose",
+              "description": "Arteriolosclerose hialina e hiperplásica e lesões vasculares da hipertensão. A hipertrofia do miocárdio vai para «Adaptação e envelhecimento celular»."
+            },
+            {
+              "id": "vascular/aneurismas",
+              "label": "Aneurismas, dissecção e vasculites",
+              "description": "Aneurismas (incluindo pseudoaneurisma e aneurisma ventricular), dissecção da aorta, vasculites e patologia de procedimentos vasculares. Um aneurisma aterosclerótico leva também «Aterosclerose»."
+            }
+          ]
+        },
+        {
+          "id": "neoplasias",
+          "label": "Neoplasias",
+          "description": "Conceito, epidemiologia, genética, etiologia, progressão, lesões precursoras, diagnóstico e efeitos das neoplasias. A apoptose em geral vai para «Apoptose e outras mortes celulares» e a metaplasia para «Adaptação e envelhecimento celular».",
+          "children": [
+            {
+              "id": "neoplasias/nomenclatura",
+              "label": "Nomenclatura e classificação",
+              "description": "Benigno vs. maligno, nomenclatura (-oma, carcinoma, sarcoma), diferenciação e anaplasia, teratoma, hamartoma e coristoma."
+            },
+            {
+              "id": "neoplasias/epidemiologia",
+              "label": "Epidemiologia",
+              "description": "Incidência e mortalidade, tendências, idade e fatores geográficos. O agente causal de um tumor vai para «Carcinogénese e agentes»."
+            },
+            {
+              "id": "neoplasias/genes",
+              "label": "Genes do cancro",
+              "description": "Oncogenes, genes supressores (RB, TP53, APC), vias de sinalização, ciclo celular, tipos de alteração genética (mutação, amplificação, translocação) e síndromes hereditários (PAF, Lynch, Li-Fraumeni). Lesões precursoras vão para «Lesões pré-malignas»."
+            },
+            {
+              "id": "neoplasias/marcas",
+              "label": "Marcas do cancro",
+              "description": "Metabolismo tumoral, telomerase, angiogénese tumoral (VEGF, HIF), evasão imunitária, instabilidade genómica, resistência à apoptose e papel do estroma. A angiogénese da reparação vai para «Cicatrização» e o mecanismo da apoptose em si vai para «Apoptose e outras mortes celulares»."
+            },
+            {
+              "id": "neoplasias/carcinogenese",
+              "label": "Carcinogénese e agentes",
+              "description": "Etapas da carcinogénese e agentes químicos, físicos (radiação) e biológicos (HPV, EBV, VHB, H. pylori), incluindo exposições ocupacionais. Para onde o tumor metastiza vai para «Invasão e metastização»."
+            },
+            {
+              "id": "neoplasias/metastizacao",
+              "label": "Invasão e metastização",
+              "description": "Invasão da membrana basal, vias de disseminação e locais preferenciais de metástase."
+            },
+            {
+              "id": "neoplasias/pre-malignas",
+              "label": "Lesões pré-malignas",
+              "description": "Displasia, carcinoma in situ, evolução da metaplasia de Barrett para carcinoma e outras condições pré-malignas. A metaplasia como adaptação vai para «Adaptação e envelhecimento celular»; que gene está alterado num síndrome vai para «Genes do cancro»."
+            },
+            {
+              "id": "neoplasias/diagnostico",
+              "label": "Diagnóstico e prognóstico",
+              "description": "Citologia e biópsia de neoplasias, imuno-histoquímica, marcadores tumorais, grau de diferenciação, estadiamento TNM e recidiva. Autópsia, fixação e colorações gerais vão para «Doença, etiologia e métodos»."
+            },
+            {
+              "id": "neoplasias/paraneoplasicos",
+              "label": "Síndromes paraneoplásicos e caquexia",
+              "description": "Síndromes paraneoplásicos (hipercalcemia, Cushing, tromboflebite migratória) e caquexia neoplásica. A tromboflebite migratória leva também «Hemostase e trombose»."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "source",
       "label": "Origem",
-      "values": []
+      "values": [
+        {
+          "id": "exame-9900-1f",
+          "label": "Exame de 1999/00, 1.ª fase"
+        },
+        {
+          "id": "exame-0203-1f",
+          "label": "Exame de 2002/03, 1.ª fase"
+        },
+        {
+          "id": "exame-0506-1f",
+          "label": "Exame de 2005/06, 1.ª fase"
+        },
+        {
+          "id": "exame-0607-1f",
+          "label": "Exame de 2006/07, 1.ª fase"
+        },
+        {
+          "id": "exame-0809-1f",
+          "label": "Exame de 2008/09, 1.ª fase"
+        },
+        {
+          "id": "exame-0910-1f",
+          "label": "Exame de 2009/10, 1.ª fase"
+        },
+        {
+          "id": "exame-1011-1f",
+          "label": "Exame de 2010/11, 1.ª fase"
+        },
+        {
+          "id": "exame-1213-1f",
+          "label": "Exame de 2012/13, 1.ª fase"
+        },
+        {
+          "id": "exame-1213-2f",
+          "label": "Exame de 2012/13, 2.ª fase"
+        },
+        {
+          "id": "exame-1314-1f",
+          "label": "Exame de 2013/14, 1.ª fase"
+        },
+        {
+          "id": "exame-1314-2f",
+          "label": "Exame de 2013/14, 2.ª fase"
+        },
+        {
+          "id": "exame-1415-1f",
+          "label": "Exame de 2014/15, 1.ª fase"
+        },
+        {
+          "id": "exame-1415-2f",
+          "label": "Exame de 2014/15, 2.ª fase"
+        },
+        {
+          "id": "exame-1516-1f",
+          "label": "Exame de 2015/16, 1.ª fase"
+        },
+        {
+          "id": "exame-1516-2f",
+          "label": "Exame de 2015/16, 2.ª fase"
+        },
+        {
+          "id": "exame-1617-1f",
+          "label": "Exame de 2016/17, 1.ª fase"
+        },
+        {
+          "id": "exame-1617-2f",
+          "label": "Exame de 2016/17, 2.ª fase"
+        },
+        {
+          "id": "exame-1718-1f",
+          "label": "Exame de 2017/18, 1.ª fase"
+        },
+        {
+          "id": "exame-1718-2f",
+          "label": "Exame de 2017/18, 2.ª fase"
+        },
+        {
+          "id": "exame-1819-1f",
+          "label": "Exame de 2018/19, 1.ª fase"
+        },
+        {
+          "id": "exame-1920-1f",
+          "label": "Exame de 2019/20, 1.ª fase"
+        },
+        {
+          "id": "exame-1920-2f",
+          "label": "Exame de 2019/20, 2.ª fase"
+        },
+        {
+          "id": "exame-2122-1f",
+          "label": "Exame de 2021/22, 1.ª fase"
+        },
+        {
+          "id": "exame-2223-1f",
+          "label": "Exame de 2022/23, 1.ª fase"
+        },
+        {
+          "id": "exame-2223-2f",
+          "label": "Exame de 2022/23, 2.ª fase"
+        },
+        {
+          "id": "exame-2324-1f",
+          "label": "Exame de 2023/24, 1.ª fase"
+        },
+        {
+          "id": "exame-2324-2f",
+          "label": "Exame de 2023/24, 2.ª fase"
+        },
+        {
+          "id": "exame-2526-1f",
+          "label": "Exame de 2025/26, 1.ª fase"
+        },
+        {
+          "id": "exame-sem-data",
+          "label": "Exame sem data",
+          "description": "29 perguntas sem cabeçalho na Compilação de AP (págs. 40–44), entre o exame de 2021/22 e o de 2018/19."
+        },
+        {
+          "id": "exercicios-robbins",
+          "label": "Casos clínicos ao estilo do Robbins",
+          "description": "40 casos clínicos ao estilo do Robbins, em capturas de ecrã da Compilação de AP (págs. 45–55)."
+        }
+      ]
     }
   ]
 }

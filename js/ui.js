@@ -219,6 +219,13 @@ export function bar(frac, cls = '') {
     h('div', { class: `${K.meter.fill} kfill`, style: { width: `${Math.round(Math.max(0, Math.min(1, frac)) * 100)}%` } }));
 }
 
+/** Erro de «não existe» (endereço antigo, teste apagado): mostra-se sem «Tentar de novo». */
+export function notFound(message) {
+  const err = new Error(message);
+  err.notFound = true;
+  return err;
+}
+
 export function emptyState({ iconName = 'info', title, text, action, heading = 'h3' }) {
   return empty({ icon: iconName, title, text, action, heading });
 }
@@ -227,3 +234,15 @@ export function emptyState({ iconName = 'info', title, text, action, heading = '
 export function subjectTile(subject, size = '') {
   return h('span', { class: `gtile ${size === true ? 'lg' : size || ''}`.trim(), style: paintStyle(subject, subject.pattern, false) }, icon(subject.icon));
 }
+
+/* Atalhos de teclado do teste: em Definições e na folha que «?» abre no teste. */
+export const SHORTCUTS = [
+  ['1 a 5 ou A a E', 'Escolher uma opção'],
+  ['Enter', 'Confirmar ou passar à seguinte'],
+  ['← →', 'Questão anterior ou seguinte'],
+  ['S', 'Marcar a questão (fica em «Questões marcadas»)'],
+  ['F', 'Assinalar a questão só neste teste'],
+  ['M', 'Abrir ou recolher a lista de questões'],
+  ['?', 'Mostrar estes atalhos'],
+  ['Ctrl B', 'Recolher ou expandir a barra lateral'],
+];

@@ -104,9 +104,9 @@ export function valuesTable(rows, { toggle = true, title = 'Valores', compact = 
     refBtn.addEventListener('click', () => { refs = !refs; wrap.classList.toggle('no-refs', !refs); store.setSetting('caseRefs', refs); paintBtn(); });
     paintBtn();
   }
-  wrap.append(
-    title ? h('div', { class: 'values-head' }, icon('list-checks'), h('span', null, title), refBtn) : null,
-    h('div', { class: 'table-scroll', tabindex: '0', role: 'region', 'aria-label': 'Valores do caso clínico' }, table));
+  // Element.append(null) escreveria «null»: o cabeçalho só entra se houver título.
+  if (title) wrap.append(h('div', { class: 'values-head' }, icon('list-checks'), h('span', null, title), refBtn));
+  wrap.append(h('div', { class: 'table-scroll', tabindex: '0', role: 'region', 'aria-label': title ? 'Valores do caso clínico' : 'Exemplo' }, table));
   return wrap;
 }
 

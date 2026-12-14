@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Página não encontrada | Véspera</title>
+  <script>
+    // O GitHub Pages serve este ficheiro para qualquer caminho que não exista
+    // (por exemplo /vesperaquiz/disciplina). Tudo no site vive em index.html,
+    // por isso volta-se ao início do site, mantendo o #/ se houver um.
+    (function () {
+      var parts = location.pathname.split('/').filter(Boolean);
+      var base = /\.github\.io$/.test(location.hostname) && parts.length ? '/' + parts[0] + '/' : '/';
+      location.replace(base + (location.hash || ''));
+    })();
+  </script>
+</head>
+<body style="font-family:system-ui,sans-serif;padding:24px">
+  <p>Esta página não existe. <a href="./">Abrir o Véspera</a>.</p>
+</body>
+</html>

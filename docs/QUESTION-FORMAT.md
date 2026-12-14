@@ -27,6 +27,8 @@ anything. A file that breaks any **must** rule is rejected by the validator.
     shows them in a table;
   - shows `why` beside each wrong option, then `explanation`, `reasoning`
     and `ref` after the student answers;
+  - shows a figure (`image`) beside the question, which students can tap
+    to enlarge; you crop it from the source and embed it in the file (§9);
   - lets students highlight and strike out text, and saves their progress
     **by question `id`**.
 - Each student's progress is stored in their browser under the question
@@ -152,7 +154,7 @@ maintainer adds it to the taxonomy before publishing.
 | `explanation` | yes | string | Teaches why the answer is right. Not empty. |
 | `case` | no | string | A clinical or experimental vignette (see §8). |
 | `labs` | no | array | Lab results with reference ranges (see §8). |
-| `image` | no | object | `{ "src", "alt", "caption"? }`; only with a path you were given (see §9). |
+| `image` | no | object | `{ "src", "alt", "caption"? }`: the cropped figure, embedded in the file (see §9). |
 | `reasoning` | no | string | The chain of reasoning, step by step, short. |
 | `ref` | no | string | Where the answer is in the source: book, chapter, page or exam. |
 
@@ -195,11 +197,18 @@ How these are shown matters for how you write them:
 **Should**
 - `why` on **every** wrong choice: one sentence saying why it's wrong,
   ideally what it would be true of. Never put `why` on the correct choice.
-- One correct answer by default. With several correct, the site switches
-  to "select all that apply" and gives partial credit: (right picks minus
-  wrong picks) divided by the number of correct ones. Use it only when the
-  material calls for it, and make the prompt say so («Selecione todas as
-  corretas.»).
+- One correct answer by default. With **two or more** `correct: true`, it
+  becomes a **"select all that apply"** question, in training and exam mode
+  alike. The site tells the student the rule before they answer. Scoring is
+  in points: the question is worth as many points as it has correct options;
+  each correct option picked earns 1 point and each wrong option picked
+  takes 1 away, never below 0. With 3 correct options, picking 2 right and
+  1 wrong gives 2 − 1 = **1 of 3 points**. Only picking exactly the correct
+  set counts as "right".
+- For "select all" questions: 4–6 options with 2–4 correct, and at least one
+  wrong option (the validator rejects a question where every option is
+  correct). Make the prompt end with «Selecione todas as corretas.» and
+  don't say how many are correct. Write `why` on every wrong option as usual.
 - Options shuffle. If an option refers to others or to its position
   («Todas as anteriores», «Nenhuma das anteriores», «A e C»), set
   `"shuffle": false` and order the choices deliberately. Better still,
@@ -377,14 +386,121 @@ not in the list above:
 
 ## 9. Images (`image`)
 
-Only include an image when you were given its file path in the repository.
-Never invent or link external URLs.
+When the original question has a figure that is needed to answer it (a
+micrograph, a radiograph, an ECG, a graph, a diagram, a photo), **crop the
+figure and put it inside the JSON file**. One file carries everything: when
+the maintainer imports it (in the site, or into the repository), the image
+appears in the quiz. Don't link to websites and don't leave the figure out.
 
 ```json
-"image": { "src": "data/histologia-embriologia/img/tiroide-01.webp", "alt": "Corte histológico com folículos revestidos por epitélio cúbico e coloide eosinófilo.", "caption": "H&E, 200×" }
+"image": {
+  "src": "data:image/webp;base64,UklGRlx3AABXRUJQVlA4IFB3AA…",
+  "alt": "Corte histológico com folículos revestidos por epitélio cúbico simples e coloide eosinófilo no lúmen.",
+  "caption": "H&E, 200×"
+}
 ```
-- `alt` is required: describe what is visible, in pt-PT, without giving
-  away the answer.
+
+| Key | Required | Content |
+|---|---|---|
+| `src` | yes | The cropped figure as a data URI: `data:image/webp;base64,` followed by the base64 of the file (`image/jpeg` or `image/png` are also accepted). |
+| `alt` | yes | What is visible, in pt-PT, for someone who can't see it. Describe structures, not the answer: never write the diagnosis the question asks for. |
+| `caption` | no | Short text printed under the figure in the source: stain and magnification, view («Radiografia PA»), «Figura 2». |
+
+### 9.1 How to do it (with code)
+
+You need to run code for this; never type or paste base64 by hand.
+
+1. **Get the page as an image.** From a PDF, render the page at 200 dpi.
+   From a screenshot or photo the user sent, open that file.
+2. **Find the figure.** In a PDF, a picture usually has its own rectangle:
+   PyMuPDF (`import pymupdf`) `page.get_image_info()` returns each picture with its `bbox` in
+   points (multiply by `dpi / 72` to get pixels). For a scanned page or a
+   drawn diagram, estimate the box from the layout.
+3. **Crop tightly.** Keep the figure with its own labels, arrows, letters
+   (A, B…) and scale bar. Leave out the question number, the question text,
+   the options, page headers and footers, and anything that reveals the
+   answer. A caption printed under the figure goes in `caption`, not in the
+   crop.
+4. **Look at the crop** (save it and view it) and adjust the box until only
+   the figure is inside, with nothing cut off.
+5. **Shrink and encode:** longest side at most 1200 px (never enlarge), WebP
+   quality about 80. Aim for under 150 KB; never over 400 KB.
+6. **Write the whole JSON file with code** (`json.dump(..., ensure_ascii=False,
+   indent=2)`) and give it to the user as a file to download. Don't print
+   the base64 in the chat: it is long and gets cut.
+
+```python
+import base64, io
+from PIL import Image
+
+def page_image(pdf_path, page_number, dpi=200):
+    """A PDF page (1 = first) as a PIL image."""
+    try:
+        import pymupdf  # pip install pymupdf
+        pix = pymupdf.open(pdf_path)[page_number - 1].get_pixmap(dpi=dpi)
+        return Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+    except ImportError:
+        import pypdfium2 as pdfium  # pip install pypdfium2
+        return pdfium.PdfDocument(pdf_path)[page_number - 1].render(scale=dpi / 72).to_pil()
+
+def figure_boxes(pdf_path, page_number, dpi=200):
+    """Rectangles (in pixels, for page_image at the same dpi) of the pictures on the page."""
+    import pymupdf
+    k = dpi / 72
+    return [tuple(round(v * k) for v in info["bbox"])
+            for info in pymupdf.open(pdf_path)[page_number - 1].get_image_info()]
+
+def embed(img, box=None, max_side=1200):
+    """Crop (box = left, top, right, bottom in pixels), shrink and return the data URI."""
+    if box:
+        img = img.crop(box)
+    img = img.convert("RGB")
+    img.thumbnail((max_side, max_side))
+    for quality in (80, 65, 50):
+        buf = io.BytesIO()
+        try:
+            img.save(buf, "WEBP", quality=quality, method=6)
+            kind = "webp"
+        except (OSError, KeyError):  # Pillow without WebP
+            img.save(buf, "JPEG", quality=quality + 5, optimize=True)
+            kind = "jpeg"
+        if buf.tell() <= 150_000:
+            break
+    return f"data:image/{kind};base64," + base64.b64encode(buf.getvalue()).decode()
+
+# page = page_image("exame.pdf", 4)
+# box = figure_boxes("exame.pdf", 4)[0]   # or an estimated (left, top, right, bottom)
+# page.crop(box).save("check.png")        # look at it before embedding
+# question["image"] = {"src": embed(page, box), "alt": "…", "caption": "H&E, 400×"}
+```
+
+### 9.2 Special cases
+
+- **Two or more figures in one question** (A and B): put them side by side
+  in **one** image, keeping or adding the letters A and B, and refer to them
+  in the prompt («Na imagem A…»). A question has at most one `image`.
+- **Options that are pictures** («Qual das imagens mostra…»): combine the
+  pictures into one image labelled with letters, and make the options text:
+  `"Imagem A"`, `"Imagem B"`…
+- **A table of results printed as a picture** is not an image: transcribe it
+  into `labs` (§8.3) or into the text.
+- **A figure that only decorates** (a logo, a photo that the question doesn't
+  need) is left out.
+- **You can't run code**, or the source figure isn't available to you: don't
+  drop the question and don't invent an image. Write
+  `"image": { "pending": "Página 4, figura ao centro (corte de rim)", "alt": "…" }`
+  without `src`, and list those questions in the note (§11). The site shows a
+  notice instead of the picture, and the maintainer crops it later.
+
+### 9.3 What happens next (for information)
+
+- **Imported in the site** («Importar ficheiro»): each image is shrunk again
+  and stored in that browser, separately from the questions.
+- **Added to the repository:** the maintainer runs
+  `python3 tools/validate_quizzes.py --fix`, which moves each embedded image
+  into `data/<subject>/img/<id>.webp` and replaces `src` with that path.
+  Questions already in the repository use those paths; when you edit one,
+  keep its `src` as it is.
 
 ## 10. Writing the text
 
@@ -439,6 +555,7 @@ After the JSON, add a short plain-text note only if needed:
 - **Missing tags**: proposed `facet`, `id`, `label`, and which questions
   would use it.
 - **Skipped material**: what you didn't turn into questions and why.
+- **Images to crop**: the ids with `image.pending`, and where each figure is.
 - **Doubts**: anything in the source that seemed inconsistent.
 
 If nothing needs saying, write nothing.
@@ -464,6 +581,10 @@ Go through every question:
 - [ ] Case values use the forms in §8.2; analyses with ranges are in `labs`.
 - [ ] No unsupported markup, no invented facts, pt-PT throughout (or the
       source's own wording when transcribing).
+- [ ] Every figure the question needs is in `image`: cropped to the figure
+      only, embedded as `data:image/...;base64,`, under 400 KB, with `alt`.
+      A figure you couldn't crop has `pending` and is listed in the note.
+- [ ] A file with images was written with code and handed over as a file.
 - [ ] Optional keys that are unused are absent, not empty.
 
 ## 13. A complete small file
