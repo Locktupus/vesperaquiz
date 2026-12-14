@@ -571,8 +571,9 @@ The site renders a small, safe subset. Anything else appears literally.
 
 Exam questions often reach you as students remembered them: shorthand,
 slang, typos, four options instead of five, a clinical case squeezed into
-half a line. Turn each one into a question that reads like a well-edited
-exam, **without changing what it asks or how hard it is**.
+half a line. **The goal is to recreate each question as it most likely
+appeared in the original exam**, so **invent as little as possible**. Fix
+the form, never what the question asks or how hard it is.
 
 **Must not change**
 - The idea being tested, the question asked, the correct answer(s) and what
@@ -609,36 +610,34 @@ exam, **without changing what it asks or how hard it is**.
   «A e C», keep `"shuffle": false`. Put the added options **before** those
   options, so the letters they mention still point to the same options.
 
-**3. Clinical cases, when the original is a compressed case**
-Many exam questions were clinical cases or autopsy scenarios that reach you
-as a fragment: «coração de idoso, morreu 4 h depois da dor, sem alterações
-macro nem micro — porquê?». Write those as a proper case in `case`, with the
+**3. Clinical cases: only when the original obviously was one**
+Some fragments are clearly what is left of a clinical case or an autopsy
+scenario: «coração de idoso, morreu 4 h depois da dor, sem alterações macro
+nem micro — porquê?». Write those back as a short case in `case`, with the
 question itself in `prompt`:
 
 ```json
-"case": "Um homem de 78 anos recorre ao serviço de urgência por dor pré-cordial opressiva. Morre cerca de 4 horas depois do início da dor. Na autópsia, o miocárdio não apresenta alterações macroscópicas nem à microscopia ótica.",
+"case": "Um homem idoso morre cerca de 4 horas depois do início de dor pré-cordial. Na autópsia, o miocárdio não apresenta alterações macroscópicas nem à microscopia ótica.",
 "prompt": "Qual é a explicação para a ausência de alterações morfológicas?"
 ```
 
-- **Do it only when** the original already describes a patient, a specimen,
-  an autopsy or a clinical situation. A plain question of knowledge
-  («Qual é uma característica da displasia?») stays a direct question;
-  don't invent a patient for it.
-- **You may add** only neutral framing: age and sex, where the patient is
-  seen (consulta, serviço de urgência, autópsia), the presenting complaint
-  and timeline the original implies, and background that fits the scenario
-  without pointing anywhere. Write any values in the forms of §8.2.
-- **Never add anything that makes the question easier**: no new finding,
-  symptom, value, risk factor, history or keyword that points to the correct
-  answer or lets the student rule out an option they couldn't rule out with
-  the original. Don't name the diagnosis the question asks for. Don't add
-  telltale words (a pathognomonic sign, a classic eponym, a stain result)
-  that the original didn't have.
-- **Never make it harder or misleading either**: no contradictory data, no
-  red herrings, no values that suggest a different answer.
-- **Check each case against the original:** for every option, ask «does my
-  case give a reason to choose or reject this option that the original
-  didn't?». If the answer is yes, remove that detail.
+- **Only when it is obvious and makes sense.** The fragment itself must
+  describe a patient, a specimen or an autopsy (who, what happened, what
+  was found). If you're not sure, it wasn't a case: keep it as a direct
+  question. Never turn a knowledge question («Qual é uma característica da
+  displasia?») into a case.
+- **Invent the minimum.** Write the case with the facts the fragment gives,
+  in full sentences. Add only what a sentence needs to read naturally, and
+  nothing else: no age you don't have («idoso» stays «idoso»), no vital
+  signs, no lab values, no history, no risk factors, no extra symptoms.
+- **Never add anything that makes the question easier**: no finding,
+  keyword or detail that points to the correct answer or lets the student
+  rule out an option they couldn't rule out with the original. Don't name
+  the diagnosis the question asks for.
+- **Never make it harder or misleading either**: no new data at all, so no
+  contradictions and no red herrings.
+- **Check each case against the original:** every fact in the case must be
+  in the fragment, or be wording that adds no information. If not, remove it.
 
 **4. Report what you changed** in the note after the JSON (§11), so the
 maintainer can review it against the exam.
@@ -677,8 +676,9 @@ Go through every question:
       source), boolean `correct`, at least one true, unique texts, `why` on
       every wrong option, `"shuffle": false` if an option depends on order.
 - [ ] Transcribed questions: same question, same answer key, same values;
-      professional wording; added options plausible and clearly wrong; any
-      case written adds no clue (§10.4); changes listed in the note.
+      professional wording; added options plausible and clearly wrong; a
+      case only where the original obviously was one, with no new facts
+      (§10.4); changes listed in the note.
 - [ ] `cloze`: ≥2 sentences, exactly one `___` each, decoys ≠ answers.
 - [ ] `open`: `answers` non-empty, `reject` filled for near-miss terms, no
       overlap.
