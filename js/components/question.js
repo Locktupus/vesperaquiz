@@ -1,5 +1,5 @@
 // Uma questão, em qualquer formato, no modo de responder ou de rever.
-import { h, icon, focusIfKeyboard, usingKeyboard, plural } from '../ui.js';
+import { h, icon, focusIfKeyboard, usingKeyboard } from '../ui.js';
 import { button, badge, input as kinput } from '../kumo.js';
 import { md } from '../md.js';
 import { caseCard } from './case.js';
@@ -83,7 +83,7 @@ function choiceBody(o, locked) {
   const frag = [];
   if (multi && !locked) {
     frag.push(h('p', { class: 'q-hint multi-hint' }, icon('list-checks'),
-      h('span', null, h('b', null, 'Selecione todas as corretas. '), 'Cada opção certa vale 1 ponto e cada errada desconta 1 (nunca abaixo de 0).')));
+      h('span', null, h('b', null, 'Selecione todas as corretas.'))));
   }
 
   const struck = o.struck || new Set();
@@ -301,13 +301,9 @@ function feedback(o) {
     text = unanswered ? 'Sem resposta' : result.correct ? 'Certa' : part ? 'Parcialmente certa' : 'Errada';
     ic = result.correct ? 'check-circle' : unanswered || part ? 'warning-circle' : 'x-circle';
   }
-  // Várias corretas: a conta dos pontos, para se perceber o desconto.
-  const d = result?.detail;
-  const pointsLine = d?.max ? h('span', { class: 'verdict-points' },
-    `${plural(d.hits, 'certa', 'certas')}${d.misses ? ` − ${plural(d.misses, 'errada', 'erradas')}` : ''} = ${d.points} de ${d.max} ${d.max === 1 ? 'ponto' : 'pontos'}`) : null;
   if (!result && !q.explanation && !q.reasoning && !q.ref) return null;
   return h('section', { class: `q-fb feedback ${cls}`, 'aria-label': 'Correção' },
-    h('header', { class: 'verdict', role: result ? 'status' : null }, icon(ic), h('span', null, text), pointsLine),
+    h('header', { class: 'verdict', role: result ? 'status' : null }, icon(ic), h('span', null, text)),
     q.explanation ? h('div', { class: 'fb-explain' },
       h('h3', null, icon('lightbulb'), 'Explicação'),
       h('div', { class: 'md', html: md(q.explanation), dataset: { hl: 'e' } })) : null,

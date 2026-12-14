@@ -68,7 +68,6 @@ export default async function quiz(ctx) {
     h('div', { class: 'qrail-head' }, railToggle, h('span', { class: 'qrail-title', id: 'qrail-title' }, 'Questões'), railCount),
     h('div', { class: 'qrail-body' }, railList),
     h('div', { class: 'qrail-foot' }, railLeft,
-      h('p', { class: 'qr-hint' }, icon('highlighter'), 'Selecione texto para o realçar; toque no realce para o apagar.'),
       matchMedia('(any-pointer: fine)').matches ? h('p', { class: 'qr-hint keys' }, icon('keyboard'), h('span', null, 'Prima ', h('kbd', { class: 'kbd' }, '?'), ' para ver os atalhos.')) : null,
       finishBtn));
   function setRail(open, persist = true) {
@@ -337,7 +336,6 @@ export default async function quiz(ctx) {
           h('span', null, h('span', { class: 'qr-mark none' }), 'Por responder'),
           h('span', null, icon('flag-fill', 'qr-flag'), 'Assinalada'),
           h('span', null, icon('star-fill', 'qr-star'), 'Marcada')),
-        h('p', { class: 'qr-hint' }, icon('highlighter'), 'Selecione texto para o realçar; toque no realce para o apagar.'),
         left ? h('p', { class: `${K.text.secondary} nav-left` }, `${left === 1 ? 'Falta 1 questão' : `Faltam ${left} questões`} por responder.`) : null),
       foot: [
         button({ variant: 'secondary', icon: 'trash', class: 'discard', onclick: () => { sh.close(); discard(); } }, 'Descartar'),

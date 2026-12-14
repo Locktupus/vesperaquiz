@@ -999,8 +999,7 @@ details.term:not(.is-empty):not([open]) > summary > .icon:first-of-type { color:
 .qrail-foot { display: grid; gap: var(--s2); padding: var(--s3) 0.75rem calc(env(safe-area-inset-bottom) + 1rem); border-top: 1px solid oklch(0% 0 0 / 0.08); }
 .qr-left { font-size: var(--text-xs); color: var(--text-color-kumo-subtle); }
 .qr-hint { display: flex; gap: 0.4rem; align-items: flex-start; font-size: var(--text-xs); color: var(--text-color-kumo-subtle); line-height: 1.35; }
-.qr-hint .icon { width: 0.95rem; height: 0.95rem; flex: none; margin-top: 0.05rem; color: #B58800; }
-.qr-hint.keys .icon { color: var(--text-color-kumo-subtle); }
+.qr-hint .icon { width: 0.95rem; height: 0.95rem; flex: none; margin-top: 0.05rem; color: var(--text-color-kumo-subtle); }
 .qr-hint .kbd { font-size: 1em; padding: 0 0.35rem; margin: 0 0.1rem; }
 /* recolhido: só os números, como a barra lateral só com ícones */
 .has-qrail:not([data-qrail="expanded"]) .qrail-title, .has-qrail:not([data-qrail="expanded"]) .qr-count,
@@ -1151,4 +1150,3 @@ mark.hl:hover { background: #FFD43B; }
 .multi-hint .icon { width: 1.1rem; height: 1.1rem; flex: none; margin-top: 0.1rem; color: var(--text-color-kumo-subtle); }
 .multi-hint b { font-weight: 600; color: var(--text-color-kumo-strong); }
 .feedback .verdict { flex-wrap: wrap; }
-.verdict-points { margin-left: auto; font-size: var(--text-sm); font-weight: 600; font-variant-numeric: tabular-nums; opacity: 0.9; }

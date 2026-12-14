@@ -220,9 +220,9 @@ anteriores», «A e C»). Com mais de uma `correct`, passa a «selecione todas»
 (formato «Várias corretas», em treino e em exame): vale tantos pontos quantas
 as opções corretas; cada certa escolhida dá 1 ponto e cada errada escolhida
 tira 1, nunca abaixo de 0 (2 certas e 1 errada = 1 ponto). Só conta como
-«certa» se escolher exatamente as corretas. A regra aparece antes de
-responder, a conta («2 certas − 1 errada = 1 de 3 pontos») aparece na
-correção, e o resultado mostra o total de pontos quando o teste tem questões
+«certa» se escolher exatamente as corretas. Antes de responder aparece só
+«Selecione todas as corretas.»; na correção, só o veredito («Certa»,
+«Parcialmente certa», «Errada»), sem a conta dos pontos. O resultado mostra o total de pontos quando o teste tem questões
 que valem mais de 1 ponto (`pointsOf` em `engine.js`). Precisa de pelo menos
 uma opção errada.
 
@@ -434,7 +434,7 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
   estrela se marcada e marca de estado (certa, errada, parcial, respondida,
   por responder), nunca só por cor; recolhido, o número com as marcas nos
   cantos. A atual vai com o número no gradiente. Em baixo, quantas faltam,
-  a dica do realce e «Terminar teste». Em ecrãs mais estreitos a mesma lista
+  a dica dos atalhos (só com teclado) e «Terminar teste». Em ecrãs mais estreitos a mesma lista
   abre numa folha pelo botão do rodapé, do mesmo tamanho que «Anterior».
 - **Questão** (`renderQuestion`): quatro partes, `q-top` (enunciado),
   `q-ctx` (imagem, caso, valores), `q-ans` (respostas) e `q-fb` (correção).
