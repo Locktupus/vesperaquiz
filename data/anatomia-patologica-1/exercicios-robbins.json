@@ -1,0 +1,1514 @@
+{
+  "title": "Casos clínicos ao estilo do Robbins (Compilação de AP, p. 45–55)",
+  "questions": [
+    {
+      "id": "apa-0182",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cicatrizacao",
+          "inflamacao/regeneracao"
+        ],
+        "source": [
+          "exercicios-robbins"
+        ]
+      },
+      "prompt": "A deposição de tecido conjuntivo fibroso ocorre na resolução de todas as seguintes situações, **EXCETO**:",
+      "choices": [
+        {
+          "text": "Resseção parcial do lobo esquerdo do fígado",
+          "correct": true
+        },
+        {
+          "text": "Queimadura cutânea de 3.º grau",
+          "correct": false,
+          "why": "A destruição da derme e dos anexos obriga a cicatrização com fibrose."
+        },
+        {
+          "text": "Inalação de corpos asbestóticos",
+          "correct": false,
+          "why": "Causa fibrose intersticial pulmonar (asbestose)."
+        },
+        {
+          "text": "Enfarte extenso do miocárdio",
+          "correct": false,
+          "why": "Os miócitos não regeneram e a área é substituída por cicatriz."
+        },
+        {
+          "text": "Fistulização de empiema pleural para a pele",
+          "correct": false,
+          "why": "O trajeto fistuloso e a pleura cicatrizam com fibrose."
+        }
+      ],
+      "explanation": "O fígado é um órgão de células estáveis com estroma intacto: após uma hepatectomia parcial, os hepatócitos remanescentes proliferam e restauram a massa hepática sem cicatriz. Quando há destruição extensa, tecidos permanentes ou lesão do arcabouço de suporte, a reparação faz-se por deposição de tecido conjuntivo fibroso.",
+      "ref": "Casos clínicos ao estilo do Robbins (Compilação de AP, p. 45–55), caso 1"
+    },
+    {
+      "id": "apa-0183",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/diagnostico"
+        ],
+        "source": [
+          "exercicios-robbins"
+        ]
+      },
+      "case": "O patologista conta muitas vezes as mitoses nas neoplasias malignas, porque esse valor se correlaciona com o comportamento do tumor.",
+      "prompt": "Numa amostra com processamento e fixação ideais, qual das seguintes características indica que uma célula está em mitose?",
+      "choices": [
+        {
+          "text": "Membrana nuclear presente",
+          "correct": false,
+          "why": "Na mitose, a membrana nuclear desaparece."
+        },
+        {
+          "text": "Citoplasma intensamente eosinófilo",
+          "correct": false,
+          "why": "É mais característico da célula apoptótica ou necrótica."
+        },
+        {
+          "text": "Material basófilo central com prolongamentos bipolares",
+          "correct": true
+        },
+        {
+          "text": "Dois ou mais agregados redondos de material intensamente basófilo",
+          "correct": false,
+          "why": "Sugere cariorrexis ou corpos apoptóticos."
+        },
+        {
+          "text": "Nenhuma das características enumeradas",
+          "correct": false,
+          "why": "Uma das opções descreve uma figura mitótica."
+        }
+      ],
+      "shuffle": false,
+      "explanation": "Numa figura de mitose, a membrana nuclear desapareceu e os cromossomas condensados formam material basófilo «peludo». Na metáfase, alinham-se numa placa central, de onde saem fibras do fuso para os dois polos. A cariorrexis e os corpos apoptóticos têm fragmentos redondos, lisos e densos, o que permite distingui-los.",
+      "ref": "Casos clínicos ao estilo do Robbins (Compilação de AP, p. 45–55), caso 2"
+    },
+    {
+      "id": "apa-0184",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/hiperemia",
+          "lesao/acumulacoes"
+        ],
+        "source": [
+          "exercicios-robbins"
+        ]
+      },
+      "case": "Uma mulher de 75 anos, com hipertensão grave mal controlada desde há muitos anos, chega à urgência com dispneia intensa. Na radiografia do tórax tem derrame pleural bilateral, e na auscultação tem S3 e crepitações pulmonares.",
+      "prompt": "Que pigmento será mais provável identificar nos macrófagos pulmonares?",
+      "choices": [
+        {
+          "text": "Lipofuscina",
+          "correct": false,
+          "why": "É um pigmento de envelhecimento em células como neurónios e miócitos."
+        },
+        {
+          "text": "Bilirrubina",
+          "correct": false,
+          "why": "Acumula-se na icterícia, não nos macrófagos alveolares."
+        },
+        {
+          "text": "Hemossiderina",
+          "correct": true
+        },
+        {
+          "text": "Melanina",
+          "correct": false,
+          "why": "É produzida pelos melanócitos."
+        },
+        {
+          "text": "Pirofosfato de cálcio",
+          "correct": false,
+          "why": "Deposita-se nas articulações (condrocalcinose)."
+        }
+      ],
+      "explanation": "Na insuficiência cardíaca esquerda, a congestão pulmonar crónica causa micro-hemorragias alveolares. Os macrófagos fagocitam os eritrócitos e acumulam hemossiderina, tornando-se «células da insuficiência cardíaca» (siderófagos), que coram de azul pela coloração de Perls.",
+      "reasoning": "Hipertensão → insuficiência cardíaca esquerda → congestão pulmonar → micro-hemorragias alveolares → hemossiderina nos macrófagos",
+      "ref": "Casos clínicos ao estilo do Robbins (Compilação de AP, p. 45–55), caso 3"
+    },
+    {
+      "id": "apa-0185",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/genes"
+        ],
+        "source": [
+          "exercicios-robbins"
+        ]
+      },
+      "case": "Uma mulher de 56 anos tem um tumor da mama com 5 cm de maior eixo. A biópsia identifica um carcinoma e é feita mastectomia. A imuno-histoquímica mostra expressão de HER2 positiva (3+), e decide-se tratamento com anticorpo monoclonal.",
+      "prompt": "Qual dos seguintes mecanismos genéticos é responsável pela expressão aumentada da proteína HER2?",
+      "choices": [
+        {
+          "text": "Translocação equilibrada",
+          "correct": false,
+          "why": "Origina genes de fusão, como o BCR-ABL, não a sobre-expressão do HER2."
+        },
+        {
+          "text": "Mutagénese por inserção",
+          "correct": false,
+          "why": "É o mecanismo de alguns retrovírus, não o do HER2."
+        },
+        {
+          "text": "Polimorfismo de um único nucleótido",
+          "correct": false,
+          "why": "É uma variação normal da sequência, sem efeito sobre o número de cópias."
+        },
+        {
+          "text": "Poliploidia",
+          "correct": false,
+          "why": "Aumentaria todo o genoma, não um gene isolado."
+        },
+        {
+          "text": "Amplificação génica",
+          "correct": true
+        }
+      ],
+      "explanation": "No carcinoma da mama HER2 positivo, o gene ERBB2 (cromossoma 17) está amplificado, com dezenas de cópias. Isto leva a sobre-expressão do recetor tirosina-cinase HER2 à superfície da célula. A amplificação confirma-se por hibridação *in situ* e prevê a resposta ao trastuzumab.",
+      "ref": "Casos clínicos ao estilo do Robbins (Compilação de AP, p. 45–55), caso 4"
+    },
+    {
+      "id": "apa-0186",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/trombose"
+        ],
+        "source": [
+          "exercicios-robbins"
+        ]
+      },
+      "case": "Uma mulher de 45 anos é internada por dor na face posterior da perna. A ecografia diagnostica uma trombose.",
+      "prompt": "Qual dos seguintes fatores reflete melhor o mecanismo que limita este processo?",
+      "choices": [
+        {
+          "text": "Trombocitopenia",
+          "correct": false,
+          "why": "Não é o mecanismo fisiológico que limita o trombo."
+        },
+        {
+          "text": "Disfunção endotelial",
+          "correct": false,
+          "why": "Favorece, não limita, a trombose."
+        },
+        {
+          "text": "Plasmina",
+          "correct": true
+        },
+        {
+          "text": "Plasminogénio",
+          "correct": false,
+          "why": "É o precursor inativo; precisa de ser ativado em plasmina."
+        },
+        {
+          "text": "Inibidor da alfa-2-plasmina",
+          "correct": false,
+          "why": "Inibe a fibrinólise e favoreceria o crescimento do trombo."
+        }
+      ],
+      "explanation": "O crescimento do trombo é contrariado pela fibrinólise. O ativador do plasminogénio tecidual (t-PA) converte o plasminogénio, ligado à fibrina, em plasmina, que degrada a fibrina e dissolve o trombo. Os produtos de degradação, como os D-dímeros, são marcadores desta atividade.",
+      "ref": "Casos clínicos ao estilo do Robbins (Compilação de AP, p. 45–55), caso 5"
+    },
+    {
+      "id": "apa-0187",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exercicios-robbins"
+        ]
+      },
+      "prompt": "Qual é o tipo de metaplasia mais frequente no corpo humano?",
+      "choices": [
+        {
+          "text": "Metaplasia epitelial pavimentosa para colunar",
+          "correct": false,
+          "why": "Ocorre no esófago de Barrett, mas é menos frequente."
+        },
+        {
+          "text": "Metaplasia mesenquimatosa cartilagínea para óssea",
+          "correct": false,
+          "why": "É rara."
+        },
+        {
+          "text": "Metaplasia epitelial transicional para pavimentosa",
+          "correct": false,
+          "why": "Ocorre na bexiga, mas é menos frequente."
+        },
+        {
+          "text": "Metaplasia epitelial colunar para pavimentosa",
+          "correct": true
+        },
+        {
+          "text": "Metaplasia mesenquimatosa de músculo liso para tecido adiposo",
+          "correct": false,
+          "why": "Não é uma metaplasia reconhecida."
+        }
+      ],
+      "explanation": "A metaplasia mais comum é a substituição de epitélio colunar por epitélio pavimentoso estratificado. Acontece nos brônquios dos fumadores, no colo do útero (zona de transformação) e nos ductos com cálculos. O epitélio pavimentoso resiste melhor à agressão, mas perde funções como a secreção de muco.",
+      "ref": "Casos clínicos ao estilo do Robbins (Compilação de AP, p. 45–55), caso 6"
+    },
+    {
+      "id": "apa-0188",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/genes"
+        ],
+        "source": [
+          "exercicios-robbins"
+        ]
+      },
+      "case": "Uma mulher de 40 anos tem um carcinoma do endométrio. A mãe morreu de carcinoma do endométrio aos 50 anos, e o irmão, de 42 anos, foi recentemente diagnosticado com adenocarcinoma do cólon. O médico suspeita de um síndrome familiar.",
+      "prompt": "Qual dos seguintes genes tem maior probabilidade de estar mutado nesta família?",
+      "choices": [
+        {
+          "text": "TP53",
+          "correct": false,
+          "why": "As mutações germinativas causam o síndrome de Li-Fraumeni (sarcomas, mama, cérebro, suprarrenal)."
+        },
+        {
+          "text": "BRCA1",
+          "correct": false,
+          "why": "Associa-se a carcinoma da mama e do ovário."
+        },
+        {
+          "text": "MSH2",
+          "correct": true
+        },
+        {
+          "text": "WT1",
+          "correct": false,
+          "why": "Associa-se ao tumor de Wilms."
+        },
+        {
+          "text": "APC",
+          "correct": false,
+          "why": "Associa-se à polipose adenomatosa familiar, com centenas de pólipos."
+        }
+      ],
+      "explanation": "Carcinomas do cólon e do endométrio em idade jovem, em várias gerações, sugerem síndrome de Lynch (cancro colorretal hereditário sem polipose). Deve-se a mutações germinativas dos genes de reparação de erros de emparelhamento, sobretudo MLH1 e MSH2.",
+      "ref": "Casos clínicos ao estilo do Robbins (Compilação de AP, p. 45–55), caso 7"
+    },
+    {
+      "id": "apa-0189",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/carcinogenese"
+        ],
+        "source": [
+          "exercicios-robbins"
+        ]
+      },
+      "case": "A citologia cervicovaginal de uma mulher de 25 anos mostrou células pavimentosas com «atipia coilocítica» (halos perinucleares e núcleos enrugados). A biópsia do colo revelou um carcinoma pavimentocelular invasivo. O teste molecular para o vírus do papiloma humano (HPV) nas células tumorais foi positivo.",
+      "prompt": "Qual dos seguintes mecanismos explica melhor o papel do HPV na patogénese desta neoplasia?",
+      "choices": [
+        {
+          "text": "Transcrição aumentada do gene da telomerase",
+          "correct": false,
+          "why": "A E6 ativa a telomerase, mas é um efeito secundário, não o mecanismo central."
+        },
+        {
+          "text": "Replicação viral epissomal",
+          "correct": false,
+          "why": "É própria das infeções produtivas e das lesões de baixo grau."
+        },
+        {
+          "text": "Ativação de oncogenes celulares",
+          "correct": false,
+          "why": "O HPV não atua ativando oncogenes da célula."
+        },
+        {
+          "text": "Inativação de proteínas supressoras tumorais",
+          "correct": true
+        },
+        {
+          "text": "Mutagénese insercional",
+          "correct": false,
+          "why": "A integração do HPV não ativa genes vizinhos como mecanismo principal."
+        }
+      ],
+      "explanation": "As oncoproteínas virais E6 e E7 do HPV de alto risco inativam as duas grandes proteínas supressoras tumorais: a E6 promove a degradação da p53 e a E7 liga-se à RB e liberta o E2F. A célula perde os travões do ciclo celular e a resposta ao dano do DNA.",
+      "ref": "Casos clínicos ao estilo do Robbins (Compilação de AP, p. 45–55), caso 8"
+    },
+    {
+      "id": "apa-0190",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/genes"
+        ],
+        "source": [
+          "exercicios-robbins"
+        ]
+      },
+      "case": "Um homem de 35 anos é submetido a gastrectomia por carcinoma gástrico. Macroscopicamente, a parede do estômago está difusamente espessada. Microscopicamente, a parede está infiltrada por células em anel de sinete dispersas, isoladas. O pai teve um tumor semelhante quando era jovem.",
+      "prompt": "Que gene é mais provável estar mutado neste doente e no pai?",
+      "choices": [
+        {
+          "text": "CDH1",
+          "correct": true
+        },
+        {
+          "text": "MSH2",
+          "correct": false,
+          "why": "Associa-se ao síndrome de Lynch, com carcinomas gástricos sobretudo de tipo intestinal."
+        },
+        {
+          "text": "APC",
+          "correct": false,
+          "why": "Associa-se à polipose adenomatosa familiar."
+        },
+        {
+          "text": "TP53",
+          "correct": false,
+          "why": "Associa-se ao síndrome de Li-Fraumeni."
+        },
+        {
+          "text": "PMS2",
+          "correct": false,
+          "why": "É um gene de reparação associado ao síndrome de Lynch."
+        }
+      ],
+      "explanation": "O carcinoma gástrico difuso hereditário deve-se a mutações germinativas do CDH1, que codifica a E-caderina. Sem esta molécula de adesão, as células crescem isoladas (células em anel de sinete) e infiltram difusamente a parede, que fica espessada e rígida (linite plástica).",
+      "ref": "Casos clínicos ao estilo do Robbins (Compilação de AP, p. 45–55), caso 9"
+    },
+    {
+      "id": "apa-0191",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exercicios-robbins"
+        ]
+      },
+      "prompt": "Qual é a afirmação mais correta sobre a miosite ossificante?",
+      "choices": [
+        {
+          "text": "É um exemplo de displasia",
+          "correct": false,
+          "why": "É uma metaplasia mesenquimatosa."
+        },
+        {
+          "text": "Corresponde a tecido muscular esquelético no osso",
+          "correct": false,
+          "why": "É o contrário: osso no músculo."
+        },
+        {
+          "text": "Pode ser identificada nas cartilagens da laringe e dos brônquios",
+          "correct": false,
+          "why": "Por definição, ocorre no músculo esquelético."
+        },
+        {
+          "text": "Ocorre com frequência após uma hemorragia intramuscular",
+          "correct": true
+        },
+        {
+          "text": "É a designação da zona de inserção do músculo no periósteo",
+          "correct": false,
+          "why": "É uma lesão, não uma estrutura anatómica."
+        }
+      ],
+      "explanation": "A miosite ossificante é a formação de osso no músculo esquelético, geralmente após um traumatismo com hemorragia intramuscular. É um exemplo de metaplasia mesenquimatosa, por diferenciação de células estaminais do tecido conjuntivo em osteoblastos.",
+      "ref": "Casos clínicos ao estilo do Robbins (Compilação de AP, p. 45–55), caso 10"
+    },
+    {
+      "id": "apa-0192",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exercicios-robbins"
+        ]
+      },
+      "case": "Um homem de 60 anos, grande fumador, com tosse e expetoração, vai ao médico porque quer deixar de fumar. O médico faz o diagnóstico de bronquite crónica.",
+      "prompt": "Qual será o achado histológico mais provável nos pulmões?",
+      "choices": [
+        {
+          "text": "Dilatação dos espaços aéreos com destruição das paredes alveolares",
+          "correct": false,
+          "why": "Define o enfisema."
+        },
+        {
+          "text": "Lesão alveolar difusa com extravasamento de líquido rico em proteínas para os alvéolos",
+          "correct": false,
+          "why": "Corresponde à síndrome de dificuldade respiratória aguda."
+        },
+        {
+          "text": "Hiperplasia das glândulas submucosas secretoras de muco brônquico",
+          "correct": true
+        },
+        {
+          "text": "Atrofia do músculo liso brônquico com proliferação de eosinófilos",
+          "correct": false,
+          "why": "Na asma há hipertrofia, não atrofia, do músculo liso."
+        },
+        {
+          "text": "Dilatação brônquica permanente por infeção crónica, com brônquios cheios de muco e neutrófilos",
+          "correct": false,
+          "why": "Define as bronquiectasias."
+        }
+      ],
+      "explanation": "A bronquite crónica define-se clinicamente por tosse produtiva persistente. A lesão característica é a hiperplasia e hipertrofia das glândulas submucosas mucosas, quantificada pelo índice de Reid, com hiperplasia das células caliciformes e frequente metaplasia pavimentosa.",
+      "ref": "Casos clínicos ao estilo do Robbins (Compilação de AP, p. 45–55), caso 11"
+    },
+    {
+      "id": "apa-0193",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/hipertensao"
+        ],
+        "source": [
+          "exercicios-robbins"
+        ]
+      },
+      "case": "Uma mulher de 56 anos, obesa (IMC 32 kg/m²), vai ao médico por dificuldade em andar. No exame objetivo há úlceras crónicas nas pernas, e a fundoscopia mostra uma retinopatia proliferativa.",
+      "prompt": "Qual dos seguintes fatores explica melhor a patogénese das úlceras das pernas?",
+      "choices": [
+        {
+          "text": "Doença microvascular",
+          "correct": true
+        },
+        {
+          "text": "Glicosilação anormal da hemoglobina",
+          "correct": false,
+          "why": "A HbA1c é um marcador do controlo glicémico, não a causa das úlceras."
+        },
+        {
+          "text": "Traumatismos de repetição",
+          "correct": false,
+          "why": "Podem desencadear a úlcera, mas não explicam a falta de cicatrização."
+        },
+        {
+          "text": "Resposta leucocitária inadequada à infeção",
+          "correct": false,
+          "why": "Contribui para as complicações infeciosas, mas não é o mecanismo principal."
+        },
+        {
+          "text": "Baixa concentração de insulina nos tecidos",
+          "correct": false,
+          "why": "Não é o mecanismo das úlceras diabéticas."
+        }
+      ],
+      "explanation": "A retinopatia proliferativa confirma uma diabetes com microangiopatia avançada. O espessamento da membrana basal dos capilares e a arteriolosclerose hialina diminuem a perfusão e a oxigenação dos tecidos. Isto, com a neuropatia, causa úlceras que não cicatrizam.",
+      "ref": "Casos clínicos ao estilo do Robbins (Compilação de AP, p. 45–55), caso 12"
+    },
+    {
+      "id": "apa-0194",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/metastizacao"
+        ],
+        "source": [
+          "exercicios-robbins"
+        ]
+      },
+      "case": "Uma mulher de 58 anos foi operada a um carcinoma do cólon há 3 meses. Agora tem falta de ar, e a radiografia do tórax mostra numerosos tumores bilaterais em ambos os pulmões. A biópsia de um deles mostra estruturas glandulares malignas idênticas às do adenocarcinoma do cólon.",
+      "prompt": "Qual das seguintes alterações no comportamento das células neoplásicas foi a primeira etapa do processo que levou às metástases pulmonares?",
+      "choices": [
+        {
+          "text": "Saída da circulação para um novo tecido",
+          "correct": false,
+          "why": "É uma etapa tardia (extravasão)."
+        },
+        {
+          "text": "Estimulação da angiogénese nas metástases pulmonares",
+          "correct": false,
+          "why": "Ocorre já depois da implantação."
+        },
+        {
+          "text": "Penetração em vasos sanguíneos ou linfáticos",
+          "correct": false,
+          "why": "Ocorre depois da invasão da membrana basal."
+        },
+        {
+          "text": "Invasão da membrana basal subjacente",
+          "correct": true
+        },
+        {
+          "text": "Paragem no sangue ou na linfa circulante",
+          "correct": false,
+          "why": "Ocorre já depois da entrada na circulação."
+        }
+      ],
+      "explanation": "A cascata metastática começa com a invasão da matriz extracelular: perda de adesão entre células, degradação da membrana basal, adesão à matriz e migração. Seguem-se a intravasão, a sobrevivência na circulação, a paragem e a extravasão no órgão-alvo, e por fim a colonização com angiogénese.",
+      "reasoning": "Invasão da membrana basal → intravasão → circulação → paragem e extravasão → colonização do pulmão",
+      "ref": "Casos clínicos ao estilo do Robbins (Compilação de AP, p. 45–55), caso 14"
+    },
+    {
+      "id": "apa-0195",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/acumulacoes"
+        ],
+        "source": [
+          "exercicios-robbins"
+        ]
+      },
+      "case": "Um homem de 62 anos é levado à urgência. No exame objetivo está desorientado e tem icterícia, esplenomegalia e ascite. As análises mostram ALT, AST, fosfatase alcalina e bilirrubina elevadas. A biópsia hepática mostra uma hepatite alcoólica com corpos de Mallory.",
+      "prompt": "Estas estruturas citoplasmáticas são compostas por feixes entrelaçados de qual das seguintes proteínas?",
+      "choices": [
+        {
+          "text": "Filamentos intermédios",
+          "correct": true
+        },
+        {
+          "text": "β-amiloide (Aβ)",
+          "correct": false,
+          "why": "Forma as placas da doença de Alzheimer."
+        },
+        {
+          "text": "Proteína priónica (PrP)",
+          "correct": false,
+          "why": "Acumula-se nas encefalopatias espongiformes."
+        },
+        {
+          "text": "Alfa-1-antitripsina",
+          "correct": false,
+          "why": "Forma glóbulos PAS positivos, diastase resistentes, no défice de alfa-1-antitripsina."
+        },
+        {
+          "text": "Alfa-sinucleína",
+          "correct": false,
+          "why": "Forma os corpos de Lewy da doença de Parkinson."
+        }
+      ],
+      "explanation": "Os corpos de Mallory-Denk são inclusões eosinófilas no citoplasma de hepatócitos lesados, formadas por filamentos intermédios de queratina (queratinas 8 e 18) agregados e ubiquitinados. São característicos, mas não exclusivos, da hepatite alcoólica.",
+      "ref": "Casos clínicos ao estilo do Robbins (Compilação de AP, p. 45–55), caso 15"
+    },
+    {
+      "id": "apa-0196",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cronica"
+        ],
+        "source": [
+          "exercicios-robbins"
+        ]
+      },
+      "case": "Uma jovem de 24 anos notou uma adenomegalia. O gânglio foi excisado, e o patologista identificou estruturas nodulares com células epitelioides, com detritos celulares no centro e alguns fibroblastos em redor.",
+      "prompt": "Qual dos seguintes diagnósticos é **MENOS** provável perante esta descrição morfológica?",
+      "choices": [
+        {
+          "text": "Sífilis",
+          "correct": false,
+          "why": "Pode causar inflamação granulomatosa nos gânglios."
+        },
+        {
+          "text": "Mononucleose infeciosa",
+          "correct": true
+        },
+        {
+          "text": "Doença da arranhadura do gato",
+          "correct": false,
+          "why": "Causa granulomas necrotizantes (estrelados) nos gânglios."
+        },
+        {
+          "text": "Tuberculose",
+          "correct": false,
+          "why": "Causa granulomas com necrose caseosa central."
+        },
+        {
+          "text": "Doença de Crohn",
+          "correct": false,
+          "why": "Causa granulomas não necrotizantes, incluindo nos gânglios."
+        }
+      ],
+      "explanation": "A descrição é a de granulomas com necrose central. Tuberculose, doença da arranhadura do gato, sífilis e doença de Crohn podem formar granulomas. A mononucleose infeciosa causa hiperplasia reativa do gânglio, com expansão paracortical por imunoblastos, mas não forma granulomas.",
+      "ref": "Casos clínicos ao estilo do Robbins (Compilação de AP, p. 45–55), caso 16"
+    },
+    {
+      "id": "apa-0197",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/hiperemia"
+        ],
+        "source": [
+          "exercicios-robbins"
+        ]
+      },
+      "case": "Uma mulher de 56 anos, com múltiplos enfartes do miocárdio prévios, é internada por dispneia. No exame objetivo tem distensão das veias jugulares, hepatomegalia, ascite e edemas maleolares. A radiografia do tórax mostra cardiomegalia. A doente morre e é feita a autópsia.",
+      "prompt": "Qual é a alteração pulmonar mais provável na autópsia?",
+      "choices": [
+        {
+          "text": "Pneumonite intersticial linfocitária",
+          "correct": false,
+          "why": "Associa-se a doenças autoimunes e imunodeficiências."
+        },
+        {
+          "text": "Congestão vascular e hemossiderófagos",
+          "correct": true
+        },
+        {
+          "text": "Arteriopatia pulmonar com lesões plexiformes",
+          "correct": false,
+          "why": "É típica da hipertensão pulmonar grave primária."
+        },
+        {
+          "text": "Lesão alveolar difusa com membranas hialinas",
+          "correct": false,
+          "why": "Corresponde à síndrome de dificuldade respiratória aguda."
+        },
+        {
+          "text": "Exsudado purulento intra-alveolar",
+          "correct": false,
+          "why": "Corresponde a uma pneumonia bacteriana."
+        }
+      ],
+      "explanation": "Os enfartes repetidos causam insuficiência cardíaca global. A insuficiência esquerda congestiona os pulmões, com capilares distendidos, edema e micro-hemorragias; os macrófagos alveolares acumulam hemossiderina (células da insuficiência cardíaca). A insuficiência direita explica a turgescência jugular, a hepatomegalia e os edemas.",
+      "ref": "Casos clínicos ao estilo do Robbins (Compilação de AP, p. 45–55), caso 18"
+    },
+    {
+      "id": "apa-0198",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/genes"
+        ],
+        "source": [
+          "exercicios-robbins"
+        ]
+      },
+      "case": "Os estudos citogenéticos de uma mulher de 70 anos com leucemia mieloide crónica (LMC) mostram uma translocação t(9;22).",
+      "prompt": "Qual das seguintes opções explica melhor o papel desta translocação na patogénese da leucemia?",
+      "choices": [
+        {
+          "text": "Alteração da metilação do DNA",
+          "correct": false,
+          "why": "É um mecanismo epigenético, não o efeito desta translocação."
+        },
+        {
+          "text": "Inativação de uma proteína supressora tumoral",
+          "correct": false,
+          "why": "A translocação cria um oncogene, não inativa um supressor."
+        },
+        {
+          "text": "Expansão de repetições de trinucleótidos",
+          "correct": false,
+          "why": "É o mecanismo de doenças como a de Huntington."
+        },
+        {
+          "text": "Ativação de um oncogene",
+          "correct": true
+        },
+        {
+          "text": "Aumento da expressão do gene da telomerase",
+          "correct": false,
+          "why": "Não é o efeito da t(9;22)."
+        }
+      ],
+      "explanation": "A t(9;22) forma o cromossoma Filadélfia e funde o BCR com o ABL. A proteína de fusão BCR-ABL é uma tirosina-cinase constitutivamente ativa, que estimula a proliferação dos precursores mieloides. É o alvo do imatinib.",
+      "ref": "Casos clínicos ao estilo do Robbins (Compilação de AP, p. 45–55), caso 19"
+    },
+    {
+      "id": "apa-0199",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/aguda"
+        ],
+        "source": [
+          "exercicios-robbins"
+        ]
+      },
+      "case": "Um jovem marceneiro fura o polegar da mão direita com um prego ferrugento. Quatro horas depois, o polegar está vermelho e inchado.",
+      "prompt": "O inchaço inicial do polegar deve-se principalmente a qual dos seguintes mecanismos?",
+      "choices": [
+        {
+          "text": "Aumento da pressão oncótica intravascular",
+          "correct": false,
+          "why": "Reteria líquido nos vasos e diminuiria o edema."
+        },
+        {
+          "text": "Diminuição da pressão hidrostática intravascular",
+          "correct": false,
+          "why": "Diminuiria a saída de líquido."
+        },
+        {
+          "text": "Aumento da permeabilidade capilar",
+          "correct": true
+        },
+        {
+          "text": "Diminuição da pressão oncótica intravascular",
+          "correct": false,
+          "why": "Causa edema generalizado (transudado), não inflamatório local."
+        },
+        {
+          "text": "Vasoconstrição das arteríolas",
+          "correct": false,
+          "why": "É transitória e diminui o fluxo."
+        }
+      ],
+      "explanation": "Na inflamação aguda, mediadores como a histamina contraem as células endoteliais das vénulas e abrem espaços entre elas. Proteínas plasmáticas e líquido passam para o interstício e formam um exsudado, que é a causa principal do edema inflamatório.",
+      "ref": "Casos clínicos ao estilo do Robbins (Compilação de AP, p. 45–55), caso 20"
+    },
+    {
+      "id": "apa-0200",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/trombose"
+        ],
+        "source": [
+          "exercicios-robbins"
+        ]
+      },
+      "case": "Um homem de 59 anos morre com um enfarte agudo transmural do miocárdio. Na autópsia, há um trombo mural aderente. Na histologia, o trombo tem muitos fibroblastos e deposição de colagénio.",
+      "prompt": "Qual dos termos descreve melhor esta evolução do trombo?",
+      "choices": [
+        {
+          "text": "Organização",
+          "correct": true
+        },
+        {
+          "text": "Hialinização",
+          "correct": false,
+          "why": "Não descreve a invasão do trombo por tecido de granulação."
+        },
+        {
+          "text": "Propagação",
+          "correct": false,
+          "why": "É o crescimento do trombo por mais fibrina e plaquetas."
+        },
+        {
+          "text": "Regeneração",
+          "correct": false,
+          "why": "Descreve a reposição de células perdidas por células do mesmo tipo."
+        },
+        {
+          "text": "Recanalização",
+          "correct": false,
+          "why": "É a formação de novos canais vasculares através do trombo, uma fase posterior."
+        }
+      ],
+      "explanation": "Na organização, o trombo é invadido por células endoteliais, células musculares lisas e fibroblastos, que depositam colagénio. O trombo é substituído por tecido conjuntivo e incorporado na parede. Mais tarde podem formar-se capilares que se ligam e recanalizam o vaso.",
+      "ref": "Casos clínicos ao estilo do Robbins (Compilação de AP, p. 45–55), caso 21"
+    },
+    {
+      "id": "apa-0201",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cicatrizacao"
+        ],
+        "source": [
+          "exercicios-robbins"
+        ]
+      },
+      "prompt": "Qual das seguintes proteínas promove a cicatrização e a angiogénese de uma ferida?",
+      "choices": [
+        {
+          "text": "Caspase-9",
+          "correct": false,
+          "why": "É a caspase iniciadora da via apoptótica mitocondrial."
+        },
+        {
+          "text": "Alfa-1-antitripsina",
+          "correct": false,
+          "why": "É uma antiprotease que inibe a elastase."
+        },
+        {
+          "text": "Metaloproteinases",
+          "correct": true
+        },
+        {
+          "text": "Alfa-2-macroglobulina",
+          "correct": false,
+          "why": "É uma antiprotease plasmática."
+        },
+        {
+          "text": "Lisozima",
+          "correct": false,
+          "why": "É uma enzima antibacteriana."
+        }
+      ],
+      "explanation": "As metaloproteinases da matriz degradam colagénio e outros componentes da matriz. Isto permite a migração das células endoteliais (angiogénese) e dos fibroblastos e a remodelação da cicatriz. São reguladas pelos seus inibidores tecidulares (TIMP).",
+      "ref": "Casos clínicos ao estilo do Robbins (Compilação de AP, p. 45–55), caso 23"
+    },
+    {
+      "id": "apa-0202",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/mediadores"
+        ],
+        "source": [
+          "exercicios-robbins"
+        ]
+      },
+      "prompt": "Qual dos seguintes mediadores da inflamação causa relaxamento das células musculares lisas vasculares e vasodilatação das arteríolas no local de um enfarte do miocárdio?",
+      "choices": [
+        {
+          "text": "Óxido nítrico (NO)",
+          "correct": true
+        },
+        {
+          "text": "Leucotrienos",
+          "correct": false,
+          "why": "Os LTC4, LTD4 e LTE4 causam vasoconstrição e broncoconstrição."
+        },
+        {
+          "text": "Tromboxano A2",
+          "correct": false,
+          "why": "Causa vasoconstrição e agregação plaquetária."
+        },
+        {
+          "text": "Histamina",
+          "correct": false,
+          "why": "Atua sobretudo aumentando a permeabilidade das vénulas."
+        },
+        {
+          "text": "Bradicinina",
+          "correct": false,
+          "why": "Aumenta a permeabilidade e causa dor."
+        }
+      ],
+      "explanation": "O NO é produzido pela NO sintase endotelial e induzível. Difunde-se para o músculo liso vascular, ativa a guanilato ciclase e aumenta o GMPc, o que relaxa as células musculares e dilata as arteríolas. Tem também efeito antiagregante plaquetário.",
+      "ref": "Casos clínicos ao estilo do Robbins (Compilação de AP, p. 45–55), caso 24"
+    },
+    {
+      "id": "apa-0203",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/hiperemia"
+        ],
+        "source": [
+          "exercicios-robbins"
+        ]
+      },
+      "case": "Um jovem de 23 anos com o diagnóstico de hemofilia está confinado a uma cadeira de rodas.",
+      "prompt": "Qual dos termos explica melhor esta evolução?",
+      "choices": [
+        {
+          "text": "Hematoquézia",
+          "correct": false,
+          "why": "É a emissão de sangue vivo pelo ânus."
+        },
+        {
+          "text": "Hemoptise",
+          "correct": false,
+          "why": "É a expulsão de sangue com a tosse."
+        },
+        {
+          "text": "Hemartrose",
+          "correct": true
+        },
+        {
+          "text": "Hematoencéfalo",
+          "correct": false,
+          "why": "Não é um termo de hemorragia reconhecido."
+        },
+        {
+          "text": "Hematemese",
+          "correct": false,
+          "why": "É o vómito de sangue."
+        }
+      ],
+      "explanation": "Na hemofilia, o défice de fator VIII ou IX causa hemorragias profundas, sobretudo nas articulações (hemartroses). As hemorragias repetidas levam a sinovite crónica, destruição da cartilagem e anquilose, o que causa incapacidade motora.",
+      "ref": "Casos clínicos ao estilo do Robbins (Compilação de AP, p. 45–55), caso 25"
+    },
+    {
+      "id": "apa-0204",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/necrose"
+        ],
+        "source": [
+          "exercicios-robbins"
+        ]
+      },
+      "case": "Uma mulher de 59 anos, alcoólica, é trazida à urgência por febre (T 38,7 °C). No exame objetivo tem hálito fétido. No internamento é identificada uma broncopneumonia, e a doente morre por insuficiência respiratória. Na autópsia há um abcesso pulmonar de grandes dimensões no lobo inferior do pulmão esquerdo.",
+      "prompt": "Qual é a alteração mais provável na histologia das paredes da lesão abcedada?",
+      "choices": [
+        {
+          "text": "Necrose gorda",
+          "correct": false,
+          "why": "Ocorre no pâncreas e no tecido adiposo."
+        },
+        {
+          "text": "Necrose fibrinoide",
+          "correct": false,
+          "why": "Ocorre na parede dos vasos."
+        },
+        {
+          "text": "Necrose de coagulação",
+          "correct": false,
+          "why": "É típica do enfarte de órgãos sólidos."
+        },
+        {
+          "text": "Necrose etílica",
+          "correct": false,
+          "why": "Não é um tipo de necrose."
+        },
+        {
+          "text": "Necrose de liquefação",
+          "correct": true
+        }
+      ],
+      "explanation": "O alcoolismo favorece a aspiração de conteúdo da orofaringe, rico em anaeróbios (daí o hálito fétido). A infeção bacteriana recruta neutrófilos, cujas enzimas digerem o tecido e formam um abcesso, que é um foco de necrose de liquefação.",
+      "ref": "Casos clínicos ao estilo do Robbins (Compilação de AP, p. 45–55), caso 26"
+    },
+    {
+      "id": "apa-0205",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/doenca"
+        ],
+        "source": [
+          "exercicios-robbins"
+        ]
+      },
+      "prompt": "Qual das seguintes **NÃO** é um objetivo da fixação dos tecidos?",
+      "choices": [
+        {
+          "text": "Remover o excesso de água do tecido",
+          "correct": true
+        },
+        {
+          "text": "Evitar a tumefação osmótica",
+          "correct": false,
+          "why": "A fixação estabiliza as estruturas e evita alterações osmóticas."
+        },
+        {
+          "text": "Evitar a putrefação",
+          "correct": false,
+          "why": "A fixação impede o crescimento bacteriano."
+        },
+        {
+          "text": "Tornar o tecido adequado para a coloração subsequente",
+          "correct": false,
+          "why": "A fixação preserva os componentes para a coloração."
+        },
+        {
+          "text": "Inibir a atividade lisossomal",
+          "correct": false,
+          "why": "A fixação impede a autólise."
+        }
+      ],
+      "explanation": "A fixação, habitualmente com formaldeído, liga as proteínas entre si: preserva a morfologia, impede a autólise e a putrefação e prepara o tecido para as colorações. A remoção da água é feita depois, na desidratação com álcoois durante o processamento.",
+      "ref": "Casos clínicos ao estilo do Robbins (Compilação de AP, p. 45–55), caso 27"
+    },
+    {
+      "id": "apa-0206",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/diagnostico"
+        ],
+        "source": [
+          "exercicios-robbins"
+        ]
+      },
+      "case": "O médico de uma doente de 61 anos com adenocarcinoma do endométrio está a ler o relatório anatomopatológico da peça cirúrgica.",
+      "prompt": "Qual dos seguintes fatores melhor determina o grau do adenocarcinoma?",
+      "choices": [
+        {
+          "text": "Percentagem de áreas sólidas do tumor",
+          "correct": true
+        },
+        {
+          "text": "Número de gânglios linfáticos com metástases",
+          "correct": false,
+          "why": "É um parâmetro de estadiamento (N)."
+        },
+        {
+          "text": "Envolvimento metastático noutro órgão",
+          "correct": false,
+          "why": "É um parâmetro de estadiamento (M)."
+        },
+        {
+          "text": "Tamanho do tumor",
+          "correct": false,
+          "why": "Não define o grau."
+        },
+        {
+          "text": "Profundidade de invasão da parede uterina",
+          "correct": false,
+          "why": "É um parâmetro de estadiamento (T)."
+        }
+      ],
+      "explanation": "O grau mede a diferenciação do tumor. No adenocarcinoma endometrioide, a graduação FIGO baseia-se na percentagem de crescimento sólido não glandular (≤5%, 6–50%, >50%). A invasão, os gânglios e as metástases pertencem ao estadiamento.",
+      "ref": "Casos clínicos ao estilo do Robbins (Compilação de AP, p. 45–55), caso 28"
+    },
+    {
+      "id": "apa-0207",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/aguda"
+        ],
+        "source": [
+          "exercicios-robbins"
+        ]
+      },
+      "case": "Numa experiência laboratorial, um investigador estuda a fagocitose nos processos inflamatórios agudos.",
+      "prompt": "Qual é o agente mais eficaz para eliminar bactérias?",
+      "choices": [
+        {
+          "text": "Hipoclorito (HOCl⁻)",
+          "correct": true
+        },
+        {
+          "text": "Proteína catiónica dos eosinófilos",
+          "correct": false,
+          "why": "É tóxica sobretudo para parasitas."
+        },
+        {
+          "text": "eNOS",
+          "correct": false,
+          "why": "É a NO sintase endotelial, que regula o tónus vascular."
+        },
+        {
+          "text": "H₂O₂",
+          "correct": false,
+          "why": "Sozinho é pouco eficaz; precisa de ser convertido pela mieloperoxidase."
+        },
+        {
+          "text": "Glutationa peroxidase",
+          "correct": false,
+          "why": "É uma enzima antioxidante que elimina peróxidos."
+        }
+      ],
+      "explanation": "No fagolisossoma, a NADPH oxidase produz superóxido, que é convertido em H₂O₂. A mieloperoxidase dos neutrófilos usa o H₂O₂ e o cloreto para formar hipoclorito (HOCl⁻), um oxidante muito potente. O sistema H₂O₂–MPO–halogeneto é o mecanismo bactericida mais eficaz dos neutrófilos.",
+      "ref": "Casos clínicos ao estilo do Robbins (Compilação de AP, p. 45–55), caso 29"
+    },
+    {
+      "id": "apa-0208",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/aneurismas"
+        ],
+        "source": [
+          "exercicios-robbins"
+        ]
+      },
+      "prompt": "Qual das seguintes associações entre um aspeto morfológico e uma entidade é mais correta?",
+      "choices": [
+        {
+          "text": "Inflamação granulomatosa de artérias de pequeno e médio calibre – arterite de Takayasu",
+          "correct": false,
+          "why": "A arterite de Takayasu atinge a aorta e os seus grandes ramos."
+        },
+        {
+          "text": "Degenerescência quística da lâmina elástica interna – dissecção da aorta",
+          "correct": false,
+          "why": "A degenerescência quística atinge a túnica média."
+        },
+        {
+          "text": "Inflamação granulomatosa da média – arterite temporal",
+          "correct": true
+        },
+        {
+          "text": "Inflamação transmural não necrotizante de artérias de pequeno e médio calibre – poliarterite nodosa",
+          "correct": false,
+          "why": "A poliarterite nodosa é necrotizante (necrose fibrinoide)."
+        },
+        {
+          "text": "Vasculite não necrotizante de vasos de pequeno e médio calibre – granulomatose de Wegener",
+          "correct": false,
+          "why": "A granulomatose com poliangeíte é necrotizante."
+        }
+      ],
+      "explanation": "A arterite de células gigantes (temporal) é uma inflamação granulomatosa da média de artérias de médio e grande calibre, com células gigantes e fragmentação da lâmina elástica interna. Atinge sobretudo os ramos da carótida em doentes com mais de 50 anos.",
+      "ref": "Casos clínicos ao estilo do Robbins (Compilação de AP, p. 45–55), caso 30"
+    },
+    {
+      "id": "apa-0209",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/necrose"
+        ],
+        "source": [
+          "exercicios-robbins"
+        ]
+      },
+      "case": "Uma mulher de 33 anos inicia, durante o fim de semana, um quadro de letargia e oligúria. Na urgência tem creatinina 4,3 mg/dL (normal < 1 mg/dL) e ureia 40 mg/dL (normal). É feita uma biópsia renal com estudo por microscopia eletrónica.",
+      "prompt": "Qual das seguintes alterações morfológicas indica necrose tubular aguda?",
+      "choices": [
+        {
+          "text": "Condensação da cromatina",
+          "correct": false,
+          "why": "É uma alteração da lesão reversível."
+        },
+        {
+          "text": "Bolhas na membrana celular",
+          "correct": false,
+          "why": "É uma alteração da lesão reversível."
+        },
+        {
+          "text": "Fragmentação do núcleo",
+          "correct": true
+        },
+        {
+          "text": "Dissociação dos ribossomas",
+          "correct": false,
+          "why": "É uma alteração da lesão reversível."
+        },
+        {
+          "text": "Tumefação mitocondrial",
+          "correct": false,
+          "why": "Ocorre já na lesão reversível; só as densidades amorfas mitocondriais indicam irreversibilidade."
+        }
+      ],
+      "explanation": "A condensação da cromatina, as bolhas na membrana, a dissociação dos ribossomas e a tumefação mitocondrial são alterações da lesão celular reversível. A morte celular (necrose) reconhece-se pelas alterações nucleares: picnose, cariorrexis (fragmentação) e cariólise.",
+      "ref": "Casos clínicos ao estilo do Robbins (Compilação de AP, p. 45–55), caso 31"
+    },
+    {
+      "id": "apa-0210",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cronica"
+        ],
+        "source": [
+          "exercicios-robbins"
+        ]
+      },
+      "case": "Uma mulher de 45 anos, com tosse e febrícula, faz uma radiografia do tórax, que mostra adenomegalias hilares e hipotransparência pulmonar difusa. Na histologia de um gânglio hilar, o patologista identifica numerosos granulomas não caseificantes.",
+      "prompt": "Que estrutura será mais provável encontrar no tecido ganglionar adjacente?",
+      "choices": [
+        {
+          "text": "Corpos ferruginosos",
+          "correct": false,
+          "why": "São típicos da exposição ao amianto."
+        },
+        {
+          "text": "Cristais de Charcot-Leyden",
+          "correct": false,
+          "why": "Resultam dos grânulos dos eosinófilos, como na asma."
+        },
+        {
+          "text": "Pérolas de queratina",
+          "correct": false,
+          "why": "São típicas do carcinoma pavimentocelular."
+        },
+        {
+          "text": "Corpos asteroides",
+          "correct": true
+        },
+        {
+          "text": "Fibrose",
+          "correct": false,
+          "why": "É inespecífica e não caracteriza a doença."
+        }
+      ],
+      "explanation": "Adenomegalias hilares bilaterais com granulomas não caseificantes numa mulher jovem sugerem sarcoidose. As células gigantes destes granulomas contêm muitas vezes corpos asteroides (inclusões estreladas) e corpos de Schaumann (concreções laminadas de cálcio e proteínas).",
+      "ref": "Casos clínicos ao estilo do Robbins (Compilação de AP, p. 45–55), caso 32"
+    },
+    {
+      "id": "apa-0211",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/necrose"
+        ],
+        "source": [
+          "exercicios-robbins"
+        ]
+      },
+      "prompt": "Em que células pode um patologista identificar com maior frequência «figuras de mielina»?",
+      "choices": [
+        {
+          "text": "Células tubulares proximais",
+          "correct": false,
+          "why": "Podem tê-las na lesão reversível, mas são mais abundantes nas células necrosadas."
+        },
+        {
+          "text": "Células necrosadas",
+          "correct": true
+        },
+        {
+          "text": "Hepatócitos",
+          "correct": false,
+          "why": "Não são o local preferencial."
+        },
+        {
+          "text": "Neurónios",
+          "correct": false,
+          "why": "A mielina normal do sistema nervoso não corresponde às figuras de mielina."
+        },
+        {
+          "text": "Cardiomiócitos",
+          "correct": false,
+          "why": "Não são o local preferencial."
+        }
+      ],
+      "explanation": "As figuras de mielina são espirais de fosfolípidos derivados das membranas celulares lesadas. Podem surgir na lesão reversível, mas são muito mais proeminentes nas células necrosadas, que perderam a integridade das membranas. Mais tarde, são fagocitadas ou degradadas em ácidos gordos, que podem calcificar.",
+      "ref": "Casos clínicos ao estilo do Robbins (Compilação de AP, p. 45–55), caso 34"
+    },
+    {
+      "id": "apa-0212",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exercicios-robbins"
+        ]
+      },
+      "case": "Uma mulher de 30 anos salta de uma janela para escapar a um incêndio e fratura a tíbia direita. A perna é imobilizada com gesso durante 6 semanas. Quando o gesso é removido, a doente nota que a perna direita está muito mais «magra» e fraca do que a contralateral.",
+      "prompt": "Qual dos seguintes termos descreve melhor a alteração nos músculos da perna direita?",
+      "choices": [
+        {
+          "text": "Lesão celular irreversível",
+          "correct": false,
+          "why": "A alteração reverte com a reabilitação."
+        },
+        {
+          "text": "Involução",
+          "correct": false,
+          "why": "Refere-se à regressão fisiológica de órgãos, como o útero após o parto ou o timo."
+        },
+        {
+          "text": "Necrose por compressão",
+          "correct": false,
+          "why": "Seria uma lesão localizada e irreversível."
+        },
+        {
+          "text": "Atrofia",
+          "correct": true
+        },
+        {
+          "text": "Metaplasia",
+          "correct": false,
+          "why": "Não há substituição de um tipo de tecido por outro."
+        }
+      ],
+      "explanation": "A imobilização diminui a carga de trabalho do músculo: as fibras perdem proteínas contráteis por diminuição da síntese e aumento da degradação (ubiquitina–proteassoma e autofagia) e diminuem de tamanho. É uma atrofia por desuso, reversível com a reabilitação.",
+      "ref": "Casos clínicos ao estilo do Robbins (Compilação de AP, p. 45–55), caso 35"
+    },
+    {
+      "id": "apa-0213",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/edema"
+        ],
+        "source": [
+          "exercicios-robbins"
+        ]
+      },
+      "case": "Uma mulher de 49 anos vai ao médico por edema do braço esquerdo ao fim do dia. No ano anterior fez uma mastectomia radical com linfadenectomia axilar por um carcinoma da mama esquerda.",
+      "prompt": "Qual é a designação mais correta para esta acumulação de líquido?",
+      "choices": [
+        {
+          "text": "Hidrotórax",
+          "correct": false,
+          "why": "É um derrame pleural."
+        },
+        {
+          "text": "Exsudado fibrinoso",
+          "correct": false,
+          "why": "Resulta de inflamação com grande aumento de permeabilidade."
+        },
+        {
+          "text": "Quilotórax",
+          "correct": false,
+          "why": "É um derrame pleural de linfa."
+        },
+        {
+          "text": "Exsudado purulento",
+          "correct": false,
+          "why": "Resulta de infeção piogénica."
+        },
+        {
+          "text": "Linfedema",
+          "correct": true
+        }
+      ],
+      "explanation": "A remoção dos gânglios axilares e a radioterapia interrompem a drenagem linfática do membro superior. A linfa acumula-se no interstício e causa linfedema, que pode surgir meses ou anos após a cirurgia e, com o tempo, causar fibrose da pele e do subcutâneo.",
+      "ref": "Casos clínicos ao estilo do Robbins (Compilação de AP, p. 45–55), caso 36"
+    },
+    {
+      "id": "apa-0214",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/aterosclerose"
+        ],
+        "source": [
+          "exercicios-robbins"
+        ]
+      },
+      "case": "Um rapaz de 11 anos morre de complicações de uma leucemia linfoblástica aguda. Na superfície interna da aorta abdominal observam-se lesões finas, lineares e amarelas.",
+      "prompt": "Qual é a melhor descrição microscópica destas lesões?",
+      "choices": [
+        {
+          "text": "Acumulação de células espumosas com necrose e calcificação",
+          "correct": false,
+          "why": "Descreve uma placa complicada."
+        },
+        {
+          "text": "Cápsula de células musculares lisas a rodear um centro de restos lipídicos",
+          "correct": false,
+          "why": "Descreve uma placa fibroateromatosa."
+        },
+        {
+          "text": "Células espumosas cheias de lípidos e escassos linfócitos T",
+          "correct": true
+        },
+        {
+          "text": "Tecido de granulação com um centro lipídico e áreas de hemorragia",
+          "correct": false,
+          "why": "Descreve uma placa com hemorragia."
+        },
+        {
+          "text": "Cristais de colesterol rodeados por células musculares lisas e células espumosas",
+          "correct": false,
+          "why": "Descreve o centro necrótico de uma placa de ateroma."
+        }
+      ],
+      "explanation": "As lesões descritas são estrias lipídicas, que surgem desde a infância e não fazem relevo. São formadas por macrófagos espumosos cheios de lípidos na íntima, com alguns linfócitos T, sem cápsula fibrosa nem centro necrótico.",
+      "ref": "Casos clínicos ao estilo do Robbins (Compilação de AP, p. 45–55), caso 37"
+    },
+    {
+      "id": "apa-0215",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/apoptose"
+        ],
+        "source": [
+          "exercicios-robbins"
+        ]
+      },
+      "case": "Num modelo animal, um investigador observa, por microscopia eletrónica de um corte de osso, rotura das membranas celulares, tumefação dos organelos e libertação de enzimas lisossomais. Estas alterações podem ser evitadas com um inibidor da fosforilação da RIPK1 e da RIPK3.",
+      "prompt": "Que tipo de morte celular está a ser avaliado neste modelo?",
+      "choices": [
+        {
+          "text": "Necrose",
+          "correct": false,
+          "why": "Tem a mesma morfologia, mas não é regulada pelas RIPK."
+        },
+        {
+          "text": "Necroptose",
+          "correct": true
+        },
+        {
+          "text": "Piroptose",
+          "correct": false,
+          "why": "Depende do inflamassoma e da caspase-1."
+        },
+        {
+          "text": "Apoptose",
+          "correct": false,
+          "why": "Mantém a membrana íntegra e depende de caspases."
+        },
+        {
+          "text": "Ferroptose",
+          "correct": false,
+          "why": "Depende da peroxidação lipídica e do ferro."
+        }
+      ],
+      "explanation": "A necroptose tem a morfologia da necrose, com rotura de membranas, tumefação dos organelos e libertação do conteúdo celular. No entanto, é programada: as cinases RIPK1 e RIPK3 fosforilam a MLKL, que forma poros na membrana. Por isso pode ser bloqueada por inibidores destas cinases, como as necrostatinas.",
+      "ref": "Casos clínicos ao estilo do Robbins (Compilação de AP, p. 45–55), caso 38"
+    },
+    {
+      "id": "apa-0216",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/aguda"
+        ],
+        "source": [
+          "exercicios-robbins"
+        ]
+      },
+      "case": "Numa experiência laboratorial, um investigador usa um modelo animal para estudar a resposta inflamatória aguda com um anticorpo anti-CD31.",
+      "prompt": "Em que fase do processo poderá este anticorpo interferir mais diretamente?",
+      "choices": [
+        {
+          "text": "Adesão",
+          "correct": false,
+          "why": "Depende sobretudo das integrinas e das ICAM/VCAM."
+        },
+        {
+          "text": "Rolamento",
+          "correct": false,
+          "why": "Depende das selectinas."
+        },
+        {
+          "text": "Diapedese",
+          "correct": true
+        },
+        {
+          "text": "Migração nos tecidos",
+          "correct": false,
+          "why": "Depende da quimiotaxia."
+        },
+        {
+          "text": "Marginação",
+          "correct": false,
+          "why": "Depende de alterações do fluxo sanguíneo."
+        }
+      ],
+      "explanation": "O CD31, ou PECAM-1, existe nas junções entre células endoteliais e nos leucócitos. As interações homofílicas de PECAM-1 permitem a passagem do leucócito entre as células endoteliais (diapedese ou transmigração). Bloqueá-lo impede a saída dos leucócitos do vaso.",
+      "ref": "Casos clínicos ao estilo do Robbins (Compilação de AP, p. 45–55), caso 39"
+    },
+    {
+      "id": "apa-0217",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/genes"
+        ],
+        "source": [
+          "exercicios-robbins"
+        ]
+      },
+      "case": "Um homem de 28 anos com uma doença neoplásica familiar do tubo digestivo é submetido a colectomia. A peça tem mais de 1000 pólipos. Os estudos moleculares mostram uma mutação germinativa do gene APC.",
+      "prompt": "O produto normal deste gene regula principalmente qual dos seguintes comportamentos celulares?",
+      "choices": [
+        {
+          "text": "Autofagia",
+          "correct": false,
+          "why": "Não é a função da proteína APC."
+        },
+        {
+          "text": "Ciclo celular",
+          "correct": true
+        },
+        {
+          "text": "Transporte membranar",
+          "correct": false,
+          "why": "Não é a função da proteína APC."
+        },
+        {
+          "text": "Motilidade",
+          "correct": false,
+          "why": "Não é a função principal da proteína APC."
+        },
+        {
+          "text": "Apoptose",
+          "correct": false,
+          "why": "Não é a função principal da proteína APC."
+        }
+      ],
+      "explanation": "A proteína APC faz parte do complexo que degrada a β-catenina. Sem APC, a β-catenina acumula-se, entra no núcleo e ativa genes de proliferação, como o MYC e a ciclina D1. A célula passa a dividir-se de forma descontrolada, o que na polipose adenomatosa familiar causa centenas a milhares de adenomas.",
+      "ref": "Casos clínicos ao estilo do Robbins (Compilação de AP, p. 45–55), caso 40"
+    }
+  ]
+}
