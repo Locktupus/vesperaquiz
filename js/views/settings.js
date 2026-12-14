@@ -144,7 +144,10 @@ async function generatorData() {
   const body = h('div', { class: 'gen-data' }, h('p', { class: K.text.secondary }, 'A ler os dados publicados…'));
   sheet({
     title: 'Dados para gerar questões', body, wide: true,
-    foot: [button({ variant: 'secondary', icon: 'download-simple', onclick: () => downloadFile('docs/QUESTION-FORMAT.md', 'QUESTION-FORMAT.md', 'text/markdown') }, 'Especificação para a IA')],
+    foot: [
+      button({ variant: 'secondary', icon: 'download-simple', onclick: () => downloadFile('docs/TAXONOMY-PROMPT.md', 'TAXONOMY-PROMPT.md', 'text/markdown') }, 'Prompt para criar a taxonomia'),
+      button({ variant: 'secondary', icon: 'download-simple', onclick: () => downloadFile('docs/QUESTION-FORMAT.md', 'QUESTION-FORMAT.md', 'text/markdown') }, 'Especificação para a IA'),
+    ],
   });
   let catalog;
   try { catalog = await fresh('data/subjects.json').then((r) => r.json()); }

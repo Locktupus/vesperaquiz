@@ -42,6 +42,7 @@ repositório é exatamente o que é servido. JavaScript em módulos ES nativos.
 | `tools/icons.py` | Acrescenta ícones Phosphor ao sprite. |
 | `tools/kumo/` | Como atualizar o Kumo (só para quem mantém o site; nada corre no browser). |
 | `docs/QUESTION-FORMAT.md` | Especificação dos ficheiros de questões para outra IA (em inglês, conteúdo em pt-PT). Atualizar quando o formato mudar. |
+| `docs/TAXONOMY-PROMPT.md` | Prompt para outra IA criar ou alargar a `taxonomy.json` de uma disciplina, com perguntas sobre fontes e conteúdo. |
 
 Rotas: `#/`, `#/d/<disciplina>`, `#/d/<disciplina>/novo` (construtor, aceita
 filtros no endereço), `#/questoes`, `#/teste/<id>`, `#/resultado/<id>`,
