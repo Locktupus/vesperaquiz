@@ -1,0 +1,508 @@
+# Writing question files for Véspera
+
+This is the specification for an AI (or a person) that turns study material
+into a question file for **Véspera**, a study question bank for medical
+students at NOVA Medical School (Lisbon). Read all of it before writing
+anything. A file that breaks any **must** rule is rejected by the validator.
+
+---
+
+## 1. What your file becomes
+
+- Your output is one **shard**: a JSON file saved as
+  `data/<subject>/<name>.json` in a static website (GitHub Pages, no server).
+- The maintainer lists it in `data/subjects.json` and runs
+  `python3 tools/validate_quizzes.py`. Any error blocks publication.
+- Students never see files. They see **subjects**, and inside a subject they
+  filter questions by **tags** (topic, area, source) and build tests from
+  them. Tags are therefore how your questions are found. A wrong tag hides
+  a question, and an invented tag makes the file fail.
+- The site:
+  - shuffles the options of multiple choice and shows them with letters
+    A, B, C…;
+  - shuffles `order` items and builds the word bank for `cloze`;
+  - grades `open` answers tolerantly, but never accepts a near-miss that
+    is listed in `reject`;
+  - reads vital signs and lab values written in the clinical case text and
+    shows them in a table;
+  - shows `why` beside each wrong option, then `explanation`, `reasoning`
+    and `ref` after the student answers;
+  - lets students highlight and strike out text, and saves their progress
+    **by question `id`**.
+- Each student's progress is stored in their browser under the question
+  `id`, forever. An `id` is permanent: never reuse one, never renumber.
+
+## 2. What you will be given
+
+| Input | Use |
+|---|---|
+| `taxonomy.json` of the subject (separate file) | The **only** tags you may use. |
+| The subject **prefix** (2–4 lowercase letters, e.g. `fi`) | Start of every `id`. |
+| The **first free id number** (e.g. `fi-0023`) | Number your questions from here, upwards. |
+| Source material (PDF, notes, exam) | The only basis for content. |
+| Optionally: how many questions, which formats, which file title | Follow it. |
+
+If the first free number is missing, ask for it. Never guess an id.
+
+## 3. Output contract
+
+Produce **one JSON document** and nothing inside it except data.
+
+```json
+{
+  "title": "Fisiologia renal, casos clínicos (Costanzo, cap. 6)",
+  "questions": [ { "...": "..." } ]
+}
+```
+
+**Must**
+- Top level is an object with exactly two keys: `title` (a short pt-PT
+  description of the file, for maintainers) and `questions` (an array).
+- Valid JSON (RFC 8259): double quotes, no comments, no trailing commas,
+  no `NaN`, no `undefined`.
+- UTF-8 without BOM. Accents and symbols written literally (`ç`, `º`, `₂`,
+  `⁺`, `→`), not as `ç` escapes.
+- 2-space indentation.
+
+**Should**
+- Keep this key order in every question, so files diff cleanly: `id`,
+  `type`, `tags`, `case`, `labs`, `image`, `prompt`, then the type's own
+  fields (`choices`/`shuffle`, `sentences`/`decoys`, `answers`/`reject`,
+  `items`), then `explanation`, `reasoning`, `ref`.
+- Leave out optional keys you don't use. Don't write `"case": ""` or
+  `"labs": []`.
+
+If you need to say anything else (missing tags, doubts about the source,
+questions you skipped), put it **outside** the JSON, in a short note after
+it (see §11). Never invent fields to carry notes.
+
+## 4. Tags and the taxonomy
+
+`taxonomy.json` looks like this:
+
+```json
+{
+  "facets": [
+    { "id": "topic", "label": "Tópicos", "values": [
+      { "id": "endocrino", "label": "Endócrino", "children": [
+        { "id": "endocrino/tiroide", "label": "Tiroide" }
+      ] }
+    ] },
+    { "id": "area", "label": "Área", "values": [ { "id": "histologia", "label": "Histologia" } ] },
+    { "id": "source", "label": "Origem", "values": [ { "id": "exame-2324-1f", "label": "Exame 2023/24, 1.ª fase" } ] }
+  ]
+}
+```
+
+In a question:
+
+```json
+"tags": { "topic": ["endocrino/tiroide"], "area": ["histologia"], "source": ["exame-2324-1f"] }
+```
+
+**Must**
+- Use only `id` values that exist in the facet they belong to. Copy them
+  character for character.
+- Every question has at least one `topic`.
+- Every facet you include is a **non-empty array** of strings, even with a
+  single value.
+- Use only facets that exist in the taxonomy (usually `topic`, `area`,
+  `source`). A subject may have no `area` facet: then omit `area`.
+
+**Should**
+- Use the **most specific** topic that fits (`endocrino/tiroide`, not
+  `endocrino`). A child id already implies its parent for filtering.
+- Use one or two topics. Use more only when the question truly integrates
+  several, never as a scattershot.
+- Always set `source` when the taxonomy has a value matching your material.
+
+**When a tag is missing**
+Do not create it and do not use a near match that is wrong. Tag the
+question with the closest correct parent that exists. Then list the missing
+value in the note after the JSON, with a proposed `id` (lowercase, ASCII,
+hyphens, children prefixed by the parent id plus `/`) and a pt-PT `label`.
+A new source (e.g. an exam from another year) always needs this. The
+maintainer adds it to the taxonomy before publishing.
+
+## 5. IDs
+
+- Format: `<prefix>-<number>`, with the number zero-padded to at least 4
+  digits: `fi-0023`, `he-0401`, `bq-0148`. Regex: `^[a-z]{2,4}-\d{4,}$`.
+- Start at the first free number you were given and go up by one, in the
+  order questions appear in the file. No gaps, no duplicates.
+- The prefix must be the subject's prefix. Never mix prefixes in one file.
+
+## 6. Fields common to every question
+
+| Field | Required | Type | Rules |
+|---|---|---|---|
+| `id` | yes | string | See §5. |
+| `type` | yes | string | `choice`, `cloze`, `open` or `order`. |
+| `tags` | yes | object | See §4. |
+| `prompt` | yes | string | The question stem. Not empty. |
+| `explanation` | yes | string | Teaches why the answer is right. Not empty. |
+| `case` | no | string | A clinical or experimental vignette (see §8). |
+| `labs` | no | array | Lab results with reference ranges (see §8). |
+| `image` | no | object | `{ "src", "alt", "caption"? }`; only with a path you were given (see §9). |
+| `reasoning` | no | string | The chain of reasoning, step by step, short. |
+| `ref` | no | string | Where the answer is in the source: book, chapter, page or exam. |
+
+How these are shown matters for how you write them:
+- The **context** (`case`, `labs`, `image`) is shown first. The **`prompt`**
+  comes right before the answers, in large type. So the prompt should be
+  the actual question, and the vignette should hold the story. Don't repeat
+  the vignette inside the prompt.
+- `explanation` appears after answering, with `reasoning` folded under it
+  and `ref` as a footer.
+
+## 7. The four question types
+
+### 7.1 `choice`: multiple choice (single or multiple correct)
+
+```json
+{
+  "id": "he-0401",
+  "type": "choice",
+  "tags": { "topic": ["endocrino/tiroide"], "area": ["histologia"] },
+  "prompt": "Que células da tiroide produzem calcitonina?",
+  "choices": [
+    { "text": "Células parafoliculares (C)", "correct": true },
+    { "text": "Células foliculares", "correct": false, "why": "Produzem T3 e T4 a partir da tiroglobulina." },
+    { "text": "Células oxífilas", "correct": false, "why": "Existem na paratiroide, não na tiroide." },
+    { "text": "Células principais", "correct": false, "why": "Da paratiroide; segregam PTH, que tem o efeito oposto ao da calcitonina." }
+  ],
+  "explanation": "As células parafoliculares, de origem na crista neural, ficam entre os folículos e segregam calcitonina, que baixa a calcemia ao inibir os osteoclastos.",
+  "ref": "Junqueira, Histologia Básica, cap. 20"
+}
+```
+
+**Must**
+- At least 2 choices; aim for 4 or 5.
+- Each choice has a non-empty `text` and a boolean `correct` (`true` or
+  `false`, never `"true"`).
+- At least one `correct: true`.
+- No two choices with the same text.
+
+**Should**
+- `why` on **every** wrong choice: one sentence saying why it's wrong,
+  ideally what it would be true of. Never put `why` on the correct choice.
+- One correct answer by default. With several correct, the site switches
+  to "select all that apply" and gives partial credit: (right picks minus
+  wrong picks) divided by the number of correct ones. Use it only when the
+  material calls for it, and make the prompt say so («Selecione todas as
+  corretas.»).
+- Options shuffle. If an option refers to others or to its position
+  («Todas as anteriores», «Nenhuma das anteriores», «A e C»), set
+  `"shuffle": false` and order the choices deliberately. Better still,
+  rewrite to avoid such options.
+- Write options that are homogeneous in length, grammar and kind (all
+  mechanisms, or all cells, or all drugs). The correct option must not
+  stand out as the longest, the most precise or the only one that agrees
+  grammatically with the stem.
+- Every distractor is plausible and is a real misconception or a real
+  neighbouring concept. No jokes, no absurd options.
+- Prefer positive stems. If you must use a negative, make it visible:
+  «Qual das seguintes **NÃO** é…».
+- Don't put letters in the text («A) …»): the site adds them.
+
+### 7.2 `cloze`: fill blanks from a shared word list
+
+```json
+{
+  "id": "fi-0026",
+  "type": "cloze",
+  "tags": { "topic": ["renal"] },
+  "prompt": "Complete as frases sobre o néfron.",
+  "sentences": [
+    { "text": "A zona ___ do córtex suprarrenal produz aldosterona.", "answer": "glomerulosa" },
+    { "text": "A aldosterona atua sobretudo nas células ___ do tubo coletor.", "answer": "principais" },
+    { "text": "A ADH aumenta a permeabilidade à água por inserção de ___ na membrana luminal.", "answer": "AQP2" }
+  ],
+  "decoys": ["fasciculada", "intercaladas", "AQP1"],
+  "explanation": "A glomerulosa expressa aldosterona sintase; as células principais reabsorvem Na⁺ e secretam K⁺; a AQP2 é o canal regulado pela ADH (a AQP1 é constitutiva, no túbulo proximal)."
+}
+```
+
+**Must**
+- At least 2 sentences. Each `text` contains **exactly one** `___` (three
+  underscores).
+- Each sentence has a non-empty `answer`.
+- `decoys` is an array of strings. No decoy may equal an answer (the check
+  ignores case and accents).
+
+**Should**
+- 3–6 sentences, all on one theme, so that one shared word list makes sense.
+- All answers distinct from each other. Identical words are merged in the
+  list.
+- 2–4 decoys from the same category as the answers (near-misses a student
+  could confuse). Without decoys the last blank is solved by elimination;
+  the validator warns.
+- Answers are short: one word or a short term, written exactly as they
+  should appear in the sentence (same case and accents). They are compared
+  as exact strings.
+
+### 7.3 `open`: short typed answer
+
+```json
+{
+  "id": "fi-0024",
+  "type": "open",
+  "tags": { "topic": ["renal"] },
+  "prompt": "Que arteríola sofre vasoconstrição preferencial pela angiotensina II, mantendo a TFG quando o fluxo renal diminui?",
+  "answers": ["eferente", "arteríola eferente"],
+  "reject": ["aferente", "arteríola aferente"],
+  "explanation": "A angiotensina II contrai mais a arteríola eferente, o que eleva a pressão hidrostática glomerular e preserva a TFG."
+}
+```
+
+How grading works, so you can write good lists. The answer is lowercased;
+accents, punctuation, spaces and a leading article are removed. Then:
+- an exact match to `answers` is right;
+- an exact match to `reject` is wrong;
+- a typo is accepted only if it is closer to an answer than to any rejected
+  term, and only within a small distance (0 letters up to 4 characters, 1 up
+  to 7, 2 up to 12, 3 beyond);
+- a typo is never accepted if it changes a number, the first letter, or a
+  medical prefix (hipo/hiper, endo/exo, intra/extra, pré/pós, sub/supra,
+  micro/macro…).
+
+**Must**
+- `answers`: non-empty array of non-empty strings.
+- `reject`: array of strings (may be empty). No term may be in both lists.
+
+**Should**
+- Ask for a single term: one or two words. If the honest answer is a
+  sentence, use `choice` instead.
+- List every acceptable form in `answers`: synonyms, abbreviations, singular
+  and plural, with and without the noun («eferente», «arteríola eferente»),
+  common pt-PT and pt-BR spellings when both are standard.
+- **Always** fill `reject` when a different, wrong term is a few letters
+  away (aferente/eferente, hipo-/hipercaliemia, ílio/íleo, absorção/adsorção,
+  arteríola/vénula). The validator warns when `reject` is empty.
+- Make the prompt specific enough that exactly one concept answers it.
+
+### 7.4 `order`: put items in sequence
+
+```json
+{
+  "id": "he-0402",
+  "type": "order",
+  "tags": { "topic": ["embriologia/inicial"] },
+  "prompt": "Ordene as etapas do desenvolvimento embrionário inicial, da mais precoce para a mais tardia.",
+  "items": ["Fecundação", "Clivagem", "Mórula", "Blastocisto", "Implantação"],
+  "explanation": "Depois da fecundação, as divisões de clivagem formam a mórula (dia 3–4), que cavita em blastocisto e implanta por volta do dia 6–7."
+}
+```
+
+**Must**
+- `items`: at least 3 non-empty strings, **in the correct order**. The site
+  shuffles them.
+- No repeated items.
+
+**Should**
+- 4–7 items. Say the direction in the prompt («da mais precoce para a mais
+  tardia», «do lúmen para a serosa»).
+- Only use sequences with one unambiguous order in the source.
+- Partial credit counts items in their exact position, so avoid sequences
+  where two neighbours could legitimately swap.
+
+## 8. Clinical cases: `case` and `labs`
+
+Clinical vignettes are a core feature. The site finds the patient and the
+values in the text and shows them in one table (vitals, bedside, body
+measurements, labs), next to the vignette.
+
+### 8.1 The vignette (`case`)
+- Start with the patient in this form, so the site can show «Mulher,
+  72 anos»: «Uma mulher de 72 anos…», «Um homem de 48 anos…», «Uma criança
+  de 6 anos…», «Um lactente de 8 meses…». Also understood: «sexo feminino,
+  34 anos».
+- Then history, symptoms, examination and results, as a clinician would
+  write them in pt-PT.
+- The vignette may give the key data but must not state the diagnosis the
+  question asks for.
+
+### 8.2 Values in the text
+Write vital signs and common results in one of these forms (Portuguese
+decimal comma, unit after the value), and they become table rows:
+
+| Group | Write like this |
+|---|---|
+| Blood pressure | `PA 142/90 mmHg`, `tensão arterial 88/56 mmHg em ortostatismo`, `PAM 65 mmHg` |
+| Heart rate | `FC 88/min`, `frequência cardíaca de 110 bpm` |
+| Respiratory rate | `FR 20/min`, `frequência respiratória de 22 ciclos/min` |
+| Temperature | `T 36,8 ºC`, `temperatura axilar de 37,9 °C` |
+| Oxygen saturation | `SpO₂ 94% (aa)`, `Sat O2 89% em ar ambiente`, `… de 92% com O₂ a 2 L/min` |
+| Pain, consciousness | `dor 7/10`, `ECG 14 (O4V4M6)`, `Glasgow 15/15` |
+| Bedside | `glicemia capilar 58 mg/dL`, `diurese 0,3 mL/kg/h`, `débito urinário de 400 mL/24h` |
+| Body | `peso 70 kg`, `altura 1,70 m`, `IMC 32 kg/m²`, `perímetro abdominal 102 cm` |
+| Blood count | `Hb 9,8 g/dL`, `leucócitos 15 000/µL`, `plaquetas 85 000/µL` |
+| Electrolytes | `Na⁺ 128 mEq/L`, `K⁺ 6,8 mEq/L`, `Cl⁻ 110 mEq/L`, `HCO₃⁻ 10 mEq/L`, `cálcio total 11,2 mg/dL` |
+| Renal | `creatinina 2,0 mg/dL`, `ureia 120 mg/dL`, `BUN 56 mg/dL`, `proteinúria de 500 mg/24h`, `osmolalidade urinária 800 mOsm/kg` |
+| Metabolic, other | `glicemia em jejum de 132 mg/dL`, `HbA1c 8,2%`, `PCR 12 mg/dL`, `lactato 4,1 mmol/L`, `troponina I de alta sensibilidade 250 ng/L`, `TSH 0,1 mUI/L` |
+| Blood gas | `pH 7,10`, `PaCO₂ 28 mmHg`, `PaO₂ 58 mmHg` |
+
+A value written another way still reads fine as text; it just won't get a
+table row. Separate values with commas or full stops, not slashes.
+
+### 8.3 `labs`: results with reference ranges
+Use `labs` for analyses where the reference range matters, especially those
+not in the list above:
+
+```json
+"labs": [
+  { "param": "TSH", "value": "0,1 mUI/L", "ref": "0,4–4,0 mUI/L" },
+  { "param": "T4 livre", "value": "3,2 ng/dL", "ref": "0,8–1,8 ng/dL" },
+  { "param": "Anticorpos anti-recetor da TSH", "value": "positivos" }
+]
+```
+
+- `param` (required): the usual abbreviation or name.
+- `value`: number with unit in one string, decimal comma («0,1 mUI/L»), or
+  a qualitative result («positivos»).
+- `ref` (optional): range as `a–b unit` (en dash), or `< x unit` /
+  `> x unit`. Students can show or hide this column.
+- Don't write the same value both in the text and in `labs`. Either the
+  text says «Os resultados analíticos são os seguintes:» and `labs` holds
+  them, or the text holds them.
+
+## 9. Images (`image`)
+
+Only include an image when you were given its file path in the repository.
+Never invent or link external URLs.
+
+```json
+"image": { "src": "data/histologia-embriologia/img/tiroide-01.webp", "alt": "Corte histológico com folículos revestidos por epitélio cúbico e coloide eosinófilo.", "caption": "H&E, 200×" }
+```
+- `alt` is required: describe what is visible, in pt-PT, without giving
+  away the answer.
+
+## 10. Writing the text
+
+### 10.1 Language
+- **European Portuguese** (pt-PT), current spelling (AO90) for new text:
+  «ação», «ativo», «receção», «fator». «Você» is never used; prompts use
+  impersonal or formal forms («Qual das seguintes…», «Indique…»).
+- When transcribing an existing exam or book question, keep its wording and
+  spelling exactly, even pre-AO90 («activo», «acção»). Don't "fix" it.
+- Medical terminology as used in Portuguese medical schools: «hipocaliemia»
+  (or «hipocalemia», as the source does), «TFG», «FSR», «ADH», «SNC».
+  Expand an abbreviation the first time it's used unless it's universal.
+- Decimal comma (`0,9`), thousands with a space (`15 000`), units with a
+  space (`5 mg`), `ºC` or `°C`. Real symbols: `µ`, `→`, `↑`, `↓`, `≥`, `≤`,
+  `–` for ranges, sub- and superscripts (`O₂`, `HCO₃⁻`, `Ca²⁺`, `Na⁺`).
+
+### 10.2 Formatting inside strings
+The site renders a small, safe subset. Anything else appears literally.
+- `**bold**`, `*italic*`, `` `code` `` (rare).
+- `\n` for a line break; `\n\n` for a new paragraph.
+- Lists: lines starting with `- ` or `1. ` (each line separated by `\n`).
+- `_____` (underscores) is shown as-is, as a blank inside a prompt.
+- **Not supported:** HTML tags, headings (`#`), links, tables, images inside
+  text, LaTeX (`$...$`), emoji.
+
+### 10.3 Content quality
+- **Faithful to the source.** Every fact, value and reference range comes
+  from the material you were given or from settled textbook knowledge. If
+  the source is ambiguous or seems wrong, skip the question and say so in
+  the note. Never invent statistics, references or page numbers.
+- **One idea per question**, assessed at the level of the course. Prefer
+  questions that apply knowledge (a case, a mechanism, a consequence) over
+  questions that only recall a word.
+- **Vary the format** where the content allows: sequences → `order`; several
+  term-to-context pairs on one theme → `cloze`; a single name, structure or
+  value → `open`; reasoning and discrimination → `choice`.
+- **Self-contained.** No «como visto na questão anterior», no «na figura
+  acima» without an `image`, no references to page layout.
+- **`explanation` teaches.** Two to four sentences: the principle, why the
+  correct answer follows from it, and the trap. Don't just restate the answer.
+- **`reasoning` (optional)** is a compact chain for case questions: «↓ volume
+  → ↑ ADH → ↑ reabsorção de ureia → ↑ BUN/creatinina».
+- **`ref`** points to the place in the source: «Costanzo, Fisiologia, 5.ª ed.,
+  cap. 6, p. 270» or «Exame 2023/24, 1.ª fase, pergunta 14».
+- **No answer cues**: no grammatical mismatch between stem and options, no
+  "always/never" only in distractors, no repeated keyword from the stem only
+  in the right option.
+
+## 11. The note after the JSON
+
+After the JSON, add a short plain-text note only if needed:
+- **Missing tags**: proposed `facet`, `id`, `label`, and which questions
+  would use it.
+- **Skipped material**: what you didn't turn into questions and why.
+- **Doubts**: anything in the source that seemed inconsistent.
+
+If nothing needs saying, write nothing.
+
+## 12. Self-check before you answer
+
+Go through every question:
+
+- [ ] The JSON parses; top level is `{ "title", "questions" }`.
+- [ ] Every `id` is `prefix-NNNN`, starts at the given number, increases by
+      one, and has no duplicates.
+- [ ] `type` is one of `choice`, `cloze`, `open`, `order`.
+- [ ] `tags.topic` exists; every tag id is copied from `taxonomy.json`; every
+      facet value is an array.
+- [ ] `prompt` and `explanation` are non-empty.
+- [ ] `choice`: ≥2 choices, boolean `correct`, at least one true, unique
+      texts, `why` on every wrong option, `"shuffle": false` if an option
+      depends on order.
+- [ ] `cloze`: ≥2 sentences, exactly one `___` each, decoys ≠ answers.
+- [ ] `open`: `answers` non-empty, `reject` filled for near-miss terms, no
+      overlap.
+- [ ] `order`: ≥3 unique items, in the right order.
+- [ ] Case values use the forms in §8.2; analyses with ranges are in `labs`.
+- [ ] No unsupported markup, no invented facts, pt-PT throughout (or the
+      source's own wording when transcribing).
+- [ ] Optional keys that are unused are absent, not empty.
+
+## 13. A complete small file
+
+```json
+{
+  "title": "Fisiologia renal, exemplos",
+  "questions": [
+    {
+      "id": "fi-0023",
+      "type": "choice",
+      "tags": { "topic": ["renal"], "source": ["costanzo-cap6"] },
+      "case": "Uma mulher de 72 anos é trazida ao serviço de urgência por vómitos persistentes com três dias de evolução. Os sinais vitais são: FC 102/min, PA 98/64 mmHg, T 36,8 ºC, SpO₂ 97% (aa). Tem mucosas secas e turgência cutânea diminuída. Os resultados analíticos são os seguintes:",
+      "labs": [
+        { "param": "Ureia", "value": "96 mg/dL", "ref": "15–45 mg/dL" },
+        { "param": "Creatinina", "value": "1,3 mg/dL", "ref": "0,6–1,1 mg/dL" }
+      ],
+      "prompt": "Qual dos seguintes mecanismos explica a relação ureia/creatinina elevada nesta doente?",
+      "choices": [
+        { "text": "Aumento da reabsorção tubular de ureia, estimulada pela ADH", "correct": true },
+        { "text": "Secreção tubular de creatinina aumentada", "correct": false, "why": "A secreção de creatinina é pequena e não aumenta na hipovolemia." },
+        { "text": "Aumento da produção hepática de ureia", "correct": false, "why": "Explicaria ureia alta com TFG normal, mas não o contexto de desidratação." },
+        { "text": "Diminuição da filtração de ureia com filtração de creatinina mantida", "correct": false, "why": "Ureia e creatinina são filtradas livremente; a TFG baixa afeta ambas por igual." }
+      ],
+      "explanation": "Na hipovolemia, a TFG baixa e o fluxo tubular lento, com ADH elevada, aumentam a reabsorção passiva de ureia; a creatinina quase não é reabsorvida, por isso a relação sobe (padrão pré-renal).",
+      "reasoning": "Vómitos → hipovolemia → ↑ ADH e ↓ fluxo tubular → ↑ reabsorção de ureia → ↑ ureia/creatinina",
+      "ref": "Costanzo, Fisiologia, 5.ª ed., cap. 6"
+    },
+    {
+      "id": "fi-0024",
+      "type": "open",
+      "tags": { "topic": ["renal"] },
+      "prompt": "Que arteríola sofre vasoconstrição preferencial pela angiotensina II, mantendo a TFG quando o fluxo renal diminui?",
+      "answers": ["eferente", "arteríola eferente"],
+      "reject": ["aferente", "arteríola aferente"],
+      "explanation": "A angiotensina II contrai mais a arteríola eferente, o que eleva a pressão hidrostática glomerular e preserva a TFG."
+    },
+    {
+      "id": "fi-0025",
+      "type": "order",
+      "tags": { "topic": ["renal"] },
+      "prompt": "Ordene os segmentos do néfron pela ordem em que o filtrado os percorre.",
+      "items": ["Túbulo contornado proximal", "Ansa de Henle", "Túbulo contornado distal", "Tubo coletor"],
+      "explanation": "O filtrado segue do glomérulo para o túbulo proximal, a ansa de Henle (ramos descendente e ascendente), o túbulo distal e, por fim, o tubo coletor."
+    }
+  ]
+}
+```
+
+(Tag ids here assume the subject's taxonomy has `renal` and
+`costanzo-cap6`. Always use the ones in the taxonomy you are given.)

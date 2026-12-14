@@ -41,6 +41,7 @@ repositório é exatamente o que é servido. JavaScript em módulos ES nativos.
 | `tools/validate_quizzes.py` | Validador. Corre também no GitHub a cada push. |
 | `tools/icons.py` | Acrescenta ícones Phosphor ao sprite. |
 | `tools/kumo/` | Como atualizar o Kumo (só para quem mantém o site; nada corre no browser). |
+| `docs/QUESTION-FORMAT.md` | Especificação dos ficheiros de questões para outra IA (em inglês, conteúdo em pt-PT). Atualizar quando o formato mudar. |
 
 Rotas: `#/`, `#/d/<disciplina>`, `#/d/<disciplina>/novo` (construtor, aceita
 filtros no endereço), `#/questoes`, `#/teste/<id>`, `#/resultado/<id>`,
@@ -200,6 +201,9 @@ recusa sozinho mudanças de números, da primeira letra e de prefixos
 `items` vai na ordem correta; o site baralha.
 
 ## Gerar questões novas a partir de um PDF ou apontamentos
+
+A especificação completa, para dar a outra IA junto com a `taxonomy.json`,
+está em `docs/QUESTION-FORMAT.md`. Resumo:
 
 1. Ler `taxonomy.json` da disciplina e usar só etiquetas existentes; propor
    ao utilizador as que faltarem antes de as criar.
