@@ -126,7 +126,8 @@ o 4.º ano, juntar mais um objeto a `years`.
 - **Disciplina em preparação**: `shards: []`, `count: 0` e uma
   `taxonomy.json` só com as facetas vazias. Aparece no início com
   «Em preparação», na barra lateral mais discreta e com uma página própria;
-  o construtor reencaminha para essa página. Todo o 2.º ano está assim.
+  o construtor reencaminha para essa página. No 2.º ano, só Anatomia
+  Patológica 1 já tem questões; as outras estão assim.
 - `presets`: predefinições que aparecem no início. `mode` é `treino` ou `exame`.
 
 ### `taxonomy.json`

@@ -256,9 +256,11 @@
         "#FBD3E6"
       ],
       "pattern": "relevo",
-      "count": 0,
-      "lastId": 0,
-      "shards": [],
+      "count": 34,
+      "lastId": 34,
+      "shards": [
+        "exame-2526-1f.json"
+      ],
       "presets": []
     },
     {
