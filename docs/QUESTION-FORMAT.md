@@ -84,7 +84,7 @@ it (see §11). Never invent fields to carry notes.
 {
   "facets": [
     { "id": "topic", "label": "Tópicos", "values": [
-      { "id": "endocrino", "label": "Endócrino", "children": [
+      { "id": "endocrino", "label": "Endócrino", "description": "Glândulas endócrinas. A regulação hormonal da glicemia vai para «Pâncreas endócrino».", "children": [
         { "id": "endocrino/tiroide", "label": "Tiroide" }
       ] }
     ] },
@@ -100,6 +100,12 @@ In a question:
 "tags": { "topic": ["endocrino/tiroide"], "area": ["histologia"], "source": ["exame-2324-1f"] }
 ```
 
+Values may have a `description` (pt-PT). It says what belongs in that tag
+and, where two tags could fit, which one wins: «A fisiologia da dor vai para
+«Somatossensibilidade e dor».» **Read every description before tagging and
+follow them**: they are the subject's tagging rules. When a description says
+a question takes both tags, use both.
+
 **Must**
 - Use only `id` values that exist in the facet they belong to. Copy them
   character for character.
@@ -108,6 +114,9 @@ In a question:
   single value.
 - Use only facets that exist in the taxonomy (usually `topic`, `area`,
   `source`). A subject may have no `area` facet: then omit `area`.
+- If the taxonomy has `area`, **every question gets one**, chosen by the
+  area descriptions: a question without an area disappears when students
+  filter by area.
 
 **Should**
 - Use the **most specific** topic that fits (`endocrino/tiroide`, not

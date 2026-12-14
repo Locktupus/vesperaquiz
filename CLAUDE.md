@@ -131,6 +131,15 @@ Os subtópicos têm o ID do pai como prefixo: `endocrino/tiroide`.
 **Uma etiqueta só pode ser usada numa questão se existir aqui.** Antes de criar
 uma etiqueta nova, procurar uma existente; o objetivo é um vocabulário pequeno
 e consistente, não uma etiqueta por questão.
+Cada valor tem `id`, `label`, opcionalmente `description` e, só nos tópicos
+pais, `children` (dois níveis no máximo; o validador recusa outros campos).
+A `description` (pt-PT, uma ou duas frases) é a regra de etiquetagem para
+quem gera questões: o que entra ali e para onde vai o conteúdo vizinho
+(«A fisiologia da dor vai para «Somatossensibilidade e dor».»). Nos filtros
+aparece só ao passar o rato. Todos os tópicos pais e todas as áreas devem
+ter uma; com `area`, todas as questões levam uma área. Origens por ordem
+cronológica (mais antiga primeiro), depois livros e compilações. Para criar
+ou alargar uma taxonomia: `docs/TAXONOMY-PROMPT.md`.
 
 ## Formato das questões
 

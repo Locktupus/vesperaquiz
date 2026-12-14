@@ -75,6 +75,15 @@ def facet_values(taxonomy):
                 if not vid or not s(n.get("label")):
                     err("taxonomy", f"valor sem 'id' ou 'label' na faceta {facet.get('id')!r}")
                     continue
+                if "description" in n and not s(n.get("description")):
+                    err("taxonomy", f"{vid!r}: 'description' tem de ser um texto não vazio")
+                extra = set(n) - {"id", "label", "description", "children"}
+                if extra:
+                    err("taxonomy", f"{vid!r}: campos desconhecidos {sorted(extra)} (só id, label, description e children)")
+                if "children" in n and (not isinstance(n["children"], list) or not n["children"]):
+                    err("taxonomy", f"{vid!r}: 'children' tem de ser uma lista não vazia (ou não existir)")
+                if parent and "/" in vid[len(parent) + 1:]:
+                    err("taxonomy", f"{vid!r}: só há dois níveis de tópicos")
                 if parent and not vid.startswith(parent + "/"):
                     err("taxonomy", f"{vid!r} devia começar por {parent + '/'!r}")
                 if vid in values:
