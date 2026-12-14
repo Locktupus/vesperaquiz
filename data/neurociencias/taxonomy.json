@@ -3,12 +3,455 @@
     {
       "id": "topic",
       "label": "Tópicos",
-      "values": []
+      "values": [
+        {
+          "id": "neuronio",
+          "label": "Neurónio e sinapse",
+          "description": "Biologia celular do neurónio e da glia e fisiologia da sinapse. A doença vai para «Doenças neurológicas».",
+          "children": [
+            {
+              "id": "neuronio/organizacao",
+              "label": "Organização do SN e glia"
+            },
+            {
+              "id": "neuronio/transporte",
+              "label": "Citoesqueleto e transporte axonal"
+            },
+            {
+              "id": "neuronio/potencial",
+              "label": "Potencial de membrana e de ação"
+            },
+            {
+              "id": "neuronio/mielina",
+              "label": "Mielina e condução",
+              "description": "Mielinização e condução saltatória. As doenças da mielina vão para «Canalopatias e doenças da mielina»."
+            },
+            {
+              "id": "neuronio/pre-sinapse",
+              "label": "Libertação de neurotransmissores"
+            },
+            {
+              "id": "neuronio/pos-sinapse",
+              "label": "Recetores e integração pós-sináptica"
+            },
+            {
+              "id": "neuronio/metabolismo",
+              "label": "Metabolismo neuronal"
+            }
+          ]
+        },
+        {
+          "id": "embriologia",
+          "label": "Embriologia do SN",
+          "description": "Desenvolvimento do sistema nervoso, da placa neural às vesículas encefálicas.",
+          "children": [
+            {
+              "id": "embriologia/neurulacao",
+              "label": "Neurulação e crista neural"
+            },
+            {
+              "id": "embriologia/vesiculas",
+              "label": "Vesículas encefálicas e flexuras"
+            }
+          ]
+        },
+        {
+          "id": "lcr",
+          "label": "Meninges, ventrículos e LCR",
+          "description": "Meninges, sistema ventricular, produção e circulação do LCR e barreiras."
+        },
+        {
+          "id": "medula",
+          "label": "Medula espinhal",
+          "description": "Medula espinhal: estrutura, vias e lesões por localização.",
+          "children": [
+            {
+              "id": "medula/morfologia",
+              "label": "Morfologia e substância cinzenta"
+            },
+            {
+              "id": "medula/vias-ascendentes",
+              "label": "Vias ascendentes",
+              "description": "Anatomia das vias (trajeto, decussação, núcleos de relevo). A fisiologia da sensação e da dor vai para «Somatossensibilidade e dor»."
+            },
+            {
+              "id": "medula/vias-descendentes",
+              "label": "Vias descendentes"
+            },
+            {
+              "id": "medula/sindromes",
+              "label": "Síndromes medulares",
+              "description": "Lesões medulares por localização, incluindo as de causa vascular (pode ter também «Territórios vasculares e AVC»)."
+            }
+          ]
+        },
+        {
+          "id": "tronco",
+          "label": "Tronco encefálico",
+          "description": "Tronco encefálico: estrutura, núcleos dos nervos cranianos, vias e lesões por localização.",
+          "children": [
+            {
+              "id": "tronco/morfologia",
+              "label": "Morfologia externa e IV ventrículo"
+            },
+            {
+              "id": "tronco/nucleos",
+              "label": "Núcleos e nervos cranianos"
+            },
+            {
+              "id": "tronco/vias-reflexos",
+              "label": "Vias, reflexos e formação reticular",
+              "description": "Vias que atravessam o tronco, reflexos do tronco (pupilar, corneano, vestíbulo-ocular) e formação reticular."
+            },
+            {
+              "id": "tronco/sindromes",
+              "label": "Síndromes do tronco",
+              "description": "Lesões do tronco por localização, como Wallenberg ou Weber (pode ter também «Territórios vasculares e AVC»)."
+            }
+          ]
+        },
+        {
+          "id": "cerebelo",
+          "label": "Cerebelo",
+          "description": "Anatomia, histologia, circuitos e função do cerebelo, e as suas lesões.",
+          "children": [
+            {
+              "id": "cerebelo/anatomia",
+              "label": "Anatomia e pedúnculos"
+            },
+            {
+              "id": "cerebelo/histologia",
+              "label": "Histologia e circuitos"
+            },
+            {
+              "id": "cerebelo/funcional",
+              "label": "Divisão funcional e lesões"
+            }
+          ]
+        },
+        {
+          "id": "motor",
+          "label": "Controlo motor e reflexos",
+          "description": "Fisiologia do movimento: da unidade motora ao córtex.",
+          "children": [
+            {
+              "id": "motor/unidades",
+              "label": "Unidades motoras e contração"
+            },
+            {
+              "id": "motor/reflexos",
+              "label": "Fuso, órgão de Golgi e reflexos",
+              "description": "Fuso neuromuscular, órgão tendinoso de Golgi e reflexos medulares. Os reflexos do tronco vão para «Vias, reflexos e formação reticular»."
+            },
+            {
+              "id": "motor/locomocao",
+              "label": "Locomoção e geradores de padrão"
+            },
+            {
+              "id": "motor/cortex",
+              "label": "Córtex motor",
+              "description": "Função do córtex motor, pré-motor e suplementar no planeamento e execução do movimento. A localização e as áreas de Brodmann vão para «Citoarquitetura e áreas corticais»."
+            }
+          ]
+        },
+        {
+          "id": "telencefalo",
+          "label": "Telencéfalo e córtex",
+          "description": "Anatomia do telencéfalo: superfície, substância branca, citoarquitetura e estruturas límbicas.",
+          "children": [
+            {
+              "id": "telencefalo/lobos",
+              "label": "Lobos, giros e sulcos"
+            },
+            {
+              "id": "telencefalo/substancia-branca",
+              "label": "Substância branca e cápsula interna"
+            },
+            {
+              "id": "telencefalo/areas",
+              "label": "Citoarquitetura e áreas corticais",
+              "description": "Camadas corticais, áreas de Brodmann e localização das áreas funcionais."
+            },
+            {
+              "id": "telencefalo/hipocampo-amigdala",
+              "label": "Hipocampo e amígdala",
+              "description": "Anatomia e conexões do hipocampo e da amígdala. A memória e as emoções vão para «Funções cognitivas e emoções»."
+            }
+          ]
+        },
+        {
+          "id": "nucleos-base",
+          "label": "Núcleos da base",
+          "description": "Anatomia, conexões e circuitos dos núcleos da base. A doença de Parkinson vai para «Doenças neurodegenerativas»; os fármacos, para «Neurofarmacologia».",
+          "children": [
+            {
+              "id": "nucleos-base/anatomia",
+              "label": "Anatomia e conexões"
+            },
+            {
+              "id": "nucleos-base/vias",
+              "label": "Vias direta e indireta"
+            }
+          ]
+        },
+        {
+          "id": "diencefalo",
+          "label": "Diencéfalo e hipotálamo",
+          "description": "Tálamo, hipotálamo e epitálamo, e as funções reguladas pelo hipotálamo.",
+          "children": [
+            {
+              "id": "diencefalo/talamo",
+              "label": "Tálamo"
+            },
+            {
+              "id": "diencefalo/hipotalamo",
+              "label": "Hipotálamo e epitálamo"
+            },
+            {
+              "id": "diencefalo/sono",
+              "label": "Sono e ritmos circadianos"
+            },
+            {
+              "id": "diencefalo/alimentacao",
+              "label": "Comportamento alimentar"
+            },
+            {
+              "id": "diencefalo/sexual",
+              "label": "Comportamento sexual e parental"
+            }
+          ]
+        },
+        {
+          "id": "vascular",
+          "label": "Vascularização do SNC",
+          "description": "Irrigação arterial e drenagem venosa do sistema nervoso central.",
+          "children": [
+            {
+              "id": "vascular/willis",
+              "label": "Polígono de Willis e circulação anterior"
+            },
+            {
+              "id": "vascular/vertebrobasilar",
+              "label": "Circulação vertebrobasilar e medular"
+            },
+            {
+              "id": "vascular/territorios",
+              "label": "Territórios vasculares e AVC",
+              "description": "Territórios arteriais e quadros de AVC. Uma síndrome do tronco ou da medula leva também a etiqueta dessa localização."
+            },
+            {
+              "id": "vascular/seios",
+              "label": "Seios venosos"
+            }
+          ]
+        },
+        {
+          "id": "cognicao",
+          "label": "Funções cognitivas e emoções",
+          "description": "Função das funções superiores: aprendizagem, memória, recompensa, emoções e linguagem.",
+          "children": [
+            {
+              "id": "cognicao/aprendizagem",
+              "label": "Aprendizagem e condicionamento"
+            },
+            {
+              "id": "cognicao/adicao",
+              "label": "Recompensa e adição"
+            },
+            {
+              "id": "cognicao/memoria",
+              "label": "Memória e plasticidade sináptica"
+            },
+            {
+              "id": "cognicao/emocoes",
+              "label": "Emoções"
+            },
+            {
+              "id": "cognicao/linguagem",
+              "label": "Linguagem"
+            }
+          ]
+        },
+        {
+          "id": "sensorial",
+          "label": "Sistemas sensoriais",
+          "description": "Fisiologia e vias dos sentidos.",
+          "children": [
+            {
+              "id": "sensorial/dor",
+              "label": "Somatossensibilidade e dor",
+              "description": "Recetores, transdução, perceção e modulação da somatossensibilidade e da dor. O trajeto anatómico das vias na medula vai para «Vias ascendentes»."
+            },
+            {
+              "id": "sensorial/olho",
+              "label": "Olho e retina"
+            },
+            {
+              "id": "sensorial/vias-visuais",
+              "label": "Vias visuais"
+            },
+            {
+              "id": "sensorial/audicao",
+              "label": "Ouvido e audição"
+            },
+            {
+              "id": "sensorial/vestibular",
+              "label": "Sistema vestibular"
+            },
+            {
+              "id": "sensorial/olfato-paladar",
+              "label": "Olfato e paladar"
+            }
+          ]
+        },
+        {
+          "id": "neuroimagem",
+          "label": "Neuroimagem, EEG e neuromodulação",
+          "description": "Métodos de estudo e de estimulação do sistema nervoso.",
+          "children": [
+            {
+              "id": "neuroimagem/eeg",
+              "label": "EEG"
+            },
+            {
+              "id": "neuroimagem/imagiologia",
+              "label": "Neuroimagem"
+            },
+            {
+              "id": "neuroimagem/neuromodulacao",
+              "label": "Neuromodulação"
+            }
+          ]
+        },
+        {
+          "id": "doencas",
+          "label": "Doenças neurológicas",
+          "description": "Mecanismos e clínica das doenças do sistema nervoso. Os fármacos vão para «Neurofarmacologia».",
+          "children": [
+            {
+              "id": "doencas/canalopatias",
+              "label": "Canalopatias e doenças da mielina"
+            },
+            {
+              "id": "doencas/epilepsia",
+              "label": "Epilepsia"
+            },
+            {
+              "id": "doencas/neurodegenerativas",
+              "label": "Doenças neurodegenerativas"
+            }
+          ]
+        },
+        {
+          "id": "farmacologia",
+          "label": "Neurofarmacologia",
+          "description": "Fármacos com ação no sistema nervoso, por classe.",
+          "children": [
+            {
+              "id": "farmacologia/antidepressivos",
+              "label": "Antidepressivos"
+            },
+            {
+              "id": "farmacologia/ansioliticos",
+              "label": "Ansiolíticos e hipnóticos"
+            },
+            {
+              "id": "farmacologia/enxaqueca",
+              "label": "Fármacos da enxaqueca"
+            },
+            {
+              "id": "farmacologia/antiparkinsonicos",
+              "label": "Antiparkinsónicos e anticolinérgicos"
+            },
+            {
+              "id": "farmacologia/antipsicoticos",
+              "label": "Antipsicóticos"
+            },
+            {
+              "id": "farmacologia/antiepileticos",
+              "label": "Antiepiléticos"
+            },
+            {
+              "id": "farmacologia/analgesicos",
+              "label": "Analgésicos e opioides"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "area",
+      "label": "Área",
+      "values": [
+        {
+          "id": "neuroanatomia",
+          "label": "Neuroanatomia",
+          "description": "Estrutura do sistema nervoso: embriologia, meninges e LCR, medula, tronco, cerebelo, telencéfalo, diencéfalo, vascularização e lesões por localização."
+        },
+        {
+          "id": "neurobiologia",
+          "label": "Neurobiologia",
+          "description": "Função do sistema nervoso: neurónio e sinapse, controlo motor, sistemas sensoriais, funções cognitivas, doenças, neurofarmacologia e neuroimagem."
+        }
+      ]
     },
     {
       "id": "source",
       "label": "Origem",
-      "values": []
+      "values": [
+        {
+          "id": "teste-1314-neuroanatomia",
+          "label": "Teste de Neuroanatomia, nov. 2013"
+        },
+        {
+          "id": "exame-1617-1f",
+          "label": "Exame de 2016/17, 1.ª fase"
+        },
+        {
+          "id": "exame-1718-1f",
+          "label": "Exame de 2017/18, 1.ª fase"
+        },
+        {
+          "id": "exame-1718-2f",
+          "label": "Exame de 2017/18, 2.ª fase"
+        },
+        {
+          "id": "exame-1819-1f",
+          "label": "Exame de 2018/19, 1.ª fase"
+        },
+        {
+          "id": "exame-1920-1f",
+          "label": "Exame de 2019/20, 1.ª fase"
+        },
+        {
+          "id": "exame-1920-2f",
+          "label": "Exame de 2019/20, 2.ª fase"
+        },
+        {
+          "id": "exame-2122-1f",
+          "label": "Exame de 2021/22, 1.ª fase"
+        },
+        {
+          "id": "exame-2223-1f",
+          "label": "Exame de 2022/23, 1.ª fase"
+        },
+        {
+          "id": "exame-2324-1f",
+          "label": "Exame de 2023/24, 1.ª fase"
+        },
+        {
+          "id": "exame-2526-1f",
+          "label": "Exame de 2025/26, 1.ª fase"
+        },
+        {
+          "id": "perguntas-2019",
+          "label": "Compilação de perguntas de 2019"
+        },
+        {
+          "id": "perguntas-2021",
+          "label": "Compilação de perguntas de 2021"
+        }
+      ]
     }
   ]
 }

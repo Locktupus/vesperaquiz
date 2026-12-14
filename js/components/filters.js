@@ -94,7 +94,7 @@ export function filterPanel(o) {
         if (state === 'false') { kids.forEach((k) => sel.delete(k.id)); sel.add(node.id); }
         else { sel.delete(node.id); kids.forEach((k) => sel.delete(k.id)); }
         f.topic = [...sel]; changed();
-      });
+      }, node.description);
       if (!kids.length) { rows.push(h('div', { class: 'row-wrap' }, parentRow)); continue; }
       const kidsId = `kids-${node.id}`;
       const exp = button({
@@ -119,7 +119,7 @@ export function filterPanel(o) {
               if (kids.every((x) => sel.has(x.id))) { kids.forEach((x) => sel.delete(x.id)); sel.add(node.id); }
             }
             f.topic = [...sel]; changed();
-          }));
+          }, k.description));
         })));
       }
     }
@@ -144,8 +144,9 @@ function checkVisual(state) {
   return box;
 }
 
-function checkRow(text, n, state, onclick) {
-  return h('button', { type: 'button', class: 'klist-row check-row', role: 'checkbox', 'aria-checked': state, onclick },
+function checkRow(text, n, state, onclick, title = null) {
+  // title: a descrição do tópico na taxonomia, se houver (aparece ao passar o rato)
+  return h('button', { type: 'button', class: 'klist-row check-row', role: 'checkbox', 'aria-checked': state, onclick, title },
     checkVisual(state),
     h('span', { class: 'grow' }, text),
     h('span', { class: 'count' }, n));

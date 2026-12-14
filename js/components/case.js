@@ -3,7 +3,7 @@
 // ficam juntos. As referências mostram-se ou não com um interruptor; quando
 // aparecem, uma análise fora do intervalo leva seta e texto, nunca só cor.
 import { h, icon, esc } from '../ui.js';
-import { K, switchControl } from '../kumo.js';
+import { K } from '../kumo.js';
 import * as store from '../store.js';
 import { md } from '../md.js';
 import { findMetrics, GROUPS, SOURCES } from './clinical.js';
@@ -42,24 +42,6 @@ export function labState(row) {
   if (!r || Number.isNaN(v)) return null;
   const state = r.hi != null && v > r.hi ? 'high' : r.lo != null && v < r.lo ? 'low' : 'ok';
   return { v, ...r, state };
-}
-
-function flag(state) {
-  if (state === 'high') return h('span', { class: 'flag' }, icon('arrow-up'), 'Alto');
-  if (state === 'low') return h('span', { class: 'flag' }, icon('arrow-down'), 'Baixo');
-  if (state === 'ok') return h('span', { class: 'flag' }, icon('check'), 'Normal');
-  return null;
-}
-
-function rangeBar(st) {
-  if (!st || st.lo == null || st.hi == null) return null;
-  const span = st.hi - st.lo || 1;
-  const min = Math.min(st.lo - span * 0.6, st.v - span * 0.15);
-  const max = Math.max(st.hi + span * 0.6, st.v + span * 0.15);
-  const pos = (x) => `${((x - min) / (max - min)) * 100}%`;
-  return h('div', { class: 'range', 'aria-hidden': 'true' },
-    h('i', { style: { left: pos(st.lo), width: `calc(${pos(st.hi)} - ${pos(st.lo)})` } }),
-    h('b', { style: { left: pos(st.v) } }));
 }
 
 /** Texto do caso com os sinais vitais realçados no próprio parágrafo. */
@@ -102,25 +84,28 @@ export function valuesTable(rows, { toggle = true, title = 'Valores', compact = 
       h('th', { scope: 'col', class: 'col-ref' }, 'Referência'))),
     ...groups.map((g) => h('tbody', null,
       many ? h('tr', { class: 'sep' }, h('th', { scope: 'rowgroup', colspan: 3 }, g.label)) : null,
-      g.items.map((r) => h('tr', { class: `${K.table.row} ${r.st?.state || ''}` },
+      g.items.map((r) => h('tr', { class: K.table.row, dataset: { hl: `v${rows.indexOf(r)}` } },
         h('th', { scope: 'row', class: 'param' },
           h('span', { class: 'param-in' }, icon(r.ic), r.label ? h('abbr', { title: r.label }, r.key) : h('span', null, r.key))),
         h('td', { class: 'val' },
           h('span', { class: 'val-num' }, h('b', null, r.value), r.unit ? h('small', null, r.unit) : null),
-          r.note ? h('span', { class: 'val-note' }, r.note) : null,
-          r.st ? h('span', { class: 'col-ref flag-wrap' }, flag(r.st.state)) : null),
-        h('td', { class: 'col-ref refcell' },
-          r.lab && r.st?.lo != null && r.st?.hi != null ? rangeBar(r.st) : null,
-          h('span', { class: 'range-txt' }, r.ref || '—'),
-          r.src ? h('span', { class: 'ref-src' }, r.src) : null))))));
+          r.note ? h('span', { class: 'val-note' }, r.note) : null),
+        // Só o intervalo de referência, sem cores nem ícones; a fonte fica no título.
+        h('td', { class: 'col-ref refcell', title: r.src ? `Referência: ${r.src}` : null }, r.ref || '—'))))));
   const wrap = h('div', { class: `values-card${refs ? '' : ' no-refs'}${compact ? ' compact' : ''}` });
-  const sw = toggle ? switchControl({
-    checked: refs, label: 'Mostrar valores de referência',
-    onChange: (on) => { refs = on; wrap.classList.toggle('no-refs', !on); store.setSetting('caseRefs', on); },
-  }) : null;
+  // Botão que diz o que faz: «Mostrar referências» / «Esconder referências».
+  const refBtn = toggle ? h('button', { type: 'button', class: 'ref-toggle' }) : null;
+  const paintBtn = () => {
+    if (!refBtn) return;
+    refBtn.setAttribute('aria-pressed', String(refs));
+    refBtn.replaceChildren(icon(refs ? 'eye-slash' : 'eye'), h('span', null, refs ? 'Esconder referências' : 'Mostrar referências'));
+  };
+  if (refBtn) {
+    refBtn.addEventListener('click', () => { refs = !refs; wrap.classList.toggle('no-refs', !refs); store.setSetting('caseRefs', refs); paintBtn(); });
+    paintBtn();
+  }
   wrap.append(
-    title ? h('div', { class: 'values-head' }, icon('list-checks'), h('span', null, title),
-      sw ? h('label', { class: 'ref-toggle' }, h('span', null, 'Referências'), sw) : null) : null,
+    title ? h('div', { class: 'values-head' }, icon('list-checks'), h('span', null, title), refBtn) : null,
     h('div', { class: 'table-scroll', tabindex: '0', role: 'region', 'aria-label': 'Valores do caso clínico' }, table));
   return wrap;
 }
@@ -129,7 +114,7 @@ export function caseCard(q) {
   const metrics = vitalsOf(q.case);
   const who = patientOf(q.case);
   const body = h('div', { class: `${K.layerCard.primary} case-body` });
-  if (q.case) body.append(h('div', { class: 'case-text md', html: caseHTML(q.case, metrics) }));
+  if (q.case) body.append(h('div', { class: 'case-text md', html: caseHTML(q.case, metrics), dataset: { hl: 'c' } }));
   const table = valuesTable(valueRows(q, metrics));
   if (table) body.append(table);
 

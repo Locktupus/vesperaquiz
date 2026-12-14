@@ -41,6 +41,8 @@ repositório é exatamente o que é servido. JavaScript em módulos ES nativos.
 | `tools/validate_quizzes.py` | Validador. Corre também no GitHub a cada push. |
 | `tools/icons.py` | Acrescenta ícones Phosphor ao sprite. |
 | `tools/kumo/` | Como atualizar o Kumo (só para quem mantém o site; nada corre no browser). |
+| `docs/QUESTION-FORMAT.md` | Especificação dos ficheiros de questões para outra IA (em inglês, conteúdo em pt-PT). Atualizar quando o formato mudar. |
+| `docs/TAXONOMY-PROMPT.md` | Prompt para outra IA criar ou alargar a `taxonomy.json` de uma disciplina, com perguntas sobre fontes e conteúdo. |
 
 Rotas: `#/`, `#/d/<disciplina>`, `#/d/<disciplina>/novo` (construtor, aceita
 filtros no endereço), `#/questoes`, `#/teste/<id>`, `#/resultado/<id>`,
@@ -98,9 +100,22 @@ o 4.º ano, juntar mais um objeto a `years`.
 - `icon`: nome de um ícone [Phosphor](https://phosphoricons.com/) presente em
   `assets/icons.svg`. Para um ícone novo: `python3 tools/icons.py <nome>`. O
   validador recusa nomes que não estejam no sprite.
-- `color`: cor da disciplina; o ícone é branco por cima, por isso tem de ter
-  contraste de pelo menos 3:1 com branco.
+- `color`: cor principal da disciplina (ícone na barra lateral, botões, texto
+  do topo dos cartões). Texto e ícones brancos vão por cima, por isso precisa
+  de contraste de pelo menos 4,5:1 com branco; o validador verifica.
+- `gradient` (opcional): quatro paragens hexadecimais, do escuro para o claro,
+  com a própria `color` em segundo lugar. Define o gradiente, a lavagem dos
+  cartões e as cores do padrão. Sem ele, as paragens calculam-se com o
+  desvio de matiz. Os pares (1 e 2) têm a mesma `color` e gradientes
+  diferentes. A primeira paragem não deve ser muito escura nem fugir da
+  família da cor: os padrões usam-na como fundo, e um rosa com a primeira
+  paragem ameixa passa a parecer roxo. Ver sempre a capa da disciplina
+  depois de mudar.
 - `count`: nunca à mão. `python3 tools/validate_quizzes.py --fix` atualiza-o.
+- `lastId`: o maior número de questão alguma vez usado na disciplina. Só
+  sobe (o `--fix` acerta-o quando aparece uma questão com número maior) e
+  nunca desce quando se apaga uma questão, para o número não voltar a ser
+  dado. O primeiro ID livre é `lastId + 1`.
 - `description`: uma ou duas frases sobre a disciplina; aparece na capa da
   disciplina e, enquanto não houver questões, no cartão do início.
 - **Disciplina em preparação**: `shards: []`, `count: 0` e uma
@@ -116,6 +131,15 @@ Os subtópicos têm o ID do pai como prefixo: `endocrino/tiroide`.
 **Uma etiqueta só pode ser usada numa questão se existir aqui.** Antes de criar
 uma etiqueta nova, procurar uma existente; o objetivo é um vocabulário pequeno
 e consistente, não uma etiqueta por questão.
+Cada valor tem `id`, `label`, opcionalmente `description` e, só nos tópicos
+pais, `children` (dois níveis no máximo; o validador recusa outros campos).
+A `description` (pt-PT, uma ou duas frases) é a regra de etiquetagem para
+quem gera questões: o que entra ali e para onde vai o conteúdo vizinho
+(«A fisiologia da dor vai para «Somatossensibilidade e dor».»). Nos filtros
+aparece só ao passar o rato. Todos os tópicos pais e todas as áreas devem
+ter uma; com `area`, todas as questões levam uma área. Origens por ordem
+cronológica (mais antiga primeiro), depois livros e compilações. Para criar
+ou alargar uma taxonomia: `docs/TAXONOMY-PROMPT.md`.
 
 ## Formato das questões
 
@@ -192,9 +216,15 @@ recusa sozinho mudanças de números, da primeira letra e de prefixos
 
 ## Gerar questões novas a partir de um PDF ou apontamentos
 
+A especificação completa, para dar a outra IA junto com a `taxonomy.json`,
+está em `docs/QUESTION-FORMAT.md`. Resumo:
+
 1. Ler `taxonomy.json` da disciplina e usar só etiquetas existentes; propor
    ao utilizador as que faltarem antes de as criar.
-2. Ver o maior ID da disciplina e continuar a numeração.
+2. Continuar a numeração a partir do primeiro ID livre (`lastId + 1`). No
+   site: Definições → «Dados para gerar questões», que mostra para cada
+   disciplina o ID, o prefixo e o primeiro ID livre (lidos do site publicado,
+   sem cache) e descarrega a taxonomia e esta especificação.
 3. Variar os formatos quando o conteúdo se presta: sequências pedem `order`,
    termos com vários pares pedem `cloze`, nomes únicos pedem `open`.
 4. Em cada `choice`, escrever `why` para todas as opções erradas e uma
@@ -264,8 +294,12 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
 - **Barra lateral**: a Sidebar do Kumo, recolhível para só ícones (botão no
   topo ou Ctrl/Cmd+B), com animação curta (170 ms). Distingue-se do conteúdo:
   fundo com um leve tom da marca, borda e sombra, item ativo em branco com
-  anel. O estado fica em `settings.sidebar`. No telemóvel há a barra de
-  separadores em baixo.
+  anel. O estado fica em `settings.sidebar`. Os grupos «1.º ano · 2.º sem.»
+  abrem e fecham no rótulo (`settings.sideGroups`, por grupo); sem escolha,
+  abre-se o que tem questões e fecha-se o que só tem disciplinas em
+  preparação. A disciplina aberta nunca fica escondida num grupo fechado, e
+  com a barra recolhida aparecem todos os ícones. O rodapé tem espaço por
+  baixo. No telemóvel há a barra de separadores em baixo.
 - **Hierarquia da cor**, sempre a mesma:
   1. *Identidade*: gradiente completo com o seu padrão. Só nas capas
      (`pageHeader({ cover })`, início e página da disciplina) e nos azulejos de
@@ -295,8 +329,7 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
   (faixas diagonais com linhas de luz), `colinas` (colinas em camadas sobre um
   horizonte com brilho), `relevo` (formas orgânicas em relevo com aresta de luz
   e grão), `veus` (fitas translúcidas sobrepostas), `riscas` (riscas onduladas
-  em diagonal, repetidas) e `arcos` (arcos largos concêntricos). Os cinco
-  últimos estão por usar, para as próximas disciplinas. Usar
+  em diagonal, repetidas) e `arcos` (arcos largos concêntricos). Usar
   `paintStyle(cor, padrão)` para pôr os dois num elemento; o padrão nunca
   aparece sem o seu gradiente.
 - **Anos e semestres** em todo o lado: o início mostra o curso em pastas
@@ -306,15 +339,16 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
   estatísticas agrupam por semestre.
 - Cada disciplina tem uma cor saturada em `subjects.json`. 1.º ano:
   Histologia e Embriologia `#D3125B` framboesa, Bioquímica Nutricional
-  `#2E7D32` verde (`bowl-food`), Fisiologia `#A8102E` bordéus. 2.º ano:
-  Genética `#0E7C86` petróleo (`dna`), Anatomia Patológica 1 e 2 `#7C4A2D` e
-  `#5E3A23` sépia (`magnifying-glass-plus`), Farmacologia 1 e 2 `#C2410C` e
-  `#9A3412` laranja e ferrugem (`pill`), Fisiopatologia 1 e 2 `#4D7C0F` e
-  `#3F6212` oliva (`pulse`), Neurociências `#A3127F` magenta (`brain`),
-  Introdução à Prática Clínica `#047857` esmeralda (`stethoscope`),
-  Microbiologia `#A16207` mostarda (`virus`). Escolher cores bem distintas
-  entre si e da marca; evitar índigo, violeta e azuis (são da marca). Texto
-  branco tem de ter contraste de pelo menos 4,5:1 sobre a cor.
+  `#2E7D32` verde (`bowl-food`), Fisiologia `#A8102E` bordéus. 2.º ano (escolhas
+  do utilizador): Genética `#0E7C86` petróleo (`dna`); Anatomia Patológica
+  `#C43C78` rosa (`magnifying-glass-plus`; 1 rosa a orquídea, 2 rosa a pêssego);
+  Farmacologia `#4A6A8C` azul acinzentado (`pill`; 1 até verde-mar, 2 até
+  areia); Fisiopatologia `#C8203F` carmim (`pulse`; 1 carmim a escarlate, 2
+  vinho a carmim); Neurociências `#A3127F` magenta (`brain`); Introdução à
+  Prática Clínica `#B45309` laranja (`stethoscope`, até amarelo-girassol);
+  Microbiologia `#0B7A5E` verde-azulado (`virus`, até verde-lima). Escolher cores bem distintas
+  entre si e da marca; evitar índigo e violeta. Texto branco tem de ter
+  contraste de pelo menos 4,5:1 sobre a cor.
 - Para pintar um elemento com a cor de uma disciplina:
   `style: accentStyle(cor)` (de `js/color.js`). Define `--accent`,
   `--accent-hi`, `--accent-lo`, `--accent-soft`, `--accent-mid`,
@@ -325,19 +359,52 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
 - Letra: a do sistema (a do Kumo). Tamanhos do Kumo passados a `rem` em
   `app.css`; no computador o tamanho base acompanha o ecrã. Não usar px fixos
   em layout.
-- Teste: um só cartão de cabeçalho com «Sair», a barra de ações («Marcar» e
-  «Descartar», este em vermelho e sempre com confirmação), azulejo da
-  disciplina, anel de progresso e barra com «5 / 20».
+- Teste: um só cartão de cabeçalho. No topo, «Sair» e as ações, botões
+  secundários do Kumo separados (`.qtool`; no telemóvel só ícone, 44 px):
+  «Marcar» (estrela dourada; marcada fica com fundo amarelo; guarda-se em
+  «Questões marcadas»), «Assinalar» (bandeira laranja; só neste teste, para
+  voltar a ela e rever no resultado, tecla F) e «Descartar» (ícone vermelho,
+  sempre com confirmação). No
+  corpo: azulejo da disciplina e o **relógio**: com tempo limite, contagem
+  decrescente num anel que se esvazia (vermelho nos últimos 10 % ou 5 min);
+  sem limite, só o tempo decorrido, sem anel. Em baixo, a barra «5 / 20».
+- **Lista de questões** (`qrail` em `quiz.js`): em ecrãs com 1100 px ou mais,
+  painel encostado à direita, de cima a baixo, como a barra lateral à
+  esquerda mas neutro (sem azul da marca, porque está dentro da cor da
+  disciplina). Recolhe-se até ficar só com os números (tecla M ou botão no
+  topo; fica em `settings.qrail`, recolhido por defeito); o conteúdo e o
+  rodapé do teste afastam-se dele (`--qside`). Expandido, cada linha tem
+  número, início do enunciado (duas linhas), bandeira se assinalada,
+  estrela se marcada e marca de estado (certa, errada, parcial, respondida,
+  por responder), nunca só por cor; recolhido, o número com as marcas nos
+  cantos. A atual vai com o número no gradiente. Em baixo, quantas faltam,
+  a dica do realce e «Terminar teste». Em ecrãs mais estreitos a mesma lista
+  abre numa folha pelo botão do rodapé, do mesmo tamanho que «Anterior».
 - **Questão** (`renderQuestion`): quatro partes, `q-top` (enunciado),
   `q-ctx` (imagem, caso, valores), `q-ans` (respostas) e `q-fb` (correção).
-  O enunciado vai sempre em cima, a toda a largura e em letra grande; é o
-  mais importante. A classe `layout-*` diz o que a questão tem:
-  `stem` (só enunciado: coluna central estreita; opções curtas em duas
-  colunas), `case`, `labs`, `image` e `image-case`. Na horizontal, com
-  contexto: contexto à esquerda, fixo ao descer e com deslocamento próprio,
-  respostas e correção à direita; as proporções mudam com o tipo (imagem
-  mais larga, só análises mais estreita). Na vertical: enunciado, contexto,
-  respostas, correção.
+  Lê-se primeiro o contexto: o enunciado, em letra grande, fica logo antes
+  das opções. A classe `layout-*` diz o que a questão tem: `stem` (só
+  enunciado: coluna central; opções curtas em duas colunas), `case`, `labs`,
+  `image` e `image-case`. Na vertical: contexto, enunciado, respostas,
+  correção. Na horizontal, quando a própria questão tem pelo menos 52 rem
+  de largura (container query em `.q-wrap`, porque as barras laterais tiram
+  espaço): contexto à esquerda, fixo ao descer e com deslocamento próprio;
+  enunciado, respostas e correção à direita; as proporções mudam com o tipo.
+  Mais estreito, empilha como na vertical.
+- **Opções de escolha múltipla**: cada opção é um `div` com papel de rádio
+  (ou caixa), e não um `<button>`, para o texto se poder selecionar; responde
+  a clique, Espaço, Enter e às teclas A–E/1–5, e ignora o clique que termina
+  uma seleção de texto. Cada uma tem um botão para a **riscar** (eliminar
+  mentalmente; texto riscado e esbatido), só enquanto não está corrigida.
+- **Realce** (`js/components/highlight.js`): selecionar texto no enunciado,
+  no caso, na tabela de valores, nas opções, nos porquês, na explicação ou
+  no raciocínio pinta-o a amarelo por trás (`mark.hl`); tocar num realce
+  apaga-o. As zonas têm `data-hl` com uma chave estável e os realces
+  guardam-se como intervalos de caracteres, por isso sobrevivem a cada novo
+  desenho. No ecrã tátil realça-se quando a seleção para de mudar.
+- Sessão de teste: além das respostas, guarda `flags` (assinaladas),
+  `strike` (opções riscadas) e `hl` (realces), só desse teste. O resultado
+  mostra as assinaladas (filtro «Assinaladas») e os realces.
 - **Correção** (`q-fb`): cartão com o veredito como cabeçalho (verde, vermelho
   ou âmbar, com ícone e texto), explicação, raciocínio recolhível e fonte em
   rodapé. Depois de responder, a página desce até o veredito ficar a um
@@ -348,20 +415,28 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
   por rever, marcadas). Na horizontal fica na coluna da direita, no topo;
   na vertical fica antes do conteúdo. Nada de contagens que não ajudam (n.º
   de disciplinas ou de questões).
+- Início: o ano escolhe-se em cartões (`yearPicker`, grupo de rádio): número
+  num azulejo da marca, nome do ano e o que tem; o escolhido fica com a
+  lavagem e o anel da marca.
 - Início: sem «teste aleatório» geral. As **predefinições** mostradas são só
   as das disciplinas do ano escolhido e dos semestres abertos (os semestres
   com disciplinas são pastas que se fecham). Um teste em curso aparece no
   cartão da disciplina, com o título e «X de N respondidas» ao lado de
   «Continuar teste»; só os testes sem disciplina têm faixa própria.
+- Dentro do teste usa-se menos a cor da disciplina: o topo do enunciado, o
+  topo da tabela de valores, as letras das opções, o painel da lista e o
+  relógio sem limite são neutros. A cor fica no cabeçalho do teste, no
+  cabeçalho do caso, na opção escolhida, no número da questão e no anel.
 - Casos clínicos (`js/components/case.js`): doente, texto e **uma só tabela
   de valores** com tudo junto: o que se lê do texto com o índice de
   `js/components/clinical.js` (sinais vitais, avaliação à cabeceira,
   antropometria, análises escritas no texto) e as análises do campo `labs`,
   em grupos separados por uma linha discreta. Cada linha: ícone, sigla, valor,
-  unidade e nota (ar ambiente, axilar, ortostatismo…). Um interruptor
-  «Referências» mostra ou esconde a coluna de referência e o «alto/baixo» das
-  análises (fica em `settings.caseRefs`). Nos sinais vitais nunca há «alto» ou
-  «baixo». No telemóvel a tabela desliza na horizontal.
+  unidade e nota (ar ambiente, axilar, ortostatismo…). A coluna de
+  referência tem só o intervalo, sem cores, ícones nem «alto/baixo» (a fonte
+  fica no título da célula). Um botão que diz o que faz, «Mostrar
+  referências» / «Esconder referências», mostra ou esconde a coluna (fica em
+  `settings.caseRefs`). No telemóvel a tabela desliza na horizontal.
 - Depois de responder, a altura da questão acompanha a mudança e a correção,
   as explicações e a referência entram por ordem com um desvanecer curto
   (`smoothRedraw` em `quiz.js`; nada com movimento reduzido).
@@ -386,6 +461,11 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
 - Alvos de toque de pelo menos 44 px (`app.css` alarga os do Kumo em ecrãs
   tácteis); estado nunca só por cor.
 - Sem números inventados: todas as estatísticas vêm das respostas reais.
+- Definições, «Atualizar e reiniciar»: «Recarregar» volta a pedir ao servidor
+  (sem cache) os ficheiros que a página carregou e recarrega, sem tocar no
+  progresso; «Apagar tudo» (com confirmação) corre `store.wipeEverything()`,
+  que apaga só as chaves do site (`vq2.*` e as antigas `mq_*`; no github.io
+  o localStorage é partilhado com outros projetos), e recarrega.
 - O teste guarda o tempo de cada questão (`session.times`); o resultado mostra
   o tempo médio por resposta (sem gráfico).
 

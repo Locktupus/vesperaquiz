@@ -20,6 +20,8 @@ const LETTERS = 'ABCDEFGHIJ';
  * @param o.onAnswer     (answer, {submit}) => void
  * @param o.onOverride   () => void   (aceitar uma resposta aberta como certa)
  * @param o.showMeta     mostrar tópico e origem
+ * @param o.struck       Set com as opções riscadas (índices originais)
+ * @param o.onStrike     (índice original) => void; sem isto não há botão de riscar
  */
 export function renderQuestion(o) {
   const { q, subject } = o;
@@ -28,9 +30,10 @@ export function renderQuestion(o) {
   const hasCaseText = !!q.case;
   const hasLabs = !!q.labs?.length;
   const hasCtx = hasImage || hasCaseText || hasLabs;
-  // Disposição conforme o conteúdo: o enunciado vai sempre em cima, a toda a
-  // largura; o contexto (imagem, caso, análises) e as respostas ficam lado a
-  // lado na horizontal e um a seguir ao outro na vertical.
+  // Disposição conforme o conteúdo. Lê-se primeiro o contexto (imagem, caso,
+  // análises) e o enunciado fica logo antes das opções: na vertical, um a
+  // seguir ao outro; na horizontal, contexto à esquerda e enunciado com as
+  // respostas à direita.
   const kind = !hasCtx ? 'stem' : hasImage && (hasCaseText || hasLabs) ? 'image-case' : hasImage ? 'image' : hasCaseText ? 'case' : 'labs';
   const shortChoices = q.type === 'choice' && q.choices.length >= 4 && q.choices.every((c) => c.text.length <= 60);
   const wrap = h('article', { class: `q layout-${kind}${shortChoices && !hasCtx ? ' short-choices' : ''}`, 'aria-labelledby': `p-${q.id}` });
@@ -46,8 +49,7 @@ export function renderQuestion(o) {
         badge('outline', FORMATS[formatOf(q)])) : h('span', { class: 'q-head' }),
       o.topRight || null));
   }
-  top.append(h('div', { class: 'q-prompt md', id: `p-${q.id}`, html: md(q.prompt) }));
-  wrap.append(top);
+  top.append(h('div', { class: 'q-prompt md', id: `p-${q.id}`, html: md(q.prompt), dataset: { hl: 'p' } }));
 
   /* contexto */
   if (hasCtx) {
@@ -61,6 +63,7 @@ export function renderQuestion(o) {
     if (hasCaseText || hasLabs) ctx.append(caseCard(q));
     wrap.append(ctx);
   }
+  wrap.append(top);
 
   /* respostas e correção */
   const body = { choice: choiceBody, cloze: clozeBody, open: openBody, order: orderBody }[q.type];
@@ -82,35 +85,54 @@ function choiceBody(o, locked) {
   const frag = [];
   if (multi && !locked) frag.push(h('p', { class: 'q-hint' }, 'Selecione todas as opções corretas.'));
 
+  const struck = o.struck || new Set();
   order.forEach((orig, pos) => {
     const c = q.choices[orig];
     const picked = chosen.has(orig);
-    let cls = `choice${multi ? ' multi' : ''}`, markIcon = null, srState = '';
+    const isStruck = !locked && struck.has(orig);
+    let cls = `choice${multi ? ' multi' : ''}${isStruck ? ' is-struck' : ''}`, markIcon = null, srState = '';
     if (locked) {
       const showUser = !!o.result;
       if (c.correct && (picked || !showUser)) { cls += ' is-correct'; markIcon = 'check-circle'; srState = 'Correta'; }
       else if (c.correct) { cls += ' is-missed'; markIcon = 'check-circle'; srState = 'Correta, não escolhida'; }
       else if (picked) { cls += ' is-wrong'; markIcon = 'x-circle'; srState = 'Errada, escolhida'; }
     }
-    const btn = h('button', {
-      type: 'button', class: cls, disabled: locked, dataset: { pos },
-      role: multi ? 'checkbox' : 'radio', 'aria-checked': String(picked),
+    // A opção é um elemento com papel de rádio (e não um <button>) para o texto
+    // se poder selecionar e realçar; responde a clique, Espaço e Enter.
+    const opt = h('div', {
+      class: cls, tabindex: locked ? null : '0', dataset: { pos },
+      role: multi ? 'checkbox' : 'radio', 'aria-checked': String(picked), 'aria-disabled': locked ? 'true' : null,
     },
       h('span', { class: 'letter', 'aria-hidden': 'true' }, LETTERS[pos]),
-      h('span', { class: 'ctext' }, h('span', { class: 'sr-only' }, `${LETTERS[pos]}. `), c.text),
+      h('span', { class: 'ctext', dataset: { hl: `o${orig}` } }, h('span', { class: 'sr-only' }, `${LETTERS[pos]}. `), c.text, isStruck ? h('span', { class: 'sr-only' }, ' (riscada)') : null),
       markIcon ? icon(markIcon, 'mark', srState) : h('span'),
-      locked && c.why && (o.result || o.reveal) ? h('span', { class: 'why' }, c.why) : null);
+      locked && c.why && (o.result || o.reveal) ? h('span', { class: 'why', dataset: { hl: `w${orig}` } }, c.why) : null);
     if (!locked) {
-      btn.addEventListener('click', () => {
+      const pick = () => {
         if (multi) {
           picked ? chosen.delete(orig) : chosen.add(orig);
           o.onAnswer([...chosen].sort(), { submit: false });
         } else {
           o.onAnswer([orig], { submit: !!o.immediate });
         }
+      };
+      opt.addEventListener('click', () => {
+        const sel = getSelection();
+        if (sel && !sel.isCollapsed && opt.contains(sel.anchorNode)) return; // a selecionar texto, não a responder
+        pick();
+      });
+      opt.addEventListener('keydown', (e) => {
+        if (e.key !== ' ' && e.key !== 'Enter') return;
+        e.preventDefault(); e.stopPropagation(); pick();
       });
     }
-    list.append(btn);
+    const strike = o.onStrike && !locked ? h('button', {
+      type: 'button', class: 'strike-btn', dataset: { orig }, 'aria-pressed': String(isStruck),
+      'aria-label': `${isStruck ? 'Voltar a mostrar' : 'Riscar'} a opção ${LETTERS[pos]}`,
+      title: isStruck ? 'Tirar o risco' : 'Riscar esta opção',
+      onclick: (e) => { e.stopPropagation(); o.onStrike(orig); },
+    }, icon('text-strikethrough')) : null;
+    list.append(h('div', { class: `choice-row${strike ? ' has-strike' : ''}` }, opt, strike));
   });
   frag.push(list);
   if (!locked && multi && o.immediate) frag.push(confirmButton(chosen.size > 0, () => o.onAnswer([...chosen].sort(), { submit: true })));
@@ -283,10 +305,10 @@ function feedback(o) {
     h('header', { class: 'verdict', role: result ? 'status' : null }, icon(ic), h('span', null, text)),
     q.explanation ? h('div', { class: 'fb-explain' },
       h('h3', null, icon('lightbulb'), 'Explicação'),
-      h('div', { class: 'md', html: md(q.explanation) })) : null,
+      h('div', { class: 'md', html: md(q.explanation), dataset: { hl: 'e' } })) : null,
     q.reasoning ? h('details', { class: 'fb-reasoning' },
       h('summary', null, icon('arrows-down-up'), 'Raciocínio passo a passo', icon('caret-down', 'chev')),
-      h('div', { class: 'md', html: md(q.reasoning) })) : null,
+      h('div', { class: 'md', html: md(q.reasoning), dataset: { hl: 'r' } })) : null,
     q.ref ? h('p', { class: 'fb-ref' }, icon('book-open'), h('span', null, q.ref)) : null);
 }
 

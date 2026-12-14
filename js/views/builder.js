@@ -27,7 +27,7 @@ export default async function builder(ctx) {
   }
   ctx.setTitle(`Novo teste, ${s.name}`);
   ctx.actionBar(true);
-  ctx.setAccent(s.color);
+  ctx.setAccent(s);
 
   /* estado inicial: predefinição, ligação partilhada ou vazio */
   let q = ctx.query;

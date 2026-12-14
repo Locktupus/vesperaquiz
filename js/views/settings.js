@@ -1,6 +1,7 @@
-import { h, icon, confirmDialog, toast, download, pickFile, plural, button, segmented, applyTextSize } from '../ui.js';
-import { badge, layerCard } from '../kumo.js';
-import { pageHeader, sectionHead, list, listRow } from '../components/blocks.js';
+import { h, icon, confirmDialog, toast, download, pickFile, plural, button, segmented, applyTextSize, sheet, copyText } from '../ui.js';
+import { K, badge, layerCard } from '../kumo.js';
+import { pageHeader, sectionHead, list, listRow, iconTile } from '../components/blocks.js';
+import { termLabel } from '../curriculum.js';
 import * as store from '../store.js';
 import { loadCatalog, resetCatalog } from '../data.js';
 import { buildImport } from '../legacy.js';
@@ -67,11 +68,12 @@ export default async function settingsView(ctx) {
   col.append(h('section', { class: 'section', 'aria-labelledby': 'h-content' },
     sectionHead({ title: 'Escrever questões', id: 'h-content', icon: 'stethoscope', sub: 'Referência para quem acrescenta casos clínicos ao banco.' }),
     layerCard({ tag: 'div', bodyClass: 'flush' }, list([
+      listRow({ onclick: () => generatorData(), lead: h('span', { class: 'row-icon' }, icon('file-code')), title: 'Dados para gerar questões', sub: 'Primeiro ID livre de cada disciplina, o ID da disciplina, a taxonomia e a especificação para outra IA.' }),
       listRow({ href: '#/valores', lead: h('span', { class: 'row-icon' }, icon('stethoscope')), title: 'Índice de valores clínicos', sub: 'Sinais vitais, escalas, antropometria e análises: como escrever e como aparecem.' }),
     ]))));
 
   /* atalhos */
-  const keys = [['1 a 5 ou A a E', 'Escolher uma opção'], ['Enter', 'Confirmar ou passar à seguinte'], ['← →', 'Questão anterior ou seguinte'], ['S', 'Marcar a questão'], ['M', 'Abrir o mapa de questões'], ['Ctrl B', 'Recolher ou expandir a barra lateral']];
+  const keys = [['1 a 5 ou A a E', 'Escolher uma opção'], ['Enter', 'Confirmar ou passar à seguinte'], ['← →', 'Questão anterior ou seguinte'], ['S', 'Marcar a questão (fica em «Questões marcadas»)'], ['F', 'Assinalar a questão só neste teste'], ['M', 'Abrir ou recolher a lista de questões'], ['Ctrl B', 'Recolher ou expandir a barra lateral']];
   col.append(h('section', { class: 'section', 'aria-labelledby': 'h-keys' },
     sectionHead({ title: 'Atalhos de teclado', id: 'h-keys', icon: 'keyboard' }),
     layerCard({ tag: 'div', bodyClass: 'flush' }, list(keys.map(([k, d]) => listRow({ title: d, chevron: false, trail: h('kbd', { class: 'kbd' }, k) }))))));
@@ -87,8 +89,126 @@ export default async function settingsView(ctx) {
         h('span', { class: 'grow' }, h('span', { class: 'row-title' }, 'Código e questões no GitHub')), icon('arrow-square-out', 'chev')),
     ]))));
 
+  /* reiniciar */
+  col.append(h('section', { class: 'section', 'aria-labelledby': 'h-reset' },
+    sectionHead({ title: 'Atualizar e reiniciar', id: 'h-reset', icon: 'arrow-clockwise', sub: 'Se uma novidade do site não aparecer, recarregue a versão mais recente. Reiniciar também apaga tudo o que o site guardou neste browser.' }),
+    layerCard({ tag: 'div' },
+      h('div', { class: 'reset-row' },
+        h('div', { class: 'grow' }, h('b', null, 'Recarregar a versão mais recente'), h('p', { class: K.text.secondary }, 'Volta a descarregar os ficheiros do site. O progresso fica.')),
+        button({ variant: 'secondary', icon: 'arrow-clockwise', onclick: () => refreshSite() }, 'Recarregar')),
+      h('div', { class: 'reset-row danger' },
+        h('div', { class: 'grow' }, h('b', null, 'Apagar tudo e reiniciar'), h('p', { class: K.text.secondary }, 'Apaga respostas, testes, marcadas, predefinições, bancos importados, definições e o progresso da versão antiga, e abre o site de novo como da primeira vez.')),
+        button({
+          variant: 'destructive', icon: 'trash', onclick: async () => {
+            const ok = await confirmDialog({
+              title: 'Apagar tudo e reiniciar o site?',
+              message: 'Apaga todas as respostas, testes, questões marcadas, predefinições, bancos importados, definições e o progresso da versão antiga deste browser. Não pode ser desfeito. Para guardar uma cópia, use antes «Exportar progresso».',
+              confirm: 'Apagar tudo', destructive: true,
+            });
+            if (!ok) return;
+            store.wipeEverything();
+            await refreshSite();
+          },
+        }, 'Apagar tudo')))));
+
   root.append(col);
   return root;
+}
+
+/* ---------- dados para gerar questões ---------- */
+
+// Tudo pedido de novo ao servidor (sem cache), para estar sempre atualizado
+// com o que está publicado, e não com o que esta página carregou antes.
+const fresh = (url) => fetch(url, { cache: 'no-cache' }).then((r) => {
+  if (!r.ok) throw new Error(`${url} respondeu ${r.status}`);
+  return r;
+});
+const pad = (n) => String(n).padStart(4, '0');
+
+/** Primeiro ID livre: a seguir ao maior já usado (lastId) e ao maior existente. */
+async function freeIdOf(subj) {
+  let top = Number.isInteger(subj.lastId) ? subj.lastId : 0;
+  const shards = await Promise.all((subj.shards || []).map((f) => fresh(`data/${subj.id}/${f}`).then((r) => r.json())));
+  let count = 0;
+  for (const sh of shards) {
+    for (const q of sh.questions || []) {
+      count++;
+      const m = /^[a-z]{2,4}-(\d+)$/.exec(q.id || '');
+      if (m) top = Math.max(top, Number(m[1]));
+    }
+  }
+  return { next: `${subj.prefix}-${pad(top + 1)}`, count };
+}
+
+async function generatorData() {
+  const body = h('div', { class: 'gen-data' }, h('p', { class: K.text.secondary }, 'A ler os dados publicados…'));
+  sheet({
+    title: 'Dados para gerar questões', body, wide: true,
+    foot: [
+      button({ variant: 'secondary', icon: 'download-simple', onclick: () => downloadFile('docs/TAXONOMY-PROMPT.md', 'TAXONOMY-PROMPT.md', 'text/markdown') }, 'Prompt para criar a taxonomia'),
+      button({ variant: 'secondary', icon: 'download-simple', onclick: () => downloadFile('docs/QUESTION-FORMAT.md', 'QUESTION-FORMAT.md', 'text/markdown') }, 'Especificação para a IA'),
+    ],
+  });
+  let catalog;
+  try { catalog = await fresh('data/subjects.json').then((r) => r.json()); }
+  catch { body.replaceChildren(h('p', null, 'Não foi possível ler as disciplinas. Verifique a ligação e tente de novo.')); return; }
+
+  const rows = catalog.subjects.map((subj) => {
+    const idCell = h('code', { class: 'gen-id' }, '…');
+    const meta = h('span', { class: 'gen-meta' }, `ID da disciplina: ${subj.id} · prefixo: ${subj.prefix}`);
+    const copyBtn = button({ variant: 'secondary', size: 'sm', icon: 'copy', disabled: true }, 'Copiar');
+    const row = h('div', { class: 'gen-row' },
+      iconTile(subj.icon, subj, subj.pattern, 'sm'),
+      h('div', { class: 'gen-main' },
+        h('b', null, subj.name),
+        meta,
+        h('span', { class: 'gen-term' }, termLabel(subj))),
+      h('div', { class: 'gen-next' }, h('span', null, 'Primeiro ID livre'), idCell),
+      h('div', { class: 'gen-actions' },
+        copyBtn,
+        button({ variant: 'secondary', size: 'sm', icon: 'download-simple', onclick: () => downloadFile(`data/${subj.id}/taxonomy.json`, `${subj.id}.taxonomy.json`) }, 'Taxonomia')));
+    freeIdOf(subj).then(({ next, count }) => {
+      idCell.textContent = next;
+      meta.textContent = `ID da disciplina: ${subj.id} · prefixo: ${subj.prefix} · ${plural(count, 'questão', 'questões')}`;
+      copyBtn.disabled = false;
+      copyBtn.addEventListener('click', async () => {
+        const text = `Disciplina: ${subj.name}\nID da disciplina: ${subj.id}\nPrefixo dos IDs: ${subj.prefix}\nPrimeiro ID livre: ${next}`;
+        toast((await copyText(text)) ? `Copiado: ${subj.name}, primeiro ID livre ${next}.` : 'Não foi possível copiar.');
+      });
+    }).catch(() => { idCell.textContent = 'erro'; });
+    return row;
+  });
+  body.replaceChildren(
+    h('p', { class: `${K.text.secondary} gen-intro` }, 'Para gerar questões noutra IA, dê-lhe a especificação, a taxonomia da disciplina e o primeiro ID livre. Os números vêm do site publicado neste momento: questões ainda por publicar não contam.'),
+    h('div', { class: 'gen-list' }, rows));
+}
+
+async function downloadFile(path, name, type = 'application/json') {
+  try {
+    const text = await fresh(path).then((r) => r.text());
+    download(name, text, type);
+  } catch { toast('Não foi possível descarregar o ficheiro.'); }
+}
+
+/**
+ * Recarrega o site com os ficheiros mais recentes: pede de novo ao servidor
+ * (sem cache) tudo o que esta página carregou, tira um eventual service worker
+ * deste caminho e abre o início.
+ */
+async function refreshSite() {
+  toast('A recarregar a versão mais recente…');
+  const base = new URL('./', location.href).href;
+  const urls = new Set([new URL('index.html', base).href]);
+  try {
+    for (const e of performance.getEntriesByType('resource')) if (e.name.startsWith(base)) urls.add(e.name.split('#')[0]);
+  } catch { /* ignorar */ }
+  try {
+    const regs = (await navigator.serviceWorker?.getRegistrations?.()) || [];
+    await Promise.all(regs.filter((r) => r.scope.startsWith(base)).map((r) => r.unregister()));
+  } catch { /* ignorar */ }
+  await Promise.all([...urls].map((u) => fetch(u, { cache: 'reload' }).catch(() => null)));
+  history.replaceState(null, '', `${location.pathname}${location.search}#/`);
+  location.reload();
 }
 
 export async function importBankFlow(ctx) {

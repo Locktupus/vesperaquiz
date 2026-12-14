@@ -5,6 +5,7 @@ import * as store from '../store.js';
 import { questionsByIds, subjectMeta, label } from '../data.js';
 import { sessionScore, createSession, grade, filtersToParams } from '../engine.js';
 import { renderQuestion } from '../components/question.js';
+import { applyHighlights } from '../components/highlight.js';
 import { plain } from '../md.js';
 
 export default async function results(ctx) {
@@ -29,7 +30,7 @@ export default async function results(ctx) {
     return r.score > 0 ? 'part' : 'bad';
   };
   const STATE = { ok: ['Certa', 'var(--ok)'], part: ['Parcial', 'var(--part)'], bad: ['Errada', 'var(--bad)'], none: ['Sem resposta', 'var(--none)'] };
-  if (meta) ctx.setAccent(meta.color);
+  if (meta) ctx.setAccent(meta);
 
   const root = h('div');
   root.append(button({ variant: 'ghost', size: 'sm', icon: 'caret-left', href: meta ? `#/d/${meta.id}` : '#/', class: 'backlink' }, meta ? meta.name : 'Início'));
@@ -93,10 +94,13 @@ export default async function results(ctx) {
 
   /* questões */
   let view = wrongIds.length ? 'wrong' : 'all';
+  // Assinaladas durante o teste (só deste teste), para rever depois.
+  const flags = new Set((s.flags || []).filter((id) => ids.includes(id)));
+  const inView = (id) => view === 'all' || (view === 'flag' ? flags.has(id) : view === 'wrong' ? !s.results[id]?.correct : s.results[id]?.correct);
   const list = h('div', { class: `${K.layerCard.root} qlist` });
   const drawList = () => {
-    const shown = ids.filter((id) => view === 'all' || (view === 'wrong' ? !s.results[id]?.correct : s.results[id]?.correct));
-    if (!shown.length) { list.replaceChildren(h('p', { class: `klist-row ${K.text.secondary}` }, view === 'wrong' ? 'Nenhuma errada.' : 'Nenhuma.')); return; }
+    const shown = ids.filter(inView);
+    if (!shown.length) { list.replaceChildren(h('p', { class: `klist-row ${K.text.secondary}` }, view === 'wrong' ? 'Nenhuma errada.' : view === 'flag' ? 'Nenhuma assinalada.' : 'Nenhuma.')); return; }
     list.replaceChildren(...shown.map((id) => {
       const i = s.ids.indexOf(id);
       const { q, subject } = map.get(id);
@@ -108,6 +112,7 @@ export default async function results(ctx) {
           h('span', { class: 'row-num' }, String(i + 1)),
           h('span', { class: 'grow' }, h('span', { class: 'qrow-text' }, plain(q.prompt)),
             h('span', { class: 'qrow-meta' }, h('span', { class: `state ${state[2]}` }, icon(state[0]), state[1]),
+              flags.has(id) ? h('span', { class: 'state flagged' }, icon('flag-fill'), 'Assinalada') : null,
               timeOf(id) != null ? h('span', { class: 'qtime' }, icon('timer'), fmtClock(timeOf(id))) : null)),
           icon('caret-down', 'chev')),
         body);
@@ -123,6 +128,7 @@ export default async function results(ctx) {
           },
         }));
         drawQ();
+        applyHighlights(body, s.hl?.[id]); // os realces feitos durante o teste
       });
       return det;
     }));
@@ -131,7 +137,7 @@ export default async function results(ctx) {
     sectionHead({ title: 'Questões', id: 'h-qs', icon: 'list-checks' }),
     h('div', { class: 'view-tabs' }, segmented({
       label: 'Mostrar', value: view,
-      options: [['wrong', `Erradas (${wrongIds.length})`], ['right', `Certas (${sc.correct})`], ['all', `Todas (${ids.length})`]],
+      options: [['wrong', `Erradas (${wrongIds.length})`], ['right', `Certas (${sc.correct})`], ...(flags.size ? [['flag', `Assinaladas (${flags.size})`]] : []), ['all', `Todas (${ids.length})`]],
       onChange: (v) => { view = v; drawList(); },
     })),
     list));
@@ -139,7 +145,7 @@ export default async function results(ctx) {
 
   function openQuestion(i) {
     const id = s.ids[i];
-    const shownNow = view === 'all' || (view === 'wrong' ? !s.results[id]?.correct : s.results[id]?.correct);
+    const shownNow = inView(id);
     if (!shownNow) {
       view = 'all';
       root.querySelector('.view-tabs [role="radio"]:last-child')?.click();
