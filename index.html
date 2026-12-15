@@ -28,6 +28,8 @@
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
+  <!-- Modo escuro (Definições): aplicado antes de desenhar, para a página não piscar a branco. -->
+  <script>try { if (JSON.parse(localStorage.getItem('vq2.settings') || '{}').theme === 'dark') { document.documentElement.dataset.mode = 'dark'; document.querySelector('meta[name="theme-color"]').content = '#0E1014'; } } catch (e) {}</script>
   <link rel="stylesheet" href="assets/kumo/kumo.css">
   <link rel="stylesheet" href="assets/app.css">
   <script type="module" src="js/main.js"></script>

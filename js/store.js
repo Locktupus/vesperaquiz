@@ -102,7 +102,7 @@ export function addPreset(p) {
 export function removePreset(id) { write(K.presets, read(K.presets, []).filter((p) => p.id !== id)); }
 
 /* ---------- definições ---------- */
-export function settings() { return { theme: 'auto', ...read(K.settings, {}) }; }
+export function settings() { return { theme: 'light', ...read(K.settings, {}) }; }
 export function setSetting(k, v) { write(K.settings, { ...settings(), [k]: v }); }
 
 /* ---------- bancos importados pelo utilizador ---------- */

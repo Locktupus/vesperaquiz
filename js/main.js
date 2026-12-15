@@ -1,5 +1,5 @@
 // Arranque, navegação e moldura da aplicação.
-import { h, icon, toast, emptyState, subjectTile, button, applyTextSize } from './ui.js';
+import { h, icon, toast, emptyState, subjectTile, button, applyTextSize, applyTheme } from './ui.js';
 import { K, input as kinput } from './kumo.js';
 import { applyAccent, paintStyle, BRAND, BRAND_PATTERN } from './color.js';
 import { groupSubjects, yearLabel, semesterShort } from './curriculum.js';
@@ -17,6 +17,7 @@ const ROUTES = [
   [/^\/estatisticas\/?$/, () => import('./views/stats.js'), 'stats'],
   [/^\/definicoes\/?$/, () => import('./views/settings.js'), 'settings'],
   [/^\/valores\/?$/, () => import('./views/clinical.js'), 'settings'],
+  [/^\/partilha\/?$/, () => import('./views/share.js'), 'home'],
 ];
 
 const NAV = [
@@ -288,6 +289,7 @@ async function injectIcons() {
 async function boot() {
   await injectIcons();
   applyTextSize(store.settings().textSize);
+  applyTheme(store.settings().theme);
   buildShell();
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   addEventListener('hashchange', render);

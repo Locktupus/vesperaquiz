@@ -6,6 +6,7 @@ import { commit, grade, isAnswered, choiceOrder } from '../engine.js';
 import { renderQuestion } from '../components/question.js';
 import { applyHighlights, attachHighlighter } from '../components/highlight.js';
 import { list, listRow } from '../components/blocks.js';
+import { shareSheet } from '../share.js';
 
 export default async function quiz(ctx) {
   const [sid] = ctx.params;
@@ -51,6 +52,7 @@ export default async function quiz(ctx) {
   s.hl = s.hl || {};
   const starBtn = button({ variant: 'secondary', class: 'qtool star', 'aria-pressed': 'false', title: 'Marcar para rever em «Questões marcadas» (S)', onclick: () => toggleStar() }, icon('star'), h('span', { class: 'tool-label' }, 'Marcar'));
   const flagBtn = button({ variant: 'secondary', class: 'qtool flag', 'aria-pressed': 'false', title: 'Assinalar só neste teste, para voltar a ela (F)', onclick: () => toggleFlag() }, icon('flag'), h('span', { class: 'tool-label' }, 'Assinalar'));
+  const shareBtn = button({ variant: 'secondary', class: 'qtool share', title: 'Partilhar este teste para outra pessoa o fazer também', 'aria-label': 'Partilhar este teste', 'aria-haspopup': 'dialog', onclick: () => shareSheet({ subject: s.subject, title: s.title, ids: s.ids, seed: s.seed, mode: immediate ? 'treino' : 'exame', timer: s.config.timer || 0, pos: s.cur }) }, icon('share-network'), h('span', { class: 'tool-label' }, 'Partilhar'));
   const discardBtn = button({ variant: 'secondary', class: 'qtool discard', title: 'Descartar este teste', onclick: () => discard() }, icon('trash'), h('span', { class: 'tool-label' }, 'Descartar'));
   const prevBtn = button({ variant: 'secondary', size: 'lg', icon: 'caret-left', class: 'prev', 'aria-label': 'Questão anterior', onclick: () => go(s.cur - 1) }, h('span', { class: 'prev-label' }, 'Anterior'));
   let mainBtn = button({ variant: 'primary', size: 'lg', class: 'next' });
@@ -88,7 +90,7 @@ export default async function quiz(ctx) {
     h('section', { class: `${K.layerCard.root} quiz-head`, 'aria-labelledby': 'quiz-title' },
       h('div', { class: `${K.layerCard.secondary} kcard-head runner-nav` },
         button({ variant: 'ghost', size: 'sm', icon: 'caret-left', href: exitHref, class: 'backlink', onclick: () => { save(); toast('Progresso guardado. Pode continuar mais tarde.'); } }, 'Sair', h('span', { class: 'sr-only' }, ' do teste (o progresso fica guardado)')),
-        h('div', { class: 'tools', role: 'toolbar', 'aria-label': 'Ações do teste' }, starBtn, flagBtn, discardBtn)),
+        h('div', { class: 'tools', role: 'toolbar', 'aria-label': 'Ações do teste' }, starBtn, flagBtn, shareBtn, discardBtn)),
       h('div', { class: `${K.layerCard.primary} quiz-head-in` },
         headTile,
         h('div', { class: 'quiz-head-text' }, h('div', { id: 'quiz-title' }, headTitle), headSub, h('div', { class: 'quiz-chips' }, chips)),

@@ -7,6 +7,7 @@ import { sessionScore, createSession, grade, filtersToParams, pointsOf } from '.
 import { renderQuestion } from '../components/question.js';
 import { applyHighlights } from '../components/highlight.js';
 import { plain } from '../md.js';
+import { shareSheet } from '../share.js';
 
 export default async function results(ctx) {
   const [sid] = ctx.params;
@@ -78,6 +79,7 @@ export default async function results(ctx) {
       variant: 'secondary', icon: 'shuffle',
       href: `#/d/${meta.id}/novo?${(() => { const p = filtersToParams(s.config.filters); p.set('n', s.config.n); p.set('m', s.config.mode); p.set('c', s.config.feedback === 'fim' ? 'fim' : 'imediata'); if (s.config.timer) p.set('tm', s.config.timer); return p; })()}`,
     }, 'Novo teste igual') : null,
+    button({ variant: 'secondary', icon: 'share-network', 'aria-haspopup': 'dialog', onclick: () => shareSheet({ subject: s.subject, title: s.title, ids: s.ids, seed: s.seed, mode: s.config.feedback === 'fim' ? 'exame' : 'treino', timer: s.config.timer || 0 }) }, 'Partilhar teste'),
     button({ variant: 'secondary', href: meta ? `#/d/${meta.id}` : '#/' }, 'Concluir'));
   root.append(actions);
 

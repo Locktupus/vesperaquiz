@@ -24,7 +24,7 @@ repositório é exatamente o que é servido. JavaScript em módulos ES nativos.
 | `favicon.png`, `assets/favicon.svg`, `assets/icon-*.png`, `assets/apple-touch-icon.png` | Ícones: o azulejo da marca (gradiente e livro). |
 | `assets/og-image.jpg` | Imagem da pré-visualização quando se partilha a ligação (1200×630). |
 | `assets/kumo/kumo.css` | CSS do Kumo (Cloudflare, MIT), copiado tal como vem. Não editar. |
-| `assets/app.css` | Moldura e partes próprias do site, sobre os tokens do Kumo. Só modo claro. |
+| `assets/app.css` | Moldura e partes próprias do site, sobre os tokens do Kumo. Modo claro e, no fim, o bloco do modo escuro. |
 | `assets/icons.svg` | Sprite de ícones Phosphor (licença em `assets/LICENSE-phosphor.txt`). |
 | `js/kumo-classes.js` | Classes exatas de cada componente do Kumo, geradas. Não editar à mão. |
 | `js/kumo.js` | Componentes do Kumo em DOM simples: botão, cartão, separadores… |
@@ -37,6 +37,7 @@ repositório é exatamente o que é servido. JavaScript em módulos ES nativos.
 | `js/match.js` | Correção tolerante das respostas abertas. |
 | `js/store.js` | Tudo o que é guardado no browser (localStorage). |
 | `js/legacy.js` | Importação de ficheiros e recuperação do progresso da versão antiga. |
+| `js/share.js` | Partilhar um teste: codifica as questões, a ordem, o modo e o tempo numa ligação (`#/partilha?…`) e mostra a folha «Partilhar teste». |
 | `js/images.js` | Imagens das questões: figura com ampliação, imagens embutidas, IndexedDB dos bancos importados. |
 | `js/components/` | Questão (todos os formatos), caso clínico, filtros e blocos de página. |
 | `js/components/clinical.js` | Índice de valores clínicos (o que o caso clínico reconhece no texto). |
@@ -53,7 +54,8 @@ repositório é exatamente o que é servido. JavaScript em módulos ES nativos.
 
 Rotas: `#/`, `#/d/<disciplina>`, `#/d/<disciplina>/novo` (construtor, aceita
 filtros no endereço), `#/questoes`, `#/teste/<id>`, `#/resultado/<id>`,
-`#/estatisticas`, `#/definicoes`, `#/valores` (índice de valores clínicos).
+`#/estatisticas`, `#/definicoes`, `#/valores` (índice de valores clínicos),
+`#/partilha?…` (teste partilhado).
 O início aceita `?ano=2` para abrir num ano.
 
 ## Como os dados estão organizados
@@ -318,7 +320,17 @@ IDs estáveis, tentativas com data, importação por união.
 Tudo usa os estilos do [Kumo](https://kumo-ui.com/) (sistema de design da
 Cloudflare), **sem React e sem passo de compilação**, e ícones
 [Phosphor](https://phosphoricons.com/). Manter assim: é escolha do utilizador.
-**Só modo claro** (`data-mode="light"` em `index.html`).
+**Modo claro por defeito**; o modo escuro liga-se em Definições → Aparência
+(`settings.theme`: `light` ou `dark`; nunca segue o sistema sozinho). Muda
+`data-mode` em `<html>`: um pequeno script em `index.html` aplica-o antes de
+desenhar (para não piscar a branco) e `applyTheme` (`ui.js`) faz o resto.
+Os tokens do Kumo para `[data-mode=dark]` estão numa `@layer` e perdem para
+`app.css`, por isso o bloco «modo escuro» no fim de `app.css` repete os
+tokens que mudámos e acerta as cores fixas da moldura. Os tons da cor de cada
+disciplina (`--accent-soft`, `-ink`, `-wash`) calculam-se em `js/color.js`,
+que também lê o modo (`isDark`); por isso mudar o modo volta a desenhar a
+página. Gradientes, padrões e cores dos botões não mudam. Ao acrescentar uma
+cor fixa a `app.css`, acrescentar também a do modo escuro.
 
 - **Contraste**: o texto secundário do Kumo (`--text-color-kumo-subtle`) está
   redefinido em `app.css` como `#62656B`, para ter pelo menos 4,5:1 sobre o
@@ -433,7 +445,8 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
   número, início do enunciado (duas linhas), bandeira se assinalada,
   estrela se marcada e marca de estado (certa, errada, parcial, respondida,
   por responder), nunca só por cor; recolhido, o número com as marcas nos
-  cantos. A atual vai com o número no gradiente. Em baixo, quantas faltam,
+  cantos. O número e o círculo à volta ficam sempre neutros: só a marca diz
+  se está certa ou errada. A atual vai com o número no gradiente. Em baixo, quantas faltam,
   a dica dos atalhos (só com teclado) e «Terminar teste». Em ecrãs mais estreitos a mesma lista
   abre numa folha pelo botão do rodapé, do mesmo tamanho que «Anterior».
 - **Questão** (`renderQuestion`): quatro partes, `q-top` (enunciado),
@@ -496,6 +509,9 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
 - Depois de responder, a altura da questão acompanha a mudança e a correção,
   as explicações e a referência entram por ordem com um desvanecer curto
   (`smoothRedraw` em `quiz.js`; nada com movimento reduzido).
+- Construtor: por defeito o teste leva **todas** as questões que os filtros
+  deixam (sem `n` no endereço; `cfg.all`); escolher um número menor fixa-o.
+  As predefinições sem `n` também levam todas.
 - Construtor: só um «Começar» visível; a barra fixa em baixo some quando o
   botão do painel está no ecrã.
 - Construtor, opções: um só **Modo**, em dois cartões (Treino: correção e
@@ -506,9 +522,20 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
   atalhos «Sem limite», 30, 45, 60 e 90 min; e o **ritmo** (tempo por
   questão) com atalhos de 1, 1,5, 2 e 2,5 min por questão, que calculam o
   tempo total arredondado a 5 min.
+- **Partilhar um teste** (`js/share.js`): «Partilhar» no cabeçalho do teste,
+  «Partilhar teste» no resultado e no construtor abrem a mesma folha, com a
+  ligação para copiar ou enviar (`navigator.share`) e, a meio do teste,
+  «Começar na questão N». A ligação leva o conjunto de questões (bits por
+  prefixo, em base64url), a semente (mesma ordem das opções), o modo, o
+  tempo e o título; não leva respostas. Os testes novos nascem com a ordem
+  canónica (`canonicalOrder` em `engine.js`, usada por `pickIds`), por isso a
+  ordem sai da semente; senão vai explícita (`o`). `#/partilha` mostra o
+  teste e começa-o com a mesma semente; a sessão guarda `share` (a chave da
+  ligação), e voltar a abrir a ligação oferece «Continuar teste» ou «Ver o
+  meu resultado». Não mudar o formato da ligação sem continuar a ler o antigo.
 - Um teste em curso pode ser descartado no próprio teste (cabeçalho e mapa de
   questões) e nas faixas «Teste em curso» da disciplina (`discardButton`).
-- O modo escuro do sistema não pode trazer cores: o gerador do Kumo retira as
+- O modo escuro do sistema (não o do site) não pode trazer cores: o gerador do Kumo retira as
   variantes `dark:` das classes, e `-webkit-tap-highlight-color` está desligado
   (o realce azul do toque aparecia por baixo da cor da disciplina).
 - Foco: só se move o foco por código quando a pessoa usa o teclado

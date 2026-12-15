@@ -1,4 +1,4 @@
-import { h, icon, confirmDialog, toast, download, pickFile, plural, button, segmented, applyTextSize, sheet, copyText, SHORTCUTS } from '../ui.js';
+import { h, icon, confirmDialog, toast, download, pickFile, plural, button, segmented, applyTextSize, applyTheme, toggleSwitch, sheet, copyText, SHORTCUTS } from '../ui.js';
 import { K, badge, layerCard } from '../kumo.js';
 import { pageHeader, sectionHead, list, listRow, iconTile } from '../components/blocks.js';
 import { termLabel } from '../curriculum.js';
@@ -17,9 +17,19 @@ export default async function settingsView(ctx) {
 
   /* aparência */
   col.append(h('section', { 'aria-labelledby': 'h-look' },
-    sectionHead({ title: 'Tamanho do texto', id: 'h-look', icon: 'text-aa', sub: 'Aumenta tudo por igual: texto, botões e espaços. Fica guardado neste browser.' }),
-    layerCard({ tag: 'div' },
-      h('div', { class: 'option-row flush' }, h('span', { id: 'lbl-size' }, 'Tamanho'),
+    sectionHead({ title: 'Aparência', id: 'h-look', icon: 'text-aa', sub: 'O tamanho do texto aumenta tudo por igual: texto, botões e espaços. Tudo fica guardado neste browser.' }),
+    layerCard({ tag: 'div', class: 'look-card' },
+      h('div', { class: 'option-row flush' }, h('span', { class: 'opt-label' }, icon('moon'), 'Modo escuro'),
+        toggleSwitch({
+          label: 'Modo escuro', checked: store.settings().theme === 'dark',
+          onChange: (on) => {
+            store.setSetting('theme', on ? 'dark' : 'light');
+            applyTheme(on ? 'dark' : 'light');
+            // Os tons das disciplinas calculam-se ao desenhar: desenha-se outra vez.
+            ctx.navigate(location.hash, { replace: true });
+          },
+        })),
+      h('div', { class: 'option-row flush' }, h('span', { id: 'lbl-size' }, 'Tamanho do texto'),
         segmented({
           label: 'Tamanho do texto', value: store.settings().textSize || 'm',
           options: [['m', 'Normal'], ['l', 'Grande'], ['xl', 'Muito grande']],

@@ -288,7 +288,7 @@ export function presetCard(ctx, s, p) {
   const live = Array.isArray(s.questions);
   const filters = { ...EMPTY_FILTERS, ...p.filters };
   const count = live ? filterQuestions(s.questions, filters).length : null;
-  const n = live ? Math.min(p.n || 20, count) : (p.n || 20);
+  const n = live ? Math.min(p.n || count, count) : p.n;
   let busy = false;
   const start = async () => {
     if (busy) return;
@@ -298,7 +298,7 @@ export function presetCard(ctx, s, p) {
       const pool = filterQuestions(full.questions, filters);
       if (!pool.length) { toast('Esta predefinição não tem questões disponíveis.'); return; }
       const seed = newSeed();
-      const nn = Math.min(p.n || 20, pool.length);
+      const nn = Math.min(p.n || pool.length, pool.length);
       const sess = createSession({
         subject: s.id, title: p.name, ids: pickIds(pool, nn, seed),
         config: { filters, n: nn, mode: p.mode || 'treino', feedback: p.mode === 'exame' ? 'fim' : 'imediato', timer: p.timer || 0, seed },
@@ -344,7 +344,7 @@ function chooseSubject(ctx, subjects) {
 }
 
 export function presetSummary(p) {
-  const parts = [`${p.n || 20} questões`, p.mode === 'exame' ? 'modo exame' : 'modo treino'];
+  const parts = [p.n ? `${p.n} questões` : 'todas as questões', p.mode === 'exame' ? 'modo exame' : 'modo treino'];
   if (p.timer) parts.push(`${p.timer} min`);
   return parts.join(', ');
 }

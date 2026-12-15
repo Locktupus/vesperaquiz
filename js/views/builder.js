@@ -1,4 +1,4 @@
-import { h, icon, stepper, plural, sheet, toast, copyText, button, subjectTile } from '../ui.js';
+import { h, icon, stepper, plural, sheet, toast, button, subjectTile } from '../ui.js';
 import { K, layerCard, input as kinput, field } from '../kumo.js';
 import { pageHeader } from '../components/blocks.js';
 import { termLabel } from '../curriculum.js';
@@ -6,6 +6,7 @@ import * as store from '../store.js';
 import { loadSubject, label, topicPath } from '../data.js';
 import { filterQuestions, filtersFromParams, filtersToParams, createSession, pickIds, newSeed, EMPTY_FILTERS } from '../engine.js';
 import { filterPanel } from '../components/filters.js';
+import { shareSheet } from '../share.js';
 
 /* Ritmos de exame (minutos por questão) para calcular o tempo total. */
 const PACES = [[1, '1 min'], [1.5, '1,5 min'], [2, '2 min'], [2.5, '2,5 min']];
@@ -37,7 +38,8 @@ export default async function builder(ctx) {
     if (p) {
       presetName = p.name;
       q = filtersToParams({ ...EMPTY_FILTERS, ...p.filters });
-      q.set('n', p.n || 20); q.set('m', p.mode || 'treino');
+      if (p.n) q.set('n', p.n);
+      q.set('m', p.mode || 'treino');
       if (p.timer) q.set('tm', p.timer);
       q.set('nome', p.name);
     }
@@ -45,7 +47,9 @@ export default async function builder(ctx) {
   presetName = presetName || q.get('nome');
   const f = filtersFromParams(q);
   const cfg = {
-    n: Math.max(1, +q.get('n') || 20),
+    // Sem número no endereço, o teste leva todas as questões que os filtros deixam.
+    all: !(+q.get('n') > 0),
+    n: Math.max(1, +q.get('n') || 1),
     mode: q.get('m') === 'exame' ? 'exame' : 'treino',
     timer: +q.get('tm') > 0 ? snap5(+q.get('tm')) : 0,
     seed: q.get('s') ? +q.get('s') : null,
@@ -55,7 +59,8 @@ export default async function builder(ctx) {
 
   const syncUrl = () => {
     const p = filtersToParams(f);
-    p.set('n', cfg.n); p.set('m', cfg.mode);
+    if (!cfg.all) p.set('n', cfg.n);
+    p.set('m', cfg.mode);
     if (cfg.timer) p.set('tm', cfg.timer);
     if (cfg.seed != null) p.set('s', cfg.seed);
     if (presetName) p.set('nome', presetName);
@@ -72,7 +77,8 @@ export default async function builder(ctx) {
   const countEl = h('span', { class: 'summary-num', 'aria-live': 'polite' });
   const countLabel = h('span', { class: 'muted' });
   const startBtns = [];
-  const nStepper = stepper({ value: cfg.n, min: 1, max: 999, label: 'Número de questões', onChange: (v) => { cfg.n = v; update(); } });
+  const nStepper = stepper({ value: cfg.all ? Math.max(1, s.questions.length) : cfg.n, min: 1, max: 999, label: 'Número de questões',
+    onChange: (v) => { cfg.n = v; cfg.all = v >= pool().length; update(); } });
   const quick = h('div', { class: 'quick-n' });
   const timeBox = h('div', { class: 'time-box' });
 
@@ -81,10 +87,12 @@ export default async function builder(ctx) {
     const n = pool().length;
     countEl.textContent = n;
     countLabel.textContent = n === 1 ? 'questão corresponde aos filtros' : 'questões correspondem aos filtros';
-    nStepper.setMax(Math.max(1, n));
+    if (cfg.all) cfg.n = Math.max(1, n);
     const take = Math.min(cfg.n, n);
-    quick.replaceChildren(...[...[10, 20, 40].filter((x) => x < n).map((x) => button({ variant: 'secondary', size: 'sm', class: 'toggle', 'aria-pressed': String(cfg.n === x), onclick: () => { nStepper.setValue(x); } }, String(x))),
-      n ? button({ variant: 'secondary', size: 'sm', class: 'toggle', 'aria-pressed': String(cfg.n >= n), onclick: () => nStepper.setValue(n) }, `Todas (${n})`) : null].filter(Boolean));
+    nStepper.setMax(Math.max(1, n), true);
+    nStepper.setValue(Math.max(1, take), true);
+    quick.replaceChildren(...[...[10, 20, 40].filter((x) => x < n).map((x) => button({ variant: 'secondary', size: 'sm', class: 'toggle', 'aria-pressed': String(!cfg.all && cfg.n === x), onclick: () => { nStepper.setValue(x); } }, String(x))),
+      n ? button({ variant: 'secondary', size: 'sm', class: 'toggle', 'aria-pressed': String(cfg.all || cfg.n >= n), onclick: () => { cfg.all = true; update(); } }, `Todas (${n})`) : null].filter(Boolean));
     startBtns.forEach((b) => {
       b.disabled = n === 0;
       b.querySelector('.start-label').textContent = n === 0 ? 'Nenhuma questão' : `Começar com ${plural(take, 'questão', 'questões')}`;
@@ -178,14 +186,16 @@ export default async function builder(ctx) {
       h('div', { class: 'btn-row' },
         button({ variant: 'secondary', icon: 'star', class: 'grow', onclick: () => savePreset(s, f, cfg, (name) => { presetName = name; syncUrl(); }) }, 'Guardar predefinição'),
         button({
-          variant: 'secondary', icon: 'link', class: 'grow',
-          onclick: async () => {
+          variant: 'secondary', icon: 'share-network', class: 'grow', 'aria-haspopup': 'dialog',
+          // Fixa a semente: quem recebe a ligação e quem carrega em «Começar» fazem o mesmo teste.
+          onclick: () => {
+            const list = pool();
+            if (!list.length) return;
             if (cfg.seed == null) cfg.seed = newSeed();
             syncUrl();
-            const ok = await copyText(location.href);
-            toast(ok ? (f.status === 'all' ? 'Ligação copiada. Quem a abrir recebe as mesmas questões.' : 'Ligação copiada, com os mesmos filtros.') : 'Não foi possível copiar a ligação.');
+            shareSheet({ subject: s.id, title: presetName || titleFor(s, f), ids: pickIds(list, Math.min(cfg.n, list.length), cfg.seed), seed: cfg.seed, mode: cfg.mode, timer: cfg.timer });
           },
-        }, 'Copiar ligação'))));
+        }, 'Partilhar teste'))));
 
   const actionBar = h('div', { class: 'action-bar' }, makeStart('grow'));
   root.append(h('div', { class: 'builder' }, h('div', null, panel), h('aside', null, options)), actionBar);
@@ -221,7 +231,7 @@ function savePreset(s, f, cfg, onSaved) {
   const save = () => {
     const name = input.value.trim();
     if (!name) { error.textContent = 'Dê um nome à predefinição.'; input.focus(); return; }
-    store.addPreset({ subject: s.id, name, filters: structuredClone({ topic: f.topic, area: f.area, source: f.source, format: f.format, status: f.status }), n: cfg.n, mode: cfg.mode, timer: cfg.timer });
+    store.addPreset({ subject: s.id, name, filters: structuredClone({ topic: f.topic, area: f.area, source: f.source, format: f.format, status: f.status }), n: cfg.all ? null : cfg.n, mode: cfg.mode, timer: cfg.timer });
     sh.close(); onSaved(name);
     toast(`«${name}» guardada. Aparece no início e na página da disciplina.`);
   };

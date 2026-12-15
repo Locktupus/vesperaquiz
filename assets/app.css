@@ -1034,10 +1034,6 @@ details.term:not(.is-empty):not([open]) > summary > .icon:first-of-type { color:
 .qr-mark.ok { background: var(--ok); }
 .qr-mark.bad { background: var(--bad); }
 .qr-mark.part { background: var(--part); }
-.qr-item.is-ok .qr-num { background: var(--ok-soft); color: var(--ok-ink); }
-.qr-item.is-bad .qr-num { background: var(--bad-soft); color: var(--bad-ink); }
-.qr-item.is-part .qr-num { background: var(--part-soft); color: var(--part-ink); }
-.qr-item.is-answered .qr-num { background: oklch(0% 0 0 / 0.1); color: var(--text-color-kumo-strong); }
 .qr-item.is-current { background: #FFFFFF; box-shadow: 0 0 0 1px oklch(0% 0 0 / 0.12), 0 1px 3px oklch(0% 0 0 / 0.08); }
 .qr-item.is-current .qr-num { background: var(--accent); background-image: var(--grad-accent); color: #fff; }
 .qr-item.is-current .qr-text { color: var(--text-color-kumo-strong); font-weight: 600; }
@@ -1145,8 +1141,118 @@ mark.hl:hover { background: #FFD43B; }
   .gen-actions { grid-column: 2; }
 }
 
-/* ---------- várias corretas: regra dos pontos e conta na correção ---------- */
+/* ---------- várias corretas: indicação antes de responder ---------- */
 .multi-hint { display: flex; gap: 0.5rem; align-items: flex-start; padding: 0.6rem 0.75rem; border-radius: 0.6rem; background: var(--color-kumo-elevated); box-shadow: inset 0 0 0 1px var(--color-kumo-hairline); color: var(--text-color-kumo-default); line-height: 1.4; }
 .multi-hint .icon { width: 1.1rem; height: 1.1rem; flex: none; margin-top: 0.1rem; color: var(--text-color-kumo-subtle); }
 .multi-hint b { font-weight: 600; color: var(--text-color-kumo-strong); }
 .feedback .verdict { flex-wrap: wrap; }
+
+/* ---------- partilhar um teste ---------- */
+.share-body { display: grid; gap: var(--s4); }
+.share-body > p:first-child { margin: 0; line-height: 1.5; color: var(--text-color-kumo-default); }
+.share-url { width: 100%; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--text-sm); }
+.share-note { display: flex; gap: 0.4rem; align-items: center; margin: 0; font-size: var(--text-sm); color: var(--text-color-kumo-subtle); }
+.share-note .icon { width: 1rem; height: 1rem; flex: none; }
+.share-page { max-width: 46rem; }
+.share-page .share-missing { margin-bottom: var(--s4); }
+.share-card-body { display: grid; gap: var(--s4); padding: var(--s5); }
+.share-chips { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.share-chips .icon { width: 0.9rem; height: 0.9rem; color: var(--text-color-kumo-subtle); }
+@media (max-width: 640px) { .share-card .btn-row > * { flex: 1 1 100%; } }
+.share-state { display: flex; gap: 0.5rem; align-items: center; margin: 0; color: var(--text-color-kumo-default); }
+.share-state .icon { width: 1.1rem; height: 1.1rem; flex: none; color: var(--accent); }
+
+/* ---------- modo escuro (Definições → Aparência; nunca é o padrão) ----------
+   Os tokens do Kumo para [data-mode=dark] ficam numa @layer, e este ficheiro
+   ganha-lhes: por isso os tokens que mudámos acima repetem-se aqui. Os tons da
+   cor de cada disciplina vêm de js/color.js, que também sabe o modo. Os
+   gradientes, os padrões e as cores dos botões não mudam. */
+html[data-mode="dark"] {
+  color-scheme: dark;
+  --color-kumo-canvas: #0E1014;
+  --color-kumo-base: #181A1F;
+  --color-kumo-elevated: #14161A;
+  --color-kumo-recessed: #111317;
+  --color-kumo-tint: #23262C;
+  --color-kumo-line: #343841;
+  --color-kumo-hairline: #272A31;
+  --color-kumo-overlay: #1F2227;
+  --text-color-kumo-default: #E6E8EC;
+  --text-color-kumo-strong: #F6F7F9;
+  --text-color-kumo-subtle: #9DA3AD;
+  --text-color-kumo-placeholder: #7C828C;
+  --color-kumo-brand: #1548E8;
+  --color-kumo-brand-hover: #2F5FF0;
+
+  --accent: #4F7DE8;
+  --accent-soft: #142237;
+  --accent-mid: #25344A;
+  --accent-ink: #6090FD;
+  --accent-wash: linear-gradient(90deg, #162439 0%, #0E272A 55%, #0E261B 100%);
+
+  --ok-ink: #6EE7B7;
+  --ok-soft: #0F2A22;
+  --bad-ink: #FCA5A5;
+  --bad-soft: #2E1517;
+  --part-ink: #FCD34D;
+  --part-soft: #2E2210;
+  --none: oklch(45% 0 0);
+  --star: #F2B42C;
+  --pop-shadow: 0 0 0 1px var(--color-kumo-line), 0 1px 2px oklch(0% 0 0 / 0.3), 0 12px 32px oklch(0% 0 0 / 0.5);
+}
+html[data-mode="dark"] body { background: var(--color-kumo-canvas); color: var(--text-color-kumo-default); }
+
+/* moldura */
+html[data-mode="dark"] .app { --sidebar-bg: #13161B; --sidebar-active-bg: oklch(100% 0 0 / 0.08); }
+html[data-mode="dark"] .app-sidebar { --accent: #4F7DE8; --accent-ink: #6090FD; --accent-soft: #142237; }
+html[data-mode="dark"] .app-sidebar [data-sidebar="content-container"] { background: linear-gradient(180deg, #15171D 0%, #13161B 55%, #121719 100%) !important;
+  border-right-color: oklch(100% 0 0 / 0.07) !important; box-shadow: 1px 0 0 oklch(100% 0 0 / 0.03) inset, 6px 0 24px -12px oklch(0% 0 0 / 0.6); }
+html[data-mode="dark"] .app-sidebar [data-sidebar="header"], html[data-mode="dark"] .app-sidebar [data-sidebar="footer"] { border-color: oklch(100% 0 0 / 0.07) !important; }
+html[data-mode="dark"] .app-sidebar [data-sidebar="group-label"], html[data-mode="dark"] .side-group-toggle { color: #9AA6C2; }
+html[data-mode="dark"] .side-group-toggle .chev { color: #7C88A3; }
+html[data-mode="dark"] .side-group-toggle:hover { color: #E6ECFF; }
+html[data-mode="dark"] .app-sidebar [data-sidebar="menu-button"] { color: #C9D1E3; }
+html[data-mode="dark"] .app-sidebar [data-sidebar="menu-button"][aria-current="page"] { background: #232731 !important; box-shadow: 0 0 0 1px oklch(100% 0 0 / 0.08), 0 1px 3px oklch(0% 0 0 / 0.4); color: #F2F5FF !important; }
+html[data-mode="dark"] .app-sidebar [data-sidebar="menu-button"][aria-current="page"] .icon { color: #6090FD; }
+/* As cores das disciplinas são escuras: no fundo escuro, os ícones clareiam. */
+html[data-mode="dark"] .subject-icon { filter: brightness(1.55) saturate(0.9); }
+html[data-mode="dark"] .tabbar, html[data-mode="dark"] .action-bar, html[data-mode="dark"] .runner-foot { background: oklch(19% 0.006 260 / 0.88) !important; }
+html[data-mode="dark"] .section { border-top-color: oklch(100% 0 0 / 0.08); }
+html[data-mode="dark"] dialog.kdialog::backdrop { background: oklch(5% 0 0 / 0.7); }
+
+/* construtor e início */
+html[data-mode="dark"] .pace { box-shadow: inset 0 0 0 1px oklch(100% 0 0 / 0.06); }
+html[data-mode="dark"] .pace .kbtn.toggle { background: oklch(100% 0 0 / 0.06); }
+html[data-mode="dark"] .year-pick.on { background: linear-gradient(90deg, #162439 0%, #0E272A 55%, #0E261B 100%); box-shadow: 0 0 0 2px #4F7DE8, 0 2px 8px oklch(0% 0 0 / 0.4); }
+html[data-mode="dark"] .year-pick.on .year-text b { color: #B8C8FF; }
+
+/* questão */
+html[data-mode="dark"] .q-topline { border-bottom-color: oklch(100% 0 0 / 0.06); }
+html[data-mode="dark"] .zoom-hint { background: oklch(20% 0 0 / 0.88); }
+@media (hover: hover) { html[data-mode="dark"] .choice:hover:not([aria-disabled="true"]) { box-shadow: 0 0 0 1px oklch(100% 0 0 / 0.22), 0 1px 2px oklch(0% 0 0 / 0.3); } }
+html[data-mode="dark"] .choice .letter { box-shadow: inset 0 0 0 1px oklch(100% 0 0 / 0.08); }
+html[data-mode="dark"] .choice.is-struck .ctext { text-decoration-color: oklch(100% 0 0 / 0.55); }
+html[data-mode="dark"] mark, html[data-mode="dark"] mark.hl { color: #16181C; }
+html[data-mode="dark"] mark.hl .md, html[data-mode="dark"] mark.hl * { color: #16181C; }
+
+/* teste: ferramentas e lista de questões */
+html[data-mode="dark"] .kbtn.qtool.star:hover { background: #2A2414 !important; box-shadow: inset 0 0 0 1px #6B5420; }
+html[data-mode="dark"] .kbtn.qtool.star[aria-pressed="true"] { background: #3A2F10 !important; box-shadow: inset 0 0 0 1px #8A6A1E; }
+html[data-mode="dark"] .kbtn.qtool.star[aria-pressed="true"] .icon { color: #F2B42C; }
+html[data-mode="dark"] .kbtn.qtool.flag .icon, html[data-mode="dark"] .qr-flag, html[data-mode="dark"] .state.flagged .icon { color: #FF8A57; }
+html[data-mode="dark"] .kbtn.qtool.flag:hover { background: #2E1C14 !important; box-shadow: inset 0 0 0 1px #7A3F22; }
+html[data-mode="dark"] .kbtn.qtool.flag[aria-pressed="true"] { background: #3A2014 !important; box-shadow: inset 0 0 0 1px #A85A33; }
+@media (min-width: 1100px) {
+  html[data-mode="dark"] .qrail { background: linear-gradient(180deg, #15171B 0%, #131519 100%); border-left-color: oklch(100% 0 0 / 0.06); box-shadow: -4px 0 18px oklch(0% 0 0 / 0.3); }
+}
+html[data-mode="dark"] .qrail-head, html[data-mode="dark"] .qrail-foot { border-color: oklch(100% 0 0 / 0.08); }
+html[data-mode="dark"] .qrail-toggle:hover, html[data-mode="dark"] .qr-item:hover { background: oklch(100% 0 0 / 0.06); }
+html[data-mode="dark"] .qr-num { background: oklch(100% 0 0 / 0.07); }
+html[data-mode="dark"] .qr-item.is-current { background: #23262E; box-shadow: 0 0 0 1px oklch(100% 0 0 / 0.1), 0 1px 3px oklch(0% 0 0 / 0.4); }
+html[data-mode="dark"] .qr-mark.answered { background: radial-gradient(circle, #A3ACBD 0 0.28rem, transparent 0.3rem); box-shadow: inset 0 0 0 1.5px #A3ACBD; }
+html[data-mode="dark"] .has-qrail:not([data-qrail="expanded"]) .qrail .qr-mark { box-shadow: 0 0 0 2px #14161A; }
+html[data-mode="dark"] .tabbar a[aria-current="page"], html[data-mode="dark"] .side-group-toggle:hover .chev { color: #6090FD; }
+html[data-mode="dark"] .size-sample, html[data-mode="dark"] .kbd { color: var(--text-color-kumo-default); }
+.look-card .option-row + .option-row { margin-top: var(--s3); padding-top: var(--s3); border-top: 1px solid var(--color-kumo-hairline); }
+.look-card .opt-label { display: inline-flex; align-items: center; gap: 0.5rem; }
+.look-card .opt-label .icon { width: 1.1rem; height: 1.1rem; color: var(--accent); }

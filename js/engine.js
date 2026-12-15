@@ -98,8 +98,22 @@ export function createSession({ subject, title, ids, config }) {
 }
 
 export function pickIds(pool, n, seed) {
-  return shuffle(pool.map((q) => q.id), prng(seed)).slice(0, n);
+  return canonicalOrder(shuffle(pool.map((q) => q.id), prng(seed)).slice(0, n), seed);
 }
+
+const ID = /^([a-z]{1,8})-(\d{1,6})$/;
+/* Ordem estável de um conjunto de IDs: ordenados e baralhados pela semente.
+   Os testes novos nascem já nesta ordem (pickIds), por isso a ligação só
+   precisa do conjunto e da semente. */
+export function compareIds(a, b) {
+  const ma = ID.exec(a), mb = ID.exec(b);
+  if (ma && mb) return ma[1] === mb[1] ? +ma[2] - +mb[2] : (ma[1] < mb[1] ? -1 : 1);
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+export function canonicalOrder(ids, seed) {
+  return shuffle([...ids].sort(compareIds), prng(hash(`${seed}:ordem`)));
+}
+
 
 /* ---------- apresentação estável por questão ---------- */
 export function choiceOrder(q, seed) {

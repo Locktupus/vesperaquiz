@@ -98,17 +98,32 @@ export function shadow(hex, step = 1) {
   return toHex({ l: Math.max(0.12, o.l - 0.1 * step), c: o.c * (1 + 0.02 * step), h: shiftHue(o.h, -12 * step) });
 }
 
-/** Fundo muito claro com a matiz da cor (para cartões e realces suaves). */
+/* Modo escuro (Definições): os tons suaves passam a escuros com a matiz da
+   cor, e o texto na cor passa a claro. Os gradientes e os padrões não mudam. */
+export const isDark = () => typeof document !== 'undefined' && document.documentElement.dataset.mode === 'dark';
+const DARK_SURFACE = '#181A1F';
+
+/** Fundo suave com a matiz da cor (para cartões e realces): muito claro, ou escuro no modo escuro. */
 export function soft(hex, l = 0.965) {
   const o = toOklch(hex);
+  if (isDark()) return toHex({ l: 0.25 + (0.965 - l) * 1.1, c: Math.min(o.c * 0.3, 0.045), h: shiftHue(o.h, 6) });
   return toHex({ l, c: Math.min(o.c * 0.22, 0.035), h: shiftHue(o.h, 6) });
 }
 
-/** Cor de texto escura o bastante para 4,5:1 sobre o fundo suave. */
+/** Cor de texto com pelo menos 5:1 sobre o fundo suave (escura, ou clara no modo escuro). */
 export function ink(hex) {
   const bg = soft(hex);
+  if (isDark()) return lift(hex, bg, 5);
   let o = toOklch(shadow(hex, 0.6));
   while (contrast(toHex(o), bg) < 5 && o.l > 0.2) o = { ...o, l: o.l - 0.02 };
+  return toHex(o);
+}
+
+/** A cor, clareada até ler bem sobre um fundo escuro. */
+function lift(hex, bg = DARK_SURFACE, target = 4.5) {
+  let o = toOklch(hex);
+  o = { ...o, c: Math.min(o.c, 0.17) };
+  while (contrast(toHex(o), bg) < target && o.l < 0.95) o = { ...o, l: o.l + 0.02 };
   return toHex(o);
 }
 
@@ -151,7 +166,7 @@ export function stopsFor(x) {
 export function washFor(x) {
   const { color: hex, stops } = paint(x);
   if (stops) return `linear-gradient(90deg, ${soft(stops[1], 0.958)} 0%, ${soft(stops[3], 0.968)} 100%)`;
-  if (isBrand(hex)) return BRAND_WASH;
+  if (isBrand(hex)) return isDark() ? `linear-gradient(90deg, ${soft(BRAND_STOPS[0], 0.958)} 0%, ${soft(BRAND_STOPS[2], 0.962)} 55%, ${soft(BRAND_STOPS[3], 0.968)} 100%)` : BRAND_WASH;
   return `linear-gradient(90deg, ${soft(hex, 0.958)} 0%, ${soft(highlight(hex), 0.968)} 100%)`;
 }
 
@@ -171,7 +186,9 @@ export function accentStyle(x) {
   if (!hex) return null;
   const hi = stops ? stops[2] : highlight(hex), lo = stops ? stops[0] : shadow(hex);
   return {
-    '--accent': hex,
+    // No modo escuro, --accent (texto e ícones na cor) clareia; os botões
+    // (--color-kumo-brand) mantêm a cor, com texto branco.
+    '--accent': isDark() ? lift(hex) : hex,
     '--accent-hi': hi,
     '--accent-lo': lo,
     '--accent-soft': soft(hex),
