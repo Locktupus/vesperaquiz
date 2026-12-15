@@ -8,6 +8,9 @@ import { applyHighlights, attachHighlighter } from '../components/highlight.js';
 import { list, listRow } from '../components/blocks.js';
 import { shareSheet } from '../share.js';
 
+// Arco do relógio: 6/7 do círculo, com a abertura centrada em baixo.
+const ARC_R = 43, ARC_C = 700, ARC_LEN = 600, ARC_START = 90 + 360 / 14;
+
 export default async function quiz(ctx) {
   const [sid] = ctx.params;
   const s = store.getSession(sid);
@@ -38,8 +41,14 @@ export default async function quiz(ctx) {
   // esvazia; sem limite, só o tempo decorrido, sem anel.
   const limited = s.config.timer > 0;
   const clockText = h('b');
+  // Relógio com limite: arco de 6/7 de círculo, aberto em baixo, que se esvazia.
+  const gauge = h('span', { class: 'countdown-arc', 'aria-hidden': 'true' });
+  gauge.innerHTML = `<svg viewBox="0 0 100 100"><defs><linearGradient id="cd-grad" x1="0" y1="1" x2="1" y2="0">
+    <stop offset="0" style="stop-color: var(--accent-lo)"/><stop offset="0.55" style="stop-color: var(--accent)"/><stop offset="1" style="stop-color: var(--accent-hi)"/></linearGradient></defs>
+    <circle class="cd-track" cx="50" cy="50" r="${ARC_R}" pathLength="${ARC_C}" stroke-dasharray="${ARC_LEN} ${ARC_C}" transform="rotate(${ARC_START} 50 50)"/>
+    <circle class="cd-fill" cx="50" cy="50" r="${ARC_R}" pathLength="${ARC_C}" stroke-dasharray="${ARC_LEN} ${ARC_C}" transform="rotate(${ARC_START} 50 50)"/></svg>`;
   const clock = limited
-    ? h('div', { class: 'countdown', role: 'timer', 'aria-live': 'off' }, h('span', { class: 'countdown-in' }, clockText, h('small', null, 'restam')))
+    ? h('div', { class: 'countdown', role: 'timer', 'aria-live': 'off' }, gauge, h('span', { class: 'countdown-in' }, clockText, h('small', null, 'restam')))
     : h('div', { class: 'clock-up', role: 'timer', 'aria-live': 'off' }, icon('timer'), h('span', null, clockText, h('small', null, 'decorrido')));
   const progressFill = h('div', { class: `${K.meter.fill} kfill`, style: { width: '0%' } });
   const track = h('div', { class: `${K.meter.track} track`, role: 'progressbar', 'aria-label': 'Questões respondidas', 'aria-valuemin': '0', 'aria-valuemax': String(s.ids.length) }, progressFill);
@@ -382,7 +391,8 @@ export default async function quiz(ctx) {
       if (limit) {
         const left = Math.max(0, limit - s.elapsed);
         clockText.textContent = fmtClock(left);
-        clock.style.setProperty('--p', ((left / limit) * 100).toFixed(2));
+        gauge.querySelector('.cd-fill').setAttribute('stroke-dasharray', `${(ARC_LEN * Math.max(0, left) / limit).toFixed(2)} ${ARC_C}`);
+        clock.classList.toggle('long', left >= 3600);
         clock.classList.toggle('low', left < Math.min(300, limit * 0.1));
         clock.setAttribute('aria-label', `Faltam ${fmtClock(left)} de ${s.config.timer} min`);
         if (left <= 0) { stop(); finish({ timeUp: true }); return; }

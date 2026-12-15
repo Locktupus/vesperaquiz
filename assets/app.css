@@ -947,23 +947,27 @@ details.term:not(.is-empty):not([open]) > summary > .icon:first-of-type { color:
 @media (max-width: 640px) { .kbtn.qtool { width: 2.75rem; min-height: 2.75rem; padding: 0; justify-content: center; } }
 
 /* ---------- teste: relógio ---------- */
-.countdown { --p: 100; position: relative; width: 4.25rem; height: 4.25rem; border-radius: 50%; flex: none; display: grid; place-items: center;
-  background: conic-gradient(var(--accent-hi) 0, var(--accent) calc(var(--p) * 0.5%), var(--accent-lo) calc(var(--p) * 1%), var(--color-kumo-fill) 0);
-}
-.countdown::before { content: ""; position: absolute; inset: 0.3rem; border-radius: 50%; background: var(--color-kumo-base); }
-.countdown-in { position: relative; display: grid; justify-items: center; line-height: 1.05; }
-.countdown b { font-size: var(--text-base); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent-ink); }
+.countdown { position: relative; width: 5rem; height: 5rem; flex: none; display: grid; place-items: center; }
+.countdown-arc, .countdown-arc svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.countdown-arc circle { fill: none; stroke-width: 7; stroke-linecap: round; }
+.countdown-arc .cd-track { stroke: var(--color-kumo-fill); }
+.countdown-arc .cd-fill { stroke: url(#cd-grad); transition: stroke-dasharray 0.9s linear; }
+@media (prefers-reduced-motion: reduce) { .countdown-arc .cd-fill { transition: none; } }
+.countdown-in { position: relative; display: grid; justify-items: center; line-height: 1.05; margin-top: -0.15rem; }
+.countdown b { font-size: var(--text-base); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; color: var(--accent-ink); }
+.countdown.long b { font-size: 0.8125rem; }
 .countdown small, .clock-up small { font-size: 0.6875rem; color: var(--text-color-kumo-subtle); }
-.countdown.low { background: conic-gradient(var(--bad) calc(var(--p) * 1%), var(--bad-soft) 0); }
+.countdown.low .cd-fill { stroke: var(--bad); }
+.countdown.low .cd-track { stroke: color-mix(in srgb, var(--bad) 22%, transparent); }
 .countdown.low b { color: var(--bad-ink); }
 .clock-up { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.8rem; border-radius: 0.75rem; background: var(--accent-soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent); color: var(--accent-ink); }
 .clock-up .icon { width: 1.25rem; height: 1.25rem; color: var(--accent); }
 .clock-up > span { display: grid; line-height: 1.1; }
 .clock-up b { font-size: var(--text-lg); font-weight: 700; font-variant-numeric: tabular-nums; }
 @media (max-width: 640px) {
-  .countdown { width: 3.5rem; height: 3.5rem; }
-  .countdown::before { inset: 0.25rem; }
+  .countdown { width: 4rem; height: 4rem; }
   .countdown b { font-size: var(--text-sm); }
+  .countdown.long b { font-size: 0.6875rem; }
   .countdown small, .clock-up small { display: none; }
   .clock-up { padding: 0.35rem 0.6rem; }
   .clock-up b { font-size: var(--text-base); }

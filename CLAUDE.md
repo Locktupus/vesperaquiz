@@ -434,7 +434,9 @@ cor fixa a `app.css`, acrescentar também a do modo escuro.
   voltar a ela e rever no resultado, tecla F) e «Descartar» (ícone vermelho,
   sempre com confirmação). No
   corpo: azulejo da disciplina e o **relógio**: com tempo limite, contagem
-  decrescente num anel que se esvazia (vermelho nos últimos 10 % ou 5 min);
+  decrescente num arco SVG de 6/7 de círculo, aberto em baixo, que se esvazia
+  da direita para a esquerda (vermelho nos últimos 10 % ou 5 min; com horas,
+  o texto encolhe para caber);
   sem limite, só o tempo decorrido, sem anel. Em baixo, a barra «5 / 20».
 - **Lista de questões** (`qrail` em `quiz.js`): em ecrãs com 1100 px ou mais,
   painel encostado à direita, de cima a baixo, como a barra lateral à
