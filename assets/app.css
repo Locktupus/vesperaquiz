@@ -358,6 +358,7 @@ details.term > summary:hover h3 { text-decoration: underline; text-underline-off
 .preset-card h3 { font-size: var(--text-base); font-weight: 600; color: var(--text-color-kumo-strong); line-height: 1.35; }
 .preset-card h3 a { text-decoration: none; }
 .preset-card h3 a:hover { text-decoration: underline; text-underline-offset: 0.15em; }
+.preset-card .desc { font-size: var(--text-sm); color: var(--text-color-kumo-default); line-height: 1.45; margin-top: 0.15rem; }
 .preset-card .meta { font-size: var(--text-sm); color: var(--text-color-kumo-subtle); }
 .preset-card .kcard-body { flex: 1; }
 .preset-card .foot { margin-top: auto; padding-top: var(--s2); display: flex; gap: var(--s2); align-items: center; }

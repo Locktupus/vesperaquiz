@@ -490,6 +490,8 @@ def main():
             pw = f"{where} predefinição {preset.get('id')!r}"
             if not s(preset.get("name")):
                 err(pw, "falta 'name'")
+            if "description" in preset and not s(preset.get("description")):
+                err(pw, "'description' tem de ser texto (uma frase curta)")
             if preset.get("mode") not in (None, "treino", "exame"):
                 err(pw, "'mode' tem de ser 'treino' ou 'exame'")
             for fid, vals in (preset.get("filters") or {}).items():

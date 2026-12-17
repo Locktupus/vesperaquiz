@@ -312,6 +312,7 @@ export function presetCard(ctx, s, p) {
   return layerCard({ tag: 'article', class: 'preset-card', style: accentStyle(s),
     title: h('span', { class: 'preset-subject' }, icon(s.icon, 'subject-icon'), s.name) },
   h('h3', null, h('a', { href: `#/d/${s.id}/novo?preset=${encodeURIComponent(p.id)}` }, p.name)),
+  p.description ? h('p', { class: 'desc' }, p.description) : null,
   h('p', { class: 'meta' }, parts.join(' · ')),
   h('div', { class: 'foot' },
     button({ variant: 'secondary', icon: 'play', onclick: start, disabled: live && !count }, 'Iniciar')));

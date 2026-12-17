@@ -109,6 +109,7 @@
         {
           "id": "exames",
           "name": "Simulação com exames anteriores",
+          "description": "Questões dos exames de 2022/23 e 2023/24, como no dia do exame.",
           "filters": {
             "source": [
               "exame-2223-1f",
@@ -123,6 +124,7 @@
         {
           "id": "embriologia",
           "name": "Só embriologia",
+          "description": "Treino só com questões de embriologia.",
           "filters": {
             "area": [
               "embriologia"
@@ -134,6 +136,7 @@
         {
           "id": "histologia",
           "name": "Só histologia",
+          "description": "Treino só com questões de histologia.",
           "filters": {
             "area": [
               "histologia"
@@ -165,6 +168,7 @@
         {
           "id": "exame",
           "name": "Simulação de exame",
+          "description": "Questões de toda a matéria, como no dia do exame.",
           "filters": {},
           "n": 40,
           "mode": "exame",
@@ -173,6 +177,7 @@
         {
           "id": "glicidos",
           "name": "Glícidos",
+          "description": "Treino só com questões sobre glícidos.",
           "filters": {
             "topic": [
               "glicidos"
@@ -184,6 +189,7 @@
         {
           "id": "lipidos",
           "name": "Lípidos",
+          "description": "Treino só com questões sobre lípidos.",
           "filters": {
             "topic": [
               "lipidos"
@@ -215,6 +221,7 @@
         {
           "id": "casos",
           "name": "Casos clínicos renais",
+          "description": "Casos clínicos de fisiologia renal, do capítulo 6 do Costanzo.",
           "filters": {
             "source": [
               "costanzo-cap6"
@@ -291,6 +298,7 @@
         {
           "id": "exames",
           "name": "Simulação de exame",
+          "description": "Questões de todos os exames, de 1999/00 a 2025/26, como no dia do exame.",
           "filters": {
             "source": [
               "exame-9900-1f",
@@ -327,6 +335,7 @@
         {
           "id": "exames-recentes",
           "name": "Exames recentes (2021 a 2026)",
+          "description": "Só os exames dos últimos anos, de 2021/22 a 2025/26.",
           "filters": {
             "source": [
               "exame-2122-1f",
@@ -344,6 +353,7 @@
         {
           "id": "exame-2526",
           "name": "Exame de 2025/26",
+          "description": "O exame de 2025/26 completo.",
           "filters": {
             "source": [
               "exame-2526-1f"
@@ -405,6 +415,7 @@
         {
           "id": "exames",
           "name": "Simulação de exame",
+          "description": "Questões dos cinco exames, de 2018/19 a 2025/26, como no dia do exame.",
           "filters": {
             "source": [
               "exame-1819-1f",
@@ -421,6 +432,7 @@
         {
           "id": "exame-2526",
           "name": "Exame de 2025/26",
+          "description": "O exame de 2025/26 completo, reconstituído por alunos.",
           "filters": {
             "source": [
               "exame-2526-1f"
@@ -432,6 +444,7 @@
         {
           "id": "respiratorio",
           "name": "Aparelho respiratório",
+          "description": "Ventilação, asma, DPOC, insuficiência respiratória e provas funcionais.",
           "filters": {
             "topic": [
               "respiratorio"
@@ -443,6 +456,7 @@
         {
           "id": "circulatorio",
           "name": "Aparelho circulatório",
+          "description": "Arritmias, pressão arterial, isquemia, insuficiência cardíaca e choque.",
           "filters": {
             "topic": [
               "circulatorio"
@@ -454,6 +468,7 @@
         {
           "id": "sangue-gerais",
           "name": "Sangue e expressões gerais",
+          "description": "Anemias, hemostase, febre, stress, stress oxidativo e envelhecimento.",
           "filters": {
             "topic": [
               "sangue",

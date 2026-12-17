@@ -92,6 +92,7 @@ o 4.º ano, juntar mais um objeto a `years`.
   "shards": ["exames.json", "..."],
   "presets": [
     { "id": "exames", "name": "Simulação com exames anteriores",
+      "description": "Questões dos exames de 2022/23 e 2023/24, como no dia do exame.",
       "filters": { "source": ["exame-2324-1f"] }, "n": 40, "mode": "exame", "timer": 60 }
   ]
 }
@@ -133,6 +134,9 @@ o 4.º ano, juntar mais um objeto a `years`.
   o construtor reencaminha para essa página. No 2.º ano, só Anatomia
   Patológica 1 e Fisiopatologia 1 já têm questões; as outras estão assim.
 - `presets`: predefinições que aparecem no início. `mode` é `treino` ou `exame`.
+  `description`: uma frase muito curta sobre o que a predefinição leva (de
+  que exames ou matéria); aparece no cartão, entre o nome e «40 questões ·
+  modo exame». Sem `n`, leva todas as questões que os filtros deixam.
 
 ### `taxonomy.json`
 
