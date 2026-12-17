@@ -1,0 +1,1157 @@
+{
+  "title": "Fisiopatologia 1, exame de 2021/22, 2.ª fase (reconstituído por alunos)",
+  "questions": [
+    {
+      "id": "fpa-0092",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "expressoes-gerais/febre"
+        ],
+        "source": [
+          "exame-2122-2f"
+        ]
+      },
+      "case": "Uma criança apresenta temperatura corporal de 37,7 ºC.",
+      "prompt": "Em qual dos seguintes locais tem de ter sido medida a temperatura para ser considerada febre?",
+      "choices": [
+        {
+          "text": "Tímpano direito",
+          "correct": false,
+          "why": "No tímpano o limiar de febre é mais alto (cerca de 38 ºC)."
+        },
+        {
+          "text": "Reto",
+          "correct": false,
+          "why": "No reto o limiar de febre é 38 ºC."
+        },
+        {
+          "text": "Tímpano esquerdo",
+          "correct": false,
+          "why": "No tímpano o limiar de febre é mais alto (cerca de 38 ºC)."
+        },
+        {
+          "text": "Axila esquerda",
+          "correct": true
+        },
+        {
+          "text": "Cavidade oral",
+          "correct": false,
+          "why": "Na cavidade oral o limiar é cerca de 37,8 ºC."
+        }
+      ],
+      "explanation": "Os limiares de febre dependem do local de medição, porque as temperaturas periféricas são mais baixas que a central. Na axila considera-se febre a partir de cerca de 37,5 ºC, enquanto no reto e no tímpano o limiar é cerca de 38 ºC.",
+      "ref": "Exame 2021/22, 2.ª fase, pergunta 1"
+    },
+    {
+      "id": "fpa-0093",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "respiratorio/asma"
+        ],
+        "source": [
+          "exame-2122-2f"
+        ]
+      },
+      "prompt": "Qual é a relação mais adequada entre os fenótipos da asma e os respetivos biomarcadores?",
+      "choices": [
+        {
+          "text": "Asma precoce / tardia: idade de início antes dos 20 anos / depois dos 20 anos",
+          "correct": false,
+          "why": "O corte habitual entre asma de início precoce e tardio é a infância (cerca de 12 anos), não os 20 anos."
+        },
+        {
+          "text": "Obstrução crónica do débito aéreo / sem obstrução: FEV1/FVC < 0,6 após broncodilatador vs FEV1/FVC > 0,6",
+          "correct": false,
+          "why": "O limiar de obstrução persistente é 0,70."
+        },
+        {
+          "text": "Obeso / não obeso: IMC > percentil 85 para a idade / IMC < percentil 85",
+          "correct": false,
+          "why": "O percentil 85 define excesso de peso; a obesidade corresponde ao percentil 95."
+        },
+        {
+          "text": "Eosinofílica / não eosinofílica: > 3% de eosinófilos na expetoração / < 2% de eosinófilos na expetoração",
+          "correct": false,
+          "why": "Os dois limiares não coincidem; a forma não eosinofílica define-se por < 3%."
+        },
+        {
+          "text": "Atópica / não atópica: teste cutâneo (skin prick) positivo / teste cutâneo negativo",
+          "correct": true
+        }
+      ],
+      "explanation": "A atopia define-se pela sensibilização a aeroalergénios comprovada por testes cutâneos (skin prick) ou IgE específica, o que separa a asma atópica da não atópica. Os restantes pares usam limiares incorretos.",
+      "ref": "Exame 2021/22, 2.ª fase, pergunta 2"
+    },
+    {
+      "id": "fpa-0094",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "circulatorio/pressao-arterial"
+        ],
+        "source": [
+          "exame-2122-2f"
+        ]
+      },
+      "case": "Um homem apresenta PA 150/80 mmHg.",
+      "prompt": "Como classifica a pressão arterial deste doente?",
+      "choices": [
+        {
+          "text": "PA normal",
+          "correct": false,
+          "why": "Uma sistólica ≥ 140 mmHg já é hipertensão."
+        },
+        {
+          "text": "Hipertensão sistólica isolada",
+          "correct": true
+        },
+        {
+          "text": "Hipertensão de grau 1",
+          "correct": false,
+          "why": "A sistólica está no intervalo do grau 1, mas com diastólica < 90 mmHg a classificação adequada é HTA sistólica isolada."
+        },
+        {
+          "text": "Hipertensão de grau 2",
+          "correct": false,
+          "why": "O grau 2 exige sistólica ≥ 160 ou diastólica ≥ 100 mmHg."
+        },
+        {
+          "text": "PA normal-alta",
+          "correct": false,
+          "why": "A PA normal-alta corresponde a 130–139/85–89 mmHg."
+        }
+      ],
+      "explanation": "A hipertensão sistólica isolada define-se por PA sistólica ≥ 140 mmHg com diastólica < 90 mmHg. É típica do idoso, por rigidez das grandes artérias.",
+      "ref": "Exame 2021/22, 2.ª fase, pergunta 3"
+    },
+    {
+      "id": "fpa-0095",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "expressoes-gerais/febre"
+        ],
+        "source": [
+          "exame-2122-2f"
+        ]
+      },
+      "case": "Uma mulher submetida a cirurgia apresenta um aumento súbito e acentuado da temperatura corporal.",
+      "prompt": "Qual é a causa mais provável?",
+      "choices": [
+        {
+          "text": "Hipertermia maligna",
+          "correct": true
+        },
+        {
+          "text": "Golpe de calor",
+          "correct": false,
+          "why": "Exige exposição a calor ambiental ou esforço intenso."
+        },
+        {
+          "text": "Exaustão pelo calor",
+          "correct": false,
+          "why": "Surge com exposição ao calor e perda de água e sal, com temperatura menos elevada."
+        },
+        {
+          "text": "Síncope pelo calor",
+          "correct": false,
+          "why": "É uma perda de consciência por vasodilatação periférica, sem hipertermia acentuada."
+        },
+        {
+          "text": "Febre",
+          "correct": false,
+          "why": "A febre não surge de forma súbita durante a anestesia; depende de pirógenos."
+        }
+      ],
+      "explanation": "Uma subida súbita e acentuada da temperatura durante ou logo após anestesia geral sugere hipertermia maligna, desencadeada por anestésicos voláteis ou succinilcolina em doentes com mutação do recetor da rianodina (RYR1).",
+      "ref": "Exame 2021/22, 2.ª fase, pergunta 4"
+    },
+    {
+      "id": "fpa-0096",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/rim"
+        ],
+        "source": [
+          "exame-2122-2f"
+        ]
+      },
+      "prompt": "Relativamente à hematúria, qual é a opção incorreta?",
+      "choices": [
+        {
+          "text": "A presença de eritrócitos dismórficos na urina indica perda da integridade da membrana glomérulo-capilar",
+          "correct": false,
+          "why": "É verdadeira: indica origem glomerular."
+        },
+        {
+          "text": "Quando a causa é extraglomerular, há perda de integridade da mucosa",
+          "correct": false,
+          "why": "É verdadeira: o sangue vem da mucosa do trato urinário."
+        },
+        {
+          "text": "A presença de 8 a 10 eritrócitos na urina é normal",
+          "correct": true
+        },
+        {
+          "text": "É comum em caso de neoplasias do trato urinário",
+          "correct": false,
+          "why": "É verdadeira: a hematúria pode ser o primeiro sinal."
+        },
+        {
+          "text": "A hematúria pode ser microscópica ou macroscópica",
+          "correct": false,
+          "why": "É verdadeira."
+        }
+      ],
+      "explanation": "Considera-se normal até cerca de 2–3 eritrócitos por campo de grande ampliação; valores superiores definem hematúria microscópica. Os eritrócitos dismórficos sugerem origem glomerular e os isomórficos origem no trato urinário.",
+      "ref": "Exame 2021/22, 2.ª fase, pergunta 5"
+    },
+    {
+      "id": "fpa-0097",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "circulatorio/avaliacao-cardiaca"
+        ],
+        "source": [
+          "exame-2122-2f"
+        ]
+      },
+      "prompt": "Em relação à fração de ejeção, qual das seguintes afirmações é **FALSA**?",
+      "choices": [
+        {
+          "text": "Pode ser quantificada por cateterismo cardíaco (ventriculografia)",
+          "correct": false,
+          "why": "É verdadeira."
+        },
+        {
+          "text": "Pode ser determinada no Holter ou na prova de esforço",
+          "correct": true
+        },
+        {
+          "text": "Pode ser calculada por ecocardiografia ou ressonância magnética cardíaca",
+          "correct": false,
+          "why": "É verdadeira: são os métodos mais usados."
+        },
+        {
+          "text": "É normal quando é igual ou superior a 55%",
+          "correct": false,
+          "why": "É verdadeira."
+        },
+        {
+          "text": "Corresponde à percentagem do volume total de sangue no final da diástole que é ejetada pelo ventrículo em cada sístole",
+          "correct": false,
+          "why": "É verdadeira: FE = (VTD − VTS) / VTD."
+        }
+      ],
+      "explanation": "A fração de ejeção é a fração do volume telediastólico ejetada em cada sístole e exige técnicas de imagem (ecocardiografia, ressonância, ventriculografia, cintigrafia). O Holter e a prova de esforço registam o ECG e não medem volumes.",
+      "ref": "Exame 2021/22, 2.ª fase, pergunta 6"
+    },
+    {
+      "id": "fpa-0098",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "respiratorio/dpoc"
+        ],
+        "source": [
+          "exame-2122-2f"
+        ]
+      },
+      "prompt": "Qual é o poluente atmosférico mais implicado na DPOC?",
+      "choices": [
+        {
+          "text": "Dióxido de azoto",
+          "correct": false,
+          "why": "Associa-se a sintomas e exacerbações, com evidência menos consistente."
+        },
+        {
+          "text": "Ozono",
+          "correct": false,
+          "why": "Causa sobretudo irritação aguda e exacerbações."
+        },
+        {
+          "text": "Benzeno",
+          "correct": false,
+          "why": "Associa-se sobretudo a efeitos hematológicos e carcinogénicos."
+        },
+        {
+          "text": "Matéria particulada",
+          "correct": true
+        },
+        {
+          "text": "Óxido nítrico",
+          "correct": false,
+          "why": "É sobretudo um marcador de inflamação e não um poluente relevante na DPOC."
+        }
+      ],
+      "explanation": "As partículas finas (PM2,5 e PM10) depositam-se nas vias aéreas distais, geram stress oxidativo e inflamação crónica e são o poluente mais consistentemente associado ao declínio da função pulmonar e à DPOC.",
+      "ref": "Exame 2021/22, 2.ª fase, pergunta 7"
+    },
+    {
+      "id": "fpa-0099",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "sangue/anemia-policitemia"
+        ],
+        "source": [
+          "exame-2122-2f"
+        ]
+      },
+      "prompt": "Verifica-se uma forte correlação geográfica entre a prevalência de hemoglobinopatias em populações tradicionais e o nível de endemicidade (pré-moderno) de malária a que estavam ou estão sujeitas. Pensa-se que isto se deve a:",
+      "choices": [
+        {
+          "text": "Não haver correlação verdadeira, mas apenas um artefacto estatístico, pois as hemoglobinopatias são hereditárias e a malária é infecciosa",
+          "correct": false,
+          "why": "A correlação é real e tem base evolutiva."
+        },
+        {
+          "text": "A proteção parcial dos heterozigóticos contra a malária grave compensar a mortalidade acrescida nos homozigóticos, aumentando a prevalência das hemoglobinopatias nas zonas de elevada endemicidade",
+          "correct": true
+        },
+        {
+          "text": "As hemoglobinopatias facilitarem a transmissão da malária no mosquito, aumentando paralelamente a sua prevalência",
+          "correct": false,
+          "why": "As hemoglobinopatias não favorecem a transmissão."
+        },
+        {
+          "text": "As hemoglobinopatias facilitarem a transmissão da malária no hospedeiro humano, aumentando paralelamente a sua prevalência",
+          "correct": false,
+          "why": "Pelo contrário, dificultam a infeção grave."
+        },
+        {
+          "text": "A proteção parcial dos homozigóticos contra a malária grave compensar a mortalidade acrescida nos heterozigóticos, aumentando a prevalência das hemoglobinopatias nas zonas de elevada endemicidade",
+          "correct": false,
+          "why": "Os papéis estão trocados: são os heterozigóticos que ficam protegidos."
+        }
+      ],
+      "explanation": "É um caso de vantagem do heterozigótico: os portadores (HbAS, traço talassémico) têm proteção parcial contra a malária grave, enquanto os homozigóticos sofrem doença grave. Nas zonas endémicas, a seleção mantém o alelo com frequência elevada.",
+      "ref": "Exame 2021/22, 2.ª fase, pergunta 8"
+    },
+    {
+      "id": "fpa-0100",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "circulatorio/cardiopatia-isquemica"
+        ],
+        "source": [
+          "exame-2122-2f"
+        ]
+      },
+      "prompt": "Relativamente à aterosclerose, qual é a característica habitual de uma placa coronária vulnerável (instável)?",
+      "choices": [
+        {
+          "text": "Núcleo lipídico de pequenas dimensões",
+          "correct": false,
+          "why": "A placa vulnerável tem um núcleo lipídico grande."
+        },
+        {
+          "text": "É volumosa, com remodelagem positiva",
+          "correct": true
+        },
+        {
+          "text": "Apresenta menor grau de inflamação",
+          "correct": false,
+          "why": "Tem inflamação intensa, com muitos macrófagos."
+        },
+        {
+          "text": "Tem uma cápsula fibrosa espessa",
+          "correct": false,
+          "why": "Tem cápsula fibrosa fina."
+        },
+        {
+          "text": "Está frequentemente na origem de acidentes vasculares cerebrais",
+          "correct": false,
+          "why": "A questão refere-se a placas coronárias, causa de síndromes coronárias agudas."
+        }
+      ],
+      "explanation": "A placa vulnerável é volumosa, com remodelagem positiva (cresce para fora), núcleo lipídico necrótico grande, cápsula fibrosa fina e inflamação intensa. A sua rutura expõe material trombogénico e causa as síndromes coronárias agudas.",
+      "ref": "Exame 2021/22, 2.ª fase, pergunta 9"
+    },
+    {
+      "id": "fpa-0101",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/digestivo"
+        ],
+        "source": [
+          "exame-2122-2f"
+        ]
+      },
+      "prompt": "Em relação à pancreatite aguda, assinale a **FALSA**.",
+      "choices": [
+        {
+          "text": "O passo inicial na pancreatite aguda é a conversão do tripsinogénio em tripsina no interior das células acinares pancreáticas",
+          "correct": false,
+          "why": "É verdadeira: a ativação intra-acinar inicia a autodigestão."
+        },
+        {
+          "text": "A pancreatite aguda pode ter complicações extrapancreáticas",
+          "correct": false,
+          "why": "É verdadeira: SDRA, lesão renal aguda, choque."
+        },
+        {
+          "text": "A pancreatite aguda pode levar à disfunção de múltiplos órgãos",
+          "correct": false,
+          "why": "É verdadeira: pela resposta inflamatória sistémica."
+        },
+        {
+          "text": "A causa mais comum de pancreatite aguda é a litíase biliar",
+          "correct": false,
+          "why": "É verdadeira."
+        },
+        {
+          "text": "A maioria dos doentes com litíase biliar desenvolve pancreatite aguda",
+          "correct": true
+        }
+      ],
+      "explanation": "Embora a litíase biliar seja a causa mais frequente de pancreatite aguda, só uma pequena minoria (menos de 10%) dos doentes com litíase a desenvolve. O evento inicial é a ativação intra-acinar do tripsinogénio.",
+      "ref": "Exame 2021/22, 2.ª fase, pergunta 10"
+    },
+    {
+      "id": "fpa-0102",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/exercicio-mergulho"
+        ],
+        "source": [
+          "exame-2122-2f"
+        ]
+      },
+      "prompt": "Tendo em conta a doença de descompressão, assinale a **FALSA**.",
+      "choices": [
+        {
+          "text": "A cutis marmorata é uma manifestação da doença de descompressão tipo 1",
+          "correct": false,
+          "why": "É verdadeira: as manifestações cutâneas são classificadas como tipo 1."
+        },
+        {
+          "text": "A narcose pelo azoto e a toxicidade por oxigénio estão associadas a alterações visuais",
+          "correct": false,
+          "why": "É verdadeira: ambas afetam o sistema nervoso e a visão."
+        },
+        {
+          "text": "A subida rápida à superfície previne estas complicações",
+          "correct": true
+        },
+        {
+          "text": "É comum existirem sintomas neurológicos",
+          "correct": false,
+          "why": "É verdadeira: o sistema nervoso é frequentemente atingido."
+        },
+        {
+          "text": "A doença de descompressão tipo 1 é a mais comum",
+          "correct": false,
+          "why": "É verdadeira."
+        }
+      ],
+      "explanation": "Na descompressão rápida o azoto dissolvido nos tecidos forma bolhas, que obstruem vasos e lesam tecidos. A prevenção faz-se com subida lenta e paragens de descompressão; a subida rápida causa a doença.",
+      "ref": "Exame 2021/22, 2.ª fase, pergunta 11"
+    },
+    {
+      "id": "fpa-0103",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "circulatorio/pressao-arterial"
+        ],
+        "source": [
+          "exame-2122-2f"
+        ]
+      },
+      "prompt": "Na hipertensão arterial não controlada, qual das seguintes complicações é mais provável?",
+      "choices": [
+        {
+          "text": "Insuficiência hepática",
+          "correct": false,
+          "why": "O fígado não é um órgão-alvo da HTA."
+        },
+        {
+          "text": "Insuficiência cardíaca",
+          "correct": true
+        },
+        {
+          "text": "Diabetes",
+          "correct": false,
+          "why": "É uma comorbilidade frequente, não uma complicação da HTA."
+        },
+        {
+          "text": "Refluxo gastroesofágico",
+          "correct": false,
+          "why": "Não tem relação com a HTA."
+        },
+        {
+          "text": "Insuficiência pancreática exócrina",
+          "correct": false,
+          "why": "O pâncreas não é órgão-alvo da HTA."
+        }
+      ],
+      "explanation": "A sobrecarga crónica de pressão causa hipertrofia ventricular esquerda, disfunção diastólica e depois sistólica, levando a insuficiência cardíaca. Os outros órgãos-alvo são o cérebro, o rim, a retina e as artérias.",
+      "ref": "Exame 2021/22, 2.ª fase, pergunta 12"
+    },
+    {
+      "id": "fpa-0104",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "expressoes-gerais/envelhecimento"
+        ],
+        "source": [
+          "exame-2122-2f"
+        ]
+      },
+      "prompt": "Qual dos seguintes conceitos **NÃO** se aplica ao envelhecimento?",
+      "choices": [
+        {
+          "text": "Irreversível",
+          "correct": false,
+          "why": "Aplica-se: o envelhecimento não reverte."
+        },
+        {
+          "text": "Previsível",
+          "correct": false,
+          "why": "Aplica-se: segue um padrão expectável."
+        },
+        {
+          "text": "Evitável",
+          "correct": true
+        },
+        {
+          "text": "Fisiológico",
+          "correct": false,
+          "why": "Aplica-se: é um processo normal."
+        },
+        {
+          "text": "Próprio dos seres vivos",
+          "correct": false,
+          "why": "Aplica-se: é universal."
+        }
+      ],
+      "explanation": "O envelhecimento é um processo universal, progressivo, irreversível, intrínseco e fisiológico. Pode ser modulado por hábitos de vida, mas não pode ser evitado.",
+      "ref": "Exame 2021/22, 2.ª fase, pergunta 13"
+    },
+    {
+      "id": "fpa-0105",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "expressoes-gerais/envelhecimento"
+        ],
+        "source": [
+          "exame-2122-2f"
+        ]
+      },
+      "prompt": "Qual dos seguintes **NÃO** ocorre no envelhecimento?",
+      "choices": [
+        {
+          "text": "Senescência celular",
+          "correct": false,
+          "why": "Ocorre: acumulam-se células senescentes."
+        },
+        {
+          "text": "Encurtamento dos telómeros",
+          "correct": false,
+          "why": "Ocorre a cada divisão celular."
+        },
+        {
+          "text": "Disfunção mitocondrial",
+          "correct": false,
+          "why": "Ocorre e aumenta a produção de ROS."
+        },
+        {
+          "text": "Aumento da síntese proteica",
+          "correct": true
+        },
+        {
+          "text": "Acumulação de lesões no DNA",
+          "correct": false,
+          "why": "Ocorre: é uma das marcas do envelhecimento."
+        }
+      ],
+      "explanation": "Entre as marcas do envelhecimento estão a instabilidade genómica, o encurtamento dos telómeros, a disfunção mitocondrial, a senescência celular e a perda da proteostase. A síntese proteica diminui, não aumenta.",
+      "ref": "Exame 2021/22, 2.ª fase, pergunta 14"
+    },
+    {
+      "id": "fpa-0106",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "respiratorio/controlo-ventilacao"
+        ],
+        "source": [
+          "exame-2122-2f"
+        ]
+      },
+      "prompt": "Em qual das seguintes situações se observa insensibilidade ao aumento de CO₂, mas não à hipóxia?",
+      "choices": [
+        {
+          "text": "Doentes com DPOC",
+          "correct": true
+        },
+        {
+          "text": "Idosos",
+          "correct": false,
+          "why": "A resposta à hipóxia também está diminuída no idoso."
+        },
+        {
+          "text": "Atletas de resistência",
+          "correct": false,
+          "why": "Não é a situação típica de perda seletiva da resposta ao CO₂."
+        },
+        {
+          "text": "Hipotiroidismo",
+          "correct": false,
+          "why": "Reduz tanto a resposta ao CO₂ como à hipóxia."
+        },
+        {
+          "text": "Doente com asma controlada",
+          "correct": false,
+          "why": "O controlo ventilatório é normal."
+        }
+      ],
+      "explanation": "Na DPOC com hipercapnia crónica, o HCO₃⁻ do líquor aumenta e tampona as variações de pH, pelo que os quimiorrecetores centrais ficam pouco sensíveis ao CO₂. O estímulo hipóxico nos corpos carotídeos passa a ser o principal estímulo ventilatório.",
+      "ref": "Exame 2021/22, 2.ª fase, pergunta 15"
+    },
+    {
+      "id": "fpa-0107",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "respiratorio/controlo-ventilacao"
+        ],
+        "source": [
+          "exame-2122-2f"
+        ]
+      },
+      "prompt": "Qual dos seguintes é um mecanorrecetor?",
+      "choices": [
+        {
+          "text": "Recetor de estiramento",
+          "correct": true
+        },
+        {
+          "text": "Recetor justacapilar",
+          "correct": false,
+          "why": "É estimulado sobretudo pela congestão e pelo edema intersticial."
+        },
+        {
+          "text": "Corpo carotídeo",
+          "correct": false,
+          "why": "É um quimiorrecetor periférico."
+        },
+        {
+          "text": "Recetores de irritação",
+          "correct": false,
+          "why": "Respondem sobretudo a irritantes químicos e partículas."
+        },
+        {
+          "text": "Quimiorrecetor central bulbar",
+          "correct": false,
+          "why": "Responde ao pH e à PCO₂ do líquor."
+        }
+      ],
+      "explanation": "Os recetores de estiramento pulmonar, de adaptação lenta, situam-se no músculo liso das vias aéreas e respondem à insuflação. Medeiam o reflexo de Hering-Breuer, que limita a inspiração.",
+      "ref": "Exame 2021/22, 2.ª fase, pergunta 16"
+    },
+    {
+      "id": "fpa-0108",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/digestivo"
+        ],
+        "source": [
+          "exame-2122-2f"
+        ]
+      },
+      "prompt": "Relativamente à doença celíaca, assinale a incorreta.",
+      "choices": [
+        {
+          "text": "Pode cursar com má absorção",
+          "correct": false,
+          "why": "É verdadeira."
+        },
+        {
+          "text": "Afeta principalmente o íleo",
+          "correct": true
+        },
+        {
+          "text": "Apresenta melhoria clínica e histológica com dieta sem glúten",
+          "correct": false,
+          "why": "É verdadeira."
+        },
+        {
+          "text": "Apresenta recidiva clínica e histológica quando há reintrodução do glúten",
+          "correct": false,
+          "why": "É verdadeira."
+        },
+        {
+          "text": "É uma doença crónica imunomediada que afeta o intestino delgado",
+          "correct": false,
+          "why": "É verdadeira."
+        }
+      ],
+      "explanation": "A doença celíaca atinge sobretudo o duodeno e o jejuno proximal, onde a exposição ao glúten é maior. A atrofia vilositária reverte com a dieta sem glúten e recidiva com a sua reintrodução.",
+      "ref": "Exame 2021/22, 2.ª fase, pergunta 17"
+    },
+    {
+      "id": "fpa-0109",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "sangue/anemia-policitemia"
+        ],
+        "source": [
+          "exame-2122-2f"
+        ]
+      },
+      "prompt": "Qual dos seguintes fatores pode causar anemia macrocítica megaloblástica?",
+      "choices": [
+        {
+          "text": "Toma de medicamentos que afetam a via do folato",
+          "correct": true
+        },
+        {
+          "text": "Esferocitose hereditária",
+          "correct": false,
+          "why": "Causa anemia hemolítica normocítica, com esferócitos."
+        },
+        {
+          "text": "Hipotiroidismo",
+          "correct": false,
+          "why": "Causa macrocitose não megaloblástica."
+        },
+        {
+          "text": "Anemia ferropénica",
+          "correct": false,
+          "why": "Causa anemia microcítica."
+        },
+        {
+          "text": "Talassémia minor",
+          "correct": false,
+          "why": "Causa microcitose."
+        }
+      ],
+      "explanation": "A anemia megaloblástica resulta de defeito na síntese de DNA por défice de B12 ou de folato, ou por fármacos que interferem com a via do folato (metotrexato, trimetoprim, fenitoína). Os precursores ficam grandes, com dissociação núcleo-citoplasma.",
+      "ref": "Exame 2021/22, 2.ª fase, pergunta 18"
+    },
+    {
+      "id": "fpa-0110",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "circulatorio/choque"
+        ],
+        "source": [
+          "exame-2122-2f"
+        ]
+      },
+      "case": "Um doente apresenta edema, confusão mental, pressão arterial muito baixa e frequência cardíaca elevada, sem sinais de vasoconstrição periférica.",
+      "prompt": "Qual é o tipo de choque?",
+      "choices": [
+        {
+          "text": "Choque hemorrágico",
+          "correct": false,
+          "why": "Causaria vasoconstrição periférica intensa."
+        },
+        {
+          "text": "Choque anafilático",
+          "correct": true
+        },
+        {
+          "text": "Choque obstrutivo",
+          "correct": false,
+          "why": "Cursa com vasoconstrição periférica e baixo débito."
+        },
+        {
+          "text": "Choque cardiogénico",
+          "correct": false,
+          "why": "Cursa com extremidades frias e vasoconstrição."
+        },
+        {
+          "text": "Choque hipovolémico",
+          "correct": false,
+          "why": "Cursa com vasoconstrição periférica."
+        }
+      ],
+      "explanation": "Hipotensão com taquicardia, sem vasoconstrição periférica, indica choque distributivo. O edema por aumento da permeabilidade capilar aponta para anafilaxia.",
+      "ref": "Exame 2021/22, 2.ª fase, pergunta 19"
+    },
+    {
+      "id": "fpa-0111",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "respiratorio/insuficiencia-respiratoria"
+        ],
+        "source": [
+          "exame-2122-2f"
+        ]
+      },
+      "prompt": "Relativamente à cianose central, assinale a correta.",
+      "choices": [
+        {
+          "text": "Caracteriza-se por um aumento da extração de oxigénio nos tecidos",
+          "correct": false,
+          "why": "Isso caracteriza a cianose periférica."
+        },
+        {
+          "text": "Caracteriza-se por uma diminuição da extração de oxigénio nos tecidos",
+          "correct": false,
+          "why": "Não é o mecanismo de nenhum tipo de cianose."
+        },
+        {
+          "text": "Caracteriza-se por um aumento da hemoglobina reduzida acima de 5 g/dL no sangue arterial",
+          "correct": true
+        },
+        {
+          "text": "Caracteriza-se por um aumento da hemoglobina reduzida acima de 5 g/dL no sangue venoso",
+          "correct": false,
+          "why": "A cianose central depende da dessaturação arterial."
+        },
+        {
+          "text": "Caracteriza-se por vasoconstrição cutânea com fluxo periférico lento",
+          "correct": false,
+          "why": "Esse é o mecanismo da cianose periférica."
+        }
+      ],
+      "explanation": "A cianose central resulta de dessaturação arterial (hipoxemia, shunt direito-esquerdo, hemoglobinas anómalas) e vê-se nas mucosas e na língua. Na cianose periférica o sangue arterial está normal, mas o fluxo lento aumenta a extração tecidular de O₂.",
+      "ref": "Exame 2021/22, 2.ª fase, pergunta 20"
+    },
+    {
+      "id": "fpa-0112",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "circulatorio/insuficiencia-cardiaca"
+        ],
+        "source": [
+          "exame-2122-2f"
+        ]
+      },
+      "prompt": "Na insuficiência cardíaca direita, qual dos seguintes **NÃO** faz parte do quadro habitual de sinais clínicos?",
+      "choices": [
+        {
+          "text": "Ascite",
+          "correct": false,
+          "why": "Faz parte: congestão venosa sistémica."
+        },
+        {
+          "text": "Ingurgitamento jugular",
+          "correct": false,
+          "why": "Faz parte: aumento da pressão venosa central."
+        },
+        {
+          "text": "Edema dos membros inferiores",
+          "correct": false,
+          "why": "Faz parte: congestão sistémica."
+        },
+        {
+          "text": "Hepatomegalia e esplenomegalia",
+          "correct": false,
+          "why": "Fazem parte: congestão venosa."
+        },
+        {
+          "text": "Estase pulmonar",
+          "correct": true
+        }
+      ],
+      "explanation": "A insuficiência cardíaca direita causa congestão venosa sistémica: turgescência jugular, hepatomegalia, ascite e edema periférico. A estase pulmonar é própria da insuficiência cardíaca esquerda.",
+      "ref": "Exame 2021/22, 2.ª fase, pergunta 23"
+    },
+    {
+      "id": "fpa-0113",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "expressoes-gerais/envelhecimento"
+        ],
+        "source": [
+          "exame-2122-2f"
+        ]
+      },
+      "prompt": "Relativamente ao envelhecimento, escolha a verdadeira.",
+      "choices": [
+        {
+          "text": "O envelhecimento começa por afetar a resposta homeostática a eventos de grande stress",
+          "correct": true
+        },
+        {
+          "text": "Após um evento stressor, a homeostasia repõe-se e a capacidade funcional mantém-se igual",
+          "correct": false,
+          "why": "No idoso, após um stressor, a capacidade funcional pode não regressar ao nível prévio."
+        },
+        {
+          "text": "O envelhecimento afeta primeiro a homeostasia em repouso, poupando a resposta ao stress",
+          "correct": false,
+          "why": "A homeostasia basal mantém-se até tarde; a resposta ao stress é afetada primeiro."
+        },
+        {
+          "text": "A reserva homeostática aumenta com a idade",
+          "correct": false,
+          "why": "Diminui (homeostenose)."
+        },
+        {
+          "text": "O envelhecimento não altera a capacidade de resposta homeostática",
+          "correct": false,
+          "why": "A capacidade de resposta diminui progressivamente."
+        }
+      ],
+      "explanation": "Na homeostenose a homeostasia em repouso mantém-se, mas a reserva para responder a grandes stressores diminui. Por isso as primeiras manifestações do envelhecimento surgem perante doença aguda, cirurgia ou esforço.",
+      "ref": "Exame 2021/22, 2.ª fase, pergunta 25"
+    },
+    {
+      "id": "fpa-0114",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "respiratorio/dpoc"
+        ],
+        "source": [
+          "exame-2122-2f"
+        ]
+      },
+      "prompt": "Qual das seguintes alterações é causada pelos hidrocarbonetos aromáticos policíclicos presentes no fumo do tabaco?",
+      "choices": [
+        {
+          "text": "Diminuição da capacidade de transporte de oxigénio",
+          "correct": false,
+          "why": "É efeito do monóxido de carbono."
+        },
+        {
+          "text": "Cancro",
+          "correct": true
+        },
+        {
+          "text": "Dependência física",
+          "correct": false,
+          "why": "É causada pela nicotina."
+        },
+        {
+          "text": "Vasoconstrição aguda",
+          "correct": false,
+          "why": "É efeito da nicotina, por ativação simpática."
+        },
+        {
+          "text": "Paralisia ciliar aguda",
+          "correct": false,
+          "why": "É causada sobretudo por gases irritantes, como a acroleína."
+        }
+      ],
+      "explanation": "Os hidrocarbonetos aromáticos policíclicos, como o benzo[a]pireno, são metabolizados pelo citocromo P450 em compostos que formam aductos com o DNA e causam mutações. São dos principais carcinogénios do fumo do tabaco.",
+      "ref": "Exame 2021/22, 2.ª fase, pergunta 26"
+    },
+    {
+      "id": "fpa-0115",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/digestivo"
+        ],
+        "source": [
+          "exame-2122-2f"
+        ]
+      },
+      "prompt": "A produção da lactase intestinal é geneticamente controlada e, na maioria dos mamíferos, incluindo os primatas, diminui durante a infância até níveis insignificantes no adulto, o que se manifesta por intolerância à lactose. Várias populações humanas têm elevada prevalência de uma mutação que mantém a produção de lactase no adulto. Pensa-se que a força evolutiva que levou à disseminação desta mutação foi:",
+      "choices": [
+        {
+          "text": "A domesticação de animais produtores de leite em grande quantidade e a consequente disponibilidade de alimentos ricos em lactose animal",
+          "correct": true
+        },
+        {
+          "text": "A militarização crescente das sociedades, com consequente favorecimento de alimentos de fácil utilização em rações de combate",
+          "correct": false,
+          "why": "Não tem relação com a seleção da persistência da lactase."
+        },
+        {
+          "text": "A industrialização da produção de alimentos, com predomínio dos de longa duração em armazenamento",
+          "correct": false,
+          "why": "É demasiado recente para explicar a seleção."
+        },
+        {
+          "text": "Um período de escolarização cada vez mais longo, com persistência de características infantis em idades mais elevadas",
+          "correct": false,
+          "why": "Não é uma força de seleção genética."
+        },
+        {
+          "text": "A descoberta da agricultura e a consequente disponibilidade de alimentos ricos em lactose vegetal",
+          "correct": false,
+          "why": "A lactose é um açúcar do leite, de origem animal."
+        }
+      ],
+      "explanation": "A persistência da lactase espalhou-se nas populações pastoris após a domesticação de animais leiteiros, há cerca de 7000–10 000 anos. Digerir lactose no adulto deu vantagem nutricional e de sobrevivência; é um exemplo de coevolução gene-cultura.",
+      "ref": "Exame 2021/22, 2.ª fase, pergunta 28"
+    },
+    {
+      "id": "fpa-0116",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/obesidade"
+        ],
+        "source": [
+          "exame-2122-2f"
+        ]
+      },
+      "prompt": "Relativamente às complicações da obesidade, indique a opção mais correta.",
+      "choices": [
+        {
+          "text": "A cirrose não pode ser provocada por esteato-hepatite não alcoólica",
+          "correct": false,
+          "why": "A esteato-hepatite pode progredir para cirrose."
+        },
+        {
+          "text": "A principal complicação renal é a glomerulonefrite",
+          "correct": false,
+          "why": "A lesão renal típica é a glomerulosclerose focal e segmentar por hiperfiltração."
+        },
+        {
+          "text": "As alterações do comportamento alimentar e a depressão são raras",
+          "correct": false,
+          "why": "São frequentes na obesidade."
+        },
+        {
+          "text": "Uma das principais complicações ortopédicas é o joelho valgo",
+          "correct": false,
+          "why": "Não é a complicação ortopédica mais característica."
+        },
+        {
+          "text": "A inflamação crónica está na origem da maior parte das complicações nos vários órgãos e sistemas",
+          "correct": true
+        }
+      ],
+      "explanation": "O tecido adiposo visceral hipertrofiado produz citocinas (TNF-α, IL-6) e adipocinas, criando inflamação crónica de baixo grau. Esta está na base da resistência à insulina, da esteato-hepatite, da aterosclerose e de outras complicações da obesidade.",
+      "ref": "Exame 2021/22, 2.ª fase, pergunta 30"
+    },
+    {
+      "id": "fpa-0117",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/exercicio-mergulho"
+        ],
+        "source": [
+          "exame-2122-2f"
+        ]
+      },
+      "prompt": "Das seguintes opções, selecione a que **NÃO** corresponde a uma adaptação fisiológica respiratória induzida pelo exercício.",
+      "choices": [
+        {
+          "text": "Melhoria da eficiência dos músculos respiratórios",
+          "correct": false,
+          "why": "É uma adaptação ao treino."
+        },
+        {
+          "text": "Redução da difusão pulmonar",
+          "correct": true
+        },
+        {
+          "text": "Melhoria da elasticidade pulmonar",
+          "correct": false,
+          "why": "É uma adaptação descrita ao treino."
+        },
+        {
+          "text": "Aumento do consumo máximo de oxigénio (VO₂ máx)",
+          "correct": false,
+          "why": "É a principal adaptação ao treino aeróbio."
+        },
+        {
+          "text": "Aumento da ventilação máxima voluntária",
+          "correct": false,
+          "why": "É uma adaptação ao treino da musculatura respiratória."
+        }
+      ],
+      "explanation": "O treino aeróbio melhora a eficiência e a resistência dos músculos respiratórios, aumenta a ventilação máxima e o VO₂ máx e pode aumentar a capacidade de difusão. Não reduz a difusão pulmonar.",
+      "ref": "Exame 2021/22, 2.ª fase, pergunta 31"
+    },
+    {
+      "id": "fpa-0118",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/rim"
+        ],
+        "source": [
+          "exame-2122-2f"
+        ]
+      },
+      "prompt": "Relativamente à lesão renal aguda (LRA), qual das seguintes afirmações é verdadeira?",
+      "choices": [
+        {
+          "text": "A hemorragia digestiva alta não é uma causa de lesão renal aguda",
+          "correct": false,
+          "why": "Pode causar LRA pré-renal por hipovolemia."
+        },
+        {
+          "text": "A necrose tubular aguda de causa isquémica é rara",
+          "correct": false,
+          "why": "É uma das formas mais frequentes de LRA intrínseca."
+        },
+        {
+          "text": "A persistência das causas na LRA pré-renal é o principal fator predisponente de necrose tubular aguda (NTA)",
+          "correct": true
+        },
+        {
+          "text": "A NTA manifesta-se tipicamente por sódio urinário baixo (< 20 mEq/L)",
+          "correct": false,
+          "why": "Na NTA o túbulo lesado não reabsorve sódio, que fica > 40 mEq/L."
+        },
+        {
+          "text": "A LRA pós-renal resulta da lesão direta do parênquima por nefrotóxicos",
+          "correct": false,
+          "why": "A LRA pós-renal resulta de obstrução ao fluxo urinário."
+        }
+      ],
+      "explanation": "Se a hipoperfusão pré-renal se prolonga, a isquemia lesa as células tubulares e surge necrose tubular aguda. A LRA deixa então de reverter com a correção da volemia e o sódio urinário sobe.",
+      "ref": "Exame 2021/22, 2.ª fase, pergunta 33"
+    },
+    {
+      "id": "fpa-0119",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "respiratorio/asma"
+        ],
+        "source": [
+          "exame-2122-2f"
+        ]
+      },
+      "prompt": "Qual das seguintes se relaciona com a asma T2-low?",
+      "choices": [
+        {
+          "text": "Obesidade",
+          "correct": true
+        },
+        {
+          "text": "Eosinofilia",
+          "correct": false,
+          "why": "É marcador de asma T2-high."
+        },
+        {
+          "text": "Aumento dos mastócitos",
+          "correct": false,
+          "why": "Associa-se à inflamação T2."
+        },
+        {
+          "text": "Elevação da IgE total",
+          "correct": false,
+          "why": "É típica da asma alérgica, T2-high."
+        },
+        {
+          "text": "Aumento do FeNO",
+          "correct": false,
+          "why": "Reflete inflamação T2 (IL-13)."
+        }
+      ],
+      "explanation": "A asma T2-low tem inflamação neutrofílica ou paucigranulocítica, sem eosinofilia nem FeNO elevado. Associa-se a obesidade, tabagismo, início tardio e stress oxidativo, e responde mal aos corticoides.",
+      "ref": "Exame 2021/22, 2.ª fase, pergunta 34"
+    }
+  ]
+}

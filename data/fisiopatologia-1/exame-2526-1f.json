@@ -1,0 +1,1200 @@
+{
+  "title": "Fisiopatologia 1, exame de 2025/26, 1.ª fase (reconstituído por alunos)",
+  "questions": [
+    {
+      "id": "fpa-0163",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "respiratorio/insuficiencia-respiratoria"
+        ],
+        "source": [
+          "exame-2526-1f"
+        ]
+      },
+      "case": "O doente A tem hemoglobina de 7,5 g/dL e o doente B tem hemoglobina de 17,5 g/dL. Ambos têm saturação de O₂ de 85%.",
+      "prompt": "Qual das seguintes situações é mais provável?",
+      "choices": [
+        {
+          "text": "O doente A tem cianose central",
+          "correct": false,
+          "why": "Com Hb 7,5 g/dL a hemoglobina reduzida não atinge o limiar de cianose."
+        },
+        {
+          "text": "O doente B tem cianose central",
+          "correct": true
+        },
+        {
+          "text": "O doente A tem cianose periférica",
+          "correct": false,
+          "why": "Não há dados de fluxo periférico lento e a anemia dificulta a cianose."
+        },
+        {
+          "text": "O doente B tem cianose periférica",
+          "correct": false,
+          "why": "A dessaturação é arterial, o que define cianose central."
+        },
+        {
+          "text": "Nenhum dos doentes tem cianose",
+          "correct": false,
+          "why": "No doente B a poliglobulia facilita atingir o limiar de cianose."
+        }
+      ],
+      "explanation": "A cianose depende da quantidade absoluta de hemoglobina reduzida. Com a mesma saturação, o doente poliglobúlico (Hb 17,5 g/dL) tem muito mais hemoglobina reduzida e fica cianosado; no anémico a cianose é mascarada. Como a dessaturação é arterial, a cianose é central.",
+      "reasoning": "Hb reduzida arterial: A ≈ 1,1 g/dL; B ≈ 2,6 g/dL, a que se soma a dessaturação capilar → só B atinge o limiar",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 1"
+    },
+    {
+      "id": "fpa-0164",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "respiratorio/insuficiencia-respiratoria"
+        ],
+        "source": [
+          "exame-2526-1f"
+        ]
+      },
+      "case": "Um jovem de 22 anos sobe ao topo de uma montanha a 5500 m de altitude. Apresenta saturação de O₂ de 50–60%.",
+      "prompt": "Qual das seguintes situações é a mais correta?",
+      "choices": [
+        {
+          "text": "pH inferior a 7,35",
+          "correct": false,
+          "why": "A hiperventilação causa alcalose respiratória."
+        },
+        {
+          "text": "Gradiente alvéolo-arterial aumentado",
+          "correct": false,
+          "why": "A hipoxemia deve-se à baixa PO₂ inspirada, com pulmão normal."
+        },
+        {
+          "text": "Gradiente alvéolo-arterial normal",
+          "correct": true
+        },
+        {
+          "text": "Hipercapnia",
+          "correct": false,
+          "why": "A hiperventilação hipóxica causa hipocapnia."
+        },
+        {
+          "text": "Aumento do hiato aniónico",
+          "correct": false,
+          "why": "Não há acidose metabólica por aniões não medidos."
+        }
+      ],
+      "explanation": "Em altitude a hipoxemia resulta da queda da pressão barométrica e da PO₂ inspirada; o pulmão é normal, pelo que o gradiente alvéolo-arterial se mantém normal. A hipoxemia estimula a hiperventilação, com hipocapnia e alcalose respiratória.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 2"
+    },
+    {
+      "id": "fpa-0165",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "circulatorio/avaliacao-cardiaca"
+        ],
+        "source": [
+          "exame-2526-1f"
+        ]
+      },
+      "prompt": "Relativamente à avaliação ecocardiográfica, assinale a opção errada.",
+      "choices": [
+        {
+          "text": "A equação de Bernoulli permite calcular o gradiente de pressão transvalvular a partir da velocidade máxima do fluxo medida por Doppler contínuo",
+          "correct": false,
+          "why": "É verdadeira: ΔP = 4v²."
+        },
+        {
+          "text": "A equação da continuidade permite avaliar a área da válvula aórtica com base no princípio da conservação do fluxo",
+          "correct": false,
+          "why": "É verdadeira."
+        },
+        {
+          "text": "Um aumento da velocidade transvalvular associa-se a um aumento do gradiente de pressão através da válvula",
+          "correct": false,
+          "why": "É verdadeira: o gradiente aumenta com o quadrado da velocidade."
+        },
+        {
+          "text": "A equação de Bernoulli permite calcular a área da válvula aórtica",
+          "correct": true
+        },
+        {
+          "text": "A medição do diâmetro do trato de saída do ventrículo esquerdo é necessária para aplicar a equação da continuidade",
+          "correct": false,
+          "why": "É verdadeira: dá a área do trato de saída."
+        }
+      ],
+      "explanation": "A equação de Bernoulli simplificada (ΔP = 4v²) calcula gradientes de pressão a partir da velocidade. A área valvular calcula-se pela equação da continuidade: área do trato de saída × velocidade no trato de saída = área valvular × velocidade transvalvular.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 4"
+    },
+    {
+      "id": "fpa-0166",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "respiratorio/dpoc"
+        ],
+        "source": [
+          "exame-2526-1f"
+        ]
+      },
+      "prompt": "Na DPOC, considerando fluxo laminar (lei de Poiseuille), qual das seguintes alterações mais reduz o débito, mantendo as outras variáveis constantes?",
+      "choices": [
+        {
+          "text": "Reduzir a força motriz para metade",
+          "correct": false,
+          "why": "Reduz o débito para metade."
+        },
+        {
+          "text": "Reduzir o raio para metade",
+          "correct": true
+        },
+        {
+          "text": "Duplicar a viscosidade",
+          "correct": false,
+          "why": "Reduz o débito para metade."
+        },
+        {
+          "text": "Diminuir a viscosidade",
+          "correct": false,
+          "why": "Aumenta o débito."
+        },
+        {
+          "text": "Duplicar o comprimento",
+          "correct": false,
+          "why": "Reduz o débito para metade."
+        }
+      ],
+      "explanation": "Pela lei de Poiseuille, o débito é proporcional à quarta potência do raio (Q = ΔP·π·r⁴ / 8·η·L). Reduzir o raio para metade divide o débito por 16, enquanto a pressão, a viscosidade e o comprimento têm efeito apenas proporcional.",
+      "reasoning": "Q ∝ r⁴ → r/2 → Q/16",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 5"
+    },
+    {
+      "id": "fpa-0167",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "respiratorio/tosse"
+        ],
+        "source": [
+          "exame-2526-1f"
+        ]
+      },
+      "prompt": "O que é a alotússia?",
+      "choices": [
+        {
+          "text": "Tosse desencadeada por estímulos inespecíficos, que normalmente não provocam tosse",
+          "correct": true
+        },
+        {
+          "text": "Tosse exagerada perante estímulos tussígenos de baixa intensidade",
+          "correct": false,
+          "why": "Isso define hipertússia."
+        },
+        {
+          "text": "Tosse desencadeada exclusivamente por estímulos de calor",
+          "correct": false,
+          "why": "É demasiado restrito; a alotússia inclui vários estímulos não tussígenos."
+        },
+        {
+          "text": "Ausência de tosse perante estímulos irritantes intensos",
+          "correct": false,
+          "why": "Corresponde a hipotússia."
+        },
+        {
+          "text": "Tosse produtiva com expetoração purulenta",
+          "correct": false,
+          "why": "Descreve o tipo de tosse, não a hipersensibilidade."
+        }
+      ],
+      "explanation": "Na síndrome de hipersensibilidade da tosse distinguem-se a alotússia, tosse desencadeada por estímulos que normalmente não a provocam (falar, rir, ar frio, perfumes), e a hipertússia, resposta exagerada a estímulos tussígenos de baixa intensidade.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 6"
+    },
+    {
+      "id": "fpa-0168",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "expressoes-gerais/stress"
+        ],
+        "source": [
+          "exame-2526-1f"
+        ]
+      },
+      "prompt": "O que é a alostasia?",
+      "choices": [
+        {
+          "text": "Processo pelo qual o organismo mantém a estabilidade através da mudança",
+          "correct": true
+        },
+        {
+          "text": "Estado em que o organismo já não tem capacidade de adaptação",
+          "correct": false,
+          "why": "Corresponde ao esgotamento alostático ou exaustão."
+        },
+        {
+          "text": "Manutenção constante das variáveis fisiológicas num valor fixo",
+          "correct": false,
+          "why": "Corresponde à homeostasia."
+        },
+        {
+          "text": "Custo acumulado da adaptação crónica ao stress",
+          "correct": false,
+          "why": "Define a carga alostática."
+        },
+        {
+          "text": "Ausência de resposta aos stressores",
+          "correct": false,
+          "why": "A alostasia implica resposta ativa."
+        }
+      ],
+      "explanation": "A alostasia é a capacidade de manter a estabilidade através da mudança, ajustando os parâmetros fisiológicos às exigências. O custo acumulado dessas adaptações, quando crónicas, é a carga alostática.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 7"
+    },
+    {
+      "id": "fpa-0169",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "circulatorio/choque"
+        ],
+        "source": [
+          "exame-2526-1f"
+        ]
+      },
+      "case": "Um jovem de 23 anos sofre um acidente de mota. Apresenta PA 90/40 mmHg, FC 140/min, extremidades frias, sudação e palidez.",
+      "prompt": "Qual é o diagnóstico mais provável?",
+      "choices": [
+        {
+          "text": "Choque hemorrágico",
+          "correct": true
+        },
+        {
+          "text": "Crise tireotóxica",
+          "correct": false,
+          "why": "Não se relaciona com o trauma e cursa com pele quente e hipertermia."
+        },
+        {
+          "text": "Choque traumático",
+          "correct": false,
+          "why": "O mecanismo hemodinâmico subjacente a este quadro é a perda de sangue."
+        },
+        {
+          "text": "Choque séptico",
+          "correct": false,
+          "why": "Não há infeção e as extremidades estariam inicialmente quentes."
+        },
+        {
+          "text": "Choque neurogénico",
+          "correct": false,
+          "why": "Cursa com bradicardia e pele quente."
+        }
+      ],
+      "explanation": "No trauma, hipotensão com taquicardia marcada, palidez, sudação e extremidades frias traduzem perda de volume com resposta simpática compensatória. O diagnóstico mais provável é choque hemorrágico.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 8"
+    },
+    {
+      "id": "fpa-0170",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "expressoes-gerais/stress-oxidativo"
+        ],
+        "source": [
+          "exame-2526-1f"
+        ]
+      },
+      "prompt": "De que depende o carácter patológico do stress oxidativo?",
+      "choices": [
+        {
+          "text": "Da cronicidade, independentemente da intensidade",
+          "correct": false,
+          "why": "A intensidade também importa: níveis moderados são sinalizadores."
+        },
+        {
+          "text": "Da quantidade de ROS/RNS e da cronicidade",
+          "correct": true
+        },
+        {
+          "text": "Apenas da presença de ROS, em qualquer quantidade",
+          "correct": false,
+          "why": "As ROS existem normalmente e têm funções fisiológicas."
+        },
+        {
+          "text": "Apenas do tipo de antioxidante consumido na dieta",
+          "correct": false,
+          "why": "Não é o determinante do carácter patológico."
+        },
+        {
+          "text": "Apenas da origem exógena das ROS",
+          "correct": false,
+          "why": "As ROS endógenas também podem ser lesivas."
+        }
+      ],
+      "explanation": "Em níveis baixos e transitórios as ROS/RNS são sinalizadoras e adaptativas (eustress oxidativo). Tornam-se patológicas quando a sua quantidade excede as defesas e a exposição é prolongada, causando lesão de lípidos, proteínas e DNA.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 9"
+    },
+    {
+      "id": "fpa-0171",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "sangue/anemia-policitemia"
+        ],
+        "source": [
+          "exame-2526-1f"
+        ]
+      },
+      "prompt": "Num doente originário da África subsariana, qual das seguintes anemias é menos provável?",
+      "choices": [
+        {
+          "text": "Anemia ferropénica",
+          "correct": false,
+          "why": "É muito frequente, por carências nutricionais e parasitoses."
+        },
+        {
+          "text": "Anemia hemolítica",
+          "correct": false,
+          "why": "É frequente, por malária, drepanocitose e défice de G6PD."
+        },
+        {
+          "text": "Anemia da doença renal crónica",
+          "correct": true
+        },
+        {
+          "text": "Drepanocitose",
+          "correct": false,
+          "why": "É muito prevalente nesta região."
+        },
+        {
+          "text": "Anemia por malária e outras infeções",
+          "correct": false,
+          "why": "A malária é endémica nesta região."
+        }
+      ],
+      "explanation": "Na África subsariana as anemias mais frequentes são as carenciais, as associadas à malária e a outras infeções, e as hemoglobinopatias (drepanocitose), cuja frequência é mantida pela proteção contra a malária. A anemia da doença renal crónica é a menos provável neste contexto.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 10"
+    },
+    {
+      "id": "fpa-0172",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "circulatorio/avaliacao-cardiaca"
+        ],
+        "source": [
+          "exame-2526-1f"
+        ]
+      },
+      "prompt": "Qual é o processo fisiológico que corresponde à onda T do eletrocardiograma?",
+      "choices": [
+        {
+          "text": "Despolarização auricular",
+          "correct": false,
+          "why": "Corresponde à onda P."
+        },
+        {
+          "text": "Repolarização auricular",
+          "correct": false,
+          "why": "Fica oculta no complexo QRS."
+        },
+        {
+          "text": "Despolarização ventricular",
+          "correct": false,
+          "why": "Corresponde ao complexo QRS."
+        },
+        {
+          "text": "Repolarização ventricular",
+          "correct": true
+        },
+        {
+          "text": "Fim do impulso e repolarização ventricular",
+          "correct": false,
+          "why": "A formulação mistura conceitos: a onda T traduz apenas a repolarização ventricular, não o fim do impulso."
+        }
+      ],
+      "explanation": "A onda P traduz a despolarização auricular, o QRS a despolarização ventricular e a onda T a repolarização ventricular. A repolarização auricular fica mascarada pelo QRS.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 11"
+    },
+    {
+      "id": "fpa-0173",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "sangue/anemia-policitemia"
+        ],
+        "source": [
+          "exame-2526-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes **NÃO** está associada a anemia hemolítica extrínseca?",
+      "choices": [
+        {
+          "text": "Leishmaniose",
+          "correct": false,
+          "why": "Causa hemólise extrínseca, por hiperesplenismo."
+        },
+        {
+          "text": "Malária",
+          "correct": false,
+          "why": "O parasita destrói os eritrócitos a partir de fora."
+        },
+        {
+          "text": "Drepanocitose",
+          "correct": true
+        },
+        {
+          "text": "Prótese valvular aórtica mecânica",
+          "correct": false,
+          "why": "Causa hemólise mecânica (traumática)."
+        },
+        {
+          "text": "Reação transfusional",
+          "correct": false,
+          "why": "Causa hemólise imune extrínseca."
+        }
+      ],
+      "explanation": "As anemias hemolíticas classificam-se em intrínsecas (defeito do próprio eritrócito: membrana, enzimas, hemoglobina) e extrínsecas (causa externa: imune, mecânica, infeciosa, hiperesplenismo). A drepanocitose é uma hemoglobinopatia, logo intrínseca.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 12"
+    },
+    {
+      "id": "fpa-0174",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "respiratorio/dpoc"
+        ],
+        "source": [
+          "exame-2526-1f"
+        ]
+      },
+      "prompt": "Qual dos seguintes mecanismos está na base do enfisema?",
+      "choices": [
+        {
+          "text": "Broncoconstrição",
+          "correct": false,
+          "why": "É típica da asma e reversível."
+        },
+        {
+          "text": "Redução da tração elástica da parede dos alvéolos",
+          "correct": true
+        },
+        {
+          "text": "Edema inflamatório da parede dos alvéolos",
+          "correct": false,
+          "why": "Não é a alteração característica do enfisema."
+        },
+        {
+          "text": "Hipertrofia do músculo liso brônquico",
+          "correct": false,
+          "why": "É própria da remodelação da asma."
+        },
+        {
+          "text": "Hipersecreção de muco",
+          "correct": false,
+          "why": "É típica da bronquite crónica."
+        }
+      ],
+      "explanation": "No enfisema a destruição das paredes alveolares pelo desequilíbrio protease-antiprotease reduz a retração elástica do pulmão. Com menos tração radial, as pequenas vias aéreas colapsam na expiração, com aprisionamento de ar e hiperinsuflação.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 13"
+    },
+    {
+      "id": "fpa-0175",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "respiratorio/dpoc"
+        ],
+        "source": [
+          "exame-2526-1f"
+        ]
+      },
+      "prompt": "Que exame se usa para diagnosticar a DPOC?",
+      "choices": [
+        {
+          "text": "Espirometria",
+          "correct": true
+        },
+        {
+          "text": "Pletismografia",
+          "correct": false,
+          "why": "Mede volumes estáticos, mas não é necessária ao diagnóstico."
+        },
+        {
+          "text": "Radiografia do tórax",
+          "correct": false,
+          "why": "Pode mostrar hiperinsuflação, mas não confirma o diagnóstico."
+        },
+        {
+          "text": "Gasometria arterial",
+          "correct": false,
+          "why": "Avalia a insuficiência respiratória, não a obstrução."
+        },
+        {
+          "text": "Prova de provocação com metacolina",
+          "correct": false,
+          "why": "Avalia a hiper-reatividade brônquica, sobretudo na suspeita de asma."
+        }
+      ],
+      "explanation": "O diagnóstico de DPOC exige espirometria com relação FEV1/FVC < 0,70 após broncodilatação, num doente com sintomas e exposição a fatores de risco. O FEV1 em percentagem do previsto estadia a gravidade.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 14"
+    },
+    {
+      "id": "fpa-0176",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "circulatorio/arritmias"
+        ],
+        "source": [
+          "exame-2526-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes arritmias se associa a eventos tromboembólicos?",
+      "choices": [
+        {
+          "text": "Fibrilhação auricular",
+          "correct": true
+        },
+        {
+          "text": "Fibrilhação ventricular",
+          "correct": false,
+          "why": "Causa paragem circulatória."
+        },
+        {
+          "text": "Taquicardia ventricular",
+          "correct": false,
+          "why": "O risco principal é a instabilidade hemodinâmica."
+        },
+        {
+          "text": "Bradicardia sinusal",
+          "correct": false,
+          "why": "Mantém a contração auricular organizada."
+        },
+        {
+          "text": "Bloqueio auriculoventricular de 1.º grau",
+          "correct": false,
+          "why": "Apenas prolonga o intervalo PR."
+        }
+      ],
+      "explanation": "Na fibrilhação auricular a ausência de contração auricular eficaz causa estase no apêndice auricular esquerdo e formação de trombos, que podem embolizar para a circulação sistémica (AVC).",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 15"
+    },
+    {
+      "id": "fpa-0177",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "expressoes-gerais/stress"
+        ],
+        "source": [
+          "exame-2526-1f"
+        ]
+      },
+      "prompt": "Na resposta ao stress, o que ocorre na fase de alerta?",
+      "choices": [
+        {
+          "text": "Inibição do sistema nervoso autónomo",
+          "correct": false,
+          "why": "O sistema nervoso autónomo é ativado."
+        },
+        {
+          "text": "Estimulação do sistema nervoso simpático",
+          "correct": true
+        },
+        {
+          "text": "Predomínio do sistema nervoso parassimpático",
+          "correct": false,
+          "why": "Na fase de alerta predomina o simpático."
+        },
+        {
+          "text": "Esgotamento das reservas energéticas",
+          "correct": false,
+          "why": "Caracteriza a fase de exaustão."
+        },
+        {
+          "text": "Inibição do eixo hipotálamo-hipófise-suprarrenal",
+          "correct": false,
+          "why": "O eixo HPA é ativado."
+        }
+      ],
+      "explanation": "Na reação de alerta de Selye há ativação imediata do sistema simpático e da medula suprarrenal (resposta de luta ou fuga), seguida da ativação do eixo hipotálamo-hipófise-suprarrenal.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 16"
+    },
+    {
+      "id": "fpa-0178",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "respiratorio/avaliacao-funcional"
+        ],
+        "source": [
+          "exame-2526-1f"
+        ]
+      },
+      "prompt": "Para diagnosticar obstrução brônquica, qual é o critério mais correto?",
+      "choices": [
+        {
+          "text": "FEV1/FVC < 0,70 e FEV1 < 80%",
+          "correct": true
+        },
+        {
+          "text": "FEV1/FVC < 0,80 e FEV1 < 70%",
+          "correct": false,
+          "why": "Os valores de corte estão trocados."
+        },
+        {
+          "text": "Diminuição dos volumes pulmonares",
+          "correct": false,
+          "why": "Sugere restrição."
+        },
+        {
+          "text": "Diminuição da FVC",
+          "correct": false,
+          "why": "Não é específica de obstrução."
+        },
+        {
+          "text": "Aumento da DLCO",
+          "correct": false,
+          "why": "Avalia as trocas gasosas, não a obstrução."
+        }
+      ],
+      "explanation": "A obstrução define-se pela relação FEV1/FVC < 0,70 (ou abaixo do limite inferior do normal); o FEV1 reduzido traduz a gravidade. A diminuição dos volumes pulmonares define restrição.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 17"
+    },
+    {
+      "id": "fpa-0179",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "respiratorio/controlo-ventilacao"
+        ],
+        "source": [
+          "exame-2526-1f"
+        ]
+      },
+      "prompt": "O que causa a ativação dos recetores J?",
+      "choices": [
+        {
+          "text": "Ingurgitamento dos capilares alveolares",
+          "correct": true
+        },
+        {
+          "text": "Inalação de poeiras",
+          "correct": false,
+          "why": "Estimula os recetores de irritação."
+        },
+        {
+          "text": "pH sanguíneo",
+          "correct": false,
+          "why": "É detetado pelos quimiorrecetores."
+        },
+        {
+          "text": "PaO₂",
+          "correct": false,
+          "why": "É detetada pelos quimiorrecetores periféricos."
+        },
+        {
+          "text": "PaCO₂",
+          "correct": false,
+          "why": "É detetada pelos quimiorrecetores centrais e periféricos."
+        }
+      ],
+      "explanation": "Os recetores J (justacapilares) situam-se nas paredes alveolares, junto aos capilares, e são estimulados pelo ingurgitamento capilar e pelo edema intersticial. Causam taquipneia superficial e dispneia, por exemplo na insuficiência cardíaca esquerda.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 18"
+    },
+    {
+      "id": "fpa-0180",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "expressoes-gerais/stress-oxidativo"
+        ],
+        "source": [
+          "exame-2526-1f"
+        ]
+      },
+      "prompt": "Qual é a ação das ROS quando se encontram em níveis moderados?",
+      "choices": [
+        {
+          "text": "Sinalização génica, por exemplo pela via do NF-κB",
+          "correct": true
+        },
+        {
+          "text": "Apoptose em massa",
+          "correct": false,
+          "why": "Ocorre com níveis elevados."
+        },
+        {
+          "text": "Necrose celular generalizada",
+          "correct": false,
+          "why": "Ocorre com níveis muito elevados."
+        },
+        {
+          "text": "Destruição das defesas antioxidantes",
+          "correct": false,
+          "why": "Ocorre no stress oxidativo intenso."
+        },
+        {
+          "text": "Lesão irreversível do DNA",
+          "correct": false,
+          "why": "Ocorre com níveis elevados e persistentes."
+        }
+      ],
+      "explanation": "Em níveis moderados as ROS atuam como mensageiros e modulam fatores de transcrição como o NF-κB, o AP-1 e o Nrf2, por oxidação reversível de cisteínas. Em níveis elevados causam lesão de macromoléculas e morte celular.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 19"
+    },
+    {
+      "id": "fpa-0181",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "circulatorio/arritmias"
+        ],
+        "source": [
+          "exame-2526-1f"
+        ]
+      },
+      "prompt": "Em relação aos mecanismos envolvidos nas arritmias, qual das seguintes afirmações é verdadeira?",
+      "choices": [
+        {
+          "text": "As bradiarritmias são provocadas apenas por anomalias na formação do impulso e as taquiarritmias apenas por alterações na condução",
+          "correct": false,
+          "why": "Ambas podem resultar de alterações da formação e da condução."
+        },
+        {
+          "text": "A reentrada é o mecanismo mais comum das arritmias",
+          "correct": true
+        },
+        {
+          "text": "Na atividade deflagrada (triggered), a pós-despolarização precoce ocorre nas fases 0–1 do potencial de ação",
+          "correct": false,
+          "why": "Ocorre nas fases 2–3."
+        },
+        {
+          "text": "O aumento da automaticidade dos pacemakers latentes não está envolvido na origem das arritmias",
+          "correct": false,
+          "why": "O automatismo aumentado é um mecanismo de arritmia."
+        },
+        {
+          "text": "O bloqueio é sempre transitório e unidirecional",
+          "correct": false,
+          "why": "Pode ser permanente e bidirecional."
+        }
+      ],
+      "explanation": "A reentrada é o mecanismo da maioria das taquiarritmias clinicamente relevantes. As arritmias resultam de alterações da formação do impulso (automatismo, atividade deflagrada) ou da sua condução (bloqueio, reentrada).",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 20"
+    },
+    {
+      "id": "fpa-0182",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "respiratorio/restritivas"
+        ],
+        "source": [
+          "exame-2526-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes **NÃO** é um tipo de doença restritiva?",
+      "choices": [
+        {
+          "text": "Doenças do parênquima",
+          "correct": false,
+          "why": "São restritivas intrínsecas."
+        },
+        {
+          "text": "Doenças da parede torácica",
+          "correct": false,
+          "why": "São restritivas extrínsecas."
+        },
+        {
+          "text": "Doenças das vias respiratórias",
+          "correct": true
+        },
+        {
+          "text": "Doenças do aparelho neuromuscular",
+          "correct": false,
+          "why": "Restringem por fraqueza muscular."
+        },
+        {
+          "text": "Doenças da pleura",
+          "correct": false,
+          "why": "Restringem a expansão pulmonar."
+        }
+      ],
+      "explanation": "As síndromes restritivas resultam de doenças do parênquima, da pleura, da parede torácica ou neuromusculares, com redução da TLC. As doenças das vias respiratórias causam obstrução.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 21"
+    },
+    {
+      "id": "fpa-0183",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "expressoes-gerais/febre"
+        ],
+        "source": [
+          "exame-2526-1f"
+        ]
+      },
+      "prompt": "Qual é a definição de hipertermia?",
+      "choices": [
+        {
+          "text": "Aumento da temperatura em resposta à PGE₂",
+          "correct": false,
+          "why": "Define febre."
+        },
+        {
+          "text": "Aumento da temperatura sem alteração do set-point hipotalâmico",
+          "correct": true
+        },
+        {
+          "text": "Perda da capacidade de termorregulação com aumento da temperatura",
+          "correct": false,
+          "why": "Descreve um dos mecanismos possíveis, mas a hipertermia também surge por produção excessiva de calor com termorregulação íntegra."
+        },
+        {
+          "text": "Elevação do set-point hipotalâmico por pirógenos",
+          "correct": false,
+          "why": "Define febre."
+        },
+        {
+          "text": "Temperatura central inferior a 35 ºC",
+          "correct": false,
+          "why": "Define hipotermia."
+        }
+      ],
+      "explanation": "Na hipertermia o set-point é normal e a temperatura sobe porque o ganho ou a produção de calor excedem a termólise. Na febre a PGE₂ eleva o set-point hipotalâmico.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 22"
+    },
+    {
+      "id": "fpa-0184",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "circulatorio/choque"
+        ],
+        "source": [
+          "exame-2526-1f"
+        ]
+      },
+      "prompt": "Qual dos seguintes **NÃO** acontece no choque anafilático?",
+      "choices": [
+        {
+          "text": "Hipotensão",
+          "correct": false,
+          "why": "Acontece: por vasodilatação e perda de volume."
+        },
+        {
+          "text": "Extremidades frias, palidez e sudação",
+          "correct": true
+        },
+        {
+          "text": "Redução do débito urinário",
+          "correct": false,
+          "why": "Acontece: pela hipoperfusão renal."
+        },
+        {
+          "text": "Confusão mental",
+          "correct": false,
+          "why": "Acontece: pela hipoperfusão cerebral."
+        },
+        {
+          "text": "Taquicardia",
+          "correct": false,
+          "why": "Acontece: é compensatória."
+        }
+      ],
+      "explanation": "O choque anafilático é distributivo: a vasodilatação mantém a pele quente e ruborizada. Extremidades frias, palidez e sudação indicam vasoconstrição, típica do choque hipovolémico e cardiogénico.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 23"
+    },
+    {
+      "id": "fpa-0185",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "respiratorio/asma"
+        ],
+        "source": [
+          "exame-2526-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes melhor caracteriza a definição de asma?",
+      "choices": [
+        {
+          "text": "Doença heterogénea com sintomas respiratórios e limitação do débito expiratório variáveis",
+          "correct": true
+        },
+        {
+          "text": "Doença inflamatória aguda das vias aéreas superiores",
+          "correct": false,
+          "why": "A asma é crónica e afeta as vias aéreas inferiores."
+        },
+        {
+          "text": "Obstrução fixa e irreversível do débito aéreo",
+          "correct": false,
+          "why": "Isso aproxima-se da DPOC."
+        },
+        {
+          "text": "Doença exclusivamente alérgica mediada por IgE",
+          "correct": false,
+          "why": "Há fenótipos não alérgicos."
+        },
+        {
+          "text": "Síndrome restritiva por fibrose das vias aéreas",
+          "correct": false,
+          "why": "A asma é uma doença obstrutiva."
+        }
+      ],
+      "explanation": "Segundo a GINA, a asma é uma doença heterogénea, geralmente com inflamação crónica das vias aéreas, definida por sintomas respiratórios e limitação do débito expiratório que variam no tempo e em intensidade.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 24"
+    },
+    {
+      "id": "fpa-0186",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "circulatorio/insuficiencia-cardiaca"
+        ],
+        "source": [
+          "exame-2526-1f"
+        ]
+      },
+      "prompt": "Qual dos seguintes **NÃO** está relacionado com a insuficiência cardíaca esquerda?",
+      "choices": [
+        {
+          "text": "Redução do retorno venoso",
+          "correct": true
+        },
+        {
+          "text": "Aumento da pré-carga",
+          "correct": false,
+          "why": "A retenção de sódio e água aumenta a pré-carga."
+        },
+        {
+          "text": "Congestão pulmonar",
+          "correct": false,
+          "why": "É a consequência típica da IC esquerda."
+        },
+        {
+          "text": "Ortopneia",
+          "correct": false,
+          "why": "Resulta do aumento do retorno venoso em decúbito."
+        },
+        {
+          "text": "Diminuição do débito cardíaco",
+          "correct": false,
+          "why": "Caracteriza a falência da bomba."
+        }
+      ],
+      "explanation": "Na insuficiência cardíaca esquerda o SRAA e o simpático retêm sódio e água, aumentando a pré-carga e as pressões de enchimento, com congestão pulmonar. A redução do retorno venoso não faz parte do quadro.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 25"
+    },
+    {
+      "id": "fpa-0187",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "expressoes-gerais/stress"
+        ],
+        "source": [
+          "exame-2526-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes melhor define stress?",
+      "choices": [
+        {
+          "text": "Desequilíbrio da homeostasia por fatores reais ou percecionados",
+          "correct": true
+        },
+        {
+          "text": "Desequilíbrio metabólico",
+          "correct": false,
+          "why": "É demasiado restrito; o stress pode ser físico ou psicológico."
+        },
+        {
+          "text": "Resposta exclusivamente psicológica a acontecimentos negativos",
+          "correct": false,
+          "why": "Inclui stressores físicos e respostas biológicas."
+        },
+        {
+          "text": "Estado de equilíbrio estável do organismo",
+          "correct": false,
+          "why": "Corresponde à homeostasia."
+        },
+        {
+          "text": "Ativação isolada do sistema nervoso parassimpático",
+          "correct": false,
+          "why": "A resposta ao stress é sobretudo simpática e do eixo HPA."
+        }
+      ],
+      "explanation": "Stress é um estado em que a homeostasia é ameaçada por stressores físicos ou psicológicos, reais ou percecionados, a que o organismo responde com ativação do simpático e do eixo hipotálamo-hipófise-suprarrenal.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 26"
+    },
+    {
+      "id": "fpa-0188",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "respiratorio/restritivas"
+        ],
+        "source": [
+          "exame-2526-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes opções define melhor o mecanismo associado a um derrame pleural?",
+      "choices": [
+        {
+          "text": "Aumento da pressão oncótica no espaço intersticial",
+          "correct": false,
+          "why": "Não é o mecanismo habitualmente descrito."
+        },
+        {
+          "text": "Obstrução linfática por células tumorais",
+          "correct": true
+        },
+        {
+          "text": "Aumento da pressão intrapleural",
+          "correct": false,
+          "why": "É a diminuição da pressão pleural que favorece a acumulação de líquido."
+        },
+        {
+          "text": "Aumento da pressão oncótica do plasma",
+          "correct": false,
+          "why": "Retém líquido nos capilares e opõe-se ao derrame."
+        },
+        {
+          "text": "Diminuição da pressão hidrostática capilar",
+          "correct": false,
+          "why": "Reduz a filtração e opõe-se ao derrame."
+        }
+      ],
+      "explanation": "Os linfáticos da pleura parietal drenam o líquido pleural; a sua obstrução por infiltração tumoral é a causa típica do derrame maligno. Outros mecanismos são o aumento da pressão hidrostática, a diminuição da pressão oncótica e o aumento da permeabilidade capilar.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 27"
+    },
+    {
+      "id": "fpa-0189",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "respiratorio/circulacao-pulmonar"
+        ],
+        "source": [
+          "exame-2526-1f"
+        ]
+      },
+      "prompt": "Na DPOC, qual das seguintes **NÃO** é uma alteração típica associada à hipertensão pulmonar no contexto de hipóxia crónica e tabagismo?",
+      "choices": [
+        {
+          "text": "Disfunção endotelial",
+          "correct": false,
+          "why": "É típica: menos NO e prostaciclina, mais endotelina."
+        },
+        {
+          "text": "Hiperplasia da íntima",
+          "correct": false,
+          "why": "É típica da remodelação vascular."
+        },
+        {
+          "text": "Hipertrofia e hiperplasia do músculo liso",
+          "correct": false,
+          "why": "É típica: muscularização das arteríolas."
+        },
+        {
+          "text": "Vasoconstrição",
+          "correct": false,
+          "why": "É típica: vasoconstrição hipóxica crónica."
+        },
+        {
+          "text": "Neoformação de vasos",
+          "correct": true
+        }
+      ],
+      "explanation": "Na hipertensão pulmonar da DPOC a hipóxia crónica e o fumo causam disfunção endotelial, vasoconstrição e remodelação (hiperplasia da íntima e muscularização das arteríolas). O leito vascular é destruído pelo enfisema, havendo perda e não neoformação de vasos.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 28"
+    },
+    {
+      "id": "fpa-0190",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "respiratorio/insuficiencia-respiratoria"
+        ],
+        "source": [
+          "exame-2526-1f"
+        ]
+      },
+      "case": "Um doente é submetido a colecistectomia e desenvolve dispneia. A gasometria mostra pH baixo e PaO₂ 58 mmHg.",
+      "prompt": "Qual é o tipo de insuficiência respiratória deste doente?",
+      "choices": [
+        {
+          "text": "Tipo I",
+          "correct": false,
+          "why": "É a hipoxémica por doença do parênquima; aqui o contexto é perioperatório."
+        },
+        {
+          "text": "Tipo II",
+          "correct": false,
+          "why": "É a hipercápnica por falência da bomba ventilatória."
+        },
+        {
+          "text": "Tipo III",
+          "correct": true
+        },
+        {
+          "text": "Tipo IV",
+          "correct": false,
+          "why": "Associa-se ao choque e à hipoperfusão dos músculos respiratórios."
+        },
+        {
+          "text": "Tipo V",
+          "correct": false,
+          "why": "Não é um tipo da classificação habitual."
+        }
+      ],
+      "explanation": "A insuficiência respiratória tipo III (perioperatória) deve-se sobretudo a atelectasias: a dor e a anestesia reduzem a capacidade residual funcional, sobretudo após cirurgia abdominal alta, como a colecistectomia. Causa hipoxemia por shunt.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 29"
+    },
+    {
+      "id": "fpa-0191",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "respiratorio/asma"
+        ],
+        "source": [
+          "exame-2526-1f"
+        ]
+      },
+      "prompt": "Num doente com asma alérgica eosinofílica, várias citocinas participam na fisiopatologia. Qual é a associação citocina–efeito mais correta?",
+      "choices": [
+        {
+          "text": "IL-5 – recrutamento de mastócitos",
+          "correct": false,
+          "why": "A IL-5 recruta e ativa eosinófilos."
+        },
+        {
+          "text": "IL-4 – diferenciação de linfócitos B em plasmócitos e indução da produção de IgE",
+          "correct": true
+        },
+        {
+          "text": "IL-13 – recrutamento e ativação de eosinófilos",
+          "correct": false,
+          "why": "A IL-13 atua sobretudo na hipersecreção de muco e na hiper-reatividade."
+        },
+        {
+          "text": "IL-12 – diferenciação de linfócitos Th2",
+          "correct": false,
+          "why": "A IL-12 promove a diferenciação Th1."
+        },
+        {
+          "text": "IL-10 – ativação de mastócitos",
+          "correct": false,
+          "why": "A IL-10 é sobretudo anti-inflamatória."
+        }
+      ],
+      "explanation": "Na inflamação T2, a IL-4 promove a diferenciação Th2 e a mudança de classe dos linfócitos B para IgE; a IL-5 recruta e mantém os eosinófilos; a IL-13 causa hipersecreção de muco, hiper-reatividade e aumento do FeNO.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 31"
+    }
+  ]
+}

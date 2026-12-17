@@ -307,7 +307,7 @@ export function presetCard(ctx, s, p) {
     } catch { toast('Não foi possível carregar as questões. Verifique a ligação.'); }
     finally { busy = false; }
   };
-  const parts = [`${n} questões`, p.mode === 'exame' ? 'modo exame' : 'modo treino'];
+  const parts = [n ? `${n} questões` : 'todas as questões', p.mode === 'exame' ? 'modo exame' : 'modo treino'];
   if (p.timer) parts.push(`${p.timer} min`);
   return layerCard({ tag: 'article', class: 'preset-card', style: accentStyle(s),
     title: h('span', { class: 'preset-subject' }, icon(s.icon, 'subject-icon'), s.name) },

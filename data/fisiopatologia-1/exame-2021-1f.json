@@ -1,0 +1,2475 @@
+{
+  "title": "Fisiopatologia 1, exame de 2020/21, 1.ª fase (capturas do exame)",
+  "questions": [
+    {
+      "id": "fpa-0032",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/endocrino"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "Qual é o mecanismo mais correto da amenorreia secundária a um prolactinoma?",
+      "choices": [
+        {
+          "text": "Efeito de massa com compressão da haste hipofisária",
+          "correct": false,
+          "why": "A compressão da haste causa hiperprolactinemia ligeira, mas não é o mecanismo da amenorreia."
+        },
+        {
+          "text": "Diminuição da secreção de LH e FSH em consequência do hipotiroidismo",
+          "correct": false,
+          "why": "O prolactinoma não atua através do hipotiroidismo."
+        },
+        {
+          "text": "Diminuição da TSH e consequente diminuição das hormonas tiroideias",
+          "correct": false,
+          "why": "Não explica a supressão do eixo gonadal."
+        },
+        {
+          "text": "Hiperprolactinemia que conduz à diminuição dos picos de estrogénios",
+          "correct": false,
+          "why": "A diminuição dos estrogénios é consequência, não o mecanismo primário."
+        },
+        {
+          "text": "Diminuição dos pulsos de GnRH e consequente diminuição da secreção de LH e FSH",
+          "correct": true
+        }
+      ],
+      "explanation": "A prolactina em excesso inibe os neurónios hipotalâmicos de GnRH (via kisspeptina) e reduz a frequência dos seus pulsos. Isso baixa a LH e a FSH, com hipogonadismo hipogonadotrófico, anovulação e amenorreia.",
+      "reasoning": "↑ PRL → ↓ pulsos de GnRH → ↓ LH/FSH → ↓ estrogénios → amenorreia",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 1"
+    },
+    {
+      "id": "fpa-0033",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/digestivo"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "Relativamente à fisiopatologia da diarreia, indique a opção **FALSA**.",
+      "choices": [
+        {
+          "text": "A fibrose quística pode causar insuficiência pancreática",
+          "correct": false,
+          "why": "É verdadeira: é a principal causa de insuficiência pancreática na criança."
+        },
+        {
+          "text": "Na diarreia por insuficiência pancreática pode ocorrer má absorção de lípidos, proteínas e hidratos de carbono",
+          "correct": false,
+          "why": "É verdadeira: faltam lipase, proteases e amilase."
+        },
+        {
+          "text": "A pancreatite crónica e a neoplasia do pâncreas podem cursar com síndrome de má absorção",
+          "correct": false,
+          "why": "É verdadeira: ambas reduzem a secreção exócrina."
+        },
+        {
+          "text": "A má absorção é uma manifestação precoce da insuficiência pancreática",
+          "correct": true
+        },
+        {
+          "text": "Na síndrome de Zollinger-Ellison pode ocorrer inativação das enzimas pancreáticas",
+          "correct": false,
+          "why": "É verdadeira: a hipersecreção ácida inativa a lipase no duodeno."
+        }
+      ],
+      "explanation": "O pâncreas tem grande reserva funcional: a má absorção só surge quando a secreção enzimática cai abaixo de cerca de 10% do normal. Por isso é uma manifestação tardia da insuficiência pancreática.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 2"
+    },
+    {
+      "id": "fpa-0034",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "expressoes-gerais/febre"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "Relativamente à hipertermia, qual das seguintes afirmações é **FALSA**?",
+      "choices": [
+        {
+          "text": "Caracteriza-se pela falência dos mecanismos fisiológicos de termorregulação, com set-point inalterado",
+          "correct": false,
+          "why": "É verdadeira: o set-point mantém-se normal."
+        },
+        {
+          "text": "Pode existir uma produção excessiva de calor",
+          "correct": false,
+          "why": "É verdadeira: como na hipertermia maligna ou no exercício intenso."
+        },
+        {
+          "text": "A hipertermia é sinónimo de febre",
+          "correct": true
+        },
+        {
+          "text": "Existe um aumento da temperatura corporal",
+          "correct": false,
+          "why": "É verdadeira: a temperatura sobe acima do set-point."
+        },
+        {
+          "text": "Pode resultar de lesão neurológica",
+          "correct": false,
+          "why": "É verdadeira: a lesão hipotalâmica pode comprometer a termorregulação."
+        }
+      ],
+      "explanation": "Na febre o set-point hipotalâmico sobe por ação de pirógenos e da PGE₂. Na hipertermia o set-point é normal e a temperatura sobe porque a produção de calor excede a capacidade de o dissipar. Por isso os antipiréticos são eficazes na febre e não na hipertermia.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 3"
+    },
+    {
+      "id": "fpa-0035",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/exercicio-mergulho"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "O exercício físico induz várias respostas fisiológicas cardiovasculares que permitem aumentar o débito cardíaco. Relativamente aos principais mecanismos envolvidos, qual das seguintes opções está incorreta?",
+      "choices": [
+        {
+          "text": "A prática regular de exercício diminui a frequência cardíaca em repouso",
+          "correct": false,
+          "why": "É verdadeira: o treino aumenta o tónus vagal."
+        },
+        {
+          "text": "A resistência vascular periférica diminui em resposta ao exercício dinâmico",
+          "correct": false,
+          "why": "É verdadeira: há vasodilatação muscular."
+        },
+        {
+          "text": "O consumo máximo de oxigénio (VO₂ máx) aumenta com o treino dinâmico",
+          "correct": false,
+          "why": "É verdadeira: é a principal adaptação ao treino aeróbio."
+        },
+        {
+          "text": "O aumento da diferença arteriovenosa de oxigénio é um dos mecanismos responsáveis pelo aumento do débito cardíaco",
+          "correct": false,
+          "why": "A maior extração de O₂ acompanha o aumento do débito e, pelo princípio de Fick, contribui para o aumento do consumo de O₂."
+        },
+        {
+          "text": "A diminuição do volume telessistólico é o principal mecanismo responsável pelo aumento do débito cardíaco durante o exercício",
+          "correct": true
+        }
+      ],
+      "explanation": "Durante o exercício o débito cardíaco aumenta sobretudo à custa da frequência cardíaca, em especial com intensidades elevadas. O volume sistólico também aumenta (maior enchimento e menor volume telessistólico), mas estabiliza cedo, pelo que não é o mecanismo principal.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 4"
+    },
+    {
+      "id": "fpa-0036",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "respiratorio/dpoc"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "Sobre a fisiopatologia do efeito do tabaco nas vias aéreas, identifique a afirmação correta.",
+      "choices": [
+        {
+          "text": "O desequilíbrio entre elastases e oxidantes resulta da redução das antielastases, como a alfa-2-macroglobulina",
+          "correct": true
+        },
+        {
+          "text": "O desequilíbrio entre elastases e oxidantes resulta do aumento do stress oxidativo e consequente aumento da tração elástica do pulmão",
+          "correct": false,
+          "why": "O stress oxidativo destrói a elastina e reduz a tração elástica."
+        },
+        {
+          "text": "O desequilíbrio entre elastases e oxidantes resulta da redução dos oxidantes exógenos",
+          "correct": false,
+          "why": "O fumo do tabaco aumenta muito os oxidantes exógenos."
+        },
+        {
+          "text": "O desequilíbrio entre elastases e oxidantes resulta da redução das proteases e consequente destruição da elastina",
+          "correct": false,
+          "why": "A destruição da elastina resulta do aumento, e não da redução, das proteases."
+        },
+        {
+          "text": "O desequilíbrio entre elastases e oxidantes resulta do aumento da síntese de alfa-1-antitripsina pelos macrófagos alveolares",
+          "correct": false,
+          "why": "O aumento de antiproteases protegeria o pulmão; os oxidantes do fumo inativam-nas."
+        }
+      ],
+      "explanation": "O fumo do tabaco recruta neutrófilos e macrófagos que libertam elastases e, através dos oxidantes, inativa as antiproteases (alfa-1-antitripsina, alfa-2-macroglobulina). O desequilíbrio protease-antiprotease destrói a elastina e reduz a tração elástica, levando ao enfisema.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 5"
+    },
+    {
+      "id": "fpa-0037",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/rim"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "Relativamente aos mecanismos da lesão renal aguda, assinale a afirmação **FALSA** relativa à causa pré-renal.",
+      "choices": [
+        {
+          "text": "Existe ativação da vasopressina e redução da reabsorção de água",
+          "correct": true
+        },
+        {
+          "text": "Existe ativação do sistema nervoso simpático",
+          "correct": false,
+          "why": "É verdadeira: a hipovolemia ativa os barorrecetores."
+        },
+        {
+          "text": "Existe redução da concentração de Na⁺ urinário",
+          "correct": false,
+          "why": "É verdadeira: o túbulo íntegro reabsorve avidamente sódio (Na⁺ urinário < 20 mEq/L)."
+        },
+        {
+          "text": "Existe ativação do sistema renina-angiotensina-aldosterona",
+          "correct": false,
+          "why": "É verdadeira: a hipoperfusão renal estimula a renina."
+        },
+        {
+          "text": "Existe vasoconstrição",
+          "correct": false,
+          "why": "É verdadeira: o simpático e a angiotensina II causam vasoconstrição."
+        }
+      ],
+      "explanation": "Na lesão pré-renal o túbulo está íntegro e responde à hipoperfusão: o simpático, o SRAA e a vasopressina aumentam a reabsorção de sódio e de água. A urina fica concentrada e pobre em sódio, por isso a vasopressina aumenta, e não reduz, a reabsorção de água.",
+      "reasoning": "↓ perfusão renal → ↑ simpático, ↑ SRAA, ↑ ADH → ↑ reabsorção de Na⁺ e água → oligúria com Na⁺ urinário baixo",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 6"
+    },
+    {
+      "id": "fpa-0038",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/obesidade"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "Em idade pediátrica, a obesidade é definida por:",
+      "choices": [
+        {
+          "text": "IMC > +1 SDS para o sexo e idade, em crianças e jovens com idade ≥ 5 anos",
+          "correct": false,
+          "why": "Acima de +1 SDS define excesso de peso a partir dos 5 anos."
+        },
+        {
+          "text": "Peso > +1 SDS para o sexo e idade, em crianças com idade < 5 anos",
+          "correct": false,
+          "why": "A definição usa o IMC e um limiar mais alto."
+        },
+        {
+          "text": "IMC > +2 SDS para o sexo e idade, em crianças com idade < 5 anos",
+          "correct": false,
+          "why": "Abaixo dos 5 anos, +2 SDS define excesso de peso; a obesidade exige > +3 SDS."
+        },
+        {
+          "text": "Peso > +3 SDS para o sexo e idade, em crianças e jovens com idade ≥ 5 anos",
+          "correct": false,
+          "why": "A definição usa o IMC, não o peso."
+        },
+        {
+          "text": "IMC > +2 SDS para o sexo e idade, em crianças e jovens com idade ≥ 5 anos",
+          "correct": true
+        }
+      ],
+      "explanation": "Segundo a OMS, dos 5 aos 19 anos a obesidade corresponde a IMC > +2 desvios-padrão (SDS) para o sexo e idade e o excesso de peso a > +1 SDS. Abaixo dos 5 anos usa-se > +3 SDS para obesidade.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 7"
+    },
+    {
+      "id": "fpa-0039",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "circulatorio/insuficiencia-cardiaca"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "Relativamente à definição e tipos de insuficiência cardíaca, qual das seguintes **NÃO** é uma causa habitual de insuficiência cardíaca?",
+      "choices": [
+        {
+          "text": "Miocardiopatias",
+          "correct": false,
+          "why": "São uma causa direta de disfunção do miocárdio."
+        },
+        {
+          "text": "Hipertensão arterial",
+          "correct": false,
+          "why": "É uma das causas mais frequentes, por sobrecarga de pressão."
+        },
+        {
+          "text": "Tabaco",
+          "correct": true
+        },
+        {
+          "text": "Estenose aórtica grave",
+          "correct": false,
+          "why": "Causa insuficiência cardíaca por sobrecarga de pressão."
+        },
+        {
+          "text": "Álcool",
+          "correct": false,
+          "why": "Causa miocardiopatia alcoólica dilatada."
+        }
+      ],
+      "explanation": "As causas habituais de insuficiência cardíaca lesam diretamente o miocárdio ou sobrecarregam-no: doença coronária, hipertensão, valvulopatias e miocardiopatias, incluindo a tóxica pelo álcool. O tabaco é um fator de risco para a doença coronária, mas não é por si uma causa direta de insuficiência cardíaca.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 8"
+    },
+    {
+      "id": "fpa-0040",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "expressoes-gerais/stress-oxidativo"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "A primeira barreira de defesa das vias aéreas contra a agressão dos poluentes é composta por:",
+      "choices": [
+        {
+          "text": "Substâncias não enzimáticas",
+          "correct": true
+        },
+        {
+          "text": "NQO1",
+          "correct": false,
+          "why": "É uma enzima de fase II induzida pelo Nrf2, numa linha de defesa posterior."
+        },
+        {
+          "text": "Glutationa transferase",
+          "correct": false,
+          "why": "É uma enzima de destoxificação induzida, não a primeira barreira."
+        },
+        {
+          "text": "Superóxido dismutase",
+          "correct": false,
+          "why": "É uma defesa enzimática intracelular, posterior à barreira do líquido de revestimento."
+        },
+        {
+          "text": "Heme-oxigenase",
+          "correct": false,
+          "why": "É uma enzima induzida pelo stress oxidativo, numa fase posterior."
+        }
+      ],
+      "explanation": "O líquido de revestimento epitelial contém antioxidantes não enzimáticos (glutationa, ácido ascórbico, ácido úrico, vitamina E) que neutralizam os oxidantes inalados antes de estes atingirem as células. Só depois atuam as defesas enzimáticas e a indução de genes via Nrf2.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 9"
+    },
+    {
+      "id": "fpa-0041",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "respiratorio/insuficiencia-respiratoria"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "A altitude condiciona várias alterações fisiopatológicas. Neste contexto, qual das seguintes opções está incorreta?",
+      "choices": [
+        {
+          "text": "A hipóxia hipobárica é o principal determinante das alterações fisiopatológicas em altitude",
+          "correct": false,
+          "why": "É verdadeira: a PiO₂ desce com a pressão barométrica."
+        },
+        {
+          "text": "A vasoconstrição pulmonar é um dos mecanismos responsáveis pelas alterações em altitude",
+          "correct": false,
+          "why": "É verdadeira: a vasoconstrição hipóxica eleva a pressão pulmonar."
+        },
+        {
+          "text": "A eritropoiese não é responsável pelas adaptações agudas (minutos a horas) à altitude",
+          "correct": false,
+          "why": "É verdadeira: a eritropoiese demora dias a semanas."
+        },
+        {
+          "text": "O aumento da temperatura (cerca de 1 ºC por cada 150 m) é responsável por algumas das alterações em altitude",
+          "correct": true
+        },
+        {
+          "text": "A atividade simpática aumenta pela estimulação dos quimiorrecetores periféricos",
+          "correct": false,
+          "why": "É verdadeira: a hipoxemia ativa os corpos carotídeos."
+        }
+      ],
+      "explanation": "Em altitude a temperatura diminui (cerca de 1 ºC por cada 150 m), não aumenta. As alterações dependem sobretudo da hipóxia hipobárica, que ativa os quimiorrecetores periféricos (hiperventilação e simpático) e provoca vasoconstrição pulmonar hipóxica; a eritropoiese é uma adaptação tardia.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 10"
+    },
+    {
+      "id": "fpa-0042",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/endocrino"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "Perante a hipótese diagnóstica de macroprolactinoma, que outras alterações laboratoriais, para além da hiperprolactinemia, espera encontrar? Indique a opção mais correta.",
+      "choices": [
+        {
+          "text": "Diminuição da TSH",
+          "correct": true
+        },
+        {
+          "text": "Aumento do cortisol",
+          "correct": false,
+          "why": "A compressão hipofisária reduz a ACTH e o cortisol."
+        },
+        {
+          "text": "Aumento da ACTH",
+          "correct": false,
+          "why": "O efeito de massa reduz a secreção de ACTH."
+        },
+        {
+          "text": "Diminuição da TRH",
+          "correct": false,
+          "why": "A TRH é hipotalâmica e não diminui por compressão hipofisária."
+        },
+        {
+          "text": "Aumento da T4 e da T3",
+          "correct": false,
+          "why": "Com compressão hipofisária, as hormonas tiroideias tendem a baixar."
+        }
+      ],
+      "explanation": "O macroprolactinoma (> 10 mm) comprime o tecido hipofisário normal e pode causar hipopituitarismo. Os eixos gonadal, somatotrófico e tiroideu são afetados com frequência, pelo que a TSH (e depois a T4) diminui, com hipotiroidismo central.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 11"
+    },
+    {
+      "id": "fpa-0043",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "circulatorio/cardiopatia-isquemica"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "Relativamente à contribuição do eletrocardiograma (ECG) na avaliação da cardiopatia isquémica, selecione a afirmação correta.",
+      "choices": [
+        {
+          "text": "As ondas Q patológicas têm uma profundidade superior a 5% do QRS",
+          "correct": false,
+          "why": "O critério de profundidade é cerca de 25% da onda R seguinte."
+        },
+        {
+          "text": "O ECG é o método de eleição para avaliar doenças valvulares",
+          "correct": false,
+          "why": "O método de eleição é a ecocardiografia."
+        },
+        {
+          "text": "As derivações DII, DIII e aVF mostram as principais alterações num enfarte com supradesnivelamento do segmento ST da parede anterior",
+          "correct": false,
+          "why": "Estas derivações exploram a parede inferior."
+        },
+        {
+          "text": "As ondas Q patológicas têm uma largura igual ou superior a 1 mm",
+          "correct": true
+        },
+        {
+          "text": "Um eletrocardiograma normal em repouso permite excluir doença coronária estável",
+          "correct": false,
+          "why": "Muitos doentes com doença coronária estável têm ECG de repouso normal."
+        }
+      ],
+      "explanation": "Uma onda Q é patológica quando tem duração ≥ 0,04 s (1 mm no registo a 25 mm/s) ou profundidade ≥ 25% da onda R, e traduz necrose transmural. A parede anterior é explorada por V1–V4 e a inferior por DII, DIII e aVF. Um ECG de repouso normal não exclui doença coronária.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 12"
+    },
+    {
+      "id": "fpa-0044",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/digestivo"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "Na avaliação funcional da peristalse esofágica e do transporte do bolo com a deglutição, qual dos seguintes métodos diagnósticos permite a avaliação mais adequada?",
+      "choices": [
+        {
+          "text": "Cintigrafia esofágica",
+          "correct": false,
+          "why": "Avalia o tempo de trânsito, mas não a pressão e a peristalse em detalhe."
+        },
+        {
+          "text": "Manometria esofágica de alta resolução com impedância",
+          "correct": true
+        },
+        {
+          "text": "Estudo radiológico com papa baritada",
+          "correct": false,
+          "why": "Mostra a morfologia e o trânsito, sem medir pressões."
+        },
+        {
+          "text": "Manometria esofágica com sondas de perfusão",
+          "correct": false,
+          "why": "É uma técnica convencional, com menor resolução e sem avaliação do bolo."
+        },
+        {
+          "text": "Manometria esofágica de alta resolução",
+          "correct": false,
+          "why": "Avalia a peristalse, mas sem a impedância não mede o transporte do bolo."
+        }
+      ],
+      "explanation": "A manometria de alta resolução mede as pressões ao longo de todo o esófago e a impedância acrescenta a avaliação do trânsito do bolo. A combinação avalia em simultâneo a função motora e a eficácia do transporte.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 13"
+    },
+    {
+      "id": "fpa-0045",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "respiratorio/insuficiencia-respiratoria"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "Relativamente à fisiopatologia da insuficiência respiratória, identifique a afirmação correta.",
+      "choices": [
+        {
+          "text": "A hipóxia citotóxica deve-se a uma deficiência na utilização de O₂ pelas células",
+          "correct": true
+        },
+        {
+          "text": "A hipoxemia é um estado de défice grave de oxigénio nos tecidos que implica lesão irreversível",
+          "correct": false,
+          "why": "Essa é uma descrição de hipóxia grave; hipoxemia é O₂ baixo no sangue arterial."
+        },
+        {
+          "text": "A hipóxia é um défice de oxigénio no sangue arterial",
+          "correct": false,
+          "why": "Isto define hipoxemia; hipóxia é o défice nos tecidos."
+        },
+        {
+          "text": "A hipóxia estagnante ocorre em consequência da diminuição da capacidade de transporte de oxigénio",
+          "correct": false,
+          "why": "Isso define hipóxia anémica; a estagnante é circulatória."
+        },
+        {
+          "text": "Na insuficiência respiratória aguda parcial há habitualmente compensação renal com retenção de bicarbonato",
+          "correct": false,
+          "why": "A compensação renal demora dias e surge na hipercapnia crónica."
+        }
+      ],
+      "explanation": "Na hipóxia citotóxica o O₂ chega aos tecidos, mas a mitocôndria não o consegue usar (por exemplo, cianeto). A hipóxia pode ser hipoxémica, anémica, estagnante ou citotóxica; a hipoxemia refere-se apenas ao sangue arterial.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 14"
+    },
+    {
+      "id": "fpa-0046",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "Em várias populações verifica-se uma forte correlação entre o nível basal de pigmentação da pele por melanina e a intensidade local de luz e radiação ultravioleta (UV) onde essas populações evoluíram. Esta correlação deve-se ao equilíbrio entre duas forças evolutivas. Escolha a associação mais correta.",
+      "choices": [
+        {
+          "text": "Baixa melanização para facilitar a síntese cutânea de vitamina D pelos UV versus aumento para proteger da destruição da vitamina B9 (ácido fólico) pelos mesmos UV",
+          "correct": true
+        },
+        {
+          "text": "Baixa melanização para facilitar a síntese cutânea de vitamina D e B9 (ácido fólico) pelos UV versus aumento para proteger das queimaduras solares",
+          "correct": false,
+          "why": "O ácido fólico não é sintetizado na pele; é destruído pelos UV."
+        },
+        {
+          "text": "Baixa melanização para facilitar a síntese cutânea de vitamina B9 (ácido fólico) pelos UV versus aumento para proteger da malignização de células da pele",
+          "correct": false,
+          "why": "O ácido fólico não é sintetizado pela pele."
+        },
+        {
+          "text": "Baixa melanização para facilitar a síntese cutânea de vitamina D pelos UV versus aumento para proteger da malignização de células da pele induzida pelos mesmos UV",
+          "correct": false,
+          "why": "O cancro cutâneo surge tarde na vida e pouco afeta o sucesso reprodutivo."
+        },
+        {
+          "text": "Baixa melanização para facilitar a síntese cutânea de vitamina B9 (ácido fólico) pelos UV versus aumento para proteger da destruição da vitamina D pelos mesmos UV",
+          "correct": false,
+          "why": "As funções das duas vitaminas estão trocadas."
+        }
+      ],
+      "explanation": "A melanina protege o folato circulante da fotólise pelos UV, essencial à reprodução e ao desenvolvimento embrionário. Pelo contrário, a pele pouco pigmentada facilita a síntese de vitamina D onde a radiação UV é escassa. O cancro de pele afeta pouco a reprodução e não explica a seleção.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 15"
+    },
+    {
+      "id": "fpa-0047",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/endocrino"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "case": "Uma mulher de 30 anos, sem antecedentes relevantes, recorre à consulta por amenorreia com 9 meses de evolução, acompanhada de aumento do volume mamário. Nos últimos 6 meses refere cefaleias, cansaço, diminuição do apetite e aumento não intencional do peso (cerca de 5 kg). Nas últimas 4 semanas nota que bebe mais líquidos e urina mais vezes do que o habitual. Ao exame objetivo: T 36,4 ºC, FC 92/min, FR 15/min, PA 95/70 mmHg, IMC 31 kg/m². A restante observação não revela alterações, com exceção de diplopia.",
+      "prompt": "Quais os mecanismos fisiopatológicos que explicam o aumento ponderal e a perda de apetite neste caso clínico? Indique a opção mais correta.",
+      "choices": [
+        {
+          "text": "Diminuição da lipólise e aumento da produção de leptina pelo tecido adiposo, devido à diminuição da T3 e do cortisol",
+          "correct": true
+        },
+        {
+          "text": "Aumento da disponibilização de aminoácidos, glicose e lípidos para os tecidos, devido à diminuição das hormonas tiroideias e do cortisol",
+          "correct": false,
+          "why": "O défice destas hormonas reduz a mobilização de substratos."
+        },
+        {
+          "text": "Diminuição da gliconeogénese hepática e dos recetores LDL hepáticos, devido à diminuição das hormonas tiroideias e do cortisol",
+          "correct": false,
+          "why": "Não explica o aumento de peso nem a perda de apetite."
+        },
+        {
+          "text": "Aumento da síntese de lipoproteína lipase devido à diminuição da T4",
+          "correct": false,
+          "why": "O hipotiroidismo reduz a atividade da lipoproteína lipase."
+        },
+        {
+          "text": "Libertação de péptidos orexigénicos no núcleo arqueado do hipotálamo, devido à diminuição da TSH",
+          "correct": false,
+          "why": "Os péptidos orexigénicos aumentariam o apetite."
+        }
+      ],
+      "explanation": "A compressão hipofisária provoca hipotiroidismo e insuficiência suprarrenal secundários. A falta de T3 e de cortisol reduz a lipólise e o gasto energético, com acumulação de gordura; o tecido adiposo aumentado produz mais leptina, que reduz o apetite.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 16"
+    },
+    {
+      "id": "fpa-0048",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "expressoes-gerais/febre"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "Relativamente à temperatura corporal, qual das seguintes afirmações é verdadeira?",
+      "choices": [
+        {
+          "text": "O valor mais baixo tende a ocorrer de manhã",
+          "correct": true
+        },
+        {
+          "text": "Os idosos tendem a apresentar valores superiores",
+          "correct": false,
+          "why": "Os idosos tendem a ter temperatura basal mais baixa."
+        },
+        {
+          "text": "A temperatura basal tende a ser a mesma em todos os indivíduos",
+          "correct": false,
+          "why": "Varia com a idade, o sexo, o ciclo menstrual e o ritmo circadiano."
+        },
+        {
+          "text": "A medição da temperatura na região frontal (testa) é o método que melhor traduz a temperatura central",
+          "correct": false,
+          "why": "A temperatura cutânea frontal é pouco fiável."
+        },
+        {
+          "text": "A temperatura axilar é o local ideal de medição",
+          "correct": false,
+          "why": "É prática, mas subestima a temperatura central."
+        }
+      ],
+      "explanation": "A temperatura corporal tem ritmo circadiano: é mínima de madrugada e ao início da manhã e máxima ao fim da tarde. Os idosos têm temperatura basal mais baixa e as medições periféricas (axilar, frontal) são menos fiáveis do que as centrais.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 17"
+    },
+    {
+      "id": "fpa-0049",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/rim"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "No que diz respeito às alterações da função glomerular e tubular, qual das seguintes afirmações é verdadeira?",
+      "choices": [
+        {
+          "text": "A presença de cilindros granulosos indica lesão glomerular",
+          "correct": false,
+          "why": "Os cilindros granulosos sugerem lesão tubular; os eritrocitários é que indicam lesão glomerular."
+        },
+        {
+          "text": "A presença de cadeias leves (κ ou λ) na urina não tem origem plasmática",
+          "correct": false,
+          "why": "As cadeias leves são produzidas por plasmócitos e chegam à urina pelo plasma."
+        },
+        {
+          "text": "As proteínas de baixo peso molecular (< 30 000 daltons) na urina são de origem glomerular",
+          "correct": false,
+          "why": "Indicam proteinúria tubular, por falta de reabsorção."
+        },
+        {
+          "text": "O rim autorregula a taxa de filtração glomerular através da modulação do tónus das arteríolas aferente e eferente",
+          "correct": true
+        },
+        {
+          "text": "A beta-2-microglobulina e a alfa-1-microglobulina urinárias representam reabsorção tubular aumentada",
+          "correct": false,
+          "why": "Representam reabsorção tubular diminuída."
+        }
+      ],
+      "explanation": "A autorregulação mantém a TFG estável numa ampla faixa de pressões, pelo reflexo miogénico e pelo feedback tubuloglomerular, que atuam sobre a arteríola aferente, e pela angiotensina II sobre a eferente. As proteínas de baixo peso molecular são filtradas e normalmente reabsorvidas; o seu aparecimento indica lesão tubular.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 18"
+    },
+    {
+      "id": "fpa-0050",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/digestivo"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "A obstipação crónica é uma alteração da atividade motora intestinal. Caracteriza-se por todas as seguintes, **EXCETO**:",
+      "choices": [
+        {
+          "text": "Diminuição da frequência das dejeções",
+          "correct": false,
+          "why": "Faz parte da definição."
+        },
+        {
+          "text": "Alteração da consistência das fezes",
+          "correct": false,
+          "why": "As fezes duras ou fragmentadas fazem parte dos critérios."
+        },
+        {
+          "text": "Três dejeções por semana",
+          "correct": true
+        },
+        {
+          "text": "Sensação de evacuação incompleta",
+          "correct": false,
+          "why": "É um dos critérios de Roma."
+        },
+        {
+          "text": "Aumento do esforço defecatório",
+          "correct": false,
+          "why": "É um dos critérios de Roma."
+        }
+      ],
+      "explanation": "Pelos critérios de Roma, a obstipação inclui menos de três dejeções por semana, fezes duras, esforço defecatório e sensação de evacuação incompleta. Três dejeções por semana estão ainda dentro do normal.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 19"
+    },
+    {
+      "id": "fpa-0051",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/obesidade"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "Relativamente à etiologia da obesidade na criança e no adolescente, indique a opção mais correta.",
+      "choices": [
+        {
+          "text": "O hipertiroidismo é uma das endocrinopatias a ter em consideração",
+          "correct": false,
+          "why": "O hipertiroidismo causa perda de peso; a endocrinopatia a considerar é o hipotiroidismo."
+        },
+        {
+          "text": "No período neonatal, a síndrome de Prader-Willi caracteriza-se por hipertonia muscular e hiperfagia",
+          "correct": false,
+          "why": "No período neonatal há hipotonia e dificuldade alimentar; a hiperfagia surge mais tarde."
+        },
+        {
+          "text": "Na presença de baixa estatura deve suspeitar-se de causas monogénicas ou endócrinas subjacentes",
+          "correct": true
+        },
+        {
+          "text": "O cortisol é uma hormona de stress, pelo que o seu excesso leva a perda ponderal",
+          "correct": false,
+          "why": "O excesso de cortisol causa ganho ponderal com obesidade central."
+        },
+        {
+          "text": "As causas monogénicas são as mais frequentes",
+          "correct": false,
+          "why": "A obesidade infantil é sobretudo poligénica e ambiental."
+        }
+      ],
+      "explanation": "A obesidade comum (exógena) acompanha-se de estatura normal ou alta. Baixa estatura ou atraso do crescimento numa criança obesa sugere causa endócrina (hipotiroidismo, Cushing, défice de GH) ou sindrómica/monogénica, como a síndrome de Prader-Willi.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 20"
+    },
+    {
+      "id": "fpa-0052",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "respiratorio/insuficiencia-respiratoria"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "Em determinadas circunstâncias, a altitude associa-se a complicações clínicas. Qual das seguintes opções está incorreta?",
+      "choices": [
+        {
+          "text": "A aclimatização pode diminuir o risco das doenças provocadas pela altitude",
+          "correct": false,
+          "why": "É verdadeira: a subida gradual permite adaptação."
+        },
+        {
+          "text": "O edema cerebral de elevada altitude (high-altitude cerebral edema) ocorre apenas pelo aumento da pressão intracapilar",
+          "correct": true
+        },
+        {
+          "text": "Na doença aguda de montanha (acute mountain sickness) a cefaleia é o sintoma mais comum",
+          "correct": false,
+          "why": "É verdadeira: a cefaleia é o sintoma cardinal."
+        },
+        {
+          "text": "A hipertensão pulmonar é um dos mecanismos do edema pulmonar de elevada altitude (high-altitude pulmonary edema)",
+          "correct": false,
+          "why": "É verdadeira: a vasoconstrição hipóxica heterogénea eleva a pressão capilar."
+        },
+        {
+          "text": "O stress oxidativo está envolvido na fisiopatologia das complicações em altitude",
+          "correct": false,
+          "why": "É verdadeira: a hipóxia e a reoxigenação geram ROS."
+        }
+      ],
+      "explanation": "O edema cerebral de altitude resulta de vários mecanismos: vasodilatação cerebral hipóxica, aumento da permeabilidade da barreira hemato-encefálica (mediadores inflamatórios, VEGF, ROS) e alteração da drenagem venosa. Atribuí-lo apenas à pressão intracapilar está errado.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 21"
+    },
+    {
+      "id": "fpa-0053",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/rim"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "case": "Um indivíduo de 65 anos apresenta os seguintes valores laboratoriais: pH 7,31, PaCO₂ 55 mmHg, PaO₂ 45 mmHg, HCO₃⁻ 35 mmol/L (aumentado).",
+      "prompt": "Qual é a situação clínica mais provável?",
+      "choices": [
+        {
+          "text": "Acidose metabólica",
+          "correct": false,
+          "why": "O HCO₃⁻ estaria baixo, não elevado."
+        },
+        {
+          "text": "Acidose respiratória",
+          "correct": true
+        },
+        {
+          "text": "Alcalose respiratória",
+          "correct": false,
+          "why": "Exigiria pH alto e PaCO₂ baixa."
+        },
+        {
+          "text": "Alcalose metabólica",
+          "correct": false,
+          "why": "O pH estaria acima de 7,45."
+        },
+        {
+          "text": "Acidose metabólica com alcalose respiratória",
+          "correct": false,
+          "why": "Exigiria HCO₃⁻ e PaCO₂ baixos."
+        }
+      ],
+      "explanation": "pH baixo com PaCO₂ elevada indica acidose respiratória. O HCO₃⁻ aumentado traduz compensação renal, sugerindo um processo crónico, como na DPOC com hipoventilação e hipoxemia.",
+      "reasoning": "pH < 7,35 → acidemia; PaCO₂ ↑ → origem respiratória; HCO₃⁻ ↑ → compensação renal (crónica)",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 22"
+    },
+    {
+      "id": "fpa-0054",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/exercicio-mergulho"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "O número de atletas veteranos (> 35 anos) tem aumentado progressivamente nos últimos anos. Nesta população, qual é a principal causa de morte súbita?",
+      "choices": [
+        {
+          "text": "Síndrome de Brugada",
+          "correct": false,
+          "why": "É uma canalopatia rara, mais relevante em jovens."
+        },
+        {
+          "text": "Doença das artérias coronárias",
+          "correct": true
+        },
+        {
+          "text": "Miocardiopatia dilatada",
+          "correct": false,
+          "why": "É uma causa rara de morte súbita no desporto."
+        },
+        {
+          "text": "Síndrome de QT longo",
+          "correct": false,
+          "why": "Manifesta-se sobretudo em jovens."
+        },
+        {
+          "text": "Miocardiopatia hipertrófica",
+          "correct": false,
+          "why": "É a principal causa em atletas com menos de 35 anos."
+        }
+      ],
+      "explanation": "Acima dos 35 anos a doença coronária aterosclerótica é responsável pela maioria das mortes súbitas associadas ao exercício. Abaixo dessa idade predominam as cardiopatias hereditárias, como a miocardiopatia hipertrófica.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 23"
+    },
+    {
+      "id": "fpa-0055",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/digestivo"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "No que diz respeito à doença celíaca, indique a opção verdadeira.",
+      "choices": [
+        {
+          "text": "Pode cursar com esteatorreia",
+          "correct": true
+        },
+        {
+          "text": "Desenvolve-se habitualmente em indivíduos que expressam HLA-DQ4",
+          "correct": false,
+          "why": "Associa-se ao HLA-DQ2 e DQ8."
+        },
+        {
+          "text": "Cursa apenas com manifestações de má absorção",
+          "correct": false,
+          "why": "Tem também manifestações extraintestinais (dermatite herpetiforme, anemia, osteoporose)."
+        },
+        {
+          "text": "A atrofia vilositária da mucosa intestinal é habitualmente irreversível",
+          "correct": false,
+          "why": "Reverte com dieta sem glúten."
+        },
+        {
+          "text": "A atrofia vilositária é habitualmente mais pronunciada no jejuno médio",
+          "correct": false,
+          "why": "É mais pronunciada no duodeno e jejuno proximal."
+        }
+      ],
+      "explanation": "A doença celíaca é uma enteropatia imunomediada pelo glúten em indivíduos HLA-DQ2/DQ8. A atrofia vilositária, mais marcada no intestino proximal, reduz a área de absorção e pode causar esteatorreia; reverte com a exclusão do glúten.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 24"
+    },
+    {
+      "id": "fpa-0056",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "expressoes-gerais/envelhecimento"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "Sobre os meios de avaliação clínica do estado energético dos organismos envelhecidos, indique a **FALSA**.",
+      "choices": [
+        {
+          "text": "Perguntas sobre dor no exercício de atividades da vida diária",
+          "correct": true
+        },
+        {
+          "text": "Avaliação do consumo máximo de oxigénio",
+          "correct": false,
+          "why": "É a medida objetiva da capacidade aeróbia."
+        },
+        {
+          "text": "Avaliação do consumo de oxigénio em repouso",
+          "correct": false,
+          "why": "Reflete o gasto energético basal."
+        },
+        {
+          "text": "Medições objetivas de certas atividades físicas",
+          "correct": false,
+          "why": "Avaliam diretamente o desempenho funcional."
+        },
+        {
+          "text": "Perguntas sobre a tolerância ao esforço no exercício de atividade física",
+          "correct": false,
+          "why": "Avaliam indiretamente a reserva funcional."
+        }
+      ],
+      "explanation": "O estado energético avalia-se pelo consumo de O₂ (em repouso e máximo), por medições objetivas de atividades físicas e por perguntas sobre tolerância ao esforço. A dor nas atividades diárias reflete sobretudo doença osteoarticular, não a capacidade energética.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 25"
+    },
+    {
+      "id": "fpa-0057",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/rim"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "No que diz respeito às alterações da função glomerular, qual das seguintes afirmações é verdadeira?",
+      "choices": [
+        {
+          "text": "Designa-se glomerulonefrite segmentar quando há envolvimento de menos de 50% dos nefrónios",
+          "correct": false,
+          "why": "Segmentar refere-se a parte do tufo de cada glomérulo."
+        },
+        {
+          "text": "Designa-se glomerulonefrite global quando há envolvimento de mais de 50% dos nefrónios",
+          "correct": false,
+          "why": "Global refere-se ao envolvimento de todo o tufo glomerular."
+        },
+        {
+          "text": "Designa-se glomerulonefrite difusa quando há mais de 50% dos glomérulos envolvidos",
+          "correct": true
+        },
+        {
+          "text": "Os depósitos imunológicos nas glomerulonefrites são sempre subepiteliais",
+          "correct": false,
+          "why": "Podem ser subepiteliais, subendoteliais ou mesangiais."
+        },
+        {
+          "text": "Designa-se glomerulonefrite focal quando há envolvimento de parte do glomérulo",
+          "correct": false,
+          "why": "Focal refere-se a menos de 50% dos glomérulos; parte do glomérulo é segmentar."
+        }
+      ],
+      "explanation": "Difusa e focal descrevem a proporção de glomérulos afetados (≥ 50% ou < 50%). Global e segmentar descrevem a parte de cada glomérulo atingida (todo o tufo ou parte dele).",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 26"
+    },
+    {
+      "id": "fpa-0058",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/endocrino"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "Qual dos seguintes mecanismos contribui para o aparecimento de diabetes em consequência do excesso de glucocorticoides?",
+      "choices": [
+        {
+          "text": "Inibição da libertação de glucagon",
+          "correct": false,
+          "why": "Os glucocorticoides não inibem o glucagon; a sua inibição baixaria a glicemia."
+        },
+        {
+          "text": "Efeito anti-insulínico dos glucocorticoides",
+          "correct": true
+        },
+        {
+          "text": "Estimulação da lipólise no tecido adiposo",
+          "correct": false,
+          "why": "Contribui para a resistência à insulina, mas não é o mecanismo principal."
+        },
+        {
+          "text": "Aumento da degradação proteica",
+          "correct": false,
+          "why": "Fornece substrato, mas não é o mecanismo central."
+        },
+        {
+          "text": "Aumento da glicogenólise hepática",
+          "correct": false,
+          "why": "Os glucocorticoides favorecem a gliconeogénese e a síntese de glicogénio."
+        }
+      ],
+      "explanation": "Os glucocorticoides antagonizam a insulina: reduzem a captação periférica de glicose (menor translocação de GLUT4) e estimulam a gliconeogénese hepática. Com exposição prolongada surge resistência à insulina e diabetes.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 27"
+    },
+    {
+      "id": "fpa-0059",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "respiratorio/dpoc"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "Uma pessoa que vive numa cidade poluída tem maior probabilidade de desenvolver obstrução das vias aéreas ao longo dos anos. Qual é o poluente mais implicado?",
+      "choices": [
+        {
+          "text": "Matéria particulada",
+          "correct": true
+        },
+        {
+          "text": "Dióxido de azoto",
+          "correct": false,
+          "why": "Associa-se a sintomas respiratórios e exacerbações, mas com menor evidência que as partículas."
+        },
+        {
+          "text": "Ozono",
+          "correct": false,
+          "why": "Causa sobretudo irritação aguda e exacerbações."
+        },
+        {
+          "text": "Dióxido de enxofre",
+          "correct": false,
+          "why": "Provoca broncoconstrição aguda, sobretudo em asmáticos."
+        },
+        {
+          "text": "Benzeno",
+          "correct": false,
+          "why": "Associa-se sobretudo a efeitos hematológicos e carcinogénicos."
+        }
+      ],
+      "explanation": "As partículas finas (PM2,5) penetram nas pequenas vias aéreas e nos alvéolos, geram stress oxidativo e inflamação crónica e associam-se de forma mais consistente à perda de função pulmonar e ao desenvolvimento de DPOC.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 28"
+    },
+    {
+      "id": "fpa-0060",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "sangue/anemia-policitemia"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "No contexto da doença hepática crónica, a anemia mais característica é do tipo:",
+      "choices": [
+        {
+          "text": "Normocítico",
+          "correct": false,
+          "why": "Pode ocorrer, mas não é o tipo característico."
+        },
+        {
+          "text": "Autoimune",
+          "correct": false,
+          "why": "Não é a anemia típica da doença hepática."
+        },
+        {
+          "text": "Microcítico",
+          "correct": false,
+          "why": "Surge sobretudo se houver hemorragia crónica com ferropenia."
+        },
+        {
+          "text": "Macrocítico",
+          "correct": true
+        },
+        {
+          "text": "Falciforme",
+          "correct": false,
+          "why": "É uma hemoglobinopatia hereditária."
+        }
+      ],
+      "explanation": "Na doença hepática crónica a alteração dos lípidos da membrana aumenta a superfície do eritrócito (macrócitos, células em alvo). É uma macrocitose não megaloblástica, agravada pelo álcool e pela deficiência de folato.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 29"
+    },
+    {
+      "id": "fpa-0061",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/rim"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "case": "Um indivíduo de 65 anos apresenta os seguintes valores laboratoriais: pH 7,31, PaCO₂ 35 mmHg, PaO₂ normal, HCO₃⁻ 15 mmol/L (reduzido).",
+      "prompt": "Qual é a situação clínica mais provável?",
+      "choices": [
+        {
+          "text": "Acidose metabólica",
+          "correct": true
+        },
+        {
+          "text": "Acidose respiratória",
+          "correct": false,
+          "why": "A PaCO₂ não está elevada."
+        },
+        {
+          "text": "Alcalose respiratória",
+          "correct": false,
+          "why": "O pH está baixo."
+        },
+        {
+          "text": "Alcalose metabólica",
+          "correct": false,
+          "why": "O HCO₃⁻ está baixo e o pH baixo."
+        },
+        {
+          "text": "Acidose respiratória com alcalose metabólica",
+          "correct": false,
+          "why": "Exigiria PaCO₂ e HCO₃⁻ elevados."
+        }
+      ],
+      "explanation": "pH baixo com HCO₃⁻ diminuído indica acidose metabólica. A PaCO₂ normal-baixa traduz compensação respiratória, ainda que incompleta.",
+      "reasoning": "pH < 7,35 → acidemia; HCO₃⁻ ↓ → origem metabólica; PaCO₂ não ↑ → não respiratória",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 30"
+    },
+    {
+      "id": "fpa-0062",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "respiratorio/asma"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "Relativamente à asma, identifique a afirmação correta.",
+      "choices": [
+        {
+          "text": "A existência de inflamação das vias aéreas é suficiente para o diagnóstico",
+          "correct": false,
+          "why": "O diagnóstico exige sintomas variáveis e limitação variável do fluxo."
+        },
+        {
+          "text": "Os fenótipos de asma correlacionam-se fortemente com a resposta ao tratamento",
+          "correct": false,
+          "why": "A correlação entre fenótipos clínicos e resposta ao tratamento é limitada."
+        },
+        {
+          "text": "A demonstração de hiper-reatividade brônquica é necessária para o diagnóstico",
+          "correct": false,
+          "why": "Ajuda quando a espirometria é normal, mas não é obrigatória."
+        },
+        {
+          "text": "As provas de função respiratória são dispensáveis",
+          "correct": false,
+          "why": "São essenciais para demonstrar a limitação variável do fluxo."
+        },
+        {
+          "text": "Manifestações como pieira, dispneia, aperto torácico e tosse podem variar ao longo do tempo e em intensidade",
+          "correct": true
+        }
+      ],
+      "explanation": "A asma é uma doença heterogénea definida por sintomas respiratórios (pieira, dispneia, aperto torácico, tosse) que variam no tempo e em intensidade, com limitação variável do débito expiratório. A demonstração funcional dessa variabilidade é parte do diagnóstico.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 31"
+    },
+    {
+      "id": "fpa-0063",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/digestivo"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "Relativamente à fisiopatologia da diarreia, indique a opção **FALSA**.",
+      "choices": [
+        {
+          "text": "A proliferação bacteriana excessiva no intestino delgado não é causa de diarreia",
+          "correct": true
+        },
+        {
+          "text": "A distensão gasosa intestinal pode ser causa de dor abdominal",
+          "correct": false,
+          "why": "É verdadeira: a distensão estimula os mecanorrecetores."
+        },
+        {
+          "text": "A diarreia crónica pode cursar com tetania e parestesias",
+          "correct": false,
+          "why": "É verdadeira: por hipocalcemia e hipomagnesemia."
+        },
+        {
+          "text": "Os ácidos biliares e os ácidos gordos de cadeia curta podem ser causa de diarreia secretora",
+          "correct": false,
+          "why": "É verdadeira: estimulam a secreção cólica."
+        },
+        {
+          "text": "A diarreia crónica pode cursar com anemia por défices de ferro, folato ou vitamina B12",
+          "correct": false,
+          "why": "É verdadeira: por má absorção destes nutrientes."
+        }
+      ],
+      "explanation": "A proliferação bacteriana do intestino delgado causa diarreia por desconjugação dos ácidos biliares (má absorção de gorduras), lesão da mucosa e fermentação. A diarreia crónica pode causar défices de nutrientes, minerais e vitaminas.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 32"
+    },
+    {
+      "id": "fpa-0064",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/exercicio-mergulho"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "A magnitude das adaptações cardíacas ao exercício, a nível elétrico, estrutural e funcional, depende de características do atleta e do desporto praticado. Neste contexto, selecione a afirmação correta.",
+      "choices": [
+        {
+          "text": "A função diastólica do atleta pode estar ligeiramente reduzida em repouso e a função sistólica é habitualmente supranormal",
+          "correct": false,
+          "why": "No atleta a função diastólica é normal ou supranormal e a sistólica é normal em repouso."
+        },
+        {
+          "text": "O exercício dinâmico origina remodelagem excêntrica, típica das situações de sobrecarga de pressão",
+          "correct": false,
+          "why": "A remodelagem excêntrica corresponde a sobrecarga de volume."
+        },
+        {
+          "text": "O aumento da estimulação parassimpática é responsável pelo bloqueio auriculoventricular do 2.º grau tipo II (Mobitz II) e pelos critérios de voltagem de hipertrofia ventricular esquerda no ECG",
+          "correct": false,
+          "why": "O tónus vagal explica o BAV de 1.º grau e o Mobitz I; o Mobitz II é patológico."
+        },
+        {
+          "text": "As adaptações fisiológicas podem provocar alterações eletrocardiográficas semelhantes às patológicas, levando a uma elevada taxa de falsos-negativos",
+          "correct": false,
+          "why": "Alterações fisiológicas que imitam doença geram falsos-positivos."
+        },
+        {
+          "text": "A remodelagem cardíaca é mais acentuada nos atletas do sexo masculino e de raça negra",
+          "correct": true
+        }
+      ],
+      "explanation": "O sexo, a etnia, o tamanho corporal e o tipo de desporto modulam a remodelagem do coração de atleta; é maior em homens e atletas de raça negra. O ECG do atleta pode imitar doença, o que gera falsos-positivos.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 33"
+    },
+    {
+      "id": "fpa-0065",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "circulatorio/cardiopatia-isquemica"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "Na cascata isquémica, qual das seguintes alterações fisiopatológicas é a mais precoce?",
+      "choices": [
+        {
+          "text": "Disfunção sistólica",
+          "correct": false,
+          "why": "Surge depois da disfunção diastólica."
+        },
+        {
+          "text": "Disfunção diastólica",
+          "correct": false,
+          "why": "É precoce, mas posterior à alteração da perfusão."
+        },
+        {
+          "text": "Alterações da perfusão",
+          "correct": true
+        },
+        {
+          "text": "Angina",
+          "correct": false,
+          "why": "A dor é um dos últimos eventos da cascata."
+        },
+        {
+          "text": "Necrose",
+          "correct": false,
+          "why": "É o evento final, se a isquemia persistir."
+        }
+      ],
+      "explanation": "Na cascata isquémica a sequência é: heterogeneidade da perfusão, alterações metabólicas, disfunção diastólica, disfunção sistólica, alterações do ECG e, por fim, angina. Por isso os exames de perfusão detetam isquemia mais cedo do que o ECG ou os sintomas.",
+      "reasoning": "Perfusão → metabolismo → disfunção diastólica → disfunção sistólica → ECG → angina",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 34"
+    },
+    {
+      "id": "fpa-0066",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/rim"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "Em relação à doença renal crónica, assinale a afirmação verdadeira.",
+      "choices": [
+        {
+          "text": "A classificação KDIGO estratifica a albuminúria em 5 estádios e a taxa de filtração glomerular em 3",
+          "correct": false,
+          "why": "A albuminúria tem 3 categorias (A1–A3) e a TFG 6 (G1–G5, com G3a e G3b)."
+        },
+        {
+          "text": "A doença renal crónica tem baixa mortalidade",
+          "correct": false,
+          "why": "Associa-se a elevada mortalidade, sobretudo cardiovascular."
+        },
+        {
+          "text": "A doença renal crónica é definida por anomalias da função ou da estrutura com duração superior a 3 semanas",
+          "correct": false,
+          "why": "O critério temporal é de mais de 3 meses."
+        },
+        {
+          "text": "Na nomenclatura atual da doença renal crónica, pela classificação KDIGO, incluem-se duas variáveis: a albuminúria e a taxa de filtração glomerular estimada",
+          "correct": true
+        },
+        {
+          "text": "Portugal tem uma baixa prevalência de doença renal crónica",
+          "correct": false,
+          "why": "Portugal tem prevalência elevada de doença renal crónica terminal."
+        }
+      ],
+      "explanation": "A doença renal crónica define-se por alterações da estrutura ou da função renal durante mais de 3 meses. A KDIGO classifica-a pela taxa de filtração glomerular (G1–G5) e pela albuminúria (A1–A3), que em conjunto determinam o prognóstico.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 35"
+    },
+    {
+      "id": "fpa-0067",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "respiratorio/controlo-ventilacao"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "O controlo voluntário da ventilação é assegurado por:",
+      "choices": [
+        {
+          "text": "Porção inferior do bulbo",
+          "correct": false,
+          "why": "Contém os centros do controlo automático."
+        },
+        {
+          "text": "Formação reticular",
+          "correct": false,
+          "why": "Participa no controlo automático, não no voluntário."
+        },
+        {
+          "text": "Centro apnêustico",
+          "correct": false,
+          "why": "É um centro pôntico do controlo automático."
+        },
+        {
+          "text": "Córtex cerebral",
+          "correct": true
+        },
+        {
+          "text": "Centro pneumotáxico",
+          "correct": false,
+          "why": "Regula automaticamente a duração da inspiração."
+        }
+      ],
+      "explanation": "O controlo voluntário (falar, cantar, suster a respiração) parte do córtex motor e segue pela via corticoespinhal diretamente para os motoneurónios respiratórios, sem passar pelos centros do tronco cerebral, que asseguram o controlo automático.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 36"
+    },
+    {
+      "id": "fpa-0068",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "respiratorio/avaliacao-funcional"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "Relativamente à avaliação funcional respiratória, identifique a afirmação correta.",
+      "choices": [
+        {
+          "text": "A capacidade pulmonar total (TLC) está aumentada no enfisema por aumento da tração elástica dos pulmões",
+          "correct": false,
+          "why": "A TLC aumenta por perda, e não por aumento, da tração elástica."
+        },
+        {
+          "text": "Um FEV1/FVC de 0,75 após broncodilatação permite identificar doentes com DPOC",
+          "correct": false,
+          "why": "O critério é FEV1/FVC < 0,70 após broncodilatação."
+        },
+        {
+          "text": "Uma redução da FVC é suficiente para identificar uma doença restritiva",
+          "correct": false,
+          "why": "A restrição confirma-se pela redução da TLC."
+        },
+        {
+          "text": "A redução do FEV1 na bronquite crónica deve-se à redução da compliance pulmonar",
+          "correct": false,
+          "why": "Deve-se ao aumento da resistência das vias aéreas."
+        },
+        {
+          "text": "A PaCO₂ está aumentada na DPOC por redução da relação V/Q",
+          "correct": true
+        }
+      ],
+      "explanation": "Na DPOC as unidades com baixa relação V/Q e a hipoventilação alveolar reduzem a eliminação de CO₂, levando a hipercapnia nas fases avançadas. A obstrução define-se por FEV1/FVC < 0,70 após broncodilatação e a restrição pela redução da TLC.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 37"
+    },
+    {
+      "id": "fpa-0069",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/endocrino"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "case": "Uma mulher de 30 anos, sem antecedentes relevantes, recorre à consulta por amenorreia com 9 meses de evolução, acompanhada de aumento do volume mamário. Nos últimos 6 meses refere cefaleias, cansaço, diminuição do apetite e aumento não intencional do peso (cerca de 5 kg). Nas últimas 4 semanas nota que bebe mais líquidos e urina mais vezes do que o habitual. Ao exame objetivo: T 36,4 ºC, FC 92/min, FR 15/min, PA 95/70 mmHg, IMC 31 kg/m². A restante observação não revela alterações, com exceção de diplopia.",
+      "prompt": "Perante a história clínica, que outros sintomas ou sinais esperaria encontrar para além dos já descritos? Indique a hipótese mais correta.",
+      "choices": [
+        {
+          "text": "Galactorreia",
+          "correct": true
+        },
+        {
+          "text": "Hiperpigmentação da pele",
+          "correct": false,
+          "why": "Típica da insuficiência suprarrenal primária, com ACTH elevada."
+        },
+        {
+          "text": "Hirsutismo",
+          "correct": false,
+          "why": "Sugere hiperandrogenismo, não hiperprolactinemia."
+        },
+        {
+          "text": "Alargamento dos ossos da face e das extremidades",
+          "correct": false,
+          "why": "É típico da acromegalia, por excesso de GH."
+        },
+        {
+          "text": "Palpitações",
+          "correct": false,
+          "why": "Sugerem hipertiroidismo, e aqui espera-se hipotiroidismo central."
+        }
+      ],
+      "explanation": "Amenorreia, aumento do volume mamário, cefaleias e diplopia sugerem um macroprolactinoma com efeito de massa; a poliúria e a polidipsia sugerem diabetes insípida central. A hiperprolactinemia causa galactorreia.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 38"
+    },
+    {
+      "id": "fpa-0070",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "respiratorio/dpoc"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "Relativamente à doença pulmonar obstrutiva crónica (DPOC), identifique a afirmação correta.",
+      "choices": [
+        {
+          "text": "São fenótipos de DPOC a bronquite crónica (pink puffer) e a bronquite aguda (blue bloater)",
+          "correct": false,
+          "why": "Pink puffer corresponde ao enfisema e blue bloater à bronquite crónica; a bronquite aguda não é fenótipo de DPOC."
+        },
+        {
+          "text": "A obstrução é identificada por uma redução da relação FEV1/FVC em condições basais",
+          "correct": false,
+          "why": "A obstrução tem de persistir após broncodilatação."
+        },
+        {
+          "text": "A DPOC é definida pela limitação crónica do débito aéreo causada pela exposição aumentada a partículas ou gases nocivos",
+          "correct": true
+        },
+        {
+          "text": "Em todos os estádios de gravidade o FEV1 está reduzido",
+          "correct": false,
+          "why": "No estádio GOLD 1 o FEV1 é ≥ 80% do previsto."
+        },
+        {
+          "text": "A obstrução é identificada pela presença de FEV1 inferior a 80% do valor teórico",
+          "correct": false,
+          "why": "A obstrução define-se pela relação FEV1/FVC, não pelo FEV1 isolado."
+        }
+      ],
+      "explanation": "A DPOC caracteriza-se por limitação persistente do fluxo aéreo, causada pela resposta inflamatória a partículas ou gases nocivos, sobretudo o fumo do tabaco. O diagnóstico exige FEV1/FVC < 0,70 após broncodilatação; o FEV1 serve para estadiar e pode ser normal no GOLD 1.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 39"
+    },
+    {
+      "id": "fpa-0071",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/exercicio-mergulho"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "A profundidade provoca várias alterações fisiopatológicas na base de complicações clínicas. Neste âmbito, assinale a opção correta.",
+      "choices": [
+        {
+          "text": "Aos 10 m de profundidade a pressão aumenta cerca de 4 vezes, o que reduz os volumes pulmonares para cerca de 1/3",
+          "correct": false,
+          "why": "Aos 10 m a pressão duplica (2 atm) e os volumes reduzem-se a metade."
+        },
+        {
+          "text": "A doença de descompressão tipo 2 é rara, mas pode associar-se a complicações neurológicas",
+          "correct": true
+        },
+        {
+          "text": "O reflexo fisiológico ao mergulho caracteriza-se por taquicardia, que pode estar na base de arritmias potencialmente fatais",
+          "correct": false,
+          "why": "O reflexo de mergulho causa bradicardia e vasoconstrição periférica."
+        },
+        {
+          "text": "A euforia é um sinal típico de toxicidade por oxigénio",
+          "correct": false,
+          "why": "A euforia é típica da narcose pelo azoto."
+        },
+        {
+          "text": "O oxigénio hiperbárico é raramente necessário para tratar as complicações do mergulho",
+          "correct": false,
+          "why": "É o tratamento de eleição da doença de descompressão e da embolia gasosa."
+        }
+      ],
+      "explanation": "Na doença de descompressão as bolhas de azoto formam-se quando a subida é rápida. O tipo 1 (mais frequente) atinge a pele, as articulações e os linfáticos; o tipo 2, mais raro, atinge o sistema nervoso, o pulmão e o ouvido interno e trata-se com oxigénio hiperbárico.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 40"
+    },
+    {
+      "id": "fpa-0072",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "A dieta das populações esquimós tem sido muito estudada para compreender o seu metabolismo, pois têm tradicionalmente uma das mais baixas incidências de doença cardiovascular do mundo, apesar de a sua alimentação ser excecionalmente rica em:",
+      "choices": [
+        {
+          "text": "Proteínas",
+          "correct": false,
+          "why": "A dieta é rica em proteínas, mas o paradoxo diz respeito às gorduras."
+        },
+        {
+          "text": "Gorduras de origem vegetal",
+          "correct": false,
+          "why": "A dieta tradicional quase não inclui alimentos vegetais."
+        },
+        {
+          "text": "Gorduras de origem animal",
+          "correct": true
+        },
+        {
+          "text": "Hidratos de carbono de absorção lenta",
+          "correct": false,
+          "why": "A dieta tradicional é pobre em hidratos de carbono."
+        },
+        {
+          "text": "Hidratos de carbono de absorção rápida",
+          "correct": false,
+          "why": "A dieta tradicional é pobre em hidratos de carbono."
+        }
+      ],
+      "explanation": "A dieta tradicional inuíte é muito rica em gordura animal de peixes e mamíferos marinhos, rica em ácidos gordos ómega-3 (EPA e DHA). Estes têm efeitos antiagregantes, anti-inflamatórios e hipotrigliceridemiantes, o que ajuda a explicar a baixa incidência de doença coronária.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 41"
+    },
+    {
+      "id": "fpa-0073",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/digestivo"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "Relativamente aos mecanismos habitualmente presentes na hipertensão portal associada à cirrose hepática, indique a opção **FALSA**.",
+      "choices": [
+        {
+          "text": "Vasoconstrição esplâncnica",
+          "correct": true
+        },
+        {
+          "text": "Aumento da resistência vascular intra-hepática",
+          "correct": false,
+          "why": "É verdadeira: é o mecanismo inicial, pela fibrose e pela contração das células estreladas."
+        },
+        {
+          "text": "Ativação do sistema renina-angiotensina-aldosterona",
+          "correct": false,
+          "why": "É verdadeira: secundária à vasodilatação arterial e à hipovolemia efetiva."
+        },
+        {
+          "text": "Ativação do sistema nervoso simpático",
+          "correct": false,
+          "why": "É verdadeira: em resposta à hipovolemia efetiva."
+        },
+        {
+          "text": "Aumento do débito sanguíneo portal a partir do leito vascular esplâncnico",
+          "correct": false,
+          "why": "É verdadeira: resulta da vasodilatação esplâncnica."
+        }
+      ],
+      "explanation": "Na cirrose, o aumento da resistência intra-hepática inicia a hipertensão portal, e a vasodilatação esplâncnica (por NO e outros mediadores) aumenta o fluxo portal e mantém-na. A vasodilatação arterial ativa o SRAA e o simpático, com retenção de sódio e ascite.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 42"
+    },
+    {
+      "id": "fpa-0074",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "expressoes-gerais/envelhecimento"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "Sobre os mecanismos de envelhecimento, assinale a resposta **FALSA**.",
+      "choices": [
+        {
+          "text": "As alterações da composição corporal podem dever-se a alterações na remodelação dos tecidos",
+          "correct": false,
+          "why": "É verdadeira: a perda muscular e o aumento da gordura refletem remodelação."
+        },
+        {
+          "text": "Os mecanismos envolvidos na homeostenose não envolvem o stress oxidativo",
+          "correct": true
+        },
+        {
+          "text": "As alterações do envelhecimento são sistémicas, mas podem ser agrupadas em apenas alguns mecanismos",
+          "correct": false,
+          "why": "É verdadeira: os hallmarks do envelhecimento são poucos e interligados."
+        },
+        {
+          "text": "A nível neuronal há paragem da replicação pouco depois do nascimento",
+          "correct": false,
+          "why": "É verdadeira: os neurónios são células pós-mitóticas."
+        },
+        {
+          "text": "O consumo máximo de oxigénio declina progressivamente com o avanço da idade",
+          "correct": false,
+          "why": "É verdadeira: diminui cerca de 10% por década."
+        }
+      ],
+      "explanation": "A homeostenose é a redução progressiva da reserva homeostática com a idade. O stress oxidativo, com a disfunção mitocondrial e a acumulação de lesões em macromoléculas, é um dos mecanismos centrais desta perda de reserva.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 43"
+    },
+    {
+      "id": "fpa-0075",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/digestivo"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "Relativamente ao refluxo gastroesofágico fisiológico, identifique a afirmação errada.",
+      "choices": [
+        {
+          "text": "Os episódios são pouco frequentes",
+          "correct": false,
+          "why": "É verdadeira em comparação com o refluxo patológico."
+        },
+        {
+          "text": "Não desencadeiam sintomas",
+          "correct": false,
+          "why": "É verdadeira: o refluxo fisiológico é assintomático."
+        },
+        {
+          "text": "Há lesão da mucosa esofágica na endoscopia",
+          "correct": true
+        },
+        {
+          "text": "São episódios de curta duração",
+          "correct": false,
+          "why": "É verdadeira: a depuração esofágica é rápida."
+        },
+        {
+          "text": "Predominam na posição de pé",
+          "correct": false,
+          "why": "É verdadeira: ocorrem sobretudo no período pós-prandial, em ortostatismo."
+        }
+      ],
+      "explanation": "O refluxo fisiológico é breve, pós-prandial, em ortostatismo e assintomático, e não lesa a mucosa. A presença de esofagite na endoscopia indica doença de refluxo gastroesofágico.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 44"
+    },
+    {
+      "id": "fpa-0076",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "sangue/anemia-policitemia"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "Verifica-se uma forte correlação geográfica entre a prevalência de hemoglobinopatias em populações tradicionais e o nível de endemicidade (pré-moderno) de malária a que estavam ou estão sujeitas. Pensa-se que isto se deve a:",
+      "choices": [
+        {
+          "text": "Não haver correlação verdadeira, mas apenas um artefacto estatístico, pois as hemoglobinopatias são hereditárias e a malária é infecciosa",
+          "correct": false,
+          "why": "A correlação é real e tem base evolutiva."
+        },
+        {
+          "text": "A proteção parcial dos heterozigóticos contra a malária grave compensar a mortalidade acrescida nos homozigóticos, aumentando a prevalência das hemoglobinopatias nas zonas de elevada endemicidade",
+          "correct": true
+        },
+        {
+          "text": "As hemoglobinopatias facilitarem a transmissão da malária no mosquito, aumentando paralelamente a sua prevalência",
+          "correct": false,
+          "why": "As hemoglobinopatias não favorecem a transmissão."
+        },
+        {
+          "text": "A proteção parcial dos homozigóticos contra a malária grave compensar a mortalidade acrescida nos heterozigóticos, aumentando a prevalência das hemoglobinopatias nas zonas de elevada endemicidade",
+          "correct": false,
+          "why": "Os papéis estão trocados: são os heterozigóticos que ficam protegidos."
+        },
+        {
+          "text": "As hemoglobinopatias facilitarem a transmissão da malária no hospedeiro humano, aumentando paralelamente a sua prevalência",
+          "correct": false,
+          "why": "Pelo contrário, dificultam a infeção grave."
+        }
+      ],
+      "explanation": "É um exemplo de vantagem do heterozigótico (polimorfismo equilibrado): os portadores de HbS ou de talassémia têm proteção parcial contra a malária grave, enquanto os homozigóticos têm doença grave. Nas zonas endémicas a seleção mantém o alelo com frequência elevada.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 45"
+    },
+    {
+      "id": "fpa-0077",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/endocrino"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes alterações pode explicar os sintomas gastrointestinais observados na doença de Addison? Indique a opção mais correta.",
+      "choices": [
+        {
+          "text": "Hipoglicemia recorrente",
+          "correct": false,
+          "why": "Explica astenia e sintomas neuroglicopénicos, não as queixas digestivas."
+        },
+        {
+          "text": "Alteração da motilidade intestinal",
+          "correct": true
+        },
+        {
+          "text": "Aumento da síntese de ácido clorídrico no suco gástrico",
+          "correct": false,
+          "why": "Não é uma alteração característica da doença de Addison."
+        },
+        {
+          "text": "Infeções do trato gastrointestinal",
+          "correct": false,
+          "why": "Não são o mecanismo dos sintomas digestivos da doença."
+        },
+        {
+          "text": "Diminuição do pH gástrico",
+          "correct": false,
+          "why": "Corresponde a aumento da acidez, que não é característico."
+        }
+      ],
+      "explanation": "Na doença de Addison a falta de cortisol e de aldosterona, com as alterações hidroeletrolíticas, compromete a motilidade e a função do tubo digestivo. Daí as náuseas, os vómitos, a anorexia, a dor abdominal e a diarreia.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 46"
+    },
+    {
+      "id": "fpa-0078",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "expressoes-gerais/envelhecimento"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "Sobre o envelhecimento biológico, indique a **FALSA**.",
+      "choices": [
+        {
+          "text": "O declínio orgânico parece não ter relação com o desuso",
+          "correct": true
+        },
+        {
+          "text": "O declínio orgânico manifesta-se em situações de stress",
+          "correct": false,
+          "why": "É verdadeira: a perda de reserva torna-se evidente sob stress."
+        },
+        {
+          "text": "São fatores de envelhecimento biológico os genes, o ambiente e os hábitos",
+          "correct": false,
+          "why": "É verdadeira."
+        },
+        {
+          "text": "O declínio orgânico é importante quando se acumulam fatores disruptivos",
+          "correct": false,
+          "why": "É verdadeira."
+        },
+        {
+          "text": "São componentes da avaliação do envelhecimento os aspetos biológicos, psicológicos, sociais e espirituais",
+          "correct": false,
+          "why": "É verdadeira: a avaliação é multidimensional."
+        }
+      ],
+      "explanation": "Parte do declínio funcional atribuído à idade resulta do desuso (sedentarismo) e é reversível com atividade física. O declínio torna-se clinicamente relevante sob stress ou quando se acumulam fatores disruptivos.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 47"
+    },
+    {
+      "id": "fpa-0079",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "respiratorio/insuficiencia-respiratoria"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "Relativamente ao shunt pulmonar, qual das seguintes afirmações é verdadeira?",
+      "choices": [
+        {
+          "text": "É o principal mecanismo de hipoxemia na fibrose pulmonar idiopática",
+          "correct": false,
+          "why": "Na fibrose predominam o desequilíbrio V/Q e a limitação da difusão."
+        },
+        {
+          "text": "É o principal mecanismo de hipoxemia no enfisema pulmonar lobar",
+          "correct": false,
+          "why": "No enfisema predomina o desequilíbrio V/Q."
+        },
+        {
+          "text": "É o principal mecanismo de hipoxemia na embolia pulmonar",
+          "correct": false,
+          "why": "Na embolia predominam o desequilíbrio V/Q e o espaço morto."
+        },
+        {
+          "text": "É o principal mecanismo de hipoxemia na pneumonia",
+          "correct": true
+        },
+        {
+          "text": "É causado por uma comunicação interventricular",
+          "correct": false,
+          "why": "A CIV causa shunt intracardíaco, não pulmonar."
+        }
+      ],
+      "explanation": "Na pneumonia os alvéolos ficam preenchidos por exsudado (V = 0) mas continuam perfundidos, o que corresponde a shunt intrapulmonar. A hipoxemia por shunt responde mal ao oxigénio suplementar.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 48"
+    },
+    {
+      "id": "fpa-0080",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "circulatorio/choque"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "Qual dos seguintes mecanismos é adaptativo na resposta à hemorragia aguda grave?",
+      "choices": [
+        {
+          "text": "Vasodilatação arterial e venosa",
+          "correct": false,
+          "why": "A resposta adaptativa é a vasoconstrição."
+        },
+        {
+          "text": "Inibição do sistema renina-angiotensina-aldosterona",
+          "correct": false,
+          "why": "O SRAA é ativado para reter sódio e água."
+        },
+        {
+          "text": "Aumento da atividade do sistema nervoso parassimpático",
+          "correct": false,
+          "why": "Predomina a ativação simpática."
+        },
+        {
+          "text": "Taquicardia",
+          "correct": true
+        },
+        {
+          "text": "Aumento da perfusão renal com natriurese",
+          "correct": false,
+          "why": "A perfusão renal diminui e o sódio é retido."
+        }
+      ],
+      "explanation": "A queda da pressão arterial desativa os barorrecetores e ativa o simpático: taquicardia, aumento da contratilidade e vasoconstrição arteriolar e venosa. O SRAA e a vasopressina retêm sódio e água para restaurar o volume.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 49"
+    },
+    {
+      "id": "fpa-0081",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "respiratorio/restritivas"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "Relativamente à mecânica ventilatória, a histerese pronunciada em pulmões insuflados com ar reflete:",
+      "choices": [
+        {
+          "text": "Uma pequena distensibilidade pulmonar",
+          "correct": false,
+          "why": "A histerese não traduz distensibilidade reduzida."
+        },
+        {
+          "text": "A ausência de forças de superfície alveolar a vencer",
+          "correct": false,
+          "why": "É precisamente a interface ar-líquido que cria as forças de superfície."
+        },
+        {
+          "text": "Uma pequena diferença entre as curvas de insuflação e de deflação dos pulmões",
+          "correct": false,
+          "why": "A histerese é a diferença entre as duas curvas, que aqui é grande."
+        },
+        {
+          "text": "Que a pressão necessária para distender os pulmões é menor para cada volume",
+          "correct": false,
+          "why": "Na insuflação é necessária maior pressão para o mesmo volume."
+        },
+        {
+          "text": "A presença de surfactante recrutado para o líquido alveolar",
+          "correct": true
+        }
+      ],
+      "explanation": "Nos pulmões cheios de ar existe uma interface ar-líquido cuja tensão superficial é modulada pelo surfactante. O recrutamento e a reorganização do surfactante durante a insuflação e a deflação explicam a histerese, que quase desaparece em pulmões cheios de soro fisiológico.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 50"
+    },
+    {
+      "id": "fpa-0082",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "circulatorio/cardiopatia-isquemica"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "Relativamente à fisiopatologia da aterosclerose, selecione uma característica habitual de uma placa coronária vulnerável (instável).",
+      "choices": [
+        {
+          "text": "Tem um núcleo lipídico de pequenas dimensões",
+          "correct": false,
+          "why": "A placa vulnerável tem um núcleo lipídico grande."
+        },
+        {
+          "text": "É volumosa, com remodelagem positiva",
+          "correct": true
+        },
+        {
+          "text": "Apresenta menor grau de inflamação",
+          "correct": false,
+          "why": "Tem inflamação intensa, com muitos macrófagos."
+        },
+        {
+          "text": "Está frequentemente na origem de acidentes vasculares cerebrais",
+          "correct": false,
+          "why": "A questão refere-se a placas coronárias, causa de síndromes coronárias agudas."
+        },
+        {
+          "text": "Tem cápsula fibrosa espessa",
+          "correct": false,
+          "why": "Tem cápsula fibrosa fina."
+        }
+      ],
+      "explanation": "A placa vulnerável tem núcleo lipídico necrótico grande, cápsula fibrosa fina, inflamação intensa e remodelagem positiva (cresce para fora sem estenose significativa). As metaloproteinases dos macrófagos enfraquecem a cápsula e predispõem à rutura.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 51"
+    },
+    {
+      "id": "fpa-0083",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/digestivo"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "Em relação à pancreatite aguda, assinale a opção **FALSA**.",
+      "choices": [
+        {
+          "text": "O passo inicial na pancreatite aguda é a conversão do tripsinogénio em tripsina no interior das células acinares, por ação da enteroquinase",
+          "correct": true
+        },
+        {
+          "text": "O consumo de álcool é uma causa frequente de pancreatite aguda",
+          "correct": false,
+          "why": "É verdadeira: é a segunda causa mais frequente."
+        },
+        {
+          "text": "A litíase biliar é a causa mais comum de pancreatite aguda",
+          "correct": false,
+          "why": "É verdadeira."
+        },
+        {
+          "text": "A pancreatite aguda pode ter complicações extrapancreáticas",
+          "correct": false,
+          "why": "É verdadeira: SDRA, lesão renal aguda, choque."
+        },
+        {
+          "text": "Menos de 10% dos doentes com litíase biliar desenvolvem pancreatite aguda de causa litiásica",
+          "correct": false,
+          "why": "É verdadeira."
+        }
+      ],
+      "explanation": "A ativação intra-acinar do tripsinogénio é o evento inicial, mas faz-se por autoativação e pela catepsina B, não pela enteroquinase, que existe apenas no lúmen duodenal. A tripsina ativa depois as restantes enzimas e causa autodigestão.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 52"
+    },
+    {
+      "id": "fpa-0084",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/rim"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "Relativamente à fisiopatologia da necrose tubular aguda, identifique a afirmação **FALSA**.",
+      "choices": [
+        {
+          "text": "Nunca se associa a uma resposta inflamatória",
+          "correct": true
+        },
+        {
+          "text": "Existe formação de cilindros e obstrução tubular",
+          "correct": false,
+          "why": "É verdadeira: as células descamadas formam cilindros."
+        },
+        {
+          "text": "Existe ativação do feedback tubuloglomerular",
+          "correct": false,
+          "why": "É verdadeira: mais Na⁺ na mácula densa contrai a arteríola aferente."
+        },
+        {
+          "text": "Pode existir retrodifusão (backleak) do filtrado glomerular",
+          "correct": false,
+          "why": "É verdadeira: o filtrado escapa pelo epitélio lesado."
+        },
+        {
+          "text": "Existe redução da reabsorção proximal de sódio",
+          "correct": false,
+          "why": "É verdadeira: o túbulo proximal lesado reabsorve menos."
+        }
+      ],
+      "explanation": "Na necrose tubular aguda a lesão epitelial causa obstrução por cilindros, retrodifusão do filtrado e menor reabsorção de sódio, o que ativa o feedback tubuloglomerular e reduz a TFG. A lesão endotelial e epitelial desencadeia também inflamação, que amplifica a lesão.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 53"
+    },
+    {
+      "id": "fpa-0085",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "circulatorio/avaliacao-cardiaca"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "Em relação à fração de ejeção, qual das seguintes afirmações é **FALSA**?",
+      "choices": [
+        {
+          "text": "É normal quando é igual ou superior a 55%",
+          "correct": false,
+          "why": "É verdadeira."
+        },
+        {
+          "text": "É a percentagem do volume total de sangue no final da diástole que é ejetada pelo ventrículo em cada sístole",
+          "correct": false,
+          "why": "É verdadeira: FE = (VTD − VTS) / VTD."
+        },
+        {
+          "text": "Pode ser determinada na prova de esforço ou no Holter",
+          "correct": true
+        },
+        {
+          "text": "Pode ser calculada por ecocardiografia ou ressonância magnética cardíaca",
+          "correct": false,
+          "why": "É verdadeira: são os métodos mais usados."
+        },
+        {
+          "text": "Pode ser quantificada num cateterismo cardíaco (ventriculografia)",
+          "correct": false,
+          "why": "É verdadeira."
+        }
+      ],
+      "explanation": "A fração de ejeção exige medir volumes ventriculares, o que se faz por técnicas de imagem: ecocardiografia, ressonância, ventriculografia ou cintigrafia. A prova de esforço e o Holter registam apenas a atividade elétrica e não medem volumes.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 54"
+    },
+    {
+      "id": "fpa-0086",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/digestivo"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "case": "Uma mulher de 35 anos tem disfagia, regurgitação alimentar, dor torácica sobretudo relacionada com as refeições e emagrecimento. O estudo radiológico do trânsito esofágico revelou dilatação esofágica com afilamento distal do esófago; a endoscopia digestiva alta mostrou mucosa esofágica normal. A manometria esofágica de alta resolução revelou esfíncter esofágico inferior hipertónico, com alteração do relaxamento, e ausência de ondas peristálticas.",
+      "prompt": "Qual dos seguintes neurotransmissores está envolvido nos mecanismos fisiopatológicos desta doença? Escolha a resposta mais adequada.",
+      "choices": [
+        {
+          "text": "Gastrina",
+          "correct": false,
+          "why": "É uma hormona gastrointestinal, não o neurotransmissor inibitório em falta."
+        },
+        {
+          "text": "Óxido nítrico (NO)",
+          "correct": true
+        },
+        {
+          "text": "Somatostatina",
+          "correct": false,
+          "why": "Não é o mediador do relaxamento do esfíncter esofágico inferior."
+        },
+        {
+          "text": "Noradrenalina",
+          "correct": false,
+          "why": "Não é o principal mediador do relaxamento do esfíncter."
+        },
+        {
+          "text": "Acetilcolina",
+          "correct": false,
+          "why": "É excitatória; os neurónios colinérgicos estão relativamente preservados."
+        }
+      ],
+      "explanation": "O quadro corresponde a acalasia: perda dos neurónios inibitórios do plexo mioentérico que produzem NO e VIP. Sem eles, o esfíncter esofágico inferior fica hipertónico e não relaxa, e a peristalse desaparece.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 55"
+    },
+    {
+      "id": "fpa-0087",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/digestivo"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "No que diz respeito à deficiência de lactase, indique a opção verdadeira.",
+      "choices": [
+        {
+          "text": "A deficiência de lactase é uma causa frequente de esteatorreia",
+          "correct": false,
+          "why": "Causa má absorção de hidratos de carbono, não de gorduras."
+        },
+        {
+          "text": "A deficiência primária de lactase é rara entre os adultos das populações mediterrânicas",
+          "correct": false,
+          "why": "É frequente nas populações mediterrânicas."
+        },
+        {
+          "text": "Na deficiência de lactase é comum haver redução da concentração de ácidos gordos de cadeia curta no cólon",
+          "correct": false,
+          "why": "A fermentação bacteriana da lactose aumenta-os."
+        },
+        {
+          "text": "A deficiência secundária de lactase é habitualmente um défice enzimático isolado",
+          "correct": false,
+          "why": "A forma secundária resulta de lesão da mucosa e acompanha outros défices."
+        },
+        {
+          "text": "Na deficiência de lactase ocorre diarreia osmótica",
+          "correct": true
+        }
+      ],
+      "explanation": "A lactose não digerida retém água no lúmen por efeito osmótico e é fermentada no cólon, produzindo gás e ácidos gordos de cadeia curta. O resultado é diarreia osmótica, distensão e flatulência.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 56"
+    },
+    {
+      "id": "fpa-0088",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/rim"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "Na patogenia da doença renal crónica, qual das seguintes afirmações é verdadeira?",
+      "choices": [
+        {
+          "text": "Há um aumento compensatório do número de nefrónios funcionantes",
+          "correct": false,
+          "why": "O número de nefrónios não aumenta; os restantes hipertrofiam."
+        },
+        {
+          "text": "Não se associa a hiperfiltração glomerular",
+          "correct": false,
+          "why": "A hiperfiltração dos nefrónios remanescentes é um mecanismo central de progressão."
+        },
+        {
+          "text": "Não se associa a hipertrofia glomerular",
+          "correct": false,
+          "why": "Os glomérulos remanescentes hipertrofiam."
+        },
+        {
+          "text": "Há falência dos mecanismos de autorregulação hemodinâmica renais",
+          "correct": true
+        },
+        {
+          "text": "Não existem mecanismos de adaptação",
+          "correct": false,
+          "why": "Existem adaptações: hiperfiltração, hipertrofia e ajustes tubulares."
+        }
+      ],
+      "explanation": "Após a perda de nefrónios, os restantes hipertrofiam e hiperfiltram; com o tempo, a autorregulação falha e a pressão sistémica passa diretamente ao glomérulo. Isso perpetua a lesão glomerular e explica a progressão para esclerose.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 57"
+    },
+    {
+      "id": "fpa-0089",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "circulatorio"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "Acerca da estenose aórtica, qual das seguintes afirmações está correta?",
+      "choices": [
+        {
+          "text": "A causa mais comum é a degenerativa",
+          "correct": true
+        },
+        {
+          "text": "Leva ao aparecimento de um sopro diastólico",
+          "correct": false,
+          "why": "Causa sopro sistólico de ejeção."
+        },
+        {
+          "text": "Resulta da obstrução de uma válvula auriculoventricular",
+          "correct": false,
+          "why": "A válvula aórtica é semilunar."
+        },
+        {
+          "text": "É uma obstrução à passagem do sangue do ventrículo direito para a aorta",
+          "correct": false,
+          "why": "A obstrução é entre o ventrículo esquerdo e a aorta."
+        },
+        {
+          "text": "É considerada grave quando a área da válvula aórtica é inferior a 2 cm²",
+          "correct": false,
+          "why": "É grave quando a área é inferior a 1 cm²."
+        }
+      ],
+      "explanation": "Nos países desenvolvidos a estenose aórtica é sobretudo degenerativa (calcificação senil). Obstrui a saída do ventrículo esquerdo, causa sopro sistólico e hipertrofia concêntrica, e é grave quando a área valvular é inferior a 1 cm².",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 58"
+    },
+    {
+      "id": "fpa-0090",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "sangue/anemia-policitemia"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "Uma anemia macrocítica não megaloblástica é característica de qual das seguintes situações?",
+      "choices": [
+        {
+          "text": "Défice de ferro",
+          "correct": false,
+          "why": "Causa anemia microcítica."
+        },
+        {
+          "text": "Défice de ácido fólico",
+          "correct": false,
+          "why": "Causa anemia macrocítica megaloblástica."
+        },
+        {
+          "text": "Défice de vitamina B12",
+          "correct": false,
+          "why": "Causa anemia macrocítica megaloblástica."
+        },
+        {
+          "text": "Doença hepática crónica",
+          "correct": true
+        },
+        {
+          "text": "Hipertiroidismo",
+          "correct": false,
+          "why": "A macrocitose associa-se ao hipotiroidismo, não ao hipertiroidismo."
+        }
+      ],
+      "explanation": "As macrocitoses não megaloblásticas resultam de alterações da membrana ou da maturação sem defeito da síntese de DNA: doença hepática, álcool, hipotiroidismo, reticulocitose e mielodisplasia. Os défices de B12 e de folato dão macrocitose megaloblástica.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 59"
+    },
+    {
+      "id": "fpa-0091",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/obesidade"
+        ],
+        "source": [
+          "exame-2021-1f"
+        ]
+      },
+      "prompt": "No que diz respeito ao tecido adiposo, indique a opção mais correta.",
+      "choices": [
+        {
+          "text": "Os adipócitos são células de armazenamento energético sem qualquer função endócrina",
+          "correct": false,
+          "why": "Produzem leptina, adiponectina e citocinas."
+        },
+        {
+          "text": "Na obesidade central, o perímetro abdominal permite distinguir o tecido adiposo visceral do subcutâneo",
+          "correct": false,
+          "why": "O perímetro abdominal não distingue os dois compartimentos."
+        },
+        {
+          "text": "O frio e o exercício estimulam a conversão de tecido adiposo bege em tecido adiposo branco",
+          "correct": false,
+          "why": "Estimulam o processo inverso: o escurecimento (browning) do tecido branco."
+        },
+        {
+          "text": "O excesso de tecido adiposo branco tem o mesmo risco metabólico que o excesso de tecido adiposo castanho",
+          "correct": false,
+          "why": "O tecido castanho é termogénico e metabolicamente favorável."
+        },
+        {
+          "text": "A síndrome metabólica tem origem na inflamação do tecido adiposo visceral e consequente esteatose e inflamação crónica do fígado, do pâncreas e dos músculos",
+          "correct": true
+        }
+      ],
+      "explanation": "O tecido adiposo visceral hipertrofiado e inflamado liberta ácidos gordos e citocinas para a circulação portal. Isso causa esteatose e resistência à insulina no fígado, no músculo e no pâncreas, que estão na base da síndrome metabólica.",
+      "ref": "Exame 2020/21, 1.ª fase, pergunta 60"
+    }
+  ]
+}

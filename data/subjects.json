@@ -287,7 +287,72 @@
         "exame-sem-data.json",
         "exercicios-robbins.json"
       ],
-      "presets": []
+      "presets": [
+        {
+          "id": "exames",
+          "name": "Simulação de exame",
+          "filters": {
+            "source": [
+              "exame-9900-1f",
+              "exame-0203-1f",
+              "exame-0506-1f",
+              "exame-0607-1f",
+              "exame-0809-1f",
+              "exame-1011-1f",
+              "exame-1213-1f",
+              "exame-1213-2f",
+              "exame-1314-1f",
+              "exame-1314-2f",
+              "exame-1516-1f",
+              "exame-1516-2f",
+              "exame-1617-1f",
+              "exame-1617-2f",
+              "exame-1718-1f",
+              "exame-1718-2f",
+              "exame-1819-1f",
+              "exame-1920-1f",
+              "exame-1920-2f",
+              "exame-2122-1f",
+              "exame-2223-1f",
+              "exame-2223-2f",
+              "exame-2324-1f",
+              "exame-2324-2f",
+              "exame-2526-1f"
+            ]
+          },
+          "n": 40,
+          "mode": "exame",
+          "timer": 60
+        },
+        {
+          "id": "exames-recentes",
+          "name": "Exames recentes (2021 a 2026)",
+          "filters": {
+            "source": [
+              "exame-2122-1f",
+              "exame-2223-1f",
+              "exame-2223-2f",
+              "exame-2324-1f",
+              "exame-2324-2f",
+              "exame-2526-1f"
+            ]
+          },
+          "n": 40,
+          "mode": "exame",
+          "timer": 60
+        },
+        {
+          "id": "exame-2526",
+          "name": "Exame de 2025/26",
+          "filters": {
+            "source": [
+              "exame-2526-1f"
+            ]
+          },
+          "mode": "exame",
+          "timer": 50
+        }
+      ]
     },
     {
       "id": "farmacologia-1",
@@ -326,10 +391,79 @@
         "#F2545A"
       ],
       "pattern": "riscas",
-      "count": 0,
-      "lastId": 0,
-      "shards": [],
-      "presets": []
+      "count": 581,
+      "lastId": 581,
+      "shards": [
+        "exame-1819-1f.json",
+        "exame-2021-1f.json",
+        "exame-2122-2f.json",
+        "exame-2425-1f.json",
+        "exame-2526-1f.json",
+        "exercicios-gemini.json"
+      ],
+      "presets": [
+        {
+          "id": "exames",
+          "name": "Simulação de exame",
+          "filters": {
+            "source": [
+              "exame-1819-1f",
+              "exame-2021-1f",
+              "exame-2122-2f",
+              "exame-2425-1f",
+              "exame-2526-1f"
+            ]
+          },
+          "n": 60,
+          "mode": "exame",
+          "timer": 90
+        },
+        {
+          "id": "exame-2526",
+          "name": "Exame de 2025/26",
+          "filters": {
+            "source": [
+              "exame-2526-1f"
+            ]
+          },
+          "mode": "exame",
+          "timer": 45
+        },
+        {
+          "id": "respiratorio",
+          "name": "Aparelho respiratório",
+          "filters": {
+            "topic": [
+              "respiratorio"
+            ]
+          },
+          "n": 20,
+          "mode": "treino"
+        },
+        {
+          "id": "circulatorio",
+          "name": "Aparelho circulatório",
+          "filters": {
+            "topic": [
+              "circulatorio"
+            ]
+          },
+          "n": 20,
+          "mode": "treino"
+        },
+        {
+          "id": "sangue-gerais",
+          "name": "Sangue e expressões gerais",
+          "filters": {
+            "topic": [
+              "sangue",
+              "expressoes-gerais"
+            ]
+          },
+          "n": 20,
+          "mode": "treino"
+        }
+      ]
     },
     {
       "id": "neurociencias",
