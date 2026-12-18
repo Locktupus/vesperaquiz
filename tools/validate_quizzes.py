@@ -168,7 +168,7 @@ def check_question(where, q, facets):
         if "shuffle" in q and not isinstance(q["shuffle"], bool):
             err(tag, "'shuffle' tem de ser true ou false")
         if q.get("shuffle", True) and any(
-            re.search(r"(anteriores|\b[A-E] e [A-E]\b|opções [A-E])", t, re.I) for t in texts
+            re.search(r"(anteriores|(?<![Vv]itaminas )(?<![Vv]itamina )(?-i:\b[A-E] e [A-E]\b)|opções [A-E])", t, re.I) for t in texts
         ):
             warn(tag, "uma opção depende da ordem (\"anteriores\", \"A e B\"); considere \"shuffle\": false")
 
