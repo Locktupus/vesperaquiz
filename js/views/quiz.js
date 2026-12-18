@@ -50,6 +50,24 @@ export default async function quiz(ctx) {
   const clock = limited
     ? h('div', { class: 'countdown', role: 'timer', 'aria-live': 'off' }, gauge, h('span', { class: 'countdown-in' }, clockText, h('small', null, 'restam')))
     : h('div', { class: 'clock-up', role: 'timer', 'aria-live': 'off' }, icon('timer'), h('span', null, clockText, h('small', null, 'decorrido')));
+  // Tocar no relógio esconde-o (fica em settings.hideClock) e volta a mostrá-lo.
+  // O tempo continua a contar; escondido, só fica vermelho nos últimos minutos.
+  let clockHidden = !!store.settings().hideClock;
+  const clockBtn = h('button', { type: 'button', class: 'clock-btn' },
+    clock, h('span', { class: 'clock-eye', 'aria-hidden': 'true' }, icon('eye-slash')),
+    h('span', { class: 'clock-hidden', 'aria-hidden': 'true' }, icon('eye-slash'), h('span', null, 'Mostrar tempo')));
+  const paintClock = () => {
+    clockBtn.classList.toggle('is-hidden', clockHidden);
+    clockBtn.setAttribute('aria-pressed', String(clockHidden));
+    clockBtn.setAttribute('aria-label', clockHidden ? 'Mostrar o tempo' : 'Esconder o tempo');
+    clockBtn.title = clockHidden ? 'Mostrar o tempo' : 'Esconder o tempo (continua a contar)';
+  };
+  clockBtn.addEventListener('click', () => {
+    clockHidden = !clockHidden;
+    store.setSetting('hideClock', clockHidden);
+    paintClock();
+  });
+  paintClock();
   const progressFill = h('div', { class: `${K.meter.fill} kfill`, style: { width: '0%' } });
   const track = h('div', { class: `${K.meter.track} track`, role: 'progressbar', 'aria-label': 'Questões respondidas', 'aria-valuemin': '0', 'aria-valuemax': String(s.ids.length) }, progressFill);
   const countEl = h('span', { class: 'count', 'aria-hidden': 'true' });
@@ -103,7 +121,7 @@ export default async function quiz(ctx) {
       h('div', { class: `${K.layerCard.primary} quiz-head-in` },
         headTile,
         h('div', { class: 'quiz-head-text' }, h('div', { id: 'quiz-title' }, headTitle), headSub, h('div', { class: 'quiz-chips' }, chips)),
-        clock),
+        clockBtn),
       h('div', { class: 'quiz-progress' }, track, countEl)),
     missing.length ? kbanner({ variant: 'alert', icon: 'info', class: 'quiz-note' }, `${missing.length === 1 ? 'Uma questão foi removida' : `${missing.length} questões foram removidas`} do banco desde que este teste começou.`) : null,
     h('div', { class: 'runner-body' }, qBox),
@@ -393,7 +411,9 @@ export default async function quiz(ctx) {
         clockText.textContent = fmtClock(left);
         gauge.querySelector('.cd-fill').setAttribute('stroke-dasharray', `${(ARC_LEN * Math.max(0, left) / limit).toFixed(2)} ${ARC_C}`);
         clock.classList.toggle('long', left >= 3600);
-        clock.classList.toggle('low', left < Math.min(300, limit * 0.1));
+        const low = left < Math.min(300, limit * 0.1);
+        clock.classList.toggle('low', low);
+        clockBtn.classList.toggle('low', low);
         clock.setAttribute('aria-label', `Faltam ${fmtClock(left)} de ${s.config.timer} min`);
         if (left <= 0) { stop(); finish({ timeUp: true }); return; }
       } else {

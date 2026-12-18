@@ -441,7 +441,17 @@ cor fixa a `app.css`, acrescentar também a do modo escuro.
   decrescente num arco SVG de 6/7 de círculo, aberto em baixo, que se esvazia
   da direita para a esquerda (vermelho nos últimos 10 % ou 5 min; com horas,
   o texto encolhe para caber);
-  sem limite, só o tempo decorrido, sem anel. Em baixo, a barra «5 / 20».
+  sem limite, só o tempo decorrido, sem anel. Tocar no relógio esconde-o
+  (`settings.hideClock`, para todos os testes): fica «Mostrar tempo» (no
+  telemóvel só o ícone), o tempo continua a contar e, escondido, o botão só
+  fica vermelho nos últimos minutos. Em baixo, a barra «5 / 20».
+- **Copiar a questão** (`copyButton` e `questionText` em `question.js`):
+  «Copiar» no canto da linha do topo de cada questão (teste e resultado; no
+  explorador, na fila de botões). Copia em texto simples o que está à vista:
+  disciplina, origem, tópico, caso, análises, descrição da imagem, enunciado
+  e opções com as letras desta ordem; depois de corrigida, também a escolha,
+  a resposta certa, os porquês, a explicação, o raciocínio e a fonte. Antes
+  de responder nunca leva a resposta.
 - **Lista de questões** (`qrail` em `quiz.js`): em ecrãs com 1100 px ou mais,
   painel encostado à direita, de cima a baixo, como a barra lateral à
   esquerda mas neutro (sem azul da marca, porque está dentro da cor da
