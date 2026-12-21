@@ -1322,43 +1322,60 @@ html[data-mode="dark"] .size-sample, html[data-mode="dark"] .kbd { color: var(--
 
 /* ---------- imprimir (js/print.js) ----------
    A folha de impressão só existe enquanto o diálogo do browser está aberto.
-   Sempre em preto sobre branco, também no modo escuro. */
+   Sempre em preto sobre branco, também no modo escuro. A página «pr» não tem
+   margens (assim o browser não imprime o título, o endereço e a data); as
+   margens são o espaço da tabela .pr-frame, que se repete em cada página. */
 @media screen { .print-root { display: none; } }
 @media print {
   @page { margin: 16mm 14mm; }
+  @page pr { size: A4; margin: 0; }
   html, body { background: #fff !important; color: #000 !important; }
   .tabbar, .offline, .action-bar, .app-sidebar, .qrail { display: none !important; }
   body.printing > :not(.print-root) { display: none !important; }
-  .print-root { display: block; font-size: 10.5pt; line-height: 1.45; color: #000; }
+  .print-root { page: pr; display: block; font-size: 10.5pt; line-height: 1.45; color: #111; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pr-frame { width: 100%; border-collapse: collapse; }
+  .pr-frame td { padding: 0 17mm; }
+  .pr-space { height: 15mm; }
   .print-root .icon { display: inline-block; width: 0.9em; height: 0.9em; vertical-align: -0.1em; }
-  .pr-head h1 { font-size: 16pt; line-height: 1.2; margin: 0 0 2pt; }
-  .pr-head p { margin: 0 0 10pt; font-size: 9pt; color: #444; }
-  .pr-q { break-inside: avoid; padding: 8pt 0; border-top: 0.5pt solid #bbb; }
-  .pr-num { display: flex; gap: 6pt; align-items: baseline; margin-bottom: 3pt; font-size: 8.5pt; color: #555; }
-  .pr-num b { font-size: 11pt; color: #000; }
+  .print-root .md p { margin: 0 0 3pt; }
+  .print-root .md p:last-child { margin-bottom: 0; }
+
+  /* cabeçalho do teste e das soluções */
+  .pr-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 10mm; padding-bottom: 5pt; margin-bottom: 4pt; border-bottom: 1.2pt solid #111; }
+  .pr-head h1, .pr-head h2 { font-size: 17pt; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 2pt; }
+  .pr-head p { margin: 0; font-size: 9pt; color: #555; }
+  .pr-brand { font-size: 9pt; font-weight: 600; color: #555; white-space: nowrap; }
+
+  /* questões */
+  .pr-q { break-inside: avoid; padding: 9pt 0 8pt; border-bottom: 0.5pt solid #ccc; }
+  .pr-num { display: flex; gap: 6pt; align-items: baseline; margin-bottom: 3pt; font-size: 8.5pt; color: #666; }
+  .pr-num b { font-size: 11pt; color: #111; }
   .pr-fig { margin: 4pt 0; }
   .pr-fig img { max-width: 100%; max-height: 85mm; }
-  .pr-fig figcaption { font-size: 8.5pt; color: #444; }
-  .pr-case { margin: 4pt 0; padding-left: 7pt; border-left: 2pt solid #999; }
+  .pr-fig figcaption { font-size: 8.5pt; color: #555; }
+  .pr-case { margin: 4pt 0; padding-left: 7pt; border-left: 2pt solid #bbb; }
   .pr-labs { border-collapse: collapse; margin: 4pt 0; font-size: 9pt; }
-  .pr-labs th, .pr-labs td { padding: 1.5pt 6pt; border: 0.5pt solid #bbb; text-align: left; }
+  .pr-labs th, .pr-labs td { padding: 1.5pt 6pt; border: 0.5pt solid #ccc; text-align: left; }
   .pr-prompt { margin: 4pt 0; font-weight: 600; }
   .pr-hint { margin: 2pt 0; font-size: 9pt; font-style: italic; }
   .pr-choices, .pr-order { list-style: none; margin: 4pt 0 0; padding: 0; }
   .pr-choices li, .pr-order li { display: flex; gap: 6pt; margin: 2.5pt 0; }
   .pr-letter { min-width: 1.1em; font-weight: 700; }
   .pr-choices li.is-right { font-weight: 600; }
-  .pr-tick { display: inline-flex; align-items: center; gap: 2pt; margin-left: 5pt; white-space: nowrap; }
-  .pr-why { display: block; font-size: 9pt; font-weight: 400; color: #444; }
+  .pr-tick { display: inline-flex; align-items: center; gap: 2pt; margin-left: 5pt; white-space: nowrap; font-size: 9pt; font-weight: 600; }
+  .pr-why { display: block; font-size: 9pt; font-weight: 400; color: #555; }
   .pr-cloze { margin: 4pt 0; padding-left: 16pt; }
   .pr-bank { font-size: 9.5pt; }
-  .pr-blank { display: inline-block; width: 70mm; border-bottom: 0.5pt solid #000; }
-  .pr-box { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 12pt; height: 12pt; border: 0.5pt solid #000; font-size: 8pt; }
-  .pr-sol { margin-top: 5pt; padding: 4pt 7pt; border: 0.5pt solid #bbb; border-radius: 3pt; font-size: 9.5pt; }
+  .pr-blank { display: inline-block; width: 70mm; border-bottom: 0.5pt solid #111; }
+  .pr-box { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 12pt; height: 12pt; border: 0.5pt solid #111; font-size: 8pt; }
+  .pr-sol { margin-top: 5pt; padding: 4pt 7pt; border: 0.5pt solid #ccc; border-radius: 3pt; font-size: 9.5pt; }
   .pr-sol p { margin: 2pt 0; }
-  .pr-ref { font-size: 8.5pt; color: #444; }
+  .pr-ref { font-size: 8.5pt; color: #555; }
+
+  /* soluções: numeradas, em três colunas, numa página à parte */
   .pr-key { break-before: page; }
-  .pr-key h2 { font-size: 14pt; margin: 0 0 6pt; }
-  .pr-key ol { columns: 3; column-gap: 12mm; margin: 0; padding-left: 18pt; font-size: 10pt; }
-  .pr-key li { break-inside: avoid; }
+  .pr-keylist { columns: 3; column-gap: 9mm; margin: 8pt 0 0; padding: 0; list-style: none; font-size: 10pt; }
+  .pr-keylist li { display: flex; gap: 6pt; break-inside: avoid; padding: 3pt 0; border-bottom: 0.5pt solid #e2e2e2; }
+  .pr-keylist b { flex: none; min-width: 2.1em; text-align: right; font-variant-numeric: tabular-nums; color: #555; font-weight: 600; }
+  .pr-keylist span { min-width: 0; font-weight: 600; }
 }

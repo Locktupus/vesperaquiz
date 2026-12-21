@@ -638,6 +638,11 @@ de cada questão; o resultado abre na última). `printTest` monta
 `#print-root` no `body`, espera pelas imagens e chama `window.print()`; o CSS
 de `@media print` (fim de `app.css`) esconde tudo o resto e imprime sempre em
 preto sobre branco. As opções saem com as letras do teste (a semente).
+A folha usa a página com nome `pr` (`@page pr`, A4, sem margens), para o
+browser não imprimir o título, o endereço e a data; as margens vêm da tabela
+`.pr-frame`, cujo `thead` e `tfoot` vazios se repetem em cada página. Durante
+a impressão, `document.title` passa a ser o nome do teste (é o nome do PDF).
+As soluções vão numa página à parte, numeradas, em três colunas.
 
 ## Velocidade
 

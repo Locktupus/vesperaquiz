@@ -62,19 +62,32 @@ export async function printTest({ title, ids, seed = 0, mode = 'none' }) {
   const list = ids.filter((id) => map.has(id)).map((id) => map.get(id));
   const subjects = [...new Set(list.map((x) => x.subject.name))];
   const date = new Date().toLocaleDateString('pt-PT', { day: 'numeric', month: 'long', year: 'numeric' });
-  const root = h('div', { id: 'print-root', class: 'print-root' },
+  const body = h('div', { class: 'pr-body' },
     h('header', { class: 'pr-head' },
-      h('h1', null, title || 'Teste'),
-      h('p', null, [subjects.join(', '), `${list.length} ${list.length === 1 ? 'questão' : 'questões'}`, date, 'Véspera'].filter(Boolean).join(' · '))),
+      h('div', null,
+        h('h1', null, title || 'Teste'),
+        h('p', null, [subjects.join(', '), `${list.length} ${list.length === 1 ? 'questão' : 'questões'}`, date].filter(Boolean).join(' · '))),
+      h('span', { class: 'pr-brand' }, 'Véspera')),
     list.map(({ q, subject }, i) => printQuestion(q, subject, i + 1, seed, mode === 'full', pending)));
-  if (mode === 'key') root.append(answerKey(list, seed));
+  if (mode === 'key') body.append(answerKey(list, seed, title));
+  // As margens da página são nossas (@page sem margens tira o cabeçalho e o
+  // rodapé do browser: título, endereço, data). A tabela repete o espaço de
+  // cima e de baixo em todas as páginas.
+  const root = h('div', { id: 'print-root', class: 'print-root' },
+    h('table', { class: 'pr-frame', role: 'presentation' },
+      h('thead', null, h('tr', null, h('td', null, h('div', { class: 'pr-space' })))),
+      h('tfoot', null, h('tr', null, h('td', null, h('div', { class: 'pr-space' })))),
+      h('tbody', null, h('tr', null, h('td', null, body)))));
 
   document.getElementById('print-root')?.remove();
   document.body.append(root);
   document.body.classList.add('printing');
+  // O nome do PDF guardado vem do título da página.
+  const pageTitle = document.title;
+  document.title = [title || 'Teste', subjects.length === 1 ? subjects[0] : null].filter(Boolean).join(' - ');
   await Promise.all(pending);
   await Promise.all([...root.querySelectorAll('img')].map((img) => img.decode?.().catch(() => null)));
-  const done = () => { root.remove(); document.body.classList.remove('printing'); };
+  const done = () => { root.remove(); document.body.classList.remove('printing'); document.title = pageTitle; };
   addEventListener('afterprint', done, { once: true });
   window.print();
   // Alguns browsers (no telemóvel) não avisam quando o diálogo fecha.
@@ -133,7 +146,7 @@ function printQuestion(q, subject, n, seed, full, pending) {
 }
 
 /** Grelha de soluções: «1. C», «2. A, D», «3. aferente»… */
-function answerKey(list, seed) {
+function answerKey(list, seed, title) {
   const key = (q) => {
     if (q.type === 'choice') return choiceOrder(q, seed).map((orig, pos) => (q.choices[orig].correct ? LETTERS[pos] : null)).filter(Boolean).join(', ');
     if (q.type === 'cloze') return q.sentences.map((x, i) => `${i + 1}) ${x.answer}`).join('; ');
@@ -145,6 +158,9 @@ function answerKey(list, seed) {
     return '';
   };
   return h('section', { class: 'pr-key' },
-    h('h2', null, 'Soluções'),
-    h('ol', null, list.map(({ q }) => h('li', null, key(q)))));
+    h('header', { class: 'pr-head' },
+      h('div', null, h('h2', null, 'Soluções'), h('p', null, `${title || 'Teste'} · ${list.length} ${list.length === 1 ? 'questão' : 'questões'}`)),
+      h('span', { class: 'pr-brand' }, 'Véspera')),
+    h('ol', { class: 'pr-keylist' }, list.map(({ q }, i) => h('li', null,
+      h('b', null, String(i + 1)), h('span', null, key(q))))));
 }
