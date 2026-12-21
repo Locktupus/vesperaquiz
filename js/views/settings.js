@@ -1,10 +1,10 @@
-import { h, icon, confirmDialog, toast, download, pickFile, plural, button, segmented, applyTextSize, sheet, copyText, SHORTCUTS } from '../ui.js';
+import { h, icon, confirmDialog, toast, download, pickFile, plural, button, segmented, applyTextSize, applyTheme, toggleSwitch, sheet, copyText, SHORTCUTS } from '../ui.js';
 import { K, badge, layerCard } from '../kumo.js';
 import { pageHeader, sectionHead, list, listRow, iconTile } from '../components/blocks.js';
 import { termLabel } from '../curriculum.js';
 import * as store from '../store.js';
 import { storeEmbedded, embedForExport, prune, wipeImages } from '../images.js';
-import { loadCatalog, resetCatalog } from '../data.js';
+import { loadCatalog, loadSubject, resetCatalog } from '../data.js';
 import { buildImport } from '../legacy.js';
 
 export default async function settingsView(ctx) {
@@ -17,9 +17,19 @@ export default async function settingsView(ctx) {
 
   /* aparência */
   col.append(h('section', { 'aria-labelledby': 'h-look' },
-    sectionHead({ title: 'Tamanho do texto', id: 'h-look', icon: 'text-aa', sub: 'Aumenta tudo por igual: texto, botões e espaços. Fica guardado neste browser.' }),
-    layerCard({ tag: 'div' },
-      h('div', { class: 'option-row flush' }, h('span', { id: 'lbl-size' }, 'Tamanho'),
+    sectionHead({ title: 'Aparência', id: 'h-look', icon: 'text-aa', sub: 'O tamanho do texto aumenta tudo por igual: texto, botões e espaços. Tudo fica guardado neste browser.' }),
+    layerCard({ tag: 'div', class: 'look-card' },
+      h('div', { class: 'option-row flush' }, h('span', { class: 'opt-label' }, icon('moon'), 'Modo escuro'),
+        toggleSwitch({
+          label: 'Modo escuro', checked: store.settings().theme === 'dark',
+          onChange: (on) => {
+            store.setSetting('theme', on ? 'dark' : 'light');
+            applyTheme(on ? 'dark' : 'light');
+            // Os tons das disciplinas calculam-se ao desenhar: desenha-se outra vez.
+            ctx.navigate(location.hash, { replace: true });
+          },
+        })),
+      h('div', { class: 'option-row flush' }, h('span', { id: 'lbl-size' }, 'Tamanho do texto'),
         segmented({
           label: 'Tamanho do texto', value: store.settings().textSize || 'm',
           options: [['m', 'Normal'], ['l', 'Grande'], ['xl', 'Muito grande']],
@@ -57,6 +67,10 @@ export default async function settingsView(ctx) {
           } catch (e) { toast(e instanceof SyntaxError ? 'O ficheiro não é JSON válido.' : e.message); }
         },
       }),
+      listRow({
+        lead: h('span', { class: 'row-icon' }, icon('eraser')), title: 'Apagar o progresso de uma disciplina', sub: 'As respostas e os testes de uma só disciplina; as outras ficam como estão.',
+        onclick: () => clearSubjectFlow(ctx),
+      }),
     ])),
     h('div', { class: 'danger-zone' },
       button({
@@ -77,9 +91,9 @@ export default async function settingsView(ctx) {
 
   /* conteúdo */
   col.append(h('section', { class: 'section', 'aria-labelledby': 'h-content' },
-    sectionHead({ title: 'Escrever questões', id: 'h-content', icon: 'stethoscope', sub: 'Referência para quem acrescenta casos clínicos ao banco.' }),
+    sectionHead({ title: 'Escrever questões', id: 'h-content', icon: 'stethoscope', sub: 'Criar questões com uma IA e escrever casos clínicos.' }),
     layerCard({ tag: 'div', bodyClass: 'flush' }, list([
-      listRow({ onclick: () => generatorData(), lead: h('span', { class: 'row-icon' }, icon('file-code')), title: 'Dados para gerar questões', sub: 'Primeiro ID livre de cada disciplina, o ID da disciplina, a taxonomia e a especificação para outra IA.' }),
+      listRow({ onclick: () => generatorData(ctx), lead: h('span', { class: 'row-icon' }, icon('file-code')), title: 'Dados para gerar questões', sub: 'Como criar o seu teste com uma IA, e os dados de cada disciplina: primeiro ID livre, taxonomia e especificação.' }),
       listRow({ href: '#/valores', lead: h('span', { class: 'row-icon' }, icon('stethoscope')), title: 'Índice de valores clínicos', sub: 'Sinais vitais, escalas, antropometria e análises: como escrever e como aparecem.' }),
     ]))));
 
@@ -101,6 +115,9 @@ export default async function settingsView(ctx) {
       h('a', { class: 'klist-row', href: 'https://github.com/Locktupus/vesperaquiz', target: '_blank', rel: 'noopener' },
         h('span', { class: 'grow' }, h('span', { class: 'row-title' }, 'Código e questões no GitHub')), icon('arrow-square-out', 'chev')),
     ]))));
+
+  /* sem ligação */
+  if ('serviceWorker' in navigator && 'caches' in window) side.append(offlineSection());
 
   /* reiniciar */
   side.append(h('section', { class: 'section', 'aria-labelledby': 'h-reset' },
@@ -154,9 +171,65 @@ async function freeIdOf(subj) {
   return { next: `${subj.prefix}-${pad(top + 1)}`, count };
 }
 
-async function generatorData() {
+/* Apagar o progresso de uma disciplina: escolhe-se na lista (só as que têm
+   alguma coisa guardada) e confirma-se. As questões marcadas ficam. */
+async function clearSubjectFlow(ctx) {
+  const subjects = (await loadCatalog())
+    .map((subj) => ({ subj, use: store.subjectUsage(subj.id, subj.prefix) }))
+    .filter(({ use }) => use.answers || use.tests);
+  const what = ({ answers, tests }) => [answers ? plural(answers, 'resposta', 'respostas') : null, tests ? plural(tests, 'teste', 'testes') : null].filter(Boolean).join(' e ');
+  const sh = sheet({
+    title: 'Apagar o progresso de uma disciplina',
+    grouped: true,
+    body: subjects.length
+      ? h('div', null,
+        h('p', { class: `${K.text.secondary} clear-intro` }, 'Escolha a disciplina. Apaga as respostas e os testes dela; as questões marcadas e as outras disciplinas ficam como estão.'),
+        list(subjects.map(({ subj, use }) => listRow({
+          lead: iconTile(subj.icon || 'books', subj, subj.pattern, 'sm'), title: subj.name, sub: what(use),
+          onclick: async () => {
+            if (!await confirmDialog({
+              title: `Apagar o progresso de ${subj.name}?`,
+              message: `${what(use).replace(/^./, (c) => c.toUpperCase())} desta disciplina. As questões marcadas ficam. Não pode ser desfeito.`,
+              confirm: 'Apagar', destructive: true,
+            })) return;
+            store.clearSubject(subj.id, subj.prefix);
+            sh.close();
+            toast(`Progresso de ${subj.name} apagado.`);
+            ctx.navigate('#/definicoes', { replace: true });
+          },
+        })), 'in-dialog'))
+      : h('p', { class: K.text.secondary }, 'Ainda não há progresso guardado em nenhuma disciplina.'),
+  });
+}
+
+/* O que dizer à IA: cola-se tal e qual numa conversa nova, com os três anexos. */
+const aiMessage = (subj, next) => `Anexei três ficheiros: a especificação QUESTION-FORMAT.md, a taxonomia de ${subj.name} (${subj.id}.taxonomy.json) e o material de onde saem as questões.
+
+Cria um ficheiro de questões para o Véspera, seguindo a especificação à letra.
+- Disciplina: ${subj.name} (ID: ${subj.id})
+- Prefixo dos IDs: ${subj.prefix}
+- Primeiro ID livre: ${next} (numera a partir daqui, sem saltos)
+- Usa só etiquetas da taxonomia; se faltar alguma, pergunta-me antes de a criar.
+- Um só ficheiro por fonte: um exame inteiro fica num ficheiro, pela ordem do original.
+- Se for um exame, transcreve-o como diz o §10.4 e, depois do JSON, lista numa nota o que mudaste.`;
+
+/* Passos para quem quer fazer o seu teste com uma IA, por cima da lista das disciplinas. */
+function aiGuide(ctx, close) {
+  const steps = [
+    ['Junte os ficheiros', 'Descarregue a especificação («Especificação para a IA», em baixo) e a taxonomia da disciplina («Taxonomia», na lista).'],
+    ['Copie a mensagem', '«Copiar mensagem» na disciplina: leva o pedido, o ID da disciplina, o prefixo e o primeiro ID livre.'],
+    ['Envie tudo à IA', 'Numa conversa nova (Claude, ChatGPT, Gemini…), anexe a especificação, a taxonomia e o material (o PDF do exame, apontamentos ou slides) e cole a mensagem. A IA devolve um ficheiro JSON por fonte.'],
+    ['Importe o ficheiro', 'As questões ficam numa disciplina nova, só neste browser, com testes, revisão e estatísticas.', button({ variant: 'secondary', size: 'sm', icon: 'file-arrow-up', onclick: () => { close(); importBankFlow(ctx); } }, 'Importar ficheiro')],
+    ['Partilhe, se quiser', 'Para as questões entrarem no site para todos, envie o ficheiro a quem mantém o Véspera.'],
+  ];
+  return layerCard({ title: h('span', { class: 'kcard-title' }, icon('lightbulb'), 'Criar o seu teste com uma IA'), class: 'gen-guide', tag: 'div' },
+    h('ol', { class: 'gen-steps' }, steps.map(([title, text, extra]) => h('li', null, h('b', null, title), h('span', null, text), extra || null))),
+    h('p', { class: `${K.text.secondary} gen-tip` }, 'Disciplina ainda sem taxonomia? Comece pelo «Prompt para criar a taxonomia», em baixo.'));
+}
+
+async function generatorData(ctx) {
   const body = h('div', { class: 'gen-data' }, h('p', { class: K.text.secondary }, 'A ler os dados publicados…'));
-  sheet({
+  const sh = sheet({
     title: 'Dados para gerar questões', body, wide: true,
     foot: [
       button({ variant: 'secondary', icon: 'download-simple', onclick: () => downloadFile('docs/TAXONOMY-PROMPT.md', 'TAXONOMY-PROMPT.md', 'text/markdown') }, 'Prompt para criar a taxonomia'),
@@ -170,7 +243,7 @@ async function generatorData() {
   const rows = catalog.subjects.map((subj) => {
     const idCell = h('code', { class: 'gen-id' }, '…');
     const meta = h('span', { class: 'gen-meta' }, `ID da disciplina: ${subj.id} · prefixo: ${subj.prefix}`);
-    const copyBtn = button({ variant: 'secondary', size: 'sm', icon: 'copy', disabled: true }, 'Copiar');
+    const copyBtn = button({ variant: 'secondary', size: 'sm', icon: 'copy', disabled: true, title: 'Copia a mensagem para a IA, com os dados desta disciplina' }, 'Copiar mensagem');
     const row = h('div', { class: 'gen-row' },
       iconTile(subj.icon, subj, subj.pattern, 'sm'),
       h('div', { class: 'gen-main' },
@@ -186,14 +259,15 @@ async function generatorData() {
       meta.textContent = `ID da disciplina: ${subj.id} · prefixo: ${subj.prefix} · ${plural(count, 'questão', 'questões')}`;
       copyBtn.disabled = false;
       copyBtn.addEventListener('click', async () => {
-        const text = `Disciplina: ${subj.name}\nID da disciplina: ${subj.id}\nPrefixo dos IDs: ${subj.prefix}\nPrimeiro ID livre: ${next}`;
-        toast((await copyText(text)) ? `Copiado: ${subj.name}, primeiro ID livre ${next}.` : 'Não foi possível copiar.');
+        toast((await copyText(aiMessage(subj, next))) ? `Mensagem copiada (${subj.name}, a partir de ${next}). Cole-a na conversa com a IA.` : 'Não foi possível copiar.');
       });
     }).catch(() => { idCell.textContent = 'erro'; });
     return row;
   });
   body.replaceChildren(
-    h('p', { class: `${K.text.secondary} gen-intro` }, 'Para gerar questões noutra IA, dê-lhe a especificação, a taxonomia da disciplina e o primeiro ID livre. Os números vêm do site publicado neste momento: questões ainda por publicar não contam.'),
+    aiGuide(ctx, () => sh.close()),
+    h('h3', { class: 'gen-list-title' }, 'Disciplinas'),
+    h('p', { class: `${K.text.secondary} gen-intro` }, 'O primeiro ID livre vem do site publicado neste momento: questões ainda por publicar não contam.'),
     h('div', { class: 'gen-list' }, rows));
 }
 
@@ -209,6 +283,39 @@ async function downloadFile(path, name, type = 'application/json') {
  * (sem cache) tudo o que esta página carregou, tira um eventual service worker
  * deste caminho e abre o início.
  */
+/* Sem ligação: o que já se abriu fica guardado sozinho (sw.js); aqui
+   descarregam-se de uma vez todas as disciplinas, com as imagens. */
+function offlineSection() {
+  const status = h('p', { class: K.text.secondary, 'aria-live': 'polite' }, 'O site guarda sozinho o que já abriu. Para ter tudo, descarregue todas as disciplinas de uma vez (alguns MB).');
+  const btn = button({
+    variant: 'secondary', icon: 'cloud-arrow-down', onclick: async () => {
+      btn.disabled = true;
+      status.textContent = 'A descarregar…';
+      try {
+        if (!navigator.serviceWorker.controller) await navigator.serviceWorker.ready;
+        const subjects = (await loadCatalog()).filter((s) => !s.local && s.count);
+        let done = 0, files = 0;
+        for (const s of subjects) {
+          const loaded = await loadSubject(s.id);
+          const imgs = loaded.questions.map((q) => q.image?.src).filter((src) => src && src.startsWith('data/'));
+          await Promise.all(imgs.map((u) => fetch(u).then(() => { files++; }).catch(() => null)));
+          done++;
+          status.textContent = `A descarregar… ${done} de ${subjects.length} disciplinas`;
+        }
+        status.textContent = `Pronto: ${plural(done, 'disciplina guardada', 'disciplinas guardadas')}${files ? ` com ${plural(files, 'imagem', 'imagens')}` : ''}. Funcionam sem ligação neste browser.`;
+      } catch {
+        status.textContent = 'Não foi possível descarregar tudo. Verifique a ligação e tente outra vez.';
+      } finally { btn.disabled = false; }
+    },
+  }, 'Guardar tudo');
+  return h('section', { class: 'section', 'aria-labelledby': 'h-offline' },
+    sectionHead({ title: 'Sem ligação', id: 'h-offline', icon: 'cloud-check', sub: 'Sem internet, o site abre com o que já guardou neste browser.' }),
+    layerCard({ tag: 'div' },
+      h('div', { class: 'reset-row' },
+        h('div', { class: 'grow' }, h('b', null, 'Guardar tudo para usar sem ligação'), status),
+        btn)));
+}
+
 async function refreshSite() {
   toast('A recarregar a versão mais recente…');
   const base = new URL('./', location.href).href;
@@ -219,6 +326,9 @@ async function refreshSite() {
   try {
     const regs = (await navigator.serviceWorker?.getRegistrations?.()) || [];
     await Promise.all(regs.filter((r) => r.scope.startsWith(base)).map((r) => r.unregister()));
+  } catch { /* ignorar */ }
+  try {
+    for (const k of (await caches?.keys?.()) || []) if (k.startsWith('vespera-')) await caches.delete(k);
   } catch { /* ignorar */ }
   await Promise.all([...urls].map((u) => fetch(u, { cache: 'reload' }).catch(() => null)));
   history.replaceState(null, '', `${location.pathname}${location.search}#/`);

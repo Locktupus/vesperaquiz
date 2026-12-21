@@ -50,6 +50,28 @@ If the first free number is missing, ask for it. Never guess an id.
 
 Produce **one JSON document** and nothing inside it except data.
 
+**As few files as possible: one file per source.** A whole exam is one
+file (`exame-2526-1f`, every question of it, in the exam's order), a book
+chapter is one file, a set of notes is one file. Don't split a source into
+parts, batches or one file per topic, even when it is long: if you run out of
+room in one answer, continue the **same** file in the next answer (same
+`title`, ids carrying on from where you stopped) and say «continua» at the
+end, so the parts can be joined into one file. Only material from different
+sources (two exams, an exam and a chapter) goes into separate files, one each.
+Merging all sources into one big file is also wrong: each source keeps its own
+file.
+
+**File name.** Hand the JSON over as a file named so the maintainer knows
+what it is without opening it:
+`<subject id>_<source>_<first id>-<last number>.json`, all lowercase, with
+only letters, digits, hyphens and underscores (no spaces, no accents).
+
+- `<source>` is the `source` tag of the material when there is one
+  (`exame-2526-1f`), or else a short slug of it (`robbins-cap3`,
+  `apontamentos-inflamacao`).
+- Example: `anatomia-patologica-1_exame-2526-1f_apa-0001-0034.json`.
+- If you can't create files, write the name on the line just above the JSON.
+
 ```json
 {
   "title": "Fisiologia renal, casos clínicos (Costanzo, cap. 6)",
@@ -180,7 +202,8 @@ How these are shown matters for how you write them:
     { "text": "Células parafoliculares (C)", "correct": true },
     { "text": "Células foliculares", "correct": false, "why": "Produzem T3 e T4 a partir da tiroglobulina." },
     { "text": "Células oxífilas", "correct": false, "why": "Existem na paratiroide, não na tiroide." },
-    { "text": "Células principais", "correct": false, "why": "Da paratiroide; segregam PTH, que tem o efeito oposto ao da calcitonina." }
+    { "text": "Células principais", "correct": false, "why": "Da paratiroide; segregam PTH, que tem o efeito oposto ao da calcitonina." },
+    { "text": "Células endoteliais dos capilares fenestrados", "correct": false, "why": "Formam a rede capilar à volta dos folículos e não produzem hormonas." }
   ],
   "explanation": "As células parafoliculares, de origem na crista neural, ficam entre os folículos e segregam calcitonina, que baixa a calcemia ao inibir os osteoclastos.",
   "ref": "Junqueira, Histologia Básica, cap. 20"
@@ -188,7 +211,12 @@ How these are shown matters for how you write them:
 ```
 
 **Must**
-- At least 2 choices; aim for 4 or 5.
+- **Exactly 5 choices**, like the course's exams. If the source has fewer,
+  add wrong options until there are 5 (rules in §10.4). If it has more,
+  keep them all.
+- Exception: a question whose options are a closed set that can't grow
+  («Verdadeiro / Falso», «Aumenta / Diminui / Não se altera») keeps the
+  options it has.
 - Each choice has a non-empty `text` and a boolean `correct` (`true` or
   `false`, never `"true"`).
 - At least one `correct: true`.
@@ -205,7 +233,7 @@ How these are shown matters for how you write them:
   takes 1 away, never below 0. With 3 correct options, picking 2 right and
   1 wrong gives 2 − 1 = **1 of 3 points**. Only picking exactly the correct
   set counts as "right".
-- For "select all" questions: 4–6 options with 2–4 correct, and at least one
+- For "select all" questions: 5 options with 2–4 correct, and at least one
   wrong option (the validator rejects a question where every option is
   correct). Make the prompt end with «Selecione todas as corretas.» and
   don't say how many are correct. Write `why` on every wrong option as usual.
@@ -508,8 +536,9 @@ def embed(img, box=None, max_side=1200):
 - **European Portuguese** (pt-PT), current spelling (AO90) for new text:
   «ação», «ativo», «receção», «fator». «Você» is never used; prompts use
   impersonal or formal forms («Qual das seguintes…», «Indique…»).
-- When transcribing an existing exam or book question, keep its wording and
-  spelling exactly, even pre-AO90 («activo», «acção»). Don't "fix" it.
+- When transcribing an exam or a book, rewrite the text in this same
+  professional pt-PT, current spelling included, keeping the content
+  exactly (§10.4).
 - Medical terminology as used in Portuguese medical schools: «hipocaliemia»
   (or «hipocalemia», as the source does), «TFG», «FSR», «ADH», «SNC».
   Expand an abbreviation the first time it's used unless it's universal.
@@ -549,9 +578,92 @@ The site renders a small, safe subset. Anything else appears literally.
   "always/never" only in distractors, no repeated keyword from the stem only
   in the right option.
 
+### 10.4 Transcribing past exams
+
+Exam questions often reach you as students remembered them: shorthand,
+slang, typos, four options instead of five, a clinical case squeezed into
+half a line. **The goal is to recreate each question as it most likely
+appeared in the original exam**, so **invent as little as possible**. Fix
+the form, never what the question asks or how hard it is.
+
+**Must not change**
+- The idea being tested, the question asked, the correct answer(s) and what
+  each original option means.
+- Every value, number, time, age and finding the original gives
+  («4 horas», «60%», «13,8 mg/dL»).
+- The answer key. If the key seems wrong or two options seem defensible,
+  keep the key and say so in the note (§11). Never fix it silently.
+
+**1. Professional wording**
+- Rewrite in neutral, formal pt-PT with standard medical terminology and
+  current spelling. Remove slang and colloquial words («gajo» → «homem» or
+  «doente»; «tipo», «malta», «bué»), chat abbreviations («pq», «c/», «q»),
+  typos and broken grammar.
+- Keep the same register in every question: impersonal or formal
+  («Qual das seguintes…», «Indique…»), never «você» or «tu».
+- Options stay short and parallel in form (§7.1), even if the original
+  options were uneven.
+
+**2. Five options in every multiple-choice question**
+- Count the original options. If there are fewer than 5, **add wrong
+  options** until there are 5.
+- Each added option is plausible in the context of the question: the same
+  kind of thing as the others (all cells, all mechanisms, all diagnoses),
+  similar length and grammar, a real neighbouring concept or a common
+  misconception.
+- Each added option is **unambiguously wrong**: never a second defensible
+  answer, never a synonym or a part of the correct one. In a "select all"
+  question, added options are always wrong ones.
+- Never add an absurd option that anyone can discard, and never make the
+  correct answer stand out by contrast.
+- Add `why` to each added option, like any other wrong option.
+- If the original has «Todas as anteriores», «Nenhuma das anteriores» or
+  «A e C», keep `"shuffle": false`. Put the added options **before** those
+  options, so the letters they mention still point to the same options.
+
+**3. Clinical cases: only when the original obviously was one**
+Some fragments are clearly what is left of a clinical case or an autopsy
+scenario: «coração de idoso, morreu 4 h depois da dor, sem alterações macro
+nem micro — porquê?». Write those back as a short case in `case`, with the
+question itself in `prompt`:
+
+```json
+"case": "Um homem idoso morre cerca de 4 horas depois do início de dor pré-cordial. Na autópsia, o miocárdio não apresenta alterações macroscópicas nem à microscopia ótica.",
+"prompt": "Qual é a explicação para a ausência de alterações morfológicas?"
+```
+
+- **Only when it is obvious and makes sense.** The fragment itself must
+  describe a patient, a specimen or an autopsy (who, what happened, what
+  was found). If you're not sure, it wasn't a case: keep it as a direct
+  question. Never turn a knowledge question («Qual é uma característica da
+  displasia?») into a case.
+- **Invent the minimum.** Write the case with the facts the fragment gives,
+  in full sentences. Add only what a sentence needs to read naturally, and
+  nothing else: no age you don't have («idoso» stays «idoso»), no vital
+  signs, no lab values, no history, no risk factors, no extra symptoms.
+- **Never add anything that makes the question easier**: no finding,
+  keyword or detail that points to the correct answer or lets the student
+  rule out an option they couldn't rule out with the original. Don't name
+  the diagnosis the question asks for.
+- **Never make it harder or misleading either**: no new data at all, so no
+  contradictions and no red herrings.
+- **Check each case against the original:** every fact in the case must be
+  in the fragment, or be wording that adds no information. If not, remove it.
+
+**4. Report what you changed** in the note after the JSON (§11), so the
+maintainer can review it against the exam.
+
 ## 11. The note after the JSON
 
-After the JSON, add a short plain-text note only if needed:
+After the JSON, add a short plain-text note. When you transcribed an exam,
+it always includes:
+- **Changes per question**, one line each, only for questions you changed
+  beyond wording: options added (quote them), case written from a fragment,
+  anything merged or split. Example: «apa-0012: +2 opções («Hiperplasia»,
+  «Metaplasia»); apa-0033: caso clínico escrito a partir de «coração de
+  idoso, 4 h».».
+
+Add these only if needed:
 - **Missing tags**: proposed `facet`, `id`, `label`, and which questions
   would use it.
 - **Skipped material**: what you didn't turn into questions and why.
@@ -571,20 +683,28 @@ Go through every question:
 - [ ] `tags.topic` exists; every tag id is copied from `taxonomy.json`; every
       facet value is an array.
 - [ ] `prompt` and `explanation` are non-empty.
-- [ ] `choice`: ≥2 choices, boolean `correct`, at least one true, unique
-      texts, `why` on every wrong option, `"shuffle": false` if an option
-      depends on order.
+- [ ] `choice`: exactly 5 choices (unless a closed set or more in the
+      source), boolean `correct`, at least one true, unique texts, `why` on
+      every wrong option, `"shuffle": false` if an option depends on order.
+- [ ] Transcribed questions: same question, same answer key, same values;
+      professional wording; added options plausible and clearly wrong; a
+      case only where the original obviously was one, with no new facts
+      (§10.4); changes listed in the note.
 - [ ] `cloze`: ≥2 sentences, exactly one `___` each, decoys ≠ answers.
 - [ ] `open`: `answers` non-empty, `reject` filled for near-miss terms, no
       overlap.
 - [ ] `order`: ≥3 unique items, in the right order.
 - [ ] Case values use the forms in §8.2; analyses with ranges are in `labs`.
-- [ ] No unsupported markup, no invented facts, pt-PT throughout (or the
-      source's own wording when transcribing).
+- [ ] No unsupported markup, no invented facts, professional pt-PT with
+      current spelling throughout.
 - [ ] Every figure the question needs is in `image`: cropped to the figure
       only, embedded as `data:image/...;base64,`, under 400 KB, with `alt`.
       A figure you couldn't crop has `pending` and is listed in the note.
 - [ ] A file with images was written with code and handed over as a file.
+- [ ] The file is named `<subject id>_<source>_<first id>-<last number>.json`.
+- [ ] One file per source: the whole exam (or chapter, or set of notes) is
+      in this one file, not split into parts; different sources are not
+      mixed in it.
 - [ ] Optional keys that are unused are absent, not empty.
 
 ## 13. A complete small file
@@ -607,7 +727,8 @@ Go through every question:
         { "text": "Aumento da reabsorção tubular de ureia, estimulada pela ADH", "correct": true },
         { "text": "Secreção tubular de creatinina aumentada", "correct": false, "why": "A secreção de creatinina é pequena e não aumenta na hipovolemia." },
         { "text": "Aumento da produção hepática de ureia", "correct": false, "why": "Explicaria ureia alta com TFG normal, mas não o contexto de desidratação." },
-        { "text": "Diminuição da filtração de ureia com filtração de creatinina mantida", "correct": false, "why": "Ureia e creatinina são filtradas livremente; a TFG baixa afeta ambas por igual." }
+        { "text": "Diminuição da filtração de ureia com filtração de creatinina mantida", "correct": false, "why": "Ureia e creatinina são filtradas livremente; a TFG baixa afeta ambas por igual." },
+        { "text": "Aumento da produção muscular de creatinina", "correct": false, "why": "Subiria a creatinina e, por isso, baixaria a relação ureia/creatinina." }
       ],
       "explanation": "Na hipovolemia, a TFG baixa e o fluxo tubular lento, com ADH elevada, aumentam a reabsorção passiva de ureia; a creatinina quase não é reabsorvida, por isso a relação sobe (padrão pré-renal).",
       "reasoning": "Vómitos → hipovolemia → ↑ ADH e ↓ fluxo tubular → ↑ reabsorção de ureia → ↑ ureia/creatinina",

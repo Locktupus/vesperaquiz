@@ -149,7 +149,7 @@ export function wipeImages() {
 }
 
 const urls = new Map();
-async function resolveSrc(src) {
+export async function resolveSrc(src) {
   if (!src.startsWith('idb:')) return src;
   if (urls.has(src)) return urls.get(src);
   const blob = await getBlob(src.slice(4));

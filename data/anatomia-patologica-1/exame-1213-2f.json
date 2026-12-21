@@ -1,0 +1,1450 @@
+{
+  "title": "Exame de Anatomia Patológica I 2012/13, 2.ª fase",
+  "questions": [
+    {
+      "id": "apa-0614",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/enfarte",
+          "lesao/necrose"
+        ],
+        "source": [
+          "exame-1213-2f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações sobre os acidentes vasculares cerebrais estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Podem ocorrer por obstrução local por êmbolos",
+          "correct": true
+        },
+        {
+          "text": "Caracterizam-se por serem dolorosos",
+          "correct": false,
+          "why": "O parênquima cerebral não tem recetores de dor."
+        },
+        {
+          "text": "Podem ocorrer por formação local de trombos",
+          "correct": true
+        },
+        {
+          "text": "A hipotensão grave prolongada produz uma afeção global",
+          "correct": true
+        },
+        {
+          "text": "A morfologia no primeiro dia é a presença de neurónios «vermelhos»",
+          "correct": true
+        }
+      ],
+      "explanation": "O AVC isquémico resulta de trombose local ou de embolia, sobretudo cardíaca. A hipotensão grave causa lesão hipóxico-isquémica global, nas zonas de fronteira entre territórios arteriais. Nas primeiras 12–24 horas surgem os neurónios «vermelhos»: citoplasma eosinófilo e núcleo picnótico.",
+      "ref": "Exame 2012/13, 2.ª fase (Compilação de AP, p. 117–122), questão 1"
+    },
+    {
+      "id": "apa-0615",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/sistemicos"
+        ],
+        "source": [
+          "exame-1213-2f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações sobre os efeitos sistémicos da inflamação crónica estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Induz diminuição da velocidade de sedimentação",
+          "correct": false,
+          "why": "A velocidade de sedimentação aumenta."
+        },
+        {
+          "text": "A anemia resulta do aumento sérico da hepcidina",
+          "correct": true
+        },
+        {
+          "text": "Há lise aumentada de tecido conjuntivo denso nos órgãos lesados",
+          "correct": false,
+          "why": "Na inflamação crónica predomina a fibrose."
+        },
+        {
+          "text": "Há aumento da proteína amiloide sérica",
+          "correct": true
+        },
+        {
+          "text": "As hemoculturas revelam sempre o agente patogénico",
+          "correct": false,
+          "why": "Muitas inflamações crónicas não são infeciosas ou não têm bacteriemia."
+        }
+      ],
+      "explanation": "Na inflamação crónica, a IL-6 estimula a produção hepática de proteínas de fase aguda, incluindo a SAA (que pode originar amiloidose AA) e o fibrinogénio, que aumenta a velocidade de sedimentação. A hepcidina retém o ferro nos macrófagos e causa anemia.",
+      "ref": "Exame 2012/13, 2.ª fase (Compilação de AP, p. 117–122), questão 2"
+    },
+    {
+      "id": "apa-0616",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/enfarte"
+        ],
+        "source": [
+          "exame-1213-2f"
+        ]
+      },
+      "case": "Uma mulher de 80 anos foi internada com dor pré-cordial com irradiação para o membro superior esquerdo e morreu no final do 4.º dia após o início da dor.",
+      "prompt": "Que alteração pode ser observada no coração? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Macrófagos no bordo da lesão",
+          "correct": true
+        },
+        {
+          "text": "Cicatriz branco-acinzentada",
+          "correct": false,
+          "why": "Só surge a partir das 2–8 semanas."
+        },
+        {
+          "text": "Fibras onduladas",
+          "correct": false,
+          "why": "São uma alteração das primeiras horas."
+        },
+        {
+          "text": "Tecido de granulação",
+          "correct": false,
+          "why": "Surge a partir do 7.º dia."
+        },
+        {
+          "text": "Restos celulares de miócitos e neutrófilos",
+          "correct": true
+        }
+      ],
+      "explanation": "Ao 4.º dia, o enfarte está em fase de remoção do tecido necrótico: restos de miócitos necrosados, infiltrado de neutrófilos em desintegração e macrófagos a surgir nos bordos. O tecido de granulação e a cicatriz vêm depois.",
+      "ref": "Exame 2012/13, 2.ª fase (Compilação de AP, p. 117–122), questão 3"
+    },
+    {
+      "id": "apa-0617",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/acumulacoes"
+        ],
+        "source": [
+          "exame-1213-2f"
+        ]
+      },
+      "case": "Um homem de 79 anos tem insuficiência cardíaca congestiva com agravamento progressivo há 4 anos. O ecocardiograma mostra cardiomegalia e dilatação de todas as cavidades, e a biópsia cardíaca mostra depósitos de material amorfo, hialino, extracelular e refringente em luz polarizada.",
+      "prompt": "Que substância poderá ser isolada deste depósito?",
+      "choices": [
+        {
+          "text": "β2-microglobulina",
+          "correct": false,
+          "why": "Origina amiloidose nos doentes em diálise de longa duração."
+        },
+        {
+          "text": "Alfa-fetoproteína",
+          "correct": false,
+          "why": "Não forma amiloide."
+        },
+        {
+          "text": "Substância P",
+          "correct": false,
+          "why": "Não forma amiloide."
+        },
+        {
+          "text": "Transtirretina",
+          "correct": true
+        },
+        {
+          "text": "Colagénio tipo I",
+          "correct": false,
+          "why": "Não forma amiloide."
+        }
+      ],
+      "explanation": "Um depósito amorfo, hialino, extracelular e birrefringente em luz polarizada é amiloide. Num homem idoso com insuficiência cardíaca, a forma mais provável é a amiloidose senil sistémica, por deposição de transtirretina normal no miocárdio.",
+      "ref": "Exame 2012/13, 2.ª fase (Compilação de AP, p. 117–122), questão 4"
+    },
+    {
+      "id": "apa-0618",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "lesao/acumulacoes"
+        ],
+        "source": [
+          "exame-1213-2f"
+        ]
+      },
+      "prompt": "Na atrofia castanha há acumulação intracelular de que substância?",
+      "answers": [
+        "lipofuscina",
+        "lipofucsina"
+      ],
+      "reject": [
+        "hemossiderina",
+        "melanina",
+        "bilirrubina"
+      ],
+      "explanation": "A lipofuscina é o pigmento do desgaste: restos de lípidos peroxidados nos lisossomas. Acumula-se com a idade e na atrofia, sobretudo no coração e no fígado, dando-lhes a cor castanha («atrofia castanha»).",
+      "ref": "Exame 2012/13, 2.ª fase (Compilação de AP, p. 117–122), questão 5"
+    },
+    {
+      "id": "apa-0619",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "neoplasias/genes"
+        ],
+        "source": [
+          "exame-1213-2f"
+        ]
+      },
+      "prompt": "A t(9;22) é a «impressão digital» cromossómica de que doença?",
+      "answers": [
+        "leucemia mieloide crónica",
+        "leucemia mielóide crónica",
+        "LMC",
+        "leucemia granulocítica crónica"
+      ],
+      "reject": [
+        "leucemia linfoide crónica",
+        "linfoma de Burkitt"
+      ],
+      "explanation": "A t(9;22) forma o cromossoma Filadélfia e o gene de fusão BCR-ABL, com atividade tirosina-cinase constitutiva. É característica da leucemia mieloide crónica e é o alvo do imatinib.",
+      "ref": "Exame 2012/13, 2.ª fase (Compilação de AP, p. 117–122), questão 6"
+    },
+    {
+      "id": "apa-0620",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exame-1213-2f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações sobre a hiperplasia da próstata estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Não há evidência de aumento da proliferação das células epiteliais e do estroma",
+          "correct": false,
+          "why": "Há proliferação de ambos."
+        },
+        {
+          "text": "Provoca alterações importantes nos órgãos a jusante",
+          "correct": false,
+          "why": "A obstrução afeta a bexiga e os rins, que estão a montante."
+        },
+        {
+          "text": "O principal androgénio que atua é a di-hidrotestosterona",
+          "correct": true
+        },
+        {
+          "text": "A principal alteração é a presença de corpos amiláceos no interior das glândulas",
+          "correct": false,
+          "why": "Os corpos amiláceos são um achado inespecífico com a idade."
+        },
+        {
+          "text": "É frequentemente nodular e localiza-se na zona de transição",
+          "correct": true
+        }
+      ],
+      "explanation": "A hiperplasia benigna da próstata é uma proliferação nodular de glândulas e estroma na zona de transição, dependente da di-hidrotestosterona formada pela 5-alfa-redutase. A compressão da uretra causa obstrução, com repercussão na bexiga e nos rins.",
+      "ref": "Exame 2012/13, 2.ª fase (Compilação de AP, p. 117–122), questão 7"
+    },
+    {
+      "id": "apa-0621",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/mediadores"
+        ],
+        "source": [
+          "exame-1213-2f"
+        ]
+      },
+      "prompt": "Que mediadores são relevantes na dor de um processo inflamatório? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "IL-1",
+          "correct": true
+        },
+        {
+          "text": "Espécies reativas de oxigénio",
+          "correct": false,
+          "why": "Lesam os tecidos, mas não medeiam a dor."
+        },
+        {
+          "text": "Bradicinina",
+          "correct": true
+        },
+        {
+          "text": "Prostaglandinas",
+          "correct": true
+        },
+        {
+          "text": "Fator ativador das plaquetas",
+          "correct": false,
+          "why": "Atua na vasodilatação e na permeabilidade."
+        }
+      ],
+      "explanation": "A bradicinina e as prostaglandinas (sobretudo a PGE2) são os principais mediadores da dor, por sensibilização dos nociceptores. As citocinas IL-1 e TNF contribuem indiretamente, ao induzirem prostaglandinas. É por isso que os anti-inflamatórios não esteroides, que inibem a ciclo-oxigenase, aliviam a dor.",
+      "ref": "Exame 2012/13, 2.ª fase (Compilação de AP, p. 117–122), questão 8"
+    },
+    {
+      "id": "apa-0622",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/hipertensao"
+        ],
+        "source": [
+          "exame-1213-2f"
+        ]
+      },
+      "prompt": "Que perturbações das artérias de grande e médio calibre se associam à hipertensão? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Arterite",
+          "correct": false,
+          "why": "Não é causada pela hipertensão."
+        },
+        {
+          "text": "Aterogénese",
+          "correct": true
+        },
+        {
+          "text": "Dissecção da aorta",
+          "correct": true
+        },
+        {
+          "text": "Hemorragia cerebrovascular",
+          "correct": true
+        },
+        {
+          "text": "Varizes",
+          "correct": false,
+          "why": "São uma doença das veias."
+        }
+      ],
+      "explanation": "A hipertensão acelera a aterosclerose, predispõe à degenerescência da média e à dissecção da aorta e, nas pequenas artérias cerebrais, causa microaneurismas de Charcot-Bouchard que podem romper e causar hemorragia intracerebral.",
+      "ref": "Exame 2012/13, 2.ª fase (Compilação de AP, p. 117–122), questão 9"
+    },
+    {
+      "id": "apa-0623",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cicatrizacao"
+        ],
+        "source": [
+          "exame-1213-2f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações sobre a angiogénese estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "A tenascina-C na parede dos vasos é fundamental para inibir este processo",
+          "correct": false,
+          "why": "A tenascina-C associa-se à remodelação e favorece a angiogénese."
+        },
+        {
+          "text": "As integrinas são importantes na formação e manutenção dos novos vasos",
+          "correct": true
+        },
+        {
+          "text": "A endostatina é um produto de clivagem da laminina",
+          "correct": false,
+          "why": "Deriva do colagénio XVIII."
+        },
+        {
+          "text": "O VEGF e o FGF-2 são os mediadores mais importantes deste processo",
+          "correct": true
+        },
+        {
+          "text": "A angiopoietina-1 é fundamental para recrutar precursores endoteliais da medula óssea",
+          "correct": false,
+          "why": "A angiopoietina-1 estabiliza os vasos; o recrutamento depende sobretudo do VEGF."
+        }
+      ],
+      "explanation": "O VEGF e o FGF-2 estimulam a proliferação e a migração das células endoteliais. As integrinas, sobretudo a αvβ3, são necessárias à formação e à estabilização dos novos vasos. A endostatina, fragmento do colagénio XVIII, é um inibidor endógeno da angiogénese.",
+      "ref": "Exame 2012/13, 2.ª fase (Compilação de AP, p. 117–122), questão 10"
+    },
+    {
+      "id": "apa-0624",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "neoplasias/nomenclatura"
+        ],
+        "source": [
+          "exame-1213-2f"
+        ]
+      },
+      "prompt": "O sufixo «-oma» significa, por regra, que tipo de neoplasia?",
+      "answers": [
+        "neoplasia benigna",
+        "tumor benigno",
+        "benigna",
+        "benigno",
+        "neoplasias benignas"
+      ],
+      "reject": [
+        "neoplasia maligna",
+        "maligno"
+      ],
+      "explanation": "Por regra, o sufixo -oma designa uma neoplasia benigna (lipoma, adenoma, leiomioma). Há exceções consagradas pelo uso: linfoma, melanoma, seminoma e glioma são malignos, e granuloma e hematoma não são neoplasias.",
+      "ref": "Exame 2012/13, 2.ª fase (Compilação de AP, p. 117–122), questão 11"
+    },
+    {
+      "id": "apa-0625",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "vascular/hipertensao"
+        ],
+        "source": [
+          "exame-1213-2f"
+        ]
+      },
+      "prompt": "Como se denomina o espessamento proliferativo ou hialino das paredes das pequenas artérias e arteríolas?",
+      "answers": [
+        "arteriolosclerose",
+        "arterioloesclerose"
+      ],
+      "reject": [
+        "aterosclerose",
+        "arteriosclerose de Mönckeberg"
+      ],
+      "explanation": "A arteriolosclerose tem duas formas: a hialina (depósito de material proteico homogéneo, na hipertensão benigna e na diabetes) e a hiperplásica (proliferação concêntrica em «casca de cebola», na hipertensão maligna).",
+      "ref": "Exame 2012/13, 2.ª fase (Compilação de AP, p. 117–122), questão 12"
+    },
+    {
+      "id": "apa-0626",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/aterosclerose"
+        ],
+        "source": [
+          "exame-1213-2f"
+        ]
+      },
+      "prompt": "Que fatores desencadeiam alterações agudas numa placa de ateroma? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Hemorragia intraplaca",
+          "correct": true
+        },
+        {
+          "text": "Fissura com libertação do conteúdo",
+          "correct": true
+        },
+        {
+          "text": "Erosão endotelial",
+          "correct": true
+        },
+        {
+          "text": "Ulceração com exposição dos constituintes subendoteliais",
+          "correct": true
+        },
+        {
+          "text": "Fibrose com oclusão por estenose",
+          "correct": false,
+          "why": "É uma alteração crónica, não aguda."
+        }
+      ],
+      "explanation": "As alterações agudas da placa são a rotura ou fissura, a erosão ou ulceração e a hemorragia intraplaca. Todas expõem material trombogénico e desencadeiam trombose, com síndromes coronários agudos.",
+      "ref": "Exame 2012/13, 2.ª fase (Compilação de AP, p. 117–122), questão 13"
+    },
+    {
+      "id": "apa-0627",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/hipertensao"
+        ],
+        "source": [
+          "exame-1213-2f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações sobre as consequências oculares da diabetes estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Ocorrem em cerca de 60 a 80% dos doentes 15 ou mais anos após o diagnóstico",
+          "correct": true
+        },
+        {
+          "text": "A lesão do cristalino resulta da deposição de colagénio III",
+          "correct": false,
+          "why": "A catarata resulta da acumulação de sorbitol e da glicação das proteínas."
+        },
+        {
+          "text": "Há deposição extensa de sais de cálcio na retina e na coroideia",
+          "correct": false,
+          "why": "Não é uma lesão da diabetes."
+        },
+        {
+          "text": "Há espessamento da membrana basal dos vasos do corpo ciliar",
+          "correct": true
+        },
+        {
+          "text": "A diminuição do VEGF na retina é o mecanismo mais frequente desta lesão",
+          "correct": false,
+          "why": "A isquemia aumenta o VEGF, o que causa neovascularização."
+        }
+      ],
+      "explanation": "A retinopatia diabética atinge a maioria dos doentes com mais de 15 anos de doença. A microangiopatia espessa a membrana basal dos capilares; a isquemia aumenta o VEGF e leva à neovascularização (retinopatia proliferativa). A catarata resulta da via dos polióis e da glicação.",
+      "ref": "Exame 2012/13, 2.ª fase (Compilação de AP, p. 117–122), questão 14"
+    },
+    {
+      "id": "apa-0628",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/marcas",
+          "neoplasias/metastizacao"
+        ],
+        "source": [
+          "exame-1213-2f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações sobre as características das neoplasias malignas estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Postula-se que são formadas pela expansão clonal de uma única célula precursora",
+          "correct": true
+        },
+        {
+          "text": "A taxa de crescimento depende exclusivamente da proliferação celular",
+          "correct": false,
+          "why": "Depende também da fração de crescimento e da perda celular."
+        },
+        {
+          "text": "SNAIL e TWIST são genes candidatos para o comportamento metastático das células",
+          "correct": true
+        },
+        {
+          "text": "Rearranjos cromossómicos do tipo translocação e inversão ativam proto-oncogenes",
+          "correct": true
+        },
+        {
+          "text": "O crescimento é rápido porque a divisão celular é mais rápida do que nas células normais",
+          "correct": false,
+          "why": "O ciclo celular não é mais rápido; é a perda do controlo e o desequilíbrio entre produção e perda de células."
+        }
+      ],
+      "explanation": "Os tumores são monoclonais. O seu crescimento depende do tempo do ciclo, da fração de crescimento e da taxa de perda celular. O SNAIL e o TWIST reprimem a E-caderina e promovem a transição epitélio-mesenquimatosa, essencial à invasão.",
+      "ref": "Exame 2012/13, 2.ª fase (Compilação de AP, p. 117–122), questão 15"
+    },
+    {
+      "id": "apa-0629",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/necrose"
+        ],
+        "source": [
+          "exame-1213-2f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações sobre a necrose caseosa estão corretas?",
+      "choices": [
+        {
+          "text": "O mecanismo patogénico é a deposição de imunocomplexos",
+          "correct": false,
+          "why": "Esse é o mecanismo da necrose fibrinoide."
+        },
+        {
+          "text": "Pode ocorrer em qualquer tecido, mas é mais frequente na parede dos vasos",
+          "correct": false,
+          "why": "A da parede dos vasos é a fibrinoide."
+        },
+        {
+          "text": "Pode ocorrer em certas infeções fúngicas e por micobactérias",
+          "correct": true
+        },
+        {
+          "text": "Microscopicamente caracteriza-se por agregados de neutrófilos em paliçada",
+          "correct": false,
+          "why": "A paliçada é de macrófagos epitelioides."
+        },
+        {
+          "text": "Reconhece-se macroscopicamente pela designação «pingos de cera»",
+          "correct": false,
+          "why": "O aspeto é de queijo; os «pingos de cera» descrevem a esteatonecrose."
+        }
+      ],
+      "explanation": "A necrose caseosa é característica da tuberculose e de infeções fúngicas como a histoplasmose. É uma necrose amorfa, friável e esbranquiçada, com aspeto de queijo, rodeada por macrófagos epitelioides em paliçada e células gigantes.",
+      "ref": "Exame 2012/13, 2.ª fase (Compilação de AP, p. 117–122), questão 16"
+    },
+    {
+      "id": "apa-0630",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "inflamacao/regeneracao"
+        ],
+        "source": [
+          "exame-1213-2f"
+        ]
+      },
+      "prompt": "Como se denomina a restauração completa da configuração e da função de um tecido após lesão?",
+      "answers": [
+        "regeneração",
+        "regeneracao",
+        "restituição integral",
+        "restitutio ad integrum"
+      ],
+      "reject": [
+        "reparação",
+        "cicatrização",
+        "fibrose"
+      ],
+      "explanation": "A regeneração repõe o tecido perdido com células do mesmo tipo e devolve a função. Exige células com capacidade proliferativa e uma matriz íntegra; caso contrário, a reparação faz-se por cicatriz.",
+      "ref": "Exame 2012/13, 2.ª fase (Compilação de AP, p. 117–122), questão 17"
+    },
+    {
+      "id": "apa-0631",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "neoplasias/paraneoplasicos"
+        ],
+        "source": [
+          "exame-1213-2f"
+        ]
+      },
+      "prompt": "Como se designa a perda progressiva de gordura corporal e de massa muscular, com anorexia, fraqueza e anemia, frequente nos doentes com neoplasias malignas?",
+      "answers": [
+        "caquexia",
+        "caquexia neoplásica",
+        "cachexia"
+      ],
+      "reject": [
+        "anorexia",
+        "astenia",
+        "sarcopenia"
+      ],
+      "explanation": "A caquexia é mediada por citocinas (TNF, IL-6) e por fatores tumorais, com metabolismo basal aumentado e proteólise. Não melhora apenas com suporte nutricional.",
+      "ref": "Exame 2012/13, 2.ª fase (Compilação de AP, p. 117–122), questão 18"
+    },
+    {
+      "id": "apa-0632",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/apoptose"
+        ],
+        "source": [
+          "exame-1213-2f"
+        ]
+      },
+      "prompt": "Quais das seguintes proteínas têm atividade antiapoptótica? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "BCL-2",
+          "correct": true
+        },
+        {
+          "text": "p53",
+          "correct": false,
+          "why": "É pró-apoptótica."
+        },
+        {
+          "text": "BAX",
+          "correct": false,
+          "why": "É pró-apoptótica."
+        },
+        {
+          "text": "BAK",
+          "correct": false,
+          "why": "É pró-apoptótica."
+        },
+        {
+          "text": "BCL-XL",
+          "correct": true
+        }
+      ],
+      "explanation": "O BCL-2 e o BCL-XL impedem a permeabilização da membrana mitocondrial externa pelo BAX e pelo BAK, mantendo o citocromo c dentro da mitocôndria. A p53 induz proteínas pró-apoptóticas como a PUMA e a NOXA.",
+      "ref": "Exame 2012/13, 2.ª fase (Compilação de AP, p. 117–122), questão 19"
+    },
+    {
+      "id": "apa-0633",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/paraneoplasicos"
+        ],
+        "source": [
+          "exame-1213-2f"
+        ]
+      },
+      "prompt": "Quais das seguintes associações entre síndrome paraneoplásica e neoplasia são frequentes? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Síndrome de Cushing – carcinoma de pequenas células do pulmão",
+          "correct": true
+        },
+        {
+          "text": "Miastenia – carcinoma da mama",
+          "correct": false,
+          "why": "A miastenia associa-se ao timoma."
+        },
+        {
+          "text": "Trombose venosa – carcinoma do pâncreas",
+          "correct": true
+        },
+        {
+          "text": "Hipercalcemia – carcinoma pavimentocelular do pulmão",
+          "correct": true
+        },
+        {
+          "text": "Hipoglicemia – carcinoma do ovário",
+          "correct": false,
+          "why": "A hipoglicemia paraneoplásica associa-se ao insulinoma e a alguns sarcomas."
+        }
+      ],
+      "explanation": "O carcinoma de pequenas células produz ACTH ectópica (Cushing) e ADH; o carcinoma pavimentocelular produz PTHrP (hipercalcemia); e os adenocarcinomas produtores de mucina, como o do pâncreas, causam tromboflebite migratória.",
+      "ref": "Exame 2012/13, 2.ª fase (Compilação de AP, p. 117–122), questão 20"
+    },
+    {
+      "id": "apa-0634",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cicatrizacao"
+        ],
+        "source": [
+          "exame-1213-2f"
+        ]
+      },
+      "case": "Uma mulher de 20 anos foi submetida a cesariana, com incisão no hipogastro, suturada. Uma semana depois foram removidos os fios de sutura.",
+      "prompt": "Quais das seguintes afirmações sobre os miofibroblastos presentes neste processo estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "São células derivadas de fibroblastos, estimuladas pelo PDGF e pelo TGF-β",
+          "correct": true
+        },
+        {
+          "text": "São responsáveis pela síntese de colagénio nas cicatrizes hipertróficas",
+          "correct": true
+        },
+        {
+          "text": "Não intervêm na primeira fase da cicatrização de feridas cutâneas",
+          "correct": true
+        },
+        {
+          "text": "São identificados por imuno-histoquímica com anticorpos anti-actina",
+          "correct": true
+        },
+        {
+          "text": "São células derivadas de macrófagos ativados",
+          "correct": false,
+          "why": "Derivam de fibroblastos."
+        }
+      ],
+      "explanation": "Os miofibroblastos surgem a partir de fibroblastos sob ação do TGF-β e do PDGF, alguns dias após a lesão. Expressam actina de músculo liso (daí a marcação com anti-actina), contraem a ferida e produzem colagénio, em excesso nas cicatrizes hipertróficas.",
+      "ref": "Exame 2012/13, 2.ª fase (Compilação de AP, p. 117–122), questão 21"
+    },
+    {
+      "id": "apa-0635",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/marcas"
+        ],
+        "source": [
+          "exame-1213-2f"
+        ]
+      },
+      "prompt": "Que tipo de células normais terá maior atividade da telomerase?",
+      "choices": [
+        {
+          "text": "Neurónios",
+          "correct": false,
+          "why": "Não se dividem."
+        },
+        {
+          "text": "Eritrócitos",
+          "correct": false,
+          "why": "Não têm núcleo."
+        },
+        {
+          "text": "Neutrófilos",
+          "correct": false,
+          "why": "São células terminais, de vida curta."
+        },
+        {
+          "text": "Células germinativas",
+          "correct": true
+        },
+        {
+          "text": "Células endoteliais",
+          "correct": false,
+          "why": "Dividem-se pouco em condições normais."
+        }
+      ],
+      "explanation": "A telomerase mantém-se ativa nas células germinativas e, em menor grau, nas células estaminais, o que lhes permite dividir-se sem encurtar os telómeros. Na maioria das células somáticas está silenciada, e a maioria dos tumores reativa-a.",
+      "ref": "Exame 2012/13, 2.ª fase (Compilação de AP, p. 117–122), questão 22"
+    },
+    {
+      "id": "apa-0636",
+      "type": "cloze",
+      "tags": {
+        "topic": [
+          "vascular/aterosclerose"
+        ],
+        "source": [
+          "exame-1213-2f"
+        ]
+      },
+      "prompt": "Complete a frase sobre a origem das células espumosas das placas ateroscleróticas.",
+      "sentences": [
+        {
+          "text": "As células espumosas derivam das células ___ lisas.",
+          "answer": "musculares"
+        },
+        {
+          "text": "As células espumosas derivam também dos ___ que migram para a íntima.",
+          "answer": "macrófagos"
+        }
+      ],
+      "decoys": [
+        "endoteliais",
+        "linfócitos"
+      ],
+      "explanation": "Os monócitos entram na íntima, transformam-se em macrófagos e captam LDL oxidadas pelos recetores *scavenger*, tornando-se espumosos. As células musculares lisas que migram da média também acumulam lípidos e adquirem o mesmo aspeto.",
+      "ref": "Exame 2012/13, 2.ª fase (Compilação de AP, p. 117–122), questão 23"
+    },
+    {
+      "id": "apa-0637",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "lesao/acumulacoes"
+        ],
+        "source": [
+          "exame-1213-2f"
+        ]
+      },
+      "prompt": "Que coloração se usa para investigar se um pigmento nos tecidos é hemossiderina?",
+      "answers": [
+        "Perls",
+        "azul da Prússia",
+        "coloração de Perls",
+        "azul de Prússia",
+        "reação de Perls"
+      ],
+      "reject": [
+        "Fontana-Masson",
+        "PAS",
+        "vermelho do Congo"
+      ],
+      "explanation": "A reação de Perls (azul da Prússia) cora o ferro férrico de azul, distinguindo a hemossiderina de outros pigmentos castanhos, como a lipofuscina e a melanina.",
+      "ref": "Exame 2012/13, 2.ª fase (Compilação de AP, p. 117–122), questão 24"
+    },
+    {
+      "id": "apa-0638",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/aneurismas"
+        ],
+        "source": [
+          "exame-1213-2f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações sobre o síndrome de Marfan estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Os doentes são tipicamente de baixa estatura",
+          "correct": false,
+          "why": "São tipicamente altos."
+        },
+        {
+          "text": "As alterações do esqueleto são frequentes, sobretudo cifose e escoliose",
+          "correct": true
+        },
+        {
+          "text": "A luxação bilateral do cristalino relaciona-se com alterações do colagénio tipo I",
+          "correct": false,
+          "why": "Deve-se à fibrilina dos ligamentos suspensores."
+        },
+        {
+          "text": "É devido a um defeito hereditário da glicoproteína fibrilina-1",
+          "correct": true
+        },
+        {
+          "text": "As alterações vasculares se relacionam com a inibição da via do TGF-β",
+          "correct": false,
+          "why": "Resultam do excesso, e não da inibição, de TGF-β ativo."
+        }
+      ],
+      "explanation": "No síndrome de Marfan, a fibrilina-1 defeituosa enfraquece o tecido conjuntivo e deixa de sequestrar o TGF-β, cujo excesso contribui para a dilatação da aorta. Os doentes são altos, com membros e dedos longos, escoliose, subluxação do cristalino e prolapso mitral.",
+      "ref": "Exame 2012/13, 2.ª fase (Compilação de AP, p. 117–122), questão 25"
+    },
+    {
+      "id": "apa-0639",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/metastizacao"
+        ],
+        "source": [
+          "exame-1213-2f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações sobre a metastização estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "O miocárdio é um local onde frequentemente há metástases",
+          "correct": false,
+          "why": "É um local raro."
+        },
+        {
+          "text": "Os sarcomas metastizam predominantemente para os gânglios linfáticos",
+          "correct": false,
+          "why": "Metastizam sobretudo por via hematogénica."
+        },
+        {
+          "text": "As células neoplásicas circulam habitualmente isoladas no sangue periférico",
+          "correct": false,
+          "why": "Circulam muitas vezes em agregados, com plaquetas, o que aumenta a sobrevivência."
+        },
+        {
+          "text": "As metástases vertebrais podem ser explicadas pelo plexo venoso de Batson",
+          "correct": true
+        },
+        {
+          "text": "O carcinoma broncogénico metastiza frequentemente para a glândula suprarrenal",
+          "correct": true
+        }
+      ],
+      "explanation": "O plexo venoso paravertebral de Batson explica as metástases vertebrais de carcinomas da próstata e da tiroide, sem passagem pelo pulmão. O carcinoma do pulmão metastiza sobretudo para suprarrenais, fígado, cérebro e osso.",
+      "ref": "Exame 2012/13, 2.ª fase (Compilação de AP, p. 117–122), questão 26"
+    },
+    {
+      "id": "apa-0640",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/apoptose"
+        ],
+        "source": [
+          "exame-1213-2f"
+        ]
+      },
+      "prompt": "Que características **NÃO** identificam a apoptose? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Inflamação associada",
+          "correct": true
+        },
+        {
+          "text": "Picnose nuclear",
+          "correct": false,
+          "why": "Ocorre na apoptose."
+        },
+        {
+          "text": "Padrão «em escada» do DNA na eletroforese",
+          "correct": false,
+          "why": "É característico da apoptose."
+        },
+        {
+          "text": "Descondensação periférica da cromatina em microscopia eletrónica",
+          "correct": true
+        },
+        {
+          "text": "Prolongamentos (bolhas) da membrana celular",
+          "correct": false,
+          "why": "Ocorrem na apoptose."
+        }
+      ],
+      "explanation": "Na apoptose, a cromatina condensa-se (não descondensa) junto ao invólucro nuclear, a célula retrai-se e forma bolhas, e as endonucleases cortam o DNA em fragmentos múltiplos de 180 pb, dando o padrão «em escada». Não há inflamação, porque a membrana se mantém íntegra.",
+      "ref": "Exame 2012/13, 2.ª fase (Compilação de AP, p. 117–122), questão 27"
+    },
+    {
+      "id": "apa-0641",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/genes"
+        ],
+        "source": [
+          "exame-1213-2f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações sobre o carcinoma da mama hereditário estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "A predisposição hereditária é responsável por cerca de 12% dos carcinomas da mama",
+          "correct": true
+        },
+        {
+          "text": "O BRCA1 e o BRCA2 são genes supressores tumorais implicados neste tipo de neoplasias",
+          "correct": true
+        },
+        {
+          "text": "O TP53 é o gene mais frequentemente mutado nos carcinomas da mama esporádicos",
+          "correct": true
+        },
+        {
+          "text": "Cerca de 50% dos tumores esporádicos têm mutações do BRCA1",
+          "correct": false,
+          "why": "As mutações do BRCA1 são raras nos tumores esporádicos."
+        },
+        {
+          "text": "Mutações germinativas do TP53 e do LKB1/STK11 estão também implicadas neste grupo",
+          "correct": true
+        }
+      ],
+      "explanation": "Cerca de 10–12% dos carcinomas da mama têm base hereditária, e aproximadamente metade destes deve-se ao BRCA1 ou ao BRCA2, genes supressores da reparação do DNA. Outros síndromes são o de Li-Fraumeni (TP53), o de Peutz-Jeghers (STK11) e o de Cowden (PTEN).",
+      "ref": "Exame 2012/13, 2.ª fase (Compilação de AP, p. 117–122), questão 28"
+    },
+    {
+      "id": "apa-0642",
+      "type": "cloze",
+      "tags": {
+        "topic": [
+          "vascular/enfarte"
+        ],
+        "source": [
+          "exame-1213-2f"
+        ]
+      },
+      "prompt": "Complete a frase sobre as alterações macroscópicas do enfarte do miocárdio.",
+      "sentences": [
+        {
+          "text": "As primeiras alterações macroscópicas (palidez) surgem entre as ___ horas.",
+          "answer": "4"
+        },
+        {
+          "text": "E tornam-se evidentes até cerca das ___ horas após o início.",
+          "answer": "12"
+        }
+      ],
+      "decoys": [
+        "24",
+        "48"
+      ],
+      "explanation": "Nas primeiras 4 horas não há alterações macroscópicas visíveis. Entre as 4 e as 12 horas pode surgir palidez e, por vezes, aspeto marmoreado; a coloração amarelada torna-se nítida ao fim de 1 a 3 dias.",
+      "ref": "Exame 2012/13, 2.ª fase (Compilação de AP, p. 117–122), questão 29"
+    },
+    {
+      "id": "apa-0643",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "lesao/doenca"
+        ],
+        "source": [
+          "exame-1213-2f"
+        ]
+      },
+      "prompt": "Como se denomina a ausência do esboço (primórdio) de um órgão?",
+      "answers": [
+        "agenesia",
+        "agenésia"
+      ],
+      "reject": [
+        "aplasia",
+        "hipoplasia",
+        "atrofia"
+      ],
+      "explanation": "A agenesia é a ausência completa de um órgão e do seu esboço embrionário. A aplasia é a ausência do órgão desenvolvido, embora exista o esboço, e a hipoplasia é o desenvolvimento incompleto.",
+      "ref": "Exame 2012/13, 2.ª fase (Compilação de AP, p. 117–122), questão 30"
+    },
+    {
+      "id": "apa-0644",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/carcinogenese"
+        ],
+        "source": [
+          "exame-1213-2f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações sobre as neoplasias induzidas por radiação ionizante estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Os parênquimas da mama e do pulmão são resistentes às neoplasias radioinduzidas",
+          "correct": false,
+          "why": "São tecidos de vulnerabilidade intermédia."
+        },
+        {
+          "text": "As leucemias aguda e crónica são as neoplasias mais frequentemente associadas",
+          "correct": true
+        },
+        {
+          "text": "Nas crianças, o carcinoma mais frequente localiza-se na tiroide",
+          "correct": true
+        },
+        {
+          "text": "As neoplasias do osso e do trato gastrointestinal estão frequentemente associadas a esta radiação",
+          "correct": false,
+          "why": "São dos tecidos menos suscetíveis."
+        },
+        {
+          "text": "O efeito deve-se sobretudo a quebras das duas cadeias de DNA",
+          "correct": true
+        }
+      ],
+      "explanation": "A radiação ionizante causa quebras de dupla cadeia do DNA, cuja reparação defeituosa origina translocações e deleções. Os tecidos mais vulneráveis são a medula óssea (leucemias, exceto a linfocítica crónica) e, nas crianças, a tiroide.",
+      "ref": "Exame 2012/13, 2.ª fase (Compilação de AP, p. 117–122), questão 31"
+    },
+    {
+      "id": "apa-0645",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/aguda"
+        ],
+        "source": [
+          "exame-1213-2f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações sobre as características da inflamação aguda estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Na cura por resolução há remoção dos restos celulares e reabsorção do edema",
+          "correct": true
+        },
+        {
+          "text": "As alterações sistémicas associadas são promovidas por citocinas",
+          "correct": true
+        },
+        {
+          "text": "O aumento da permeabilidade vascular também se deve à lesão causada pela diapedese",
+          "correct": true
+        },
+        {
+          "text": "É possível identificar granulomas em alguns órgãos neste tipo de resposta",
+          "correct": false,
+          "why": "Os granulomas são da inflamação crónica."
+        },
+        {
+          "text": "O aumento da permeabilidade permite a saída de líquido que se denomina transudado",
+          "correct": false,
+          "why": "O líquido da inflamação é um exsudado."
+        }
+      ],
+      "explanation": "A resolução é a evolução ideal: os macrófagos removem os restos e o edema é drenado pelos linfáticos. A IL-1, a IL-6 e o TNF causam os efeitos sistémicos. A passagem dos leucócitos pelo endotélio contribui também para o aumento da permeabilidade.",
+      "ref": "Exame 2012/13, 2.ª fase (Compilação de AP, p. 117–122), questão 32"
+    },
+    {
+      "id": "apa-0646",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cronica"
+        ],
+        "source": [
+          "exame-1213-2f"
+        ]
+      },
+      "case": "Uma mulher de 43 anos tem tosse crónica, febre e perda de peso há cerca de um mês. A radiografia mostra múltiplos nódulos de 1 a 4 cm, a expetoração tem bacilos álcool-ácido resistentes e a biópsia de um nódulo mostra granulomas com células gigantes multinucleadas.",
+      "prompt": "Qual dos seguintes mediadores é o mais importante na formação destas células gigantes?",
+      "choices": [
+        {
+          "text": "Complemento C3b",
+          "correct": false,
+          "why": "É uma opsonina."
+        },
+        {
+          "text": "Leucotrieno B4",
+          "correct": false,
+          "why": "É quimiotático para neutrófilos."
+        },
+        {
+          "text": "Fator de necrose tumoral",
+          "correct": false,
+          "why": "Contribui para a formação do granuloma, mas não é o principal."
+        },
+        {
+          "text": "Interferão gama",
+          "correct": true
+        },
+        {
+          "text": "Interleucina-1",
+          "correct": false,
+          "why": "Participa na resposta de fase aguda."
+        }
+      ],
+      "explanation": "Na tuberculose, os linfócitos Th1 produzem IFN-γ, que ativa os macrófagos e os transforma em células epitelioides, que se fundem em células gigantes multinucleadas de Langhans. Sem IFN-γ não se formam granulomas eficazes.",
+      "ref": "Exame 2012/13, 2.ª fase (Compilação de AP, p. 117–122), questão 33"
+    },
+    {
+      "id": "apa-0647",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/embolia",
+          "vascular/aterosclerose"
+        ],
+        "source": [
+          "exame-1213-2f"
+        ]
+      },
+      "case": "Um homem de 64 anos é internado por dor súbita e intensa na perna esquerda. A perna está fria e pálida, o pulso femoral é fraco e os pulsos distais não são detetáveis. É fumador de longa data, tem fibrilhação auricular diagnosticada há dois anos e claudicação intermitente do membro inferior esquerdo há 4 anos.",
+      "prompt": "Qual é o diagnóstico mais provável? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Vasospasmo venoso",
+          "correct": false,
+          "why": "Não causa isquemia arterial aguda."
+        },
+        {
+          "text": "Tromboembolismo gordo associado a fratura de costela não sintomática",
+          "correct": false,
+          "why": "A embolia gorda atinge o pulmão e o cérebro."
+        },
+        {
+          "text": "Compressão extrínseca da artéria femoral por aneurisma da aorta",
+          "correct": false,
+          "why": "Não é a causa habitual de isquemia aguda do membro."
+        },
+        {
+          "text": "Tromboembolismo a partir da aurícula esquerda",
+          "correct": true
+        },
+        {
+          "text": "Trombose oclusiva da artéria femoral associada a uma placa de ateroma",
+          "correct": true
+        }
+      ],
+      "explanation": "A isquemia aguda do membro pode resultar de embolia cardíaca (a fibrilhação auricular favorece trombos na aurícula esquerda) ou de trombose sobre uma placa de ateroma, sugerida pela claudicação intermitente prévia e pelo tabagismo.",
+      "ref": "Exame 2012/13, 2.ª fase (Compilação de AP, p. 117–122), questão 34"
+    },
+    {
+      "id": "apa-0648",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "neoplasias/genes"
+        ],
+        "source": [
+          "exame-1213-2f"
+        ]
+      },
+      "prompt": "Qual é a via de sinalização celular ativada precocemente numa neoplasia do cólon num doente com polipose adenomatosa familiar?",
+      "answers": [
+        "WNT",
+        "via WNT",
+        "WNT/beta-catenina",
+        "WNT/β-catenina",
+        "beta-catenina",
+        "β-catenina",
+        "Wnt"
+      ],
+      "reject": [
+        "RAS/MAPK",
+        "PI3K/AKT"
+      ],
+      "explanation": "A perda do APC impede a degradação da β-catenina, que se acumula, entra no núcleo e ativa com o TCF a transcrição do MYC e da ciclina D1. É o primeiro passo da via clássica do carcinoma colorretal.",
+      "ref": "Exame 2012/13, 2.ª fase (Compilação de AP, p. 117–122), questão 35"
+    },
+    {
+      "id": "apa-0649",
+      "type": "cloze",
+      "tags": {
+        "topic": [
+          "lesao/doenca"
+        ],
+        "source": [
+          "exame-1213-2f"
+        ]
+      },
+      "prompt": "Complete as frases sobre as categorias de estímulos lesivos das células.",
+      "sentences": [
+        {
+          "text": "A falta de oxigénio por redução do fluxo sanguíneo chama-se ___.",
+          "answer": "isquemia"
+        },
+        {
+          "text": "Os ___ físicos incluem traumatismos, temperaturas extremas e radiação.",
+          "answer": "agentes"
+        },
+        {
+          "text": "As infeções são causadas por agentes ___.",
+          "answer": "infeciosos"
+        },
+        {
+          "text": "As reações ___ podem lesar as células, como na autoimunidade.",
+          "answer": "imunológicas"
+        }
+      ],
+      "decoys": [
+        "genéticos",
+        "nutricionais"
+      ],
+      "explanation": "As categorias clássicas de causas de lesão celular são: privação de oxigénio (hipóxia e isquemia), agentes físicos, agentes químicos e fármacos, agentes infeciosos, reações imunológicas, alterações genéticas e desequilíbrios nutricionais.",
+      "ref": "Exame 2012/13, 2.ª fase (Compilação de AP, p. 117–122), questão 36"
+    },
+    {
+      "id": "apa-0650",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/carcinogenese"
+        ],
+        "source": [
+          "exame-1213-2f"
+        ]
+      },
+      "prompt": "Que vírus está implicado na patogénese do sarcoma de Kaposi?",
+      "choices": [
+        {
+          "text": "HPV",
+          "correct": false,
+          "why": "Associa-se a carcinomas pavimentocelulares."
+        },
+        {
+          "text": "HSV-2",
+          "correct": false,
+          "why": "Causa herpes genital."
+        },
+        {
+          "text": "HHV-8",
+          "correct": true
+        },
+        {
+          "text": "Coxsackie B",
+          "correct": false,
+          "why": "Causa miocardite e pericardite."
+        },
+        {
+          "text": "HCV",
+          "correct": false,
+          "why": "Associa-se ao carcinoma hepatocelular."
+        }
+      ],
+      "explanation": "O herpesvírus humano 8 (KSHV) infeta células endoteliais e produz proteínas que estimulam a proliferação. O sarcoma de Kaposi é frequente em doentes com infeção por VIH e noutros estados de imunossupressão.",
+      "ref": "Exame 2012/13, 2.ª fase (Compilação de AP, p. 117–122), questão 37"
+    },
+    {
+      "id": "apa-0651",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/mecanismos"
+        ],
+        "source": [
+          "exame-1213-2f"
+        ]
+      },
+      "prompt": "Quais das seguintes são características ou mecanismos da lesão de reperfusão? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Pode ser iniciada pelo aumento da geração de radicais de azoto e de oxigénio",
+          "correct": true
+        },
+        {
+          "text": "Decorre da promoção da saída do cálcio intracelular",
+          "correct": false,
+          "why": "O cálcio entra e acumula-se na célula."
+        },
+        {
+          "text": "A hipóxia das células parenquimatosas e endoteliais não contribui para esta alteração",
+          "correct": false,
+          "why": "A hipóxia prévia é essencial ao mecanismo."
+        },
+        {
+          "text": "Pode ocorrer por ativação do complemento",
+          "correct": true
+        },
+        {
+          "text": "Depende da deposição local de cadeias de imunoglobulinas A",
+          "correct": false,
+          "why": "Os anticorpos envolvidos são IgM."
+        }
+      ],
+      "explanation": "Na reperfusão, o regresso do oxigénio a células lesadas gera espécies reativas de oxigénio e de azoto. Somam-se a sobrecarga de cálcio, o recrutamento de neutrófilos e a ativação do complemento por IgM que reconhece antigénios expostos.",
+      "ref": "Exame 2012/13, 2.ª fase (Compilação de AP, p. 117–122), questão 38"
+    },
+    {
+      "id": "apa-0652",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exame-1213-2f"
+        ]
+      },
+      "prompt": "Que processo ocorre na glândula mamária durante a gravidez e permite a amamentação?",
+      "choices": [
+        {
+          "text": "Hipertrofia do estroma",
+          "correct": false,
+          "why": "A proliferação é do epitélio glandular."
+        },
+        {
+          "text": "Hiperplasia lobular",
+          "correct": true
+        },
+        {
+          "text": "Displasia epitelial",
+          "correct": false,
+          "why": "É uma lesão pré-neoplásica."
+        },
+        {
+          "text": "Metaplasia adiposa",
+          "correct": false,
+          "why": "Não ocorre."
+        },
+        {
+          "text": "Hipertrofia ductal",
+          "correct": false,
+          "why": "A alteração principal é a hiperplasia dos lóbulos."
+        }
+      ],
+      "explanation": "Na gravidez, os estrogénios, a progesterona e a prolactina estimulam a proliferação dos lóbulos mamários: aumenta o número de ácinos e de células, isto é, há hiperplasia (com alguma hipertrofia), que regride após o desmame.",
+      "ref": "Exame 2012/13, 2.ª fase (Compilação de AP, p. 117–122), questão 39"
+    },
+    {
+      "id": "apa-0653",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exame-1213-2f"
+        ]
+      },
+      "case": "Um homem de 50 anos, cantor lírico de profissão, recorre ao médico por disfonia. Da corda vocal esquerda é removido um nódulo procidente, que microscopicamente mostra acumulação subepitelial de tecido conjuntivo laxo, azul-pálido.",
+      "prompt": "Como se designa esta alteração?",
+      "choices": [
+        {
+          "text": "Displasia mucoide",
+          "correct": false,
+          "why": "Não existe atipia que justifique displasia."
+        },
+        {
+          "text": "Atrofia fibrótica",
+          "correct": false,
+          "why": "Não há perda de tecido."
+        },
+        {
+          "text": "Calcificação distrófica",
+          "correct": false,
+          "why": "Não há depósitos de cálcio."
+        },
+        {
+          "text": "Hiperplasia mixoide",
+          "correct": true
+        },
+        {
+          "text": "Metaplasia mixoide",
+          "correct": false,
+          "why": "Não há substituição de um tipo de tecido diferenciado por outro."
+        }
+      ],
+      "explanation": "O nódulo das cordas vocais resulta do uso excessivo da voz: o traumatismo repetido causa edema e acumulação de tecido conjuntivo laxo e mixoide no espaço de Reinke, com proliferação reativa, não neoplásica.",
+      "ref": "Exame 2012/13, 2.ª fase (Compilação de AP, p. 117–122), questão 40"
+    }
+  ]
+}

@@ -6,7 +6,11 @@
 // Os realces guardam-se como intervalos de caracteres de cada zona, por isso
 // sobrevivem a cada novo desenho da questão: { p: [[4, 18]], o2: [[0, 9]] }.
 //
-// Selecionar texto cria um realce; tocar num realce apaga-o.
+// Selecionar texto não muda nada (pode copiar-se como em qualquer página): ao
+// lado da seleção aparece uma pequena barra com «Realçar» e «Copiar» (tecla H
+// para realçar). Tocar num realce apaga-o.
+import { h, toast } from '../ui.js';
+import { button } from '../kumo.js';
 
 const SKIP = '.sr-only, svg, [data-hl-skip]';
 
@@ -83,21 +87,19 @@ export function applyHighlights(root, data = {}) {
  * Devolve uma função que desliga tudo.
  */
 export function attachHighlighter(root, { get, set }) {
+  const coarse = () => matchMedia('(pointer: coarse)').matches;
   const selectionHere = () => {
     const sel = getSelection();
     if (!sel || sel.isCollapsed || !sel.rangeCount) return null;
     const range = sel.getRangeAt(0);
-    if (!root.contains(range.commonAncestorContainer)) return null;
+    if (!root.contains(range.commonAncestorContainer) || !range.toString().trim()) return null;
+    if (![...root.querySelectorAll('[data-hl]')].some((r) => range.intersectsNode(r))) return null;
     return range;
   };
 
-  // O clique que fecha o gesto de selecionar chega antes do realce (que só se
-  // faz a seguir, com setTimeout): nesse momento a seleção ainda existe e a
-  // opção ignora o clique (ver choiceBody em question.js).
-
   function highlightSelection() {
     const range = selectionHere();
-    if (!range || !range.toString().trim()) return false;
+    if (!range) return false;
     const data = { ...(get() || {}) };
     let added = false;
     for (const region of root.querySelectorAll('[data-hl]')) {
@@ -113,17 +115,58 @@ export function attachHighlighter(root, { get, set }) {
     if (!added) return false;
     getSelection().removeAllRanges();
     set(data);
+    hide();
     return true;
   }
 
-  function onPointerUp(e) {
-    if (e.pointerType === 'touch') return;
-    setTimeout(highlightSelection, 0);
+  async function copySelection() {
+    const text = getSelection()?.toString().trim();
+    if (!text) return;
+    try { await navigator.clipboard.writeText(text); toast('Texto copiado.'); }
+    catch { document.execCommand?.('copy') ? toast('Texto copiado.') : toast('Não foi possível copiar. Use Ctrl+C.'); }
+    hide();
   }
+
+  /* A barra junto à seleção. Carregar nela não pode desfazer a seleção, por
+     isso o pointerdown/mousedown não segue o caminho normal. */
+  const bar = h('div', { class: 'hl-bar', role: 'toolbar', 'aria-label': 'Texto selecionado', hidden: true },
+    button({ variant: 'secondary', size: 'sm', icon: 'highlighter', title: 'Realçar (H)', onclick: highlightSelection }, 'Realçar'),
+    button({ variant: 'secondary', size: 'sm', icon: 'copy', title: 'Copiar (Ctrl+C)', onclick: copySelection }, 'Copiar'));
+  for (const ev of ['pointerdown', 'mousedown']) bar.addEventListener(ev, (e) => e.preventDefault());
+  document.body.append(bar);
+
+  function hide() { bar.hidden = true; }
+  function place() {
+    const range = selectionHere();
+    if (!range) { hide(); return; }
+    const rects = [...range.getClientRects()].filter((r) => r.width || r.height);
+    if (!rects.length) { hide(); return; }
+    bar.hidden = false;
+    const first = rects[0], last = rects[rects.length - 1];
+    const bw = bar.offsetWidth, bh = bar.offsetHeight, gap = 8, vw = innerWidth, vh = innerHeight;
+    // No ecrã tátil o menu do sistema fica por cima da seleção: a barra vai por baixo.
+    let top = coarse() ? last.bottom + gap + 14 : first.top - bh - gap;
+    if (top < gap) top = last.bottom + gap + (coarse() ? 14 : 0);
+    if (top + bh > vh - gap) top = Math.max(gap, first.top - bh - gap);
+    const anchor = coarse() ? last : first;
+    let left = (rects.length > 1 ? anchor.left : (first.left + last.right) / 2 - bw / 2);
+    left = Math.min(Math.max(gap, left), vw - bw - gap);
+    bar.style.transform = `translate(${Math.round(left)}px, ${Math.round(top)}px)`;
+  }
+
+  // Enquanto o rato arrasta, nada; quando para (ou as pegas param), a barra aparece.
+  let down = false, timer = null;
+  const later = (ms) => { clearTimeout(timer); timer = setTimeout(place, ms); };
+  const onDown = (e) => { if (bar.contains(e.target)) return; down = true; hide(); };
+  const onUp = () => { if (!down) return; down = false; later(10); };
+  const onSel = () => { if (down) return; if (!getSelection()?.toString()) { clearTimeout(timer); hide(); return; } later(coarse() ? 350 : 120); };
+  const onMove = () => { if (!bar.hidden) place(); };
 
   function onClick(e) {
     const mark = e.target.closest?.('mark.hl');
     if (!mark || !root.contains(mark)) return;
+    // um clique que fecha uma seleção dentro do realce não o apaga
+    if (getSelection() && !getSelection().isCollapsed) return;
     e.preventDefault();
     e.stopPropagation();
     const region = mark.closest('[data-hl]');
@@ -137,28 +180,25 @@ export function attachHighlighter(root, { get, set }) {
     set(data);
   }
 
-  // No ecrã tátil a seleção ajusta-se com as pegas: só se realça quando o dedo
-  // sai do ecrã e a seleção fica parada por um instante.
-  let touches = 0, timer = null;
-  const onTouchStart = (e) => { touches = e.touches.length; clearTimeout(timer); };
-  const onTouchEnd = (e) => { touches = e.touches.length; schedule(); };
-  function schedule() {
-    clearTimeout(timer);
-    timer = setTimeout(() => { if (!touches && matchMedia('(pointer: coarse)').matches) highlightSelection(); }, 700);
-  }
-  const onSelChange = () => { if (matchMedia('(pointer: coarse)').matches && !touches) schedule(); };
-
-  document.addEventListener('pointerup', onPointerUp);
+  document.addEventListener('pointerdown', onDown);
+  document.addEventListener('pointerup', onUp);
+  document.addEventListener('pointercancel', onUp);
+  document.addEventListener('selectionchange', onSel);
+  addEventListener('scroll', onMove, { passive: true, capture: true });
+  addEventListener('resize', onMove);
   root.addEventListener('click', onClick, true);
-  document.addEventListener('touchstart', onTouchStart, { passive: true });
-  document.addEventListener('touchend', onTouchEnd, { passive: true });
-  document.addEventListener('selectionchange', onSelChange);
-  return () => {
+  const detach = () => {
     clearTimeout(timer);
-    document.removeEventListener('pointerup', onPointerUp);
+    bar.remove();
+    document.removeEventListener('pointerdown', onDown);
+    document.removeEventListener('pointerup', onUp);
+    document.removeEventListener('pointercancel', onUp);
+    document.removeEventListener('selectionchange', onSel);
+    removeEventListener('scroll', onMove, { capture: true });
+    removeEventListener('resize', onMove);
     root.removeEventListener('click', onClick, true);
-    document.removeEventListener('touchstart', onTouchStart);
-    document.removeEventListener('touchend', onTouchEnd);
-    document.removeEventListener('selectionchange', onSelChange);
   };
+  /** Realça a seleção atual (tecla H). Devolve se havia o que realçar. */
+  detach.highlight = highlightSelection;
+  return detach;
 }

@@ -1,0 +1,362 @@
+{
+  "title": "Exame de Anatomia Patológica I 2005/06 (afirmações de verdadeiro/falso, p. 125–127)",
+  "questions": [
+    {
+      "id": "apa-0699",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/acumulacoes"
+        ],
+        "source": [
+          "exame-0506-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações são verdadeiras? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "A esteatose hepática da diabetes resulta da acumulação de triglicéridos nos macrófagos",
+          "correct": false,
+          "why": "Acumulam-se nos hepatócitos."
+        },
+        {
+          "text": "A pielonefrite crónica é desencadeada por mecanismos autoimunes",
+          "correct": false,
+          "why": "É causada por infeção, muitas vezes com refluxo ou obstrução."
+        },
+        {
+          "text": "A hemocromatose primária afeta igualmente os dois sexos",
+          "correct": false,
+          "why": "Manifesta-se mais nos homens."
+        },
+        {
+          "text": "A lipofuscina é um pigmento encontrado no fígado e no miocárdio",
+          "correct": true
+        },
+        {
+          "text": "O hialino de Mallory corresponde a agregados de filamentos intermédios e ubiquitina",
+          "correct": true
+        }
+      ],
+      "explanation": "A lipofuscina acumula-se com a idade em células de vida longa, como hepatócitos e miócitos cardíacos. Os corpos de Mallory-Denk são agregados de queratina ubiquitinada nos hepatócitos.",
+      "ref": "Exame de 2005/06 (Compilação de AP, p. 125–127), grupo de afirmações 1"
+    },
+    {
+      "id": "apa-0700",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/aterosclerose",
+          "vascular/hipertensao"
+        ],
+        "source": [
+          "exame-0506-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações são verdadeiras? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "A rotura de aneurismas em baga do polígono de Willis origina hemorragia subaracnoideia",
+          "correct": true
+        },
+        {
+          "text": "A pericardite da doença reumática tem características de inflamação fibrinosa",
+          "correct": true
+        },
+        {
+          "text": "As estrias lipídicas resultam de acumulações extracelulares de lípidos",
+          "correct": false,
+          "why": "Os lípidos estão dentro de macrófagos espumosos."
+        },
+        {
+          "text": "As lesões de arteriolosclerose hialina são características da hipertensão maligna",
+          "correct": false,
+          "why": "São da hipertensão benigna e da diabetes."
+        },
+        {
+          "text": "A degenerescência quística da média da aorta complica-se frequentemente de hemopericárdio",
+          "correct": true
+        }
+      ],
+      "explanation": "Os aneurismas saculares do polígono de Willis rompem para o espaço subaracnoideu. Na dissecção da aorta ascendente, o sangue pode drenar para o pericárdio e causar hemopericárdio com tamponamento.",
+      "ref": "Exame de 2005/06 (Compilação de AP, p. 125–127), grupo de afirmações 2"
+    },
+    {
+      "id": "apa-0701",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/mecanismos",
+          "lesao/apoptose"
+        ],
+        "source": [
+          "exame-0506-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações são verdadeiras? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "As selectinas são essenciais na adesão e migração transvascular dos neutrófilos",
+          "correct": true
+        },
+        {
+          "text": "As caspases intervêm na apoptose como iniciadoras, mas não como efetoras",
+          "correct": false,
+          "why": "Há caspases iniciadoras (8, 9) e efetoras (3, 6, 7)."
+        },
+        {
+          "text": "O aumento do cálcio intracelular lesa as membranas por ativação de proteases e fosfolipases",
+          "correct": true
+        },
+        {
+          "text": "A intensa eosinofilia das células necrosadas deve-se à perda de RNA e à desnaturação proteica",
+          "correct": true
+        },
+        {
+          "text": "As lesões miocárdicas 4 a 12 horas após isquemia incluem necrose de coagulação e edema",
+          "correct": true
+        }
+      ],
+      "explanation": "As selectinas medeiam o rolamento, o primeiro passo da saída dos leucócitos. O cálcio é o ião central da lesão irreversível. A perda do RNA citoplasmático basófilo e a desnaturação das proteínas explicam a hipereosinofilia das células necrosadas.",
+      "ref": "Exame de 2005/06 (Compilação de AP, p. 125–127), grupo de afirmações 3"
+    },
+    {
+      "id": "apa-0702",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/genes",
+          "neoplasias/carcinogenese"
+        ],
+        "source": [
+          "exame-0506-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações são verdadeiras? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "A ciclofosfamida pode ser carcinogénica por efeito mutagénico direto sobre o DNA",
+          "correct": true
+        },
+        {
+          "text": "O defeito congénito do gene TP53 origina o síndrome de Li-Fraumeni",
+          "correct": true
+        },
+        {
+          "text": "A alfa-fetoproteína é marcador de tumores de células germinativas e do carcinoma hepatocelular",
+          "correct": true
+        },
+        {
+          "text": "Os aneurismas da aorta abdominal são característicos da sífilis terciária",
+          "correct": false,
+          "why": "A sífilis atinge a aorta torácica; os abdominais são ateroscleróticos."
+        },
+        {
+          "text": "O síndrome de Marfan predispõe a aneurisma dissecante",
+          "correct": true
+        }
+      ],
+      "explanation": "A ciclofosfamida é um agente alquilante que lesa diretamente o DNA, com risco de leucemias secundárias. O síndrome de Marfan enfraquece a média da aorta, predispondo à dissecção.",
+      "ref": "Exame de 2005/06 (Compilação de AP, p. 125–127), grupo de afirmações 4"
+    },
+    {
+      "id": "apa-0703",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cronica",
+          "inflamacao/padroes"
+        ],
+        "source": [
+          "exame-0506-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações são verdadeiras? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "A artrite reumatoide afeta preferencialmente as grandes articulações",
+          "correct": false,
+          "why": "Atinge sobretudo as pequenas articulações das mãos e dos pés."
+        },
+        {
+          "text": "A doença de Hodgkin é um linfoma de bom prognóstico",
+          "correct": true
+        },
+        {
+          "text": "A reação crónica do enxerto contra o hospedeiro afeta a pele, as vias biliares e o tubo digestivo",
+          "correct": true
+        },
+        {
+          "text": "Nos granulomas, as citocinas dos linfócitos B transformam macrófagos em células epitelioides",
+          "correct": false,
+          "why": "São os linfócitos T, pelo IFN-γ."
+        },
+        {
+          "text": "A inflamação é uma fase inicial da reparação das feridas, nos primeiros dias",
+          "correct": true
+        }
+      ],
+      "explanation": "A doença de Hodgkin tem taxas de cura elevadas. A doença crónica do enxerto contra o hospedeiro atinge a pele, o fígado (ductos biliares) e o intestino. Nos granulomas imunes, o IFN-γ dos linfócitos T ativa os macrófagos.",
+      "ref": "Exame de 2005/06 (Compilação de AP, p. 125–127), grupo de afirmações 5"
+    },
+    {
+      "id": "apa-0704",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/padroes",
+          "neoplasias/nomenclatura"
+        ],
+        "source": [
+          "exame-0506-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações são verdadeiras? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Os abcessos pulmonares são frequentes na pneumonia pneumocócica",
+          "correct": false,
+          "why": "O pneumococo raramente causa abcessos; são mais frequentes na aspiração e com estafilococos e anaeróbios."
+        },
+        {
+          "text": "A peritonite associada a perfuração de úlcera péptica é quase sempre purulenta",
+          "correct": true
+        },
+        {
+          "text": "O granuloma caseoso da tuberculose é uma lesão de hipersensibilidade tipo IV",
+          "correct": true
+        },
+        {
+          "text": "O carácter expansivo de uma proliferação distingue sempre as neoplasias benignas das malignas",
+          "correct": false,
+          "why": "Alguns tumores malignos têm limites expansivos."
+        },
+        {
+          "text": "A característica T do sistema TNM refere-se sempre à dimensão do tumor",
+          "correct": false,
+          "why": "Em órgãos ocos corresponde à profundidade de invasão."
+        }
+      ],
+      "explanation": "A perfuração de uma úlcera liberta conteúdo gástrico e bactérias no peritoneu, causando peritonite supurativa. O granuloma tuberculoso resulta de hipersensibilidade retardada mediada por linfócitos T.",
+      "ref": "Exame de 2005/06 (Compilação de AP, p. 125–127), grupo de afirmações 6"
+    },
+    {
+      "id": "apa-0705",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/genes",
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exame-0506-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações são verdadeiras? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Os tumores de células germinativas podem originar-se fora das gónadas",
+          "correct": true
+        },
+        {
+          "text": "O proto-oncogene MYC é um ativador da transcrição e pode ser alterado por translocação",
+          "correct": true
+        },
+        {
+          "text": "A hipertrofia das células musculares estriadas deve-se à acumulação de proteínas, sem replicação do DNA",
+          "correct": true
+        },
+        {
+          "text": "A hiperplasia nodular da próstata afeta preferencialmente as áreas periféricas",
+          "correct": false,
+          "why": "Ocorre na zona de transição; o carcinoma é que é periférico."
+        },
+        {
+          "text": "A terapêutica crónica com corticosteroides origina atrofia das suprarrenais",
+          "correct": true
+        }
+      ],
+      "explanation": "Os tumores germinativos podem surgir na linha média (mediastino, retroperitoneu, região pineal). Na hipertrofia muscular aumenta a síntese de proteínas, mas as células não se dividem. Os corticoides exógenos suprimem a ACTH e atrofiam o córtex suprarrenal.",
+      "ref": "Exame de 2005/06 (Compilação de AP, p. 125–127), grupo de afirmações 7"
+    },
+    {
+      "id": "apa-0706",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/doenca",
+          "neoplasias/metastizacao"
+        ],
+        "source": [
+          "exame-0506-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações são verdadeiras? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "A aplasia define-se pela falência de formação das estruturas embrionárias de um órgão",
+          "correct": true
+        },
+        {
+          "text": "A sarcoidose caracteriza-se por granulomas epitelioides, por vezes com corpos calcificados",
+          "correct": true
+        },
+        {
+          "text": "A cirrose alcoólica não se acompanha de esplenomegalia nem de hiperesplenismo",
+          "correct": false,
+          "why": "Acompanha-se, pela hipertensão portal."
+        },
+        {
+          "text": "A lesão da inflamação sifilítica associa endarterite proliferativa e infiltrado de plasmócitos",
+          "correct": true
+        },
+        {
+          "text": "Na vesícula biliar, as neoplasias malignas mais frequentes são os carcinomas pavimentocelulares",
+          "correct": false,
+          "why": "São adenocarcinomas."
+        }
+      ],
+      "explanation": "A sarcoidose forma granulomas não necrotizantes com corpos de Schaumann calcificados. A sífilis caracteriza-se por endarterite obliterante com infiltrado rico em plasmócitos.",
+      "ref": "Exame de 2005/06 (Compilação de AP, p. 125–127), grupo de afirmações 8"
+    },
+    {
+      "id": "apa-0707",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/carcinogenese",
+          "lesao/apoptose"
+        ],
+        "source": [
+          "exame-0506-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações são verdadeiras? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "O fígado e o pulmão são locais frequentes de metástases do melanoma maligno",
+          "correct": true
+        },
+        {
+          "text": "Os feocromocitomas originam-se no córtex da suprarrenal",
+          "correct": false,
+          "why": "Originam-se na medula."
+        },
+        {
+          "text": "O vírus herpes genital não é agente patogénico do carcinoma do colo do útero",
+          "correct": true
+        },
+        {
+          "text": "As translocações equilibradas são a alteração cromossómica mais frequente nas neoplasias hematopoiéticas",
+          "correct": true
+        },
+        {
+          "text": "Defeitos em genes reparadores do DNA causam o carcinoma colorretal hereditário sem polipose e também formas esporádicas",
+          "correct": true
+        }
+      ],
+      "explanation": "O melanoma metastiza para quase todos os órgãos, com destaque para fígado, pulmão e cérebro. O agente do carcinoma do colo é o HPV. As translocações equilibradas são a marca citogenética das leucemias e linfomas.",
+      "ref": "Exame de 2005/06 (Compilação de AP, p. 125–127), grupo de afirmações 9"
+    }
+  ]
+}

@@ -4,8 +4,8 @@ import { accentStyle, paintStyle, BRAND, BRAND_PATTERN } from '../color.js';
 import { buildTree, termLabel, yearLabel } from '../curriculum.js';
 import { pageHeader, sectionHead, list, listRow, iconTile, progressPanel } from '../components/blocks.js';
 import * as store from '../store.js';
-import { loadLite, loadSubject, loadCurriculum, questionsByIds } from '../data.js';
-import { createSession, pickIds, newSeed, liteProgress, wrongIdsFor, streakDays, sessionScore, filterQuestions, EMPTY_FILTERS } from '../engine.js';
+import { loadLite, loadSubject, loadCurriculum, questionsByIds, mayExist } from '../data.js';
+import { createSession, pickIds, newSeed, liteProgress, wrongIdsFor, streakDays, sessionScore, filterQuestions, canonicalOrder, dueIds, dueForecast, byPrefix, weakPick, EMPTY_FILTERS } from '../engine.js';
 import { importBankFlow, importBankFile } from './settings.js';
 
 function greeting() {
@@ -19,7 +19,6 @@ export default async function home(ctx) {
   const loaded = await loadLite().catch(() => []);
   const attempts = store.allAttempts();
   const total = loaded.reduce((n, s) => n + s.nQ, 0);
-  const seen = loaded.reduce((n, s) => n + liteProgress(s).seen, 0);
   const ok = attempts.filter((a) => a[2] >= 1).length;
   const active = store.activeSessions();
   const root = h('div');
@@ -60,12 +59,7 @@ export default async function home(ctx) {
 
   /* coluna lateral */
   const aside = h('aside', { class: 'side-col' });
-  const wrongIds = wrongIdsFor(loaded);
-  if (wrongIds.length) {
-    aside.append(layerCard({ title: h('span', { class: 'kcard-title' }, icon('arrow-counter-clockwise'), 'Rever as que errei'), class: 'side-card' },
-      h('p', { class: K.text.secondary }, `${plural(wrongIds.length, 'questão errada', 'questões erradas')} na última tentativa.`),
-      button({ variant: 'secondary', class: 'block', iconEnd: 'arrow-right', onclick: () => startMixed(ctx, 'Revisão de erros', pickIds(wrongIds.map((id) => ({ id })), Math.min(40, wrongIds.length), newSeed())) }, 'Rever agora')));
-  }
+  const review = reviewCard(ctx, loaded);
   const done = store.finishedSessions().slice(0, 3);
   if (done.length) {
     aside.append(layerCard({ title: h('span', { class: 'kcard-title' }, icon('clock-counter-clockwise'), 'Últimos testes'), class: 'side-card', bodyClass: 'flush' },
@@ -77,8 +71,11 @@ export default async function home(ctx) {
 
   const days = streakDays();
   const finished = store.finishedSessions().length;
+  // O número em destaque é o que o site tem (sem os bancos importados neste browser).
+  const hosted = loaded.filter((s) => !s.local && s.nQ);
+  const hostedQ = hosted.reduce((n, s) => n + s.nQ, 0);
   const progress = progressPanel({
-    seen, total,
+    headline: { icon: 'books', value: hostedQ.toLocaleString('pt-PT'), label: `questões no Véspera, em ${plural(hosted.length, 'disciplina', 'disciplinas')}` },
     cells: attempts.length ? [
       ['target', pct(ok / attempts.length), 'certas'],
       ['fire', String(days), days === 1 ? 'dia seguido' : 'dias seguidos'],
@@ -87,8 +84,36 @@ export default async function home(ctx) {
     empty: 'Ainda sem respostas. O progresso fica guardado neste browser.',
     link: button({ variant: 'ghost', size: 'sm', class: 'prog-link', href: '#/estatisticas', iconEnd: 'arrow-right' }, 'Ver estatísticas'),
   });
-  root.append(h('div', { class: 'home-grid' }, progress, mainCol, aside));
+  root.append(h('div', { class: `home-grid${review ? ' has-now' : ''}` }, progress,
+    review ? h('div', { class: 'side-col now-col' }, review) : null, mainCol, aside.childElementCount ? aside : null));
   return root;
+}
+
+/* «Rever hoje»: as questões que a revisão espaçada traz de volta hoje, e as
+   erradas para quem quer revê-las já. Só aparece depois das primeiras respostas. */
+export const REVIEW_MAX = 30;
+export function reviewCard(ctx, subjects) {
+  // Questões apagadas do banco não contam (quando a disciplina já está carregada).
+  const inSubjects = byPrefix(subjects);
+  const keep = (id) => inSubjects(id) && mayExist(id);
+  const due = dueIds(keep);
+  const wrong = wrongIdsFor(subjects).filter(mayExist);
+  if (!due.length && !wrong.length) return null;
+  const tomorrow = due.length ? 0 : dueForecast(keep, 2)[1];
+  const take = Math.min(REVIEW_MAX, due.length);
+  return layerCard({ title: h('span', { class: 'kcard-title' }, icon('calendar-dots'), 'Rever hoje'), class: 'side-card review-card' },
+    due.length
+      ? h('p', { class: 'review-count' }, h('b', null, String(due.length)), h('span', null, due.length === 1 ? 'questão para rever' : 'questões para rever'))
+      : h('p', { class: K.text.secondary }, tomorrow ? `Nada para rever hoje. Amanhã: ${plural(tomorrow, 'questão', 'questões')}.` : 'Nada para rever hoje.'),
+    h('p', { class: `${K.text.secondary} review-help` }, 'As erradas voltam no dia seguinte; as certas, ao fim de 3, 7 e 21 dias.'),
+    due.length ? button({
+      variant: 'primary', class: 'block', icon: 'play',
+      onclick: () => startMixed(ctx, 'Revisão de hoje', canonicalOrder(due.slice(0, take), newSeed())),
+    }, due.length > take ? `Rever as ${take} mais atrasadas` : 'Rever agora') : null,
+    wrong.length ? button({
+      variant: due.length ? 'ghost' : 'secondary', class: 'block', icon: 'arrow-counter-clockwise',
+      onclick: () => startMixed(ctx, 'Revisão de erros', pickIds(wrong.map((id) => ({ id })), Math.min(40, wrong.length), newSeed())),
+    }, `Só as que errei (${wrong.length})`) : null);
 }
 
 /* Predefinições só das disciplinas à vista: o ano escolhido e os semestres abertos. */
@@ -288,7 +313,7 @@ export function presetCard(ctx, s, p) {
   const live = Array.isArray(s.questions);
   const filters = { ...EMPTY_FILTERS, ...p.filters };
   const count = live ? filterQuestions(s.questions, filters).length : null;
-  const n = live ? Math.min(p.n || 20, count) : (p.n || 20);
+  const n = live ? Math.min(p.n || count, count) : p.n;
   let busy = false;
   const start = async () => {
     if (busy) return;
@@ -298,7 +323,7 @@ export function presetCard(ctx, s, p) {
       const pool = filterQuestions(full.questions, filters);
       if (!pool.length) { toast('Esta predefinição não tem questões disponíveis.'); return; }
       const seed = newSeed();
-      const nn = Math.min(p.n || 20, pool.length);
+      const nn = Math.min(p.n || pool.length, pool.length);
       const sess = createSession({
         subject: s.id, title: p.name, ids: pickIds(pool, nn, seed),
         config: { filters, n: nn, mode: p.mode || 'treino', feedback: p.mode === 'exame' ? 'fim' : 'imediato', timer: p.timer || 0, seed },
@@ -307,11 +332,12 @@ export function presetCard(ctx, s, p) {
     } catch { toast('Não foi possível carregar as questões. Verifique a ligação.'); }
     finally { busy = false; }
   };
-  const parts = [`${n} questões`, p.mode === 'exame' ? 'modo exame' : 'modo treino'];
+  const parts = [n ? `${n} questões` : 'todas as questões', p.mode === 'exame' ? 'modo exame' : 'modo treino'];
   if (p.timer) parts.push(`${p.timer} min`);
   return layerCard({ tag: 'article', class: 'preset-card', style: accentStyle(s),
     title: h('span', { class: 'preset-subject' }, icon(s.icon, 'subject-icon'), s.name) },
   h('h3', null, h('a', { href: `#/d/${s.id}/novo?preset=${encodeURIComponent(p.id)}` }, p.name)),
+  p.description ? h('p', { class: 'desc' }, p.description) : null,
   h('p', { class: 'meta' }, parts.join(' · ')),
   h('div', { class: 'foot' },
     button({ variant: 'secondary', icon: 'play', onclick: start, disabled: live && !count }, 'Iniciar')));
@@ -344,7 +370,7 @@ function chooseSubject(ctx, subjects) {
 }
 
 export function presetSummary(p) {
-  const parts = [`${p.n || 20} questões`, p.mode === 'exame' ? 'modo exame' : 'modo treino'];
+  const parts = [p.n ? `${p.n} questões` : 'todas as questões', p.mode === 'exame' ? 'modo exame' : 'modo treino'];
   if (p.timer) parts.push(`${p.timer} min`);
   return parts.join(', ');
 }
@@ -355,6 +381,21 @@ export async function startMixed(ctx, title, ids) {
   const found = await questionsByIds(ids);
   ids = ids.filter((id) => found.has(id));
   if (!ids.length) { toast('Estas questões já não existem no banco.'); return; }
-  const s = createSession({ subject: null, title, ids, config: { filters: EMPTY_FILTERS, n: ids.length, mode: 'treino', feedback: 'imediato', timer: 0 } });
+  // Tudo da mesma disciplina: o teste fica nela (cor, cabeçalho, «Novo teste igual»).
+  const subjects = new Set(ids.map((id) => found.get(id).subject.id));
+  const subject = subjects.size === 1 ? [...subjects][0] : null;
+  const s = createSession({ subject, title, ids, config: { filters: EMPTY_FILTERS, n: ids.length, mode: 'treino', feedback: 'imediato', timer: 0, picked: true } });
   ctx.navigate(`#/teste/${s.id}`);
+}
+
+/* Treinar pontos fracos: até 20 questões dos tópicos dados, primeiro as erradas e as novas. */
+export function startWeak(ctx, subject, topicIds) {
+  const seed = newSeed();
+  const ids = weakPick(subject, topicIds, 20, seed);
+  if (!ids.length) { toast('Não há questões nestes tópicos.'); return; }
+  const sess = createSession({
+    subject: subject.id, title: 'Pontos fracos', ids,
+    config: { filters: { ...EMPTY_FILTERS, topic: topicIds }, n: ids.length, mode: 'treino', feedback: 'imediato', timer: 0, seed },
+  });
+  ctx.navigate(`#/teste/${sess.id}`);
 }

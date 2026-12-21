@@ -1,0 +1,1280 @@
+{
+  "title": "Fisiopatologia 1, exame de 2018/19, 1.ª fase (reconstituído por alunos)",
+  "questions": [
+    {
+      "id": "fpa-0001",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/rim"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Num doente com hematúria e eritrócitos dismórficos na urina, qual é a causa mais provável?",
+      "choices": [
+        {
+          "text": "Tumor da bexiga",
+          "correct": false,
+          "why": "Causa hematúria de origem não glomerular, com eritrócitos isomórficos."
+        },
+        {
+          "text": "Litíase renal",
+          "correct": false,
+          "why": "A hematúria da litíase é extraglomerular, com eritrócitos isomórficos."
+        },
+        {
+          "text": "Infeção urinária baixa",
+          "correct": false,
+          "why": "Origina hematúria do trato urinário inferior, sem dismorfismo eritrocitário."
+        },
+        {
+          "text": "Nefrite intersticial",
+          "correct": false,
+          "why": "Lesa sobretudo o interstício e os túbulos; associa-se mais a leucocitúria do que a eritrócitos dismórficos."
+        },
+        {
+          "text": "Nefropatia por IgA",
+          "correct": true
+        }
+      ],
+      "explanation": "Os eritrócitos dismórficos resultam da passagem através da membrana glomerular lesada e indicam hematúria de origem glomerular. A nefropatia por IgA é a glomerulonefrite primária mais frequente e manifesta-se tipicamente por hematúria. As causas urológicas (tumor, litíase, infeção) dão eritrócitos isomórficos.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 1"
+    },
+    {
+      "id": "fpa-0002",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "expressoes-gerais/febre"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Qual dos seguintes sinais ou sintomas é **MENOS** provável num doente febril?",
+      "choices": [
+        {
+          "text": "Rubor da face",
+          "correct": false,
+          "why": "Surge na fase de defervescência, com vasodilatação cutânea."
+        },
+        {
+          "text": "Aumento da concentração da urina",
+          "correct": false,
+          "why": "As perdas insensíveis e a sudação aumentam, pelo que a urina fica mais concentrada."
+        },
+        {
+          "text": "Calafrios",
+          "correct": false,
+          "why": "Acompanham a subida do set-point, gerando calor por contração muscular."
+        },
+        {
+          "text": "Diminuição da frequência respiratória",
+          "correct": true
+        },
+        {
+          "text": "Sudação",
+          "correct": false,
+          "why": "É o principal mecanismo de termólise quando o set-point regressa ao normal."
+        }
+      ],
+      "explanation": "A febre aumenta o metabolismo e o consumo de O₂, pelo que a frequência respiratória e a cardíaca sobem (taquipneia, taquicardia). Calafrios, rubor, sudação e urina concentrada fazem parte da síndrome febril em fases diferentes.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 2"
+    },
+    {
+      "id": "fpa-0003",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "circulatorio/pressao-arterial"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Qual é o mecanismo mais provável de hipertensão arterial num doente obeso?",
+      "choices": [
+        {
+          "text": "Aumento do colesterol",
+          "correct": false,
+          "why": "A hipercolesterolemia é um fator de risco cardiovascular, mas não eleva diretamente a pressão arterial."
+        },
+        {
+          "text": "Aumento da atividade do sistema nervoso simpático",
+          "correct": true
+        },
+        {
+          "text": "Aumento das LDL e das HDL",
+          "correct": false,
+          "why": "As lipoproteínas não são um determinante direto da pressão arterial."
+        },
+        {
+          "text": "Diminuição da reabsorção de sódio",
+          "correct": false,
+          "why": "Na obesidade há aumento, e não diminuição, da reabsorção renal de sódio."
+        },
+        {
+          "text": "Aumento das hormonas tiroideias",
+          "correct": false,
+          "why": "O hipertiroidismo não é característico da obesidade."
+        }
+      ],
+      "explanation": "Na obesidade, a hiperleptinemia, a hiperinsulinemia e a apneia do sono ativam o sistema nervoso simpático, que aumenta a reabsorção renal de sódio, ativa o sistema renina-angiotensina-aldosterona e eleva a resistência vascular. Os lípidos plasmáticos não explicam por si a HTA.",
+      "reasoning": "Obesidade → ↑ leptina e insulina → ↑ simpático → ↑ renina e ↑ reabsorção de Na⁺ → ↑ PA",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 3"
+    },
+    {
+      "id": "fpa-0004",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "respiratorio/insuficiencia-respiratoria"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Qual é a definição de hipoxemia?",
+      "choices": [
+        {
+          "text": "Estado de baixa oxigenação dos tecidos",
+          "correct": false,
+          "why": "Esta é a definição de hipóxia, que pode existir sem hipoxemia."
+        },
+        {
+          "text": "Nível reduzido de oxigénio no sangue venoso",
+          "correct": false,
+          "why": "A hipoxemia define-se no sangue arterial; o O₂ venoso baixa também com o aumento da extração."
+        },
+        {
+          "text": "Nível reduzido de oxigénio no sangue arterial",
+          "correct": true
+        },
+        {
+          "text": "Concentração reduzida de hemoglobina no sangue arterial",
+          "correct": false,
+          "why": "Define anemia, que reduz o conteúdo de O₂ sem baixar a PaO₂."
+        },
+        {
+          "text": "Aumento da PaCO₂ no sangue arterial",
+          "correct": false,
+          "why": "Define hipercapnia, não hipoxemia."
+        }
+      ],
+      "explanation": "Hipoxemia é a diminuição do oxigénio no sangue arterial (PaO₂ baixa). Hipóxia é o défice de oxigénio nos tecidos, que pode ocorrer sem hipoxemia (anemia, baixo débito, intoxicação citotóxica).",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 4"
+    },
+    {
+      "id": "fpa-0005",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "respiratorio/avaliacao-funcional"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Qual é o segmento das vias aéreas que oferece maior resistência ao fluxo aéreo?",
+      "choices": [
+        {
+          "text": "Brônquios de calibre médio",
+          "correct": true
+        },
+        {
+          "text": "Bronquíolos cartilagíneos",
+          "correct": false,
+          "why": "São mais distais e, pelo grande número em paralelo, contribuem menos para a resistência total."
+        },
+        {
+          "text": "Traqueia e grandes brônquios",
+          "correct": false,
+          "why": "Têm grande calibre, embora o fluxo turbulento aí contribua para a resistência."
+        },
+        {
+          "text": "Bronquíolos não cartilagíneos",
+          "correct": false,
+          "why": "Apesar de estreitos, estão dispostos em paralelo e a sua área de secção total é enorme."
+        },
+        {
+          "text": "Alvéolos",
+          "correct": false,
+          "why": "Não são vias de condução e quase não oferecem resistência ao fluxo."
+        }
+      ],
+      "explanation": "A resistência das vias aéreas depende da área de secção total. Os brônquios de calibre médio (até cerca da 7.ª geração) são o local de maior resistência; as pequenas vias aéreas, por estarem em paralelo, contribuem pouco para a resistência total em condições normais.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 5"
+    },
+    {
+      "id": "fpa-0006",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "respiratorio/insuficiencia-respiratoria"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "A partir de que altitude (em metros) uma exposição aguda provoca perda de consciência?",
+      "choices": [
+        {
+          "text": "2400 m",
+          "correct": false,
+          "why": "É a altitude equivalente da cabine pressurizada dos aviões, bem tolerada."
+        },
+        {
+          "text": "1200 m",
+          "correct": false,
+          "why": "A esta altitude a dessaturação é mínima."
+        },
+        {
+          "text": "10 000 m",
+          "correct": false,
+          "why": "Também provoca perda de consciência, mas o limiar de risco é atingido muito antes."
+        },
+        {
+          "text": "< 3000 m",
+          "correct": false,
+          "why": "Abaixo dos 3000 m a hipoxemia aguda é ligeira e não causa perda de consciência."
+        },
+        {
+          "text": "> 6000 m",
+          "correct": true
+        }
+      ],
+      "explanation": "Numa exposição aguda sem aclimatação, acima de cerca de 6000 m a PaO₂ cai para valores que comprometem a oxigenação cerebral e o tempo de consciência útil diminui para poucos minutos. Abaixo dos 3000 m os sintomas são ligeiros.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 6"
+    },
+    {
+      "id": "fpa-0007",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/rim"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes é uma causa de osteodistrofia renal?",
+      "choices": [
+        {
+          "text": "Hipoparatiroidismo",
+          "correct": false,
+          "why": "Na doença renal crónica há hiperparatiroidismo secundário, não hipoparatiroidismo."
+        },
+        {
+          "text": "Hipofosfatemia",
+          "correct": false,
+          "why": "A doença renal crónica cursa com retenção de fósforo (hiperfosfatemia)."
+        },
+        {
+          "text": "Hipercalcemia",
+          "correct": false,
+          "why": "Há tendência para hipocalcemia, que estimula a PTH."
+        },
+        {
+          "text": "Alcalose metabólica",
+          "correct": false,
+          "why": "A doença renal crónica cursa com acidose metabólica, que agrava a lesão óssea."
+        },
+        {
+          "text": "Diminuição da vitamina D",
+          "correct": true
+        }
+      ],
+      "explanation": "O rim doente produz menos calcitriol (1,25-(OH)₂-vitamina D), o que reduz a absorção de cálcio, provoca hipocalcemia e hiperparatiroidismo secundário. Com a hiperfosfatemia e a acidose, isto origina a osteodistrofia renal.",
+      "reasoning": "↓ massa renal → ↓ 1α-hidroxilase → ↓ calcitriol + ↑ fósforo → hipocalcemia → ↑ PTH → osteodistrofia",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 7"
+    },
+    {
+      "id": "fpa-0008",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/rim"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes é a consequência **MENOS** provável de uma lesão renal aguda?",
+      "choices": [
+        {
+          "text": "Edema",
+          "correct": false,
+          "why": "A retenção de sódio e água é frequente quando há oligúria."
+        },
+        {
+          "text": "Fadiga",
+          "correct": false,
+          "why": "A uremia e a anemia causam fadiga."
+        },
+        {
+          "text": "Arritmias",
+          "correct": false,
+          "why": "A hipercaliemia por menor excreção de K⁺ pode causar arritmias graves."
+        },
+        {
+          "text": "Hálito cetónico",
+          "correct": true
+        },
+        {
+          "text": "Náuseas",
+          "correct": false,
+          "why": "A acumulação de toxinas urémicas causa náuseas e vómitos."
+        }
+      ],
+      "explanation": "Na lesão renal aguda acumulam-se água, sódio, potássio e toxinas urémicas, com edema, arritmias, náuseas e fadiga. O hálito da uremia é amoniacal (fetor urémico); o hálito cetónico é próprio da cetoacidose, por exemplo diabética.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 8"
+    },
+    {
+      "id": "fpa-0009",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "expressoes-gerais/stress-oxidativo"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Qual é o fator de transcrição mais importante na defesa celular contra os poluentes?",
+      "choices": [
+        {
+          "text": "NF-κB",
+          "correct": false,
+          "why": "É um fator de transcrição pró-inflamatório ativado pelo stress oxidativo, não o principal efetor antioxidante."
+        },
+        {
+          "text": "β-catenina",
+          "correct": false,
+          "why": "Pertence à via Wnt, ligada à proliferação e diferenciação celular."
+        },
+        {
+          "text": "FOXD",
+          "correct": false,
+          "why": "Não é o regulador central da resposta antioxidante."
+        },
+        {
+          "text": "GATA3",
+          "correct": false,
+          "why": "Regula a diferenciação dos linfócitos Th2."
+        },
+        {
+          "text": "Nrf2-ARE",
+          "correct": true
+        }
+      ],
+      "explanation": "O Nrf2, libertado da Keap1 em stress oxidativo, liga-se ao elemento de resposta antioxidante (ARE) e induz enzimas de fase II e antioxidantes (NQO1, heme-oxigenase, glutationa transferase). É a principal via de defesa contra os oxidantes dos poluentes.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 9"
+    },
+    {
+      "id": "fpa-0010",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "expressoes-gerais/stress-oxidativo"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Porque é que as crianças são mais suscetíveis aos efeitos da poluição?",
+      "choices": [
+        {
+          "text": "Porque frequentam o infantário",
+          "correct": false,
+          "why": "É um fator de exposição a infeções, não explica a maior suscetibilidade aos poluentes."
+        },
+        {
+          "text": "Por imaturidade das enzimas antioxidantes",
+          "correct": true
+        },
+        {
+          "text": "Porque passam mais tempo em espaços interiores",
+          "correct": false,
+          "why": "Não é a explicação biológica da maior vulnerabilidade."
+        },
+        {
+          "text": "Por tabagismo passivo",
+          "correct": false,
+          "why": "É uma fonte de exposição, não a razão da maior suscetibilidade."
+        },
+        {
+          "text": "Porque adoecem mais vezes",
+          "correct": false,
+          "why": "É uma consequência, não a causa da vulnerabilidade."
+        }
+      ],
+      "explanation": "Nas crianças os sistemas de defesa antioxidante (enzimáticos e não enzimáticos) ainda não estão maduros e a ventilação por kg de peso é maior. Por isso a mesma exposição causa mais stress oxidativo e lesão das vias aéreas.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 10"
+    },
+    {
+      "id": "fpa-0011",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/endocrino"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes alterações do eixo hipotálamo-hipófise pode levar ao aparecimento de diabetes?",
+      "choices": [
+        {
+          "text": "Tumor produtor de GH",
+          "correct": true
+        },
+        {
+          "text": "Pan-hipopituitarismo",
+          "correct": false,
+          "why": "O défice de GH e de ACTH tende a causar hipoglicemia, não diabetes."
+        },
+        {
+          "text": "Prolactinoma",
+          "correct": false,
+          "why": "A prolactina não tem efeito diabetogénico relevante."
+        },
+        {
+          "text": "Défice isolado de ACTH",
+          "correct": false,
+          "why": "O défice de cortisol tende a causar hipoglicemia."
+        },
+        {
+          "text": "Défice isolado de GH",
+          "correct": false,
+          "why": "A falta de GH reduz a contrarregulação e favorece a hipoglicemia."
+        }
+      ],
+      "explanation": "A GH é uma hormona contrarreguladora com efeito anti-insulínico: aumenta a gliconeogénese e a lipólise e reduz a captação periférica de glicose. O seu excesso (acromegalia) causa intolerância à glicose ou diabetes. Os défices hormonais hipofisários causam, pelo contrário, tendência para hipoglicemia.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 11"
+    },
+    {
+      "id": "fpa-0012",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/endocrino"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes situações está associada à terapêutica prolongada com glucocorticoides exógenos?",
+      "choices": [
+        {
+          "text": "Síndrome de Cushing",
+          "correct": true
+        },
+        {
+          "text": "Doença de Addison",
+          "correct": false,
+          "why": "É a insuficiência suprarrenal primária, por destruição do córtex suprarrenal."
+        },
+        {
+          "text": "Crise suprarrenal",
+          "correct": false,
+          "why": "Surge sobretudo na suspensão abrupta da terapêutica, não durante o seu uso prolongado."
+        },
+        {
+          "text": "Hiperaldosteronismo primário",
+          "correct": false,
+          "why": "Resulta de produção autónoma de aldosterona pela suprarrenal."
+        },
+        {
+          "text": "Hipertiroidismo",
+          "correct": false,
+          "why": "Não é consequência da corticoterapia."
+        }
+      ],
+      "explanation": "O excesso crónico de glucocorticoides, seja endógeno ou exógeno, causa síndrome de Cushing; a causa iatrogénica é a mais frequente. A corticoterapia prolongada suprime o eixo HPA, e a crise suprarrenal surge se for suspensa bruscamente.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 13"
+    },
+    {
+      "id": "fpa-0013",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "expressoes-gerais/febre"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Em relação à hipertermia maligna, qual das seguintes afirmações é verdadeira?",
+      "choices": [
+        {
+          "text": "É muito frequente",
+          "correct": false,
+          "why": "É uma doença farmacogenética rara."
+        },
+        {
+          "text": "Está associada a infeções",
+          "correct": false,
+          "why": "É desencadeada por anestésicos voláteis e succinilcolina, não por infeções."
+        },
+        {
+          "text": "Cursa com alcalose",
+          "correct": false,
+          "why": "Há acidose metabólica e respiratória por hipermetabolismo muscular."
+        },
+        {
+          "text": "Deve-se a um defeito no recetor da rianodina",
+          "correct": true
+        },
+        {
+          "text": "Tem como mecanismo a coagulação intravascular disseminada",
+          "correct": false,
+          "why": "A CID pode surgir como complicação tardia, mas não é o mecanismo da doença."
+        }
+      ],
+      "explanation": "Na hipertermia maligna, uma mutação no recetor da rianodina (RYR1) do músculo esquelético provoca libertação maciça de cálcio do retículo sarcoplasmático quando exposto a anestésicos voláteis ou succinilcolina. Isso gera contratura, hipermetabolismo, hipertermia e acidose.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 14"
+    },
+    {
+      "id": "fpa-0014",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "expressoes-gerais/febre"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Onde se localiza o centro termorregulador responsável pela febre?",
+      "choices": [
+        {
+          "text": "Córtex cerebral",
+          "correct": false,
+          "why": "Participa no comportamento termorregulador, mas não é o termóstato."
+        },
+        {
+          "text": "Tálamo",
+          "correct": false,
+          "why": "É uma estação de relevo sensitivo, não o centro termorregulador."
+        },
+        {
+          "text": "Hipotálamo",
+          "correct": true
+        },
+        {
+          "text": "Hipófise",
+          "correct": false,
+          "why": "É uma glândula endócrina, não regula o set-point térmico."
+        },
+        {
+          "text": "Substância reticular ventral",
+          "correct": false,
+          "why": "Não integra a termorregulação."
+        }
+      ],
+      "explanation": "O centro termorregulador situa-se no hipotálamo (área pré-ótica do hipotálamo anterior). Na febre, a PGE₂ produzida em resposta aos pirógenos atua aí e eleva o set-point.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 15"
+    },
+    {
+      "id": "fpa-0015",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/endocrino"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "case": "Uma mulher de 22 anos, professora, recorre ao médico por astenia. Refere aumento de 8 kg de peso nos últimos meses e obstipação.",
+      "prompt": "Que alterações são de esperar nas análises séricas desta doente?",
+      "choices": [
+        {
+          "text": "TSH e T4 livre aumentadas",
+          "correct": false,
+          "why": "Sugere hipertiroidismo central ou resistência às hormonas tiroideias, com quadro de hipermetabolismo."
+        },
+        {
+          "text": "TSH aumentada e T4 livre diminuída",
+          "correct": true
+        },
+        {
+          "text": "TSH e T4 livre diminuídas",
+          "correct": false,
+          "why": "Corresponde a hipotiroidismo central, muito menos frequente que o primário."
+        },
+        {
+          "text": "ACTH e cortisol diminuídos",
+          "correct": false,
+          "why": "A insuficiência suprarrenal secundária causa perda, e não ganho, de peso."
+        },
+        {
+          "text": "ACTH aumentada e cortisol diminuído",
+          "correct": false,
+          "why": "A doença de Addison causa emagrecimento e hiperpigmentação."
+        }
+      ],
+      "explanation": "Astenia, aumento de peso e obstipação numa mulher jovem sugerem hipotiroidismo. A forma mais frequente é a primária (por exemplo, tiroidite de Hashimoto): a T4 livre baixa e a TSH sobe por perda do feedback negativo.",
+      "reasoning": "Hipotiroidismo primário → ↓ T4L → perda do feedback negativo → ↑ TSH",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 16"
+    },
+    {
+      "id": "fpa-0016",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "circulatorio/choque"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Qual dos seguintes pode ser causa de choque obstrutivo?",
+      "choices": [
+        {
+          "text": "Embolia pulmonar maciça",
+          "correct": true
+        },
+        {
+          "text": "Hemorragia digestiva alta",
+          "correct": false,
+          "why": "Causa choque hipovolémico."
+        },
+        {
+          "text": "Enfarte agudo do miocárdio extenso",
+          "correct": false,
+          "why": "Causa choque cardiogénico, por falência da bomba."
+        },
+        {
+          "text": "Sépsis por bacilos Gram-negativos",
+          "correct": false,
+          "why": "Causa choque distributivo."
+        },
+        {
+          "text": "Anafilaxia",
+          "correct": false,
+          "why": "Causa choque distributivo, por vasodilatação e aumento da permeabilidade."
+        }
+      ],
+      "explanation": "O choque obstrutivo resulta de um obstáculo mecânico ao fluxo ou ao enchimento cardíaco: embolia pulmonar maciça, tamponamento cardíaco ou pneumotórax hipertensivo. A embolia aumenta subitamente a pós-carga do ventrículo direito e reduz o enchimento do esquerdo.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 17"
+    },
+    {
+      "id": "fpa-0017",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/exercicio-mergulho"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Em relação às alterações cardíacas induzidas pelo exercício, qual das seguintes afirmações é verdadeira?",
+      "choices": [
+        {
+          "text": "Os atletas do sexo masculino e de raça negra têm maior hipertrofia ventricular esquerda",
+          "correct": true
+        },
+        {
+          "text": "As adaptações fisiológicas ao exercício causam alterações no ECG semelhantes às patológicas, o que leva a muitos falsos-negativos",
+          "correct": false,
+          "why": "Alterações fisiológicas que imitam doença geram falsos-positivos, não falsos-negativos."
+        },
+        {
+          "text": "O exercício dinâmico leva a hipertrofia excêntrica por sobrecarga de pressão",
+          "correct": false,
+          "why": "A hipertrofia excêntrica do exercício dinâmico deve-se a sobrecarga de volume."
+        },
+        {
+          "text": "O exercício estático (isométrico) leva a hipertrofia excêntrica por sobrecarga de volume",
+          "correct": false,
+          "why": "O exercício estático impõe sobrecarga de pressão e tende a hipertrofia concêntrica."
+        },
+        {
+          "text": "A bradicardia sinusal do atleta resulta sobretudo do aumento do tónus simpático",
+          "correct": false,
+          "why": "A bradicardia do atleta deve-se ao aumento do tónus vagal."
+        }
+      ],
+      "explanation": "A magnitude da remodelagem cardíaca do atleta depende do sexo, da etnia, da superfície corporal e do tipo de desporto; é maior nos homens e nos atletas de raça negra. O exercício dinâmico impõe sobrecarga de volume (hipertrofia excêntrica) e o estático sobrecarga de pressão (hipertrofia concêntrica).",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 18"
+    },
+    {
+      "id": "fpa-0018",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/exercicio-mergulho"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Qual é a principal causa de morte súbita em atletas veteranos (mais de 35 anos)?",
+      "choices": [
+        {
+          "text": "Cardiomiopatia hipertrófica",
+          "correct": false,
+          "why": "É a principal causa em atletas jovens, com menos de 35 anos."
+        },
+        {
+          "text": "Cardiomiopatia dilatada",
+          "correct": false,
+          "why": "É uma causa rara de morte súbita no desporto."
+        },
+        {
+          "text": "Doença coronária",
+          "correct": true
+        },
+        {
+          "text": "Síndrome de Brugada",
+          "correct": false,
+          "why": "É uma canalopatia rara, mais relevante em jovens."
+        },
+        {
+          "text": "Síndrome de QT longo",
+          "correct": false,
+          "why": "É uma canalopatia que se manifesta sobretudo em jovens."
+        }
+      ],
+      "explanation": "Acima dos 35 anos, a doença aterosclerótica coronária causa a grande maioria das mortes súbitas associadas ao desporto. Nos atletas jovens predominam as doenças estruturais hereditárias (cardiomiopatia hipertrófica, cardiomiopatia arritmogénica) e as canalopatias.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 19"
+    },
+    {
+      "id": "fpa-0019",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "circulatorio/avaliacao-cardiaca"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes situações leva a desvio esquerdo do eixo elétrico do QRS no ECG?",
+      "choices": [
+        {
+          "text": "Hemibloqueio posterior esquerdo",
+          "correct": false,
+          "why": "Desvia o eixo para a direita."
+        },
+        {
+          "text": "Enfarte da parede inferior",
+          "correct": true
+        },
+        {
+          "text": "Diabetes",
+          "correct": false,
+          "why": "Não altera por si o eixo elétrico."
+        },
+        {
+          "text": "Hipertensão pulmonar",
+          "correct": false,
+          "why": "Sobrecarrega o ventrículo direito e desvia o eixo para a direita."
+        },
+        {
+          "text": "Tromboembolismo pulmonar",
+          "correct": false,
+          "why": "A sobrecarga aguda do ventrículo direito tende a desviar o eixo para a direita."
+        }
+      ],
+      "explanation": "A perda de forças elétricas inferiores (ondas Q em DII, DIII e aVF) após enfarte inferior faz predominar as forças superiores, desviando o eixo para a esquerda. O hemibloqueio anterior esquerdo e a hipertrofia ventricular esquerda são outras causas; as sobrecargas direitas desviam-no para a direita.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 20"
+    },
+    {
+      "id": "fpa-0020",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/rim"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "A partir de que débito urinário se define poliúria no adulto?",
+      "choices": [
+        {
+          "text": "> 4000 mL/24 h",
+          "correct": false,
+          "why": "Valor demasiado alto; a poliúria começa abaixo deste débito."
+        },
+        {
+          "text": "> 3000 mL/24 h",
+          "correct": true
+        },
+        {
+          "text": "> 2000 mL/24 h",
+          "correct": false,
+          "why": "Ainda está dentro do intervalo considerado normal."
+        },
+        {
+          "text": "> 6000 mL/24 h",
+          "correct": false,
+          "why": "Valor demasiado alto; corresponde a poliúria já muito acentuada."
+        },
+        {
+          "text": "> 1500 mL/24 h",
+          "correct": false,
+          "why": "Corresponde a uma diurese normal."
+        }
+      ],
+      "explanation": "Define-se poliúria no adulto como débito urinário superior a 3 L/24 h (cerca de 40–50 mL/kg/dia). Deve distinguir-se da polaquiúria, que é o aumento da frequência das micções sem aumento do volume total.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 21"
+    },
+    {
+      "id": "fpa-0021",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "expressoes-gerais/envelhecimento"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "O estado energético dos idosos pode ser avaliado de todas as seguintes formas, **EXCETO**:",
+      "choices": [
+        {
+          "text": "Perguntas sobre a tolerância ao esforço",
+          "correct": false,
+          "why": "Avalia de forma indireta a capacidade funcional e energética."
+        },
+        {
+          "text": "Perguntas sobre dor ao realizar atividades diárias",
+          "correct": true
+        },
+        {
+          "text": "Consumo máximo de oxigénio",
+          "correct": false,
+          "why": "É a medida objetiva da capacidade aeróbia."
+        },
+        {
+          "text": "Medição direta durante a realização de uma atividade",
+          "correct": false,
+          "why": "As medições objetivas de atividades físicas são válidas."
+        },
+        {
+          "text": "Consumo de oxigénio em repouso",
+          "correct": false,
+          "why": "Reflete o gasto energético basal."
+        }
+      ],
+      "explanation": "A avaliação clínica do estado energético do idoso usa medidas de consumo de O₂ (em repouso e máximo), medições objetivas de atividades físicas e perguntas sobre tolerância ao esforço. A dor nas atividades diárias reflete sobretudo doença osteoarticular, não a reserva energética.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 22"
+    },
+    {
+      "id": "fpa-0022",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "circulatorio/insuficiencia-cardiaca"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Sobre o débito cardíaco, qual das seguintes afirmações é verdadeira?",
+      "choices": [
+        {
+          "text": "A lei de Laplace relaciona a pré-carga com a contratilidade",
+          "correct": false,
+          "why": "A lei de Laplace relaciona a tensão da parede com a pressão, o raio e a espessura."
+        },
+        {
+          "text": "Segundo a lei de Frank-Starling, até certo limite, quanto maior o comprimento dos miócitos, maior a força de contração",
+          "correct": true
+        },
+        {
+          "text": "O débito cardíaco é o produto do volume sistólico pela frequência respiratória",
+          "correct": false,
+          "why": "É o produto do volume sistólico pela frequência cardíaca."
+        },
+        {
+          "text": "A pós-carga do ventrículo esquerdo é influenciada pela hipertensão pulmonar",
+          "correct": false,
+          "why": "A hipertensão pulmonar aumenta a pós-carga do ventrículo direito."
+        },
+        {
+          "text": "Segundo a lei de Laplace, a tensão da parede é diretamente proporcional à espessura da parede",
+          "correct": false,
+          "why": "A tensão é inversamente proporcional à espessura (T = P × r / 2h)."
+        }
+      ],
+      "explanation": "Pela lei de Frank-Starling, o aumento do volume telediastólico estira os sarcómeros até um comprimento ótimo e aumenta a força de contração e o volume sistólico. Pela lei de Laplace, a tensão parietal aumenta com a pressão e o raio e diminui com a espessura, o que explica a hipertrofia como compensação.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 25"
+    },
+    {
+      "id": "fpa-0023",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "sangue/anemia-policitemia"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Sobre os eritrócitos, qual das seguintes afirmações é **FALSA**?",
+      "choices": [
+        {
+          "text": "O seu tempo de vida é de 100 a 120 dias",
+          "correct": false,
+          "why": "É verdadeira: ao fim desse tempo são removidos pelo baço."
+        },
+        {
+          "text": "Os eritrócitos jovens têm um sistema enzimático mais complexo",
+          "correct": false,
+          "why": "É verdadeira: os reticulócitos ainda têm ribossomas e maior atividade enzimática."
+        },
+        {
+          "text": "O pronormoblasto é a primeira célula precursora identificável dos eritrócitos",
+          "correct": false,
+          "why": "É verdadeira: é o primeiro precursor morfologicamente reconhecível."
+        },
+        {
+          "text": "A eritropoietina é produzida nas células peritubulares renais",
+          "correct": false,
+          "why": "É verdadeira: as células intersticiais peritubulares do córtex renal produzem a EPO."
+        },
+        {
+          "text": "São células com 8 µm de diâmetro, anucleadas, discoides e rígidas",
+          "correct": true
+        }
+      ],
+      "explanation": "O eritrócito maduro é um disco bicôncavo anucleado com cerca de 8 µm que tem de ser muito deformável para atravessar capilares de 3 µm. A perda de deformabilidade (esferocitose, drepanocitose) leva à sua destruição precoce no baço.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 26"
+    },
+    {
+      "id": "fpa-0024",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/rim"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Relativamente ao equilíbrio ácido-base, qual das seguintes afirmações é **FALSA**?",
+      "choices": [
+        {
+          "text": "O pH de uma solução corresponde ao logaritmo negativo de base 10 da concentração de hidrogeniões",
+          "correct": false,
+          "why": "É verdadeira: é a definição de pH."
+        },
+        {
+          "text": "O pH arterial normal está entre 7,35 e 7,45",
+          "correct": false,
+          "why": "É verdadeira: é o intervalo normal."
+        },
+        {
+          "text": "Uma base é uma substância que pode receber iões hidrogénio",
+          "correct": false,
+          "why": "É verdadeira: é a definição de base de Brønsted."
+        },
+        {
+          "text": "O ácido sulfúrico é um produto do metabolismo normal no ser humano",
+          "correct": false,
+          "why": "É verdadeira: resulta do metabolismo dos aminoácidos sulfurados."
+        },
+        {
+          "text": "A maioria dos ácidos produzidos no organismo são não voláteis",
+          "correct": true
+        }
+      ],
+      "explanation": "A maior parte da carga ácida diária é volátil: cerca de 15 000 mmol de CO₂, eliminados pelo pulmão. Os ácidos não voláteis (sulfúrico, fosfórico, orgânicos) são apenas 50–100 mEq/dia e são excretados pelo rim.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 27"
+    },
+    {
+      "id": "fpa-0025",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "respiratorio/dpoc"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Quais são os critérios espirométricos de DPOC?",
+      "choices": [
+        {
+          "text": "FEV1 < 80% do previsto",
+          "correct": false,
+          "why": "O FEV1 isolado avalia gravidade, não define obstrução."
+        },
+        {
+          "text": "FEV1 < 80% do previsto e FEV1/FVC < 70% após broncodilatação",
+          "correct": true
+        },
+        {
+          "text": "FEV1 < 70% do previsto e FEV1/FVC < 80% após broncodilatação",
+          "correct": false,
+          "why": "Os valores de corte estão trocados."
+        },
+        {
+          "text": "FVC < 80% do previsto com FEV1/FVC normal",
+          "correct": false,
+          "why": "Este padrão sugere restrição, não obstrução."
+        },
+        {
+          "text": "Aumento do FEV1 > 12% e > 200 mL após broncodilatação",
+          "correct": false,
+          "why": "Define resposta broncodilatadora significativa, típica da asma."
+        }
+      ],
+      "explanation": "A DPOC exige obstrução persistente: relação FEV1/FVC < 0,70 após broncodilatador. O FEV1 em percentagem do previsto classifica depois a gravidade (GOLD 1–4).",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 29"
+    },
+    {
+      "id": "fpa-0026",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "respiratorio/insuficiencia-respiratoria"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "A hipóxia estagnante deve-se a:",
+      "choices": [
+        {
+          "text": "Insuficiência respiratória",
+          "correct": false,
+          "why": "Causa hipóxia hipoxémica."
+        },
+        {
+          "text": "Distúrbio do transporte de oxigénio",
+          "correct": false,
+          "why": "Corresponde à hipóxia anémica (por exemplo, anemia ou intoxicação por CO)."
+        },
+        {
+          "text": "Distúrbio circulatório",
+          "correct": true
+        },
+        {
+          "text": "Deficiência na utilização de oxigénio",
+          "correct": false,
+          "why": "Corresponde à hipóxia citotóxica (por exemplo, intoxicação por cianeto)."
+        },
+        {
+          "text": "Deficiência de oxigénio no sangue arterial",
+          "correct": false,
+          "why": "Define a hipóxia hipoxémica."
+        }
+      ],
+      "explanation": "Na hipóxia estagnante (circulatória) o sangue arterial está bem oxigenado, mas o fluxo aos tecidos é insuficiente, como no choque, na insuficiência cardíaca ou na isquemia local. A extração de O₂ aumenta e a diferença arteriovenosa alarga.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 30"
+    },
+    {
+      "id": "fpa-0027",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/digestivo"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Na pancreatite crónica sem função exócrina, manifestada por esteatorreia, qual é a enzima em falta no lúmen intestinal responsável por esse sinal?",
+      "choices": [
+        {
+          "text": "Amilase",
+          "correct": false,
+          "why": "A sua falta afeta a digestão do amido, não causa esteatorreia."
+        },
+        {
+          "text": "Tripsina",
+          "correct": false,
+          "why": "A sua falta causa má digestão proteica (creatorreia)."
+        },
+        {
+          "text": "Lipase",
+          "correct": true
+        },
+        {
+          "text": "Protease",
+          "correct": false,
+          "why": "As proteases digerem proteínas, não gorduras."
+        },
+        {
+          "text": "Lactase",
+          "correct": false,
+          "why": "É uma enzima da bordadura em escova intestinal, não pancreática."
+        }
+      ],
+      "explanation": "A esteatorreia traduz má digestão das gorduras por falta de lipase pancreática. Só surge quando a secreção de lipase cai abaixo de cerca de 10% do normal, por isso é uma manifestação tardia da insuficiência pancreática.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 32"
+    },
+    {
+      "id": "fpa-0028",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/endocrino"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes pode ser causa de hiperaldosteronismo primário?",
+      "choices": [
+        {
+          "text": "Adenoma do córtex suprarrenal",
+          "correct": true
+        },
+        {
+          "text": "Tumor secretor de catecolaminas",
+          "correct": false,
+          "why": "O feocromocitoma é da medula suprarrenal e secreta catecolaminas."
+        },
+        {
+          "text": "Estenose da artéria renal",
+          "correct": false,
+          "why": "Causa hiperaldosteronismo secundário, com renina elevada."
+        },
+        {
+          "text": "Insuficiência cardíaca congestiva",
+          "correct": false,
+          "why": "Ativa o sistema renina-angiotensina e causa hiperaldosteronismo secundário."
+        },
+        {
+          "text": "Tumor hipofisário secretor de ACTH",
+          "correct": false,
+          "why": "Causa doença de Cushing, com excesso de cortisol."
+        }
+      ],
+      "explanation": "No hiperaldosteronismo primário a aldosterona é produzida de forma autónoma pela zona glomerulosa (adenoma produtor de aldosterona ou hiperplasia bilateral), com renina suprimida. Nas formas secundárias a aldosterona sobe por ativação da renina.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 33"
+    },
+    {
+      "id": "fpa-0029",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/digestivo"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Na má absorção intestinal causada por insuficiência pancreática, qual das seguintes afirmações é correta?",
+      "choices": [
+        {
+          "text": "É secundária à insuficiência biliar",
+          "correct": false,
+          "why": "A insuficiência biliar é uma causa diferente de má absorção de gorduras."
+        },
+        {
+          "text": "Afeta predominantemente a absorção dos hidratos de carbono",
+          "correct": false,
+          "why": "Afeta sobretudo a digestão das gorduras."
+        },
+        {
+          "text": "Ocorre porque não se formam micelas",
+          "correct": false,
+          "why": "A falta de micelas é o mecanismo da insuficiência biliar."
+        },
+        {
+          "text": "Manifesta-se por esteatorreia",
+          "correct": true
+        },
+        {
+          "text": "A diabetes mellitus está sempre presente",
+          "correct": false,
+          "why": "Pode surgir, mas não está sempre presente."
+        }
+      ],
+      "explanation": "A falta de lipase pancreática impede a digestão dos triglicerídeos, pelo que as gorduras passam para as fezes (esteatorreia). Na insuficiência biliar a lipólise ocorre, mas falham as micelas necessárias à absorção.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 34"
+    },
+    {
+      "id": "fpa-0030",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/rim"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Sobre o mecanismo do edema na síndrome nefrótica, qual das seguintes afirmações é correta?",
+      "choices": [
+        {
+          "text": "A hipoalbuminemia não é relevante",
+          "correct": false,
+          "why": "A baixa pressão oncótica contribui para o edema."
+        },
+        {
+          "text": "Depende apenas da hipoalbuminemia",
+          "correct": false,
+          "why": "A retenção renal primária de sódio também tem um papel central."
+        },
+        {
+          "text": "Depende apenas da retenção de sódio",
+          "correct": false,
+          "why": "A hipoalbuminemia também contribui."
+        },
+        {
+          "text": "Depende principalmente da retenção de sódio, mas também da hipoalbuminemia",
+          "correct": true
+        },
+        {
+          "text": "Depende sobretudo do aumento da pressão hidrostática capilar por insuficiência cardíaca",
+          "correct": false,
+          "why": "A insuficiência cardíaca não faz parte da síndrome nefrótica."
+        }
+      ],
+      "explanation": "Na síndrome nefrótica coexistem a retenção renal primária de Na⁺ no tubo coletor (teoria overfill) e a queda da pressão oncótica por hipoalbuminemia (teoria underfill). A retenção de sódio é considerada o mecanismo predominante na maioria dos doentes.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 35"
+    },
+    {
+      "id": "fpa-0031",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "fora-programa/rim"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Qual é a principal causa de doença renal crónica?",
+      "choices": [
+        {
+          "text": "Litíase renal",
+          "correct": false,
+          "why": "É uma causa pouco frequente de doença renal crónica."
+        },
+        {
+          "text": "Hipertensão arterial",
+          "correct": false,
+          "why": "É a segunda causa mais frequente."
+        },
+        {
+          "text": "Diabetes mellitus",
+          "correct": true
+        },
+        {
+          "text": "Glomerulonefrite",
+          "correct": false,
+          "why": "É uma causa importante, sobretudo em jovens, mas menos frequente."
+        },
+        {
+          "text": "Doença renal poliquística",
+          "correct": false,
+          "why": "É a causa hereditária mais frequente, mas minoritária."
+        }
+      ],
+      "explanation": "A nefropatia diabética é a principal causa de doença renal crónica e de entrada em diálise nos países desenvolvidos, seguida da nefropatia hipertensiva e das glomerulonefrites.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 36"
+    }
+  ]
+}

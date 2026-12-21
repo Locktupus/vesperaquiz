@@ -3,9 +3,10 @@ import { K, layerCard, badge } from '../kumo.js';
 import { accentStyle } from '../color.js';
 import { pageHeader, sectionHead, statCard, list, listRow } from '../components/blocks.js';
 import * as store from '../store.js';
-import { loadCatalog, loadSubject, loadCurriculum } from '../data.js';
+import { loadCatalog, loadSubject, loadCurriculum, mayExist } from '../data.js';
 import { groupSubjects } from '../curriculum.js';
-import { subjectProgress, streakDays, sessionScore, filterQuestions, EMPTY_FILTERS } from '../engine.js';
+import { subjectProgress, streakDays, sessionScore, filterQuestions, dueForecast, dueIds, byPrefix, canonicalOrder, newSeed, weakTopics, EMPTY_FILTERS } from '../engine.js';
+import { startMixed, startWeak, REVIEW_MAX } from './home.js';
 
 export default async function stats(ctx) {
   ctx.setTitle('Estatísticas');
@@ -53,6 +54,35 @@ export default async function stats(ctx) {
     sectionHead({ title: 'Últimas duas semanas', id: 'h-act', icon: 'calendar-check', actions: badge('secondary', plural(total14, 'resposta', 'respostas')) }),
     layerCard({ tag: 'div' }, chart, axis, legend, table)));
 
+  /* revisões dos próximos 7 dias (revisão espaçada) */
+  // Aqui todas as disciplinas estão carregadas: deixa de fora as questões apagadas.
+  const inSubjects = byPrefix(subjects);
+  const exists = (id) => inSubjects(id) && mayExist(id);
+  const ahead = dueForecast(exists);
+  if (ahead.some(Boolean)) {
+    const aMax = Math.max(1, ...ahead);
+    const dayName = (i) => {
+      if (i === 0) return 'Hoje';
+      if (i === 1) return 'Amanhã';
+      const d = new Date(); d.setDate(d.getDate() + i);
+      return d.toLocaleDateString('pt-PT', { weekday: 'short' }).replace('.', '').slice(0, 3);
+    };
+    const due = dueIds(exists);
+    root.append(h('section', { class: 'section', 'aria-labelledby': 'h-ahead' },
+      sectionHead({
+        title: 'Revisões dos próximos dias', id: 'h-ahead', icon: 'calendar-dots',
+        sub: 'Questões que voltam pela revisão espaçada. Hoje inclui as que ficaram para trás.',
+        actions: due.length ? button({ variant: 'secondary', icon: 'play', onclick: () => startMixed(ctx, 'Revisão de hoje', canonicalOrder(due.slice(0, REVIEW_MAX), newSeed())) }, 'Rever hoje') : null,
+      }),
+      layerCard({ tag: 'div' },
+        h('div', { class: 'daychart ahead', 'aria-hidden': 'true' },
+          ahead.map((n, i) => h('div', { class: 'day', title: `${dayName(i)}: ${plural(n, 'questão', 'questões')}` },
+            h('span', { class: 'day-n' }, n ? String(n) : ''), h('i', { style: { height: `${(n / aMax) * 100}%` } })))),
+        h('div', { class: 'daychart-axis ahead', 'aria-hidden': 'true' }, ahead.map((_, i) => h('span', null, dayName(i)))),
+        h('table', { class: 'sr-only' }, h('caption', null, 'Questões a rever em cada um dos próximos 7 dias'),
+          h('tbody', null, ahead.map((n, i) => h('tr', null, h('th', { scope: 'row' }, dayName(i)), h('td', null, plural(n, 'questão', 'questões')))))))));
+  }
+
   /* por ano e semestre, depois por disciplina e tópico */
   let lastGroup = null;
   const groupOf = new Map(groupSubjects(await loadCurriculum(), subjects).flatMap((g) => g.subjects.map((s) => [s.id, g])));
@@ -75,7 +105,9 @@ export default async function stats(ctx) {
     rows.sort((a, b) => a.right / a.seen - b.right / b.seen);
     root.append(h('section', { class: 'subject-stats', 'aria-labelledby': `h-${s.id}`, style: accentStyle(s) },
       sectionHead({ title: h('span', { class: 'title-with-tile' }, subjectTile(s, 'sm'), s.name), id: `h-${s.id}`, sub: 'Do tópico mais fraco para o mais forte. Toque num tópico para rever as que errou.',
-        actions: button({ variant: 'ghost', href: `#/d/${s.id}`, iconEnd: 'caret-right' }, 'Abrir') }),
+        actions: [
+          weakTopics(s).length ? button({ variant: 'secondary', icon: 'target', onclick: () => startWeak(ctx, s, weakTopics(s).map((t) => t.id)) }, 'Treinar pontos fracos') : null,
+          button({ variant: 'ghost', href: `#/d/${s.id}`, iconEnd: 'caret-right' }, 'Abrir')].filter(Boolean) }),
       layerCard({ tag: 'div', bodyClass: 'flush' }, list([
         listRow({ title: 'Respondidas', sub: null, chevron: false, trail: h('span', { class: 'topic-trail' }, bar(p.seen / p.total), badge('secondary', `${p.seen} de ${p.total}`)) }),
         ...rows.map((r) => listRow({

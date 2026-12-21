@@ -1,0 +1,576 @@
+{
+  "title": "Exame de Anatomia Patológica I 2017/18, 2.ª fase (transcrição de memória)",
+  "questions": [
+    {
+      "id": "apa-0278",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/nomenclatura"
+        ],
+        "source": [
+          "exame-1718-2f"
+        ]
+      },
+      "prompt": "Como se pode designar a presença de tecido pancreático normal na parede gástrica? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Coristoma",
+          "correct": true
+        },
+        {
+          "text": "Metástase",
+          "correct": false,
+          "why": "Seria tecido neoplásico disseminado a partir de um tumor."
+        },
+        {
+          "text": "Ectopia (heterotopia)",
+          "correct": true
+        },
+        {
+          "text": "Hamartoma",
+          "correct": false,
+          "why": "É uma massa desorganizada de tecidos próprios do órgão onde se encontra."
+        },
+        {
+          "text": "Metaplasia",
+          "correct": false,
+          "why": "É a substituição de um tipo de células diferenciadas por outro no mesmo local."
+        }
+      ],
+      "explanation": "Um coristoma, ou heterotopia (ectopia), é tecido normal num local anómalo, como pâncreas na parede do estômago. O hamartoma, ao contrário, é uma proliferação desorganizada de tecidos que pertencem ao órgão onde se encontra.",
+      "ref": "Exame 2017/18, 2.ª fase (Compilação de AP, p. 163–165), pergunta 5"
+    },
+    {
+      "id": "apa-0279",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "neoplasias/carcinogenese"
+        ],
+        "source": [
+          "exame-1718-2f"
+        ]
+      },
+      "prompt": "Que vírus está associado ao sarcoma de Kaposi?",
+      "answers": [
+        "HHV-8",
+        "HHV8",
+        "herpesvírus humano 8",
+        "KSHV",
+        "herpes vírus humano tipo 8",
+        "vírus herpes humano 8"
+      ],
+      "reject": [
+        "HHV-6",
+        "HHV-7",
+        "HPV",
+        "HIV"
+      ],
+      "explanation": "O herpesvírus humano 8 (KSHV) infeta as células endoteliais e linfoides e produz proteínas virais (como uma ciclina D e um homólogo do recetor de quimiocinas) que promovem a proliferação. A imunossupressão, sobretudo pelo VIH, favorece o tumor.",
+      "ref": "Exame 2017/18, 2.ª fase (Compilação de AP, p. 163–165), pergunta 7"
+    },
+    {
+      "id": "apa-0280",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/nomenclatura"
+        ],
+        "source": [
+          "exame-1718-2f"
+        ]
+      },
+      "prompt": "Qual dos seguintes **NÃO** é uma neoplasia benigna?",
+      "choices": [
+        {
+          "text": "Hematoma",
+          "correct": true
+        },
+        {
+          "text": "Lipoma",
+          "correct": false,
+          "why": "É uma neoplasia benigna do tecido adiposo."
+        },
+        {
+          "text": "Adenoma",
+          "correct": false,
+          "why": "É uma neoplasia benigna epitelial glandular."
+        },
+        {
+          "text": "Leiomioma",
+          "correct": false,
+          "why": "É uma neoplasia benigna do músculo liso."
+        },
+        {
+          "text": "Papiloma",
+          "correct": false,
+          "why": "É uma neoplasia benigna epitelial com projeções digitiformes."
+        }
+      ],
+      "explanation": "Apesar do sufixo -oma, o hematoma é uma coleção de sangue nos tecidos, não uma neoplasia. O mesmo acontece com o granuloma.",
+      "ref": "Exame 2017/18, 2.ª fase (Compilação de AP, p. 163–165), pergunta 9"
+    },
+    {
+      "id": "apa-0281",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/epidemiologia"
+        ],
+        "source": [
+          "exame-1718-2f"
+        ]
+      },
+      "prompt": "Qual das seguintes neoplasias pode, embora raramente, regredir espontaneamente?",
+      "choices": [
+        {
+          "text": "Melanoma",
+          "correct": true
+        },
+        {
+          "text": "Hepatoblastoma",
+          "correct": false,
+          "why": "Não é conhecido por regredir espontaneamente."
+        },
+        {
+          "text": "Adenocarcinoma do pâncreas",
+          "correct": false,
+          "why": "Não regride espontaneamente."
+        },
+        {
+          "text": "Adenocarcinoma do cólon",
+          "correct": false,
+          "why": "Não regride espontaneamente."
+        },
+        {
+          "text": "Glioblastoma",
+          "correct": false,
+          "why": "Não regride espontaneamente."
+        }
+      ],
+      "explanation": "A regressão espontânea de tumores malignos é rara, mas está descrita sobretudo no melanoma, no neuroblastoma, no carcinoma de células renais e no coriocarcinoma. No melanoma, atribui-se a uma resposta imunitária, e as áreas de regressão veem-se como fibrose com melanófagos.",
+      "ref": "Exame 2017/18, 2.ª fase (Compilação de AP, p. 163–165), pergunta 13"
+    },
+    {
+      "id": "apa-0282",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "inflamacao/padroes"
+        ],
+        "source": [
+          "exame-1718-2f"
+        ]
+      },
+      "prompt": "Como se chama a acumulação de pus na cavidade pleural?",
+      "answers": [
+        "empiema",
+        "empiema pleural",
+        "piotórax"
+      ],
+      "reject": [
+        "enfisema",
+        "hemotórax",
+        "quilotórax"
+      ],
+      "explanation": "O empiema é uma coleção de pus numa cavidade preexistente, como a pleura ou a vesícula. Não confundir com o enfisema, que é a destruição das paredes alveolares.",
+      "ref": "Exame 2017/18, 2.ª fase (Compilação de AP, p. 163–165), pergunta 14"
+    },
+    {
+      "id": "apa-0283",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cronica"
+        ],
+        "source": [
+          "exame-1718-2f"
+        ]
+      },
+      "prompt": "Qual das seguintes doenças apresenta caracteristicamente granulomas?",
+      "choices": [
+        {
+          "text": "Sífilis",
+          "correct": true
+        },
+        {
+          "text": "Colite ulcerosa",
+          "correct": false,
+          "why": "Não tem granulomas, ao contrário da doença de Crohn."
+        },
+        {
+          "text": "Pneumonia lobar",
+          "correct": false,
+          "why": "É uma inflamação aguda supurativa."
+        },
+        {
+          "text": "Apendicite aguda",
+          "correct": false,
+          "why": "É uma inflamação aguda supurativa."
+        },
+        {
+          "text": "Esteatose hepática",
+          "correct": false,
+          "why": "Não é uma doença inflamatória granulomatosa."
+        }
+      ],
+      "explanation": "A sífilis terciária forma gomas, lesões granulomatosas com necrose central. Outras doenças granulomatosas são a tuberculose, a sarcoidose, a doença da arranhadura do gato e a doença de Crohn. A presença de granulomas distingue a doença de Crohn da colite ulcerosa.",
+      "ref": "Exame 2017/18, 2.ª fase (Compilação de AP, p. 163–165), pergunta 15"
+    },
+    {
+      "id": "apa-0284",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/paraneoplasicos"
+        ],
+        "source": [
+          "exame-1718-2f"
+        ]
+      },
+      "prompt": "Que substância está envolvida no desenvolvimento da caquexia neoplásica?",
+      "choices": [
+        {
+          "text": "TNF-α",
+          "correct": true
+        },
+        {
+          "text": "Histamina",
+          "correct": false,
+          "why": "É um mediador vasoativo da inflamação aguda."
+        },
+        {
+          "text": "Bradicinina",
+          "correct": false,
+          "why": "Causa dor e aumento da permeabilidade."
+        },
+        {
+          "text": "Insulina",
+          "correct": false,
+          "why": "É uma hormona anabólica."
+        },
+        {
+          "text": "Tromboxano A2",
+          "correct": false,
+          "why": "Causa vasoconstrição e agregação plaquetária."
+        }
+      ],
+      "explanation": "A caquexia neoplásica resulta de citocinas produzidas pelo tumor e pelos macrófagos, sobretudo o TNF-α e a IL-6, e de fatores tumorais como o fator indutor de proteólise. Estas substâncias causam anorexia, mobilização de gordura e degradação proteica muscular.",
+      "ref": "Exame 2017/18, 2.ª fase (Compilação de AP, p. 163–165), pergunta 16"
+    },
+    {
+      "id": "apa-0285",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/mecanismos"
+        ],
+        "source": [
+          "exame-1718-2f"
+        ]
+      },
+      "prompt": "Qual dos seguintes **NÃO** participa na eliminação das espécies reativas de oxigénio?",
+      "choices": [
+        {
+          "text": "Catalase",
+          "correct": false,
+          "why": "Decompõe o H₂O₂ nos peroxissomas."
+        },
+        {
+          "text": "Glutationa peroxidase",
+          "correct": false,
+          "why": "Reduz o H₂O₂ e os peróxidos lipídicos."
+        },
+        {
+          "text": "Superóxido dismutase",
+          "correct": false,
+          "why": "Converte o superóxido em H₂O₂."
+        },
+        {
+          "text": "Vitamina E",
+          "correct": false,
+          "why": "É um antioxidante lipossolúvel que trava a peroxidação lipídica."
+        },
+        {
+          "text": "Óxido nítrico (NO)",
+          "correct": true
+        }
+      ],
+      "explanation": "As defesas contra os ROS incluem enzimas (SOD, catalase, glutationa peroxidase) e antioxidantes (vitaminas E, C e A, glutationa). O NO não é um antioxidante: ao reagir com o superóxido forma peroxinitrito, um radical lesivo.",
+      "ref": "Exame 2017/18, 2.ª fase (Compilação de AP, p. 163–165), pergunta 18"
+    },
+    {
+      "id": "apa-0286",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/acumulacoes"
+        ],
+        "source": [
+          "exame-1718-2f"
+        ]
+      },
+      "prompt": "Qual das seguintes associações sobre a amiloidose está correta?",
+      "choices": [
+        {
+          "text": "AA – aterosclerose",
+          "correct": false,
+          "why": "A amiloidose AA associa-se a inflamação crónica (artrite reumatoide, infeções crónicas)."
+        },
+        {
+          "text": "AL – mieloma múltiplo",
+          "correct": true
+        },
+        {
+          "text": "ATTR – tuberculose",
+          "correct": false,
+          "why": "A ATTR associa-se a mutações da transtirretina ou à idade (amiloidose senil)."
+        },
+        {
+          "text": "AA – doença de Alzheimer",
+          "correct": false,
+          "why": "Na doença de Alzheimer deposita-se Aβ."
+        },
+        {
+          "text": "AL – artrite reumatoide",
+          "correct": false,
+          "why": "A artrite reumatoide associa-se à amiloidose AA."
+        }
+      ],
+      "explanation": "Na amiloidose AL, os plasmócitos monoclonais (mieloma múltiplo ou gamapatia monoclonal) produzem cadeias leves, sobretudo lambda, que formam as fibrilhas. A AA resulta da SAA na inflamação crónica, e a Aβ da proteína precursora do amiloide no cérebro.",
+      "ref": "Exame 2017/18, 2.ª fase (Compilação de AP, p. 163–165), pergunta 19"
+    },
+    {
+      "id": "apa-0287",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "lesao/calcificacao"
+        ],
+        "source": [
+          "exame-1718-2f"
+        ]
+      },
+      "prompt": "Os corpos psamomatosos são um exemplo de que tipo de calcificação patológica?",
+      "answers": [
+        "distrófica",
+        "calcificação distrófica"
+      ],
+      "reject": [
+        "metastática",
+        "calcificação metastática"
+      ],
+      "explanation": "Os corpos psamomatosos são calcificações concêntricas e lamelares, que se formam em células tumorais necróticas, sobretudo em neoplasias papilares (carcinoma papilar da tiroide, carcinoma seroso do ovário) e em meningiomas. Ocorrem com calcemia normal, por isso são calcificação distrófica.",
+      "ref": "Exame 2017/18, 2.ª fase (Compilação de AP, p. 163–165), pergunta 20"
+    },
+    {
+      "id": "apa-0288",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/embolia"
+        ],
+        "source": [
+          "exame-1718-2f"
+        ]
+      },
+      "prompt": "Qual dos seguintes fatores está envolvido na etiopatogenia da tromboembolia pulmonar?",
+      "choices": [
+        {
+          "text": "Hipertensão arterial",
+          "correct": false,
+          "why": "Não é um fator de risco de trombose venosa."
+        },
+        {
+          "text": "Amputação abdominoperineal",
+          "correct": true
+        },
+        {
+          "text": "Fibrilhação auricular",
+          "correct": false,
+          "why": "Os trombos formam-se sobretudo na aurícula esquerda e embolizam para a circulação sistémica."
+        },
+        {
+          "text": "Hipercolesterolemia",
+          "correct": false,
+          "why": "Associa-se a aterosclerose, não a trombose venosa."
+        },
+        {
+          "text": "Anemia",
+          "correct": false,
+          "why": "Não é um fator de risco de trombose venosa."
+        }
+      ],
+      "explanation": "A tromboembolia pulmonar resulta quase sempre de trombose venosa profunda. A grande cirurgia abdominal e pélvica, como a amputação abdominoperineal do reto, é um fator de risco importante: imobilização, lesão vascular, neoplasia e estado pró-trombótico pós-operatório.",
+      "ref": "Exame 2017/18, 2.ª fase (Compilação de AP, p. 163–165), pergunta 21"
+    },
+    {
+      "id": "apa-0289",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/acumulacoes"
+        ],
+        "source": [
+          "exame-1718-2f"
+        ]
+      },
+      "prompt": "Em relação à hemossiderose, qual das seguintes afirmações é verdadeira?",
+      "choices": [
+        {
+          "text": "É sempre uma doença sistémica",
+          "correct": false,
+          "why": "Pode ser localizada, como num hematoma."
+        },
+        {
+          "text": "O hematoma não é uma lesão associada",
+          "correct": false,
+          "why": "O hematoma é o exemplo clássico de hemossiderose localizada."
+        },
+        {
+          "text": "As formas hereditárias apresentam lesões nos hepatócitos",
+          "correct": true
+        },
+        {
+          "text": "Na hemossiderose localizada, o ferro acumula-se nos hepatócitos",
+          "correct": false,
+          "why": "Acumula-se nos macrófagos do local da hemorragia."
+        },
+        {
+          "text": "A hemossiderina não cora com azul da Prússia",
+          "correct": false,
+          "why": "Cora com azul da Prússia (Perls)."
+        }
+      ],
+      "explanation": "Na hemocromatose hereditária, a absorção intestinal excessiva de ferro deposita-o sobretudo nos hepatócitos e noutras células parenquimatosas (pâncreas, coração), causando lesão e fibrose. Na hemossiderose secundária a transfusões ou hemólise, o ferro fica inicialmente nos macrófagos.",
+      "ref": "Exame 2017/18, 2.ª fase (Compilação de AP, p. 163–165), pergunta 22"
+    },
+    {
+      "id": "apa-0290",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/padroes"
+        ],
+        "source": [
+          "exame-1718-2f"
+        ]
+      },
+      "case": "Um jovem toxicodependente tem uma bacteriemia por bactérias Gram positivas e duas lesões nos gânglios da base, amarelo-esverdeadas e encapsuladas.",
+      "prompt": "Qual é o processo?",
+      "choices": [
+        {
+          "text": "Necrose fibrinoide",
+          "correct": false,
+          "why": "Ocorre na parede dos vasos."
+        },
+        {
+          "text": "Gliose reativa",
+          "correct": false,
+          "why": "É a cicatriz glial, sem conteúdo purulento."
+        },
+        {
+          "text": "Inflamação granulomatosa",
+          "correct": false,
+          "why": "Seria típica de micobactérias ou fungos."
+        },
+        {
+          "text": "Abcessos",
+          "correct": true
+        },
+        {
+          "text": "Necrose de coagulação",
+          "correct": false,
+          "why": "Não é o padrão do SNC nem de uma infeção piogénica."
+        }
+      ],
+      "explanation": "Nos utilizadores de drogas intravenosas, a bacteriemia e a endocardite por *Staphylococcus aureus* causam êmbolos sépticos. No cérebro formam abcessos: lesões com pus amarelo-esverdeado (necrose de liquefação) rodeadas por uma cápsula de tecido de granulação e gliose.",
+      "ref": "Exame 2017/18, 2.ª fase (Compilação de AP, p. 163–165), pergunta 23"
+    },
+    {
+      "id": "apa-0291",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/necrose",
+          "lesao/mecanismos"
+        ],
+        "source": [
+          "exame-1718-2f"
+        ]
+      },
+      "prompt": "Qual das seguintes substâncias estará em menor concentração nos hepatócitos que sofreram necrose?",
+      "choices": [
+        {
+          "text": "Ferro",
+          "correct": false,
+          "why": "Não diminui com a necrose."
+        },
+        {
+          "text": "Glicogénio",
+          "correct": true
+        },
+        {
+          "text": "Lactato",
+          "correct": false,
+          "why": "Aumenta, pela glicólise anaeróbia."
+        },
+        {
+          "text": "Sódio",
+          "correct": false,
+          "why": "Aumenta, por falência da bomba de Na⁺/K⁺."
+        },
+        {
+          "text": "Cálcio",
+          "correct": false,
+          "why": "Aumenta e ativa enzimas lesivas."
+        }
+      ],
+      "explanation": "Na lesão hipóxica, a célula recorre à glicólise anaeróbia para produzir ATP e esgota as reservas de glicogénio. Ao mesmo tempo, acumulam-se lactato (acidose), sódio e água (por falência da bomba) e cálcio.",
+      "ref": "Exame 2017/18, 2.ª fase (Compilação de AP, p. 163–165), pergunta 24"
+    },
+    {
+      "id": "apa-0292",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/choque"
+        ],
+        "source": [
+          "exame-1718-2f"
+        ]
+      },
+      "case": "Um doente desenvolve febre alta no pós-operatório e acaba por morrer.",
+      "prompt": "Qual dos seguintes achados de autópsia **NÃO** permite relacionar a morte com uma sépsis?",
+      "choices": [
+        {
+          "text": "Descamação do epitélio tubular renal",
+          "correct": false,
+          "why": "Traduz necrose tubular aguda, frequente no choque séptico."
+        },
+        {
+          "text": "Proteinose alveolar pulmonar",
+          "correct": true
+        },
+        {
+          "text": "Lesão alveolar difusa",
+          "correct": false,
+          "why": "Corresponde à síndrome de dificuldade respiratória aguda da sépsis."
+        },
+        {
+          "text": "Coagulação intravascular disseminada",
+          "correct": false,
+          "why": "É frequente na sépsis."
+        },
+        {
+          "text": "Necrose hemorrágica das suprarrenais",
+          "correct": false,
+          "why": "Ocorre na sépsis grave (síndrome de Waterhouse-Friderichsen)."
+        }
+      ],
+      "explanation": "O choque séptico causa falência multiorgânica: lesão alveolar difusa no pulmão, necrose tubular aguda no rim, CID e, por vezes, hemorragia suprarrenal. A proteinose alveolar é uma doença crónica, autoimune (anticorpos anti-GM-CSF), sem relação com a sépsis.",
+      "ref": "Exame 2017/18, 2.ª fase (Compilação de AP, p. 163–165), pergunta 30"
+    }
+  ]
+}

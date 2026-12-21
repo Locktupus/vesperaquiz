@@ -1,0 +1,380 @@
+{
+  "title": "Exame de Anatomia Patológica I 2002/03 (perguntas de resposta curta, p. 124–125)",
+  "questions": [
+    {
+      "id": "apa-0790",
+      "type": "cloze",
+      "tags": {
+        "topic": [
+          "vascular/hiperemia"
+        ],
+        "source": [
+          "exame-0203-1f"
+        ]
+      },
+      "prompt": "Complete as frases com o termo correto para cada tipo de hemorragia.",
+      "sentences": [
+        {
+          "text": "Sangue numa articulação chama-se ___.",
+          "answer": "hemartrose"
+        },
+        {
+          "text": "Sangue no pericárdio chama-se ___.",
+          "answer": "hemopericárdio"
+        },
+        {
+          "text": "Sangue na cavidade pleural chama-se ___.",
+          "answer": "hemotórax"
+        },
+        {
+          "text": "Uma mancha hemorrágica da pele com 1 a 2 cm chama-se ___.",
+          "answer": "equimose"
+        }
+      ],
+      "decoys": [
+        "petéquia",
+        "púrpura",
+        "hematoma"
+      ],
+      "explanation": "As hemorragias cutâneas classificam-se pelo tamanho: petéquias (1–2 mm), púrpura (3–5 mm) e equimoses (1–2 cm). Nas cavidades usa-se o prefixo hemo-: hemotórax, hemopericárdio, hemoperitoneu e hemartrose.",
+      "ref": "Exame de 2002/03 (Compilação de AP, p. 124–125), pergunta 2"
+    },
+    {
+      "id": "apa-0791",
+      "type": "cloze",
+      "tags": {
+        "topic": [
+          "neoplasias/nomenclatura"
+        ],
+        "source": [
+          "exame-0203-1f"
+        ]
+      },
+      "prompt": "Complete as frases com o nome de cada neoplasia.",
+      "sentences": [
+        {
+          "text": "O tumor maligno do trofoblasto chama-se ___.",
+          "answer": "coriocarcinoma"
+        },
+        {
+          "text": "O tumor benigno dos vasos sanguíneos chama-se ___.",
+          "answer": "hemangioma"
+        },
+        {
+          "text": "O tumor maligno da cartilagem chama-se ___.",
+          "answer": "condrossarcoma"
+        },
+        {
+          "text": "O tumor maligno do tecido adiposo chama-se ___.",
+          "answer": "lipossarcoma"
+        }
+      ],
+      "decoys": [
+        "lipoma",
+        "condroma",
+        "angiossarcoma"
+      ],
+      "explanation": "Nos tecidos mesenquimatosos, o sufixo -oma indica benignidade (lipoma, condroma, hemangioma) e -sarcoma malignidade (lipossarcoma, condrossarcoma, angiossarcoma). O coriocarcinoma é a neoplasia maligna do trofoblasto e produz hCG.",
+      "ref": "Exame de 2002/03 (Compilação de AP, p. 124–125), pergunta 3"
+    },
+    {
+      "id": "apa-0792",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/carcinogenese",
+          "neoplasias/pre-malignas"
+        ],
+        "source": [
+          "exame-0203-1f"
+        ]
+      },
+      "prompt": "Acantose, hiperqueratose, papilomatose e coilocitose são características de que lesão?",
+      "choices": [
+        {
+          "text": "Condiloma (infeção por HPV)",
+          "correct": true
+        },
+        {
+          "text": "Carcinoma basocelular",
+          "correct": false,
+          "why": "Tem ninhos basaloides com paliçada periférica."
+        },
+        {
+          "text": "Líquen plano",
+          "correct": false,
+          "why": "Tem infiltrado liquenoide e hiperqueratose, mas não coilocitose."
+        },
+        {
+          "text": "Psoríase",
+          "correct": false,
+          "why": "Tem paraqueratose e microabcessos de Munro, sem coilócitos."
+        },
+        {
+          "text": "Melanoma",
+          "correct": false,
+          "why": "É uma proliferação de melanócitos atípicos."
+        }
+      ],
+      "explanation": "A coilocitose (halo perinuclear e núcleo enrugado) é o efeito citopático do HPV. Com acantose, hiperqueratose e papilomatose, define o condiloma acuminado ou a verruga vulgar.",
+      "ref": "Exame de 2002/03 (Compilação de AP, p. 124–125), pergunta 4"
+    },
+    {
+      "id": "apa-0793",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "inflamacao/cronica"
+        ],
+        "source": [
+          "exame-0203-1f"
+        ]
+      },
+      "prompt": "Qual é o agente etiológico da linfadenopatia generalizada persistente?",
+      "answers": [
+        "VIH",
+        "HIV",
+        "vírus da imunodeficiência humana",
+        "VIH-1",
+        "HIV-1"
+      ],
+      "reject": [
+        "EBV",
+        "citomegalovírus"
+      ],
+      "explanation": "A linfadenopatia generalizada persistente é uma fase da infeção por VIH, com gânglios aumentados em várias cadeias durante mais de 3 meses. Histologicamente há hiperplasia folicular exuberante, que evolui para depleção folicular.",
+      "ref": "Exame de 2002/03 (Compilação de AP, p. 124–125), pergunta 5"
+    },
+    {
+      "id": "apa-0794",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/metastizacao"
+        ],
+        "source": [
+          "exame-0203-1f"
+        ]
+      },
+      "prompt": "Quais são as localizações mais frequentemente afetadas no mieloma múltiplo? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Coluna vertebral",
+          "correct": true
+        },
+        {
+          "text": "Costelas",
+          "correct": true
+        },
+        {
+          "text": "Crânio",
+          "correct": true
+        },
+        {
+          "text": "Fémur proximal",
+          "correct": true
+        },
+        {
+          "text": "Ossos das mãos e dos pés",
+          "correct": false,
+          "why": "São raramente atingidos."
+        }
+      ],
+      "explanation": "O mieloma múltiplo atinge o esqueleto axial e as metáfises proximais dos ossos longos, onde há medula hematopoiética: coluna, costelas, crânio, pélvis e fémur. As lesões são líticas («em saca-bocados») e causam dor, fraturas patológicas e hipercalcemia.",
+      "ref": "Exame de 2002/03 (Compilação de AP, p. 124–125), pergunta 6"
+    },
+    {
+      "id": "apa-0795",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/carcinogenese"
+        ],
+        "source": [
+          "exame-0203-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações sobre o sarcoma de Kaposi estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "O agente etiológico é o herpesvírus humano 8",
+          "correct": true
+        },
+        {
+          "text": "Surge com frequência na pele e nas mucosas",
+          "correct": true
+        },
+        {
+          "text": "Histologicamente tem proliferação de células fusiformes com espaços vasculares e extravasamento de eritrócitos",
+          "correct": true
+        },
+        {
+          "text": "Só ocorre em doentes com infeção por VIH",
+          "correct": false,
+          "why": "Há formas clássica, endémica africana e associada a transplante."
+        },
+        {
+          "text": "É uma neoplasia de origem epitelial",
+          "correct": false,
+          "why": "É de origem endotelial/vascular."
+        }
+      ],
+      "explanation": "O sarcoma de Kaposi é uma neoplasia vascular causada pelo HHV-8. Forma máculas, placas e nódulos violáceos na pele e nas mucosas, com células fusiformes, fendas vasculares, eritrócitos extravasados e depósitos de hemossiderina.",
+      "ref": "Exame de 2002/03 (Compilação de AP, p. 124–125), pergunta 7"
+    },
+    {
+      "id": "apa-0796",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cronica"
+        ],
+        "source": [
+          "exame-0203-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações sobre a acalásia primária estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Caracteriza-se por relaxamento incompleto do esfíncter esofágico inferior",
+          "correct": true
+        },
+        {
+          "text": "Há perda dos neurónios inibitórios do plexo mientérico",
+          "correct": true
+        },
+        {
+          "text": "Causa dilatação do esófago a montante",
+          "correct": true
+        },
+        {
+          "text": "Aumenta o risco de carcinoma pavimentocelular do esófago",
+          "correct": true
+        },
+        {
+          "text": "Resulta sempre da infeção por *Trypanosoma cruzi*",
+          "correct": false,
+          "why": "Essa é a acalásia secundária (doença de Chagas)."
+        }
+      ],
+      "explanation": "Na acalásia primária há perda dos neurónios inibitórios (produtores de NO e VIP) do plexo mientérico, de causa desconhecida. O esfíncter inferior não relaxa, o esófago dilata e surge disfagia, com risco aumentado de carcinoma pavimentocelular.",
+      "ref": "Exame de 2002/03 (Compilação de AP, p. 124–125), pergunta 9"
+    },
+    {
+      "id": "apa-0797",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cronica",
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exame-0203-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações distinguem a doença pulmonar obstrutiva da restritiva? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Na obstrutiva há limitação ao fluxo expiratório",
+          "correct": true
+        },
+        {
+          "text": "O enfisema e a bronquite crónica são exemplos de doença obstrutiva",
+          "correct": true
+        },
+        {
+          "text": "Na restritiva há diminuição da expansão do parênquima e da capacidade pulmonar total",
+          "correct": true
+        },
+        {
+          "text": "A fibrose pulmonar idiopática e a pneumoconiose são exemplos de doença restritiva",
+          "correct": true
+        },
+        {
+          "text": "Na doença restritiva o volume expiratório forçado no 1.º segundo está desproporcionadamente diminuído",
+          "correct": false,
+          "why": "Isso caracteriza a doença obstrutiva."
+        }
+      ],
+      "explanation": "Nas doenças obstrutivas (enfisema, bronquite crónica, asma, bronquiectasias) há resistência ao fluxo, com FEV1/FVC reduzido. Nas restritivas (fibrose intersticial, pneumoconioses, doenças da parede torácica) há diminuição da capacidade total com relação FEV1/FVC preservada.",
+      "ref": "Exame de 2002/03 (Compilação de AP, p. 124–125), pergunta 5b"
+    },
+    {
+      "id": "apa-0798",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/hipertensao"
+        ],
+        "source": [
+          "exame-0203-1f"
+        ]
+      },
+      "prompt": "A glomerulosclerose difusa é a única lesão da nefropatia diabética? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Sim, é a única lesão",
+          "correct": false,
+          "why": "Há várias lesões renais na diabetes."
+        },
+        {
+          "text": "Não: há também glomerulosclerose nodular (Kimmelstiel-Wilson)",
+          "correct": true
+        },
+        {
+          "text": "Não: há também arteriolosclerose hialina das arteríolas aferente e eferente",
+          "correct": true
+        },
+        {
+          "text": "Não: há também pielonefrite e necrose papilar",
+          "correct": true
+        },
+        {
+          "text": "Não: há também espessamento da membrana basal glomerular",
+          "correct": true
+        }
+      ],
+      "explanation": "A nefropatia diabética inclui espessamento da membrana basal, glomerulosclerose difusa e nodular (Kimmelstiel-Wilson), arteriolosclerose hialina das duas arteríolas (achado quase específico) e maior suscetibilidade a pielonefrite e necrose papilar.",
+      "ref": "Exame de 2002/03 (Compilação de AP, p. 124–125), pergunta 10"
+    },
+    {
+      "id": "apa-0799",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/aneurismas",
+          "inflamacao/cronica"
+        ],
+        "source": [
+          "exame-0203-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes são alterações cardiovasculares da sífilis terciária? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Aortite com aneurisma da aorta torácica",
+          "correct": true
+        },
+        {
+          "text": "Endarterite obliterante dos *vasa vasorum*",
+          "correct": true
+        },
+        {
+          "text": "Infiltrado de plasmócitos na adventícia",
+          "correct": true
+        },
+        {
+          "text": "Aspeto da íntima «em casca de árvore»",
+          "correct": true
+        },
+        {
+          "text": "Aneurisma da aorta abdominal infrarrenal",
+          "correct": false,
+          "why": "É a localização típica dos aneurismas ateroscleróticos."
+        }
+      ],
+      "explanation": "Na sífilis terciária, a endarterite obliterante dos *vasa vasorum* com infiltrado de plasmócitos causa isquemia da média da aorta torácica. A cicatrização dá à íntima o aspeto «em casca de árvore», e a parede enfraquecida dilata, com aneurisma e insuficiência aórtica.",
+      "ref": "Exame de 2002/03 (Compilação de AP, p. 124–125), pergunta 1"
+    }
+  ]
+}

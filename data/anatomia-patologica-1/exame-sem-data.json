@@ -1,0 +1,1047 @@
+{
+  "title": "Exame de Anatomia Patológica I sem data (Compilação de AP, p. 40–44, transcrição)",
+  "questions": [
+    {
+      "id": "apa-0160",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/acumulacoes"
+        ],
+        "source": [
+          "exame-sem-data"
+        ]
+      },
+      "case": "Um doente tem coloração amarela das conjuntivas, das escleróticas, da pele e das mucosas.",
+      "prompt": "Que pigmento é responsável por esta coloração?",
+      "choices": [
+        {
+          "text": "Bilirrubina",
+          "correct": true
+        },
+        {
+          "text": "Prata",
+          "correct": false,
+          "why": "A argiria dá uma coloração cinzento-azulada."
+        },
+        {
+          "text": "Lipofuscina",
+          "correct": false,
+          "why": "É um pigmento intracelular de envelhecimento, sem expressão cutânea."
+        },
+        {
+          "text": "Hemossiderina",
+          "correct": false,
+          "why": "Dá coloração castanha localizada, por exemplo nas equimoses ou na hemocromatose."
+        },
+        {
+          "text": "Melanina",
+          "correct": false,
+          "why": "Dá coloração castanha ou negra, não amarela."
+        }
+      ],
+      "explanation": "A icterícia resulta da acumulação de bilirrubina no sangue e nos tecidos. Torna-se visível quando a bilirrubina sérica passa os 2–3 mg/dL, primeiro nas escleróticas, ricas em elastina, à qual a bilirrubina se liga.",
+      "ref": "Exame sem data (Compilação de AP, p. 40–44), pergunta 1"
+    },
+    {
+      "id": "apa-0161",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/choque"
+        ],
+        "source": [
+          "exame-sem-data"
+        ]
+      },
+      "case": "Uma mulher está em choque hipovolémico.",
+      "prompt": "Em resposta à hipóxia, que substância é libertada pelas células peritubulares do rim?",
+      "choices": [
+        {
+          "text": "Angiotensina",
+          "correct": false,
+          "why": "Forma-se no plasma a partir do angiotensinogénio, pela ação da renina e da ECA."
+        },
+        {
+          "text": "Renina",
+          "correct": false,
+          "why": "É libertada pelas células justaglomerulares da arteríola aferente."
+        },
+        {
+          "text": "Aldosterona",
+          "correct": false,
+          "why": "É produzida pela zona glomerulosa do córtex suprarrenal."
+        },
+        {
+          "text": "Eritropoietina",
+          "correct": true
+        },
+        {
+          "text": "Angiotensinogénio",
+          "correct": false,
+          "why": "É produzido pelo fígado."
+        }
+      ],
+      "explanation": "As células intersticiais peritubulares do córtex renal detetam a hipóxia através do HIF-1α, que aumenta a transcrição da eritropoietina. A eritropoietina estimula a eritropoiese na medula óssea. A renina, pelo contrário, vem das células justaglomerulares.",
+      "reasoning": "Hipóxia → estabilização do HIF-1α → ↑ eritropoietina pelas células peritubulares → ↑ eritropoiese",
+      "ref": "Exame sem data (Compilação de AP, p. 40–44), pergunta 2"
+    },
+    {
+      "id": "apa-0162",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exame-sem-data"
+        ]
+      },
+      "case": "Um menino tem um testículo normal no escroto e o outro palpável na região inguinal esquerda.",
+      "prompt": "Como se designa esta condição?",
+      "choices": [
+        {
+          "text": "Hidrocelo",
+          "correct": false,
+          "why": "É uma acumulação de líquido na túnica vaginal, com aumento escrotal que transilumina."
+        },
+        {
+          "text": "Orquite",
+          "correct": false,
+          "why": "É uma inflamação do testículo, com dor e edema."
+        },
+        {
+          "text": "Varicocelo",
+          "correct": false,
+          "why": "É uma dilatação das veias do plexo pampiniforme."
+        },
+        {
+          "text": "Criptorquidia",
+          "correct": true
+        },
+        {
+          "text": "Torção do cordão espermático",
+          "correct": false,
+          "why": "É uma emergência com dor súbita, com o testículo no escroto, elevado ou horizontal."
+        }
+      ],
+      "explanation": "A criptorquidia é a falha da descida do testículo para o escroto. O testículo fica no abdómen ou no canal inguinal. Se não for corrigida, o testículo atrofia por exposição a temperatura mais alta, e há risco aumentado de infertilidade e de tumor de células germinativas.",
+      "ref": "Exame sem data (Compilação de AP, p. 40–44), pergunta 3"
+    },
+    {
+      "id": "apa-0163",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/pre-malignas"
+        ],
+        "source": [
+          "exame-sem-data"
+        ]
+      },
+      "case": "Uma doente com broncopneumonia tem, na biópsia brônquica, alterações pré-neoplásicas.",
+      "prompt": "Qual das seguintes alterações é esperada?",
+      "choices": [
+        {
+          "text": "Aumento do número de células normais",
+          "correct": false,
+          "why": "Descreve a hiperplasia."
+        },
+        {
+          "text": "Invasão da membrana basal",
+          "correct": false,
+          "why": "Define um carcinoma invasivo, já não uma lesão pré-neoplásica."
+        },
+        {
+          "text": "Substituição de um tipo de células diferenciadas por outro",
+          "correct": false,
+          "why": "Descreve a metaplasia, que é uma adaptação."
+        },
+        {
+          "text": "Alterações da maturação",
+          "correct": true
+        },
+        {
+          "text": "Diminuição do tamanho das células",
+          "correct": false,
+          "why": "Descreve a atrofia."
+        }
+      ],
+      "explanation": "A displasia é a lesão pré-neoplásica: proliferação desordenada com alterações da maturação, pleomorfismo e núcleos hipercromáticos, com perda da orientação normal, mas sem invasão da membrana basal. Nos brônquios do fumador surge muitas vezes sobre uma metaplasia pavimentosa.",
+      "ref": "Exame sem data (Compilação de AP, p. 40–44), pergunta 4"
+    },
+    {
+      "id": "apa-0164",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/nomenclatura"
+        ],
+        "source": [
+          "exame-sem-data"
+        ]
+      },
+      "prompt": "Qual das seguintes neoplasias é benigna?",
+      "choices": [
+        {
+          "text": "Papiloma",
+          "correct": true
+        },
+        {
+          "text": "Glioma",
+          "correct": false,
+          "why": "Apesar do sufixo -oma, é uma neoplasia maligna do SNC."
+        },
+        {
+          "text": "Seminoma",
+          "correct": false,
+          "why": "Apesar do sufixo -oma, é um tumor maligno de células germinativas."
+        },
+        {
+          "text": "Linfoma",
+          "correct": false,
+          "why": "Apesar do sufixo -oma, é uma neoplasia maligna linfoide."
+        },
+        {
+          "text": "Granuloma",
+          "correct": false,
+          "why": "Não é uma neoplasia, mas uma forma de inflamação crónica."
+        }
+      ],
+      "explanation": "Por regra, o sufixo -oma designa tumores benignos (papiloma, adenoma, lipoma). Há exceções malignas consagradas pelo uso, como o linfoma, o melanoma, o seminoma e o glioma. O granuloma e o hamartoma usam o mesmo sufixo sem serem neoplasias verdadeiras.",
+      "ref": "Exame sem data (Compilação de AP, p. 40–44), pergunta 8"
+    },
+    {
+      "id": "apa-0165",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cronica"
+        ],
+        "source": [
+          "exame-sem-data"
+        ]
+      },
+      "prompt": "Num homem, a biópsia mostra corpos asteroides. Qual é o diagnóstico mais provável?",
+      "choices": [
+        {
+          "text": "Sarcoidose",
+          "correct": true
+        },
+        {
+          "text": "Tuberculose",
+          "correct": false,
+          "why": "Teria granulomas com necrose caseosa."
+        },
+        {
+          "text": "Silicose",
+          "correct": false,
+          "why": "Teria nódulos de colagénio hialinizado com partículas birrefringentes."
+        },
+        {
+          "text": "Asbestose",
+          "correct": false,
+          "why": "Teria corpos ferruginosos (de amianto), não corpos asteroides."
+        },
+        {
+          "text": "Antracose",
+          "correct": false,
+          "why": "Teria pigmento de carvão nos macrófagos, sem granulomas."
+        }
+      ],
+      "explanation": "A sarcoidose forma granulomas não necrotizantes, muitas vezes com inclusões nas células gigantes: os corpos asteroides (estrelados) e os corpos de Schaumann (laminados e calcificados). Não são exclusivos, mas são classicamente associados à sarcoidose.",
+      "ref": "Exame sem data (Compilação de AP, p. 40–44), pergunta 9"
+    },
+    {
+      "id": "apa-0166",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/carcinogenese"
+        ],
+        "source": [
+          "exame-sem-data"
+        ]
+      },
+      "prompt": "Qual dos seguintes agentes **NÃO** tem provas suficientes de associação ao carcinoma do pulmão?",
+      "choices": [
+        {
+          "text": "Benzeno",
+          "correct": true
+        },
+        {
+          "text": "Berílio",
+          "correct": false,
+          "why": "É um carcinogéneo pulmonar ocupacional reconhecido."
+        },
+        {
+          "text": "Radão",
+          "correct": false,
+          "why": "É a segunda causa de carcinoma do pulmão, depois do tabaco."
+        },
+        {
+          "text": "Arsénio",
+          "correct": false,
+          "why": "Associa-se a carcinomas do pulmão e da pele."
+        },
+        {
+          "text": "Amianto",
+          "correct": false,
+          "why": "Associa-se ao carcinoma do pulmão, sobretudo em fumadores, e ao mesotelioma."
+        }
+      ],
+      "explanation": "Os carcinogéneos ocupacionais do pulmão incluem o amianto, o radão, o arsénio, o berílio, o crómio, o níquel e o urânio. O benzeno é um carcinogéneo hematológico, associado à leucemia mieloide aguda.",
+      "ref": "Exame sem data (Compilação de AP, p. 40–44), pergunta 10"
+    },
+    {
+      "id": "apa-0167",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/acumulacoes"
+        ],
+        "source": [
+          "exame-sem-data"
+        ]
+      },
+      "case": "Um doente com gota tem nódulos nas mãos, nos pés e junto às articulações.",
+      "prompt": "Qual é o mecanismo que melhor explica a doença subjacente?",
+      "choices": [
+        {
+          "text": "Diminuição da excreção de ácido úrico",
+          "correct": true
+        },
+        {
+          "text": "Hipercalcemia",
+          "correct": false,
+          "why": "Não causa gota."
+        },
+        {
+          "text": "Condrocalcinose",
+          "correct": false,
+          "why": "É a deposição de pirofosfato de cálcio (pseudogota)."
+        },
+        {
+          "text": "Cristais de cálcio",
+          "correct": false,
+          "why": "A gota deve-se a cristais de urato monossódico."
+        },
+        {
+          "text": "Aumento da ingestão de alimentos ricos em purinas",
+          "correct": false,
+          "why": "Pode precipitar crises, mas raramente é a causa da hiperuricemia."
+        }
+      ],
+      "explanation": "Na maioria dos doentes com gota primária, a hiperuricemia deve-se a uma excreção renal insuficiente de ácido úrico, e não a produção excessiva. Os nódulos descritos são tofos: depósitos de cristais de urato rodeados por macrófagos e células gigantes.",
+      "ref": "Exame sem data (Compilação de AP, p. 40–44), pergunta 12"
+    },
+    {
+      "id": "apa-0168",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/calcificacao"
+        ],
+        "source": [
+          "exame-sem-data"
+        ]
+      },
+      "case": "Uma mulher com carcinoma da mama tem metástases ósseas e calcificações em vários órgãos.",
+      "prompt": "O que caracteriza esta calcificação?",
+      "choices": [
+        {
+          "text": "Distrófica, com níveis de cálcio elevados",
+          "correct": false,
+          "why": "A calcificação distrófica ocorre com calcemia normal, em tecido lesado."
+        },
+        {
+          "text": "Metastática, com níveis de cálcio elevados",
+          "correct": true
+        },
+        {
+          "text": "Distrófica, com níveis de cálcio baixos",
+          "correct": false,
+          "why": "A calcificação distrófica não depende de hipocalcemia."
+        },
+        {
+          "text": "Metastática, com níveis de cálcio baixos",
+          "correct": false,
+          "why": "A calcificação metastática exige hipercalcemia."
+        },
+        {
+          "text": "Neoplásica, com níveis de cálcio normais",
+          "correct": false,
+          "why": "Não é uma categoria de calcificação patológica."
+        }
+      ],
+      "explanation": "As metástases ósseas destroem o osso e libertam cálcio, o que causa hipercalcemia. O excesso de cálcio deposita-se em tecidos normais (calcificação metastática), sobretudo no pulmão, nos rins, na mucosa gástrica e nos vasos. A calcificação distrófica ocorre em tecidos lesados com calcemia normal.",
+      "ref": "Exame sem data (Compilação de AP, p. 40–44), pergunta 13"
+    },
+    {
+      "id": "apa-0169",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exame-sem-data"
+        ]
+      },
+      "case": "Um rapaz teve uma fratura. Alguns meses depois, foram encontradas trabéculas ósseas no músculo.",
+      "prompt": "Que adaptação é esta?",
+      "choices": [
+        {
+          "text": "Metaplasia",
+          "correct": true
+        },
+        {
+          "text": "Atrofia",
+          "correct": false,
+          "why": "Seria uma diminuição do tamanho das células."
+        },
+        {
+          "text": "Displasia",
+          "correct": false,
+          "why": "É uma proliferação desordenada e atípica, pré-neoplásica."
+        },
+        {
+          "text": "Calcificação distrófica",
+          "correct": false,
+          "why": "Seria um depósito de sais de cálcio, sem formação de osso."
+        },
+        {
+          "text": "Calcificação metastática",
+          "correct": false,
+          "why": "Ocorre em tecidos normais com hipercalcemia."
+        }
+      ],
+      "explanation": "A formação de osso no músculo após traumatismo (miosite ossificante) é uma metaplasia mesenquimatosa: células estaminais do conjuntivo diferenciam-se em osteoblastos. Distingue-se da calcificação porque se forma osso organizado em trabéculas.",
+      "ref": "Exame sem data (Compilação de AP, p. 40–44), pergunta 14"
+    },
+    {
+      "id": "apa-0170",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exame-sem-data"
+        ]
+      },
+      "case": "Uma grávida tem diabetes *mellitus* mal controlada.",
+      "prompt": "Que alteração pode a hiperglicemia causar nos ilhéus pancreáticos do feto?",
+      "choices": [
+        {
+          "text": "Atrofia",
+          "correct": false,
+          "why": "O estímulo aumenta, não diminui, a atividade das células beta."
+        },
+        {
+          "text": "Hiperplasia",
+          "correct": true
+        },
+        {
+          "text": "Displasia",
+          "correct": false,
+          "why": "Não é uma resposta a estímulo metabólico."
+        },
+        {
+          "text": "Metaplasia",
+          "correct": false,
+          "why": "Não há substituição de um tipo celular por outro."
+        },
+        {
+          "text": "Necrose das células beta",
+          "correct": false,
+          "why": "A glicose estimula as células beta, não as destrói."
+        }
+      ],
+      "explanation": "A glicose materna atravessa a placenta, mas a insulina não. O pâncreas fetal responde à hiperglicemia com hiperplasia (e hipertrofia) das células beta e hiperinsulinemia. Isto explica a macrossomia e a hipoglicemia neonatal após o parto.",
+      "reasoning": "Hiperglicemia materna → hiperglicemia fetal → estímulo das células beta → hiperplasia dos ilhéus → hiperinsulinemia fetal",
+      "ref": "Exame sem data (Compilação de AP, p. 40–44), pergunta 15"
+    },
+    {
+      "id": "apa-0171",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/apoptose"
+        ],
+        "source": [
+          "exame-sem-data"
+        ]
+      },
+      "prompt": "Uma mutação ativa o gene BCL2. Que processo vai ser inibido?",
+      "choices": [
+        {
+          "text": "Apoptose",
+          "correct": true
+        },
+        {
+          "text": "Reparação do DNA",
+          "correct": false,
+          "why": "Não é regulada pelo BCL-2."
+        },
+        {
+          "text": "Passagem G1/S",
+          "correct": false,
+          "why": "É regulada pela RB, pelas ciclinas D e pelas CDK4/6."
+        },
+        {
+          "text": "Proliferação celular",
+          "correct": false,
+          "why": "O BCL-2 prolonga a sobrevivência, não trava a proliferação."
+        },
+        {
+          "text": "Angiogénese",
+          "correct": false,
+          "why": "É regulada pelo VEGF e pelo HIF, não pelo BCL-2."
+        }
+      ],
+      "explanation": "O BCL-2 é a principal proteína antiapoptótica da via mitocondrial: impede o BAX e o BAK de permeabilizar a membrana mitocondrial e de libertar citocromo c. A sua ativação, como na t(14;18) do linfoma folicular, prolonga a sobrevivência celular sem aumentar a proliferação.",
+      "ref": "Exame sem data (Compilação de AP, p. 40–44), pergunta 16"
+    },
+    {
+      "id": "apa-0172",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/genes"
+        ],
+        "source": [
+          "exame-sem-data"
+        ]
+      },
+      "case": "Uma mulher tem múltiplas manchas hipopigmentadas no corpo e um carcinoma pavimentocelular no dorso da mão. Tem uma mutação de um gene de reparação do DNA por excisão de nucleótidos.",
+      "prompt": "Qual é o diagnóstico?",
+      "choices": [
+        {
+          "text": "Xeroderma pigmentoso",
+          "correct": true
+        },
+        {
+          "text": "Ataxia-telangiectasia",
+          "correct": false,
+          "why": "Deve-se à mutação do ATM, que deteta quebras de dupla cadeia."
+        },
+        {
+          "text": "Síndrome de Li-Fraumeni",
+          "correct": false,
+          "why": "Deve-se a mutação germinativa do TP53."
+        },
+        {
+          "text": "Neurofibromatose tipo 1",
+          "correct": false,
+          "why": "Deve-se à mutação do NF1, um regulador negativo do RAS."
+        },
+        {
+          "text": "Síndrome de Lynch",
+          "correct": false,
+          "why": "Deve-se a defeitos da reparação de erros de emparelhamento."
+        }
+      ],
+      "explanation": "No xeroderma pigmentoso, de transmissão autossómica recessiva, há um defeito na reparação por excisão de nucleótidos, que remove os dímeros de pirimidina causados pela radiação UV. Os doentes têm fotossensibilidade, alterações da pigmentação e carcinomas cutâneos múltiplos e precoces nas zonas expostas ao sol.",
+      "ref": "Exame sem data (Compilação de AP, p. 40–44), pergunta 17"
+    },
+    {
+      "id": "apa-0173",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exame-sem-data"
+        ]
+      },
+      "prompt": "Qual das seguintes afirmações sobre a hiperplasia é correta?",
+      "choices": [
+        {
+          "text": "A hiperplasia e a hipertrofia raramente ocorrem em simultâneo",
+          "correct": false,
+          "why": "Ocorrem muitas vezes em conjunto, como no útero grávido."
+        },
+        {
+          "text": "A hiperplasia é o aumento do tamanho das células",
+          "correct": false,
+          "why": "Isso define a hipertrofia; a hiperplasia é o aumento do número de células."
+        },
+        {
+          "text": "Resulta da ação de fatores de crescimento",
+          "correct": true
+        },
+        {
+          "text": "É sempre fisiológica",
+          "correct": false,
+          "why": "Pode ser patológica, como na hiperplasia do endométrio."
+        },
+        {
+          "text": "Ocorre em células que não se dividem",
+          "correct": false,
+          "why": "Só ocorre em células com capacidade de divisão."
+        }
+      ],
+      "explanation": "A hiperplasia é o aumento do número de células de um órgão, em resposta a fatores de crescimento ou hormonas. Pode ser fisiológica (mama na gravidez, fígado após hepatectomia) ou patológica (endométrio com excesso de estrogénios). Ao contrário da neoplasia, para quando o estímulo é removido.",
+      "ref": "Exame sem data (Compilação de AP, p. 40–44), pergunta 18"
+    },
+    {
+      "id": "apa-0174",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/genes"
+        ],
+        "source": [
+          "exame-sem-data"
+        ]
+      },
+      "prompt": "Que gene está mutado no síndrome de Cowden?",
+      "choices": [
+        {
+          "text": "PTEN",
+          "correct": true
+        },
+        {
+          "text": "VHL",
+          "correct": false,
+          "why": "Associa-se ao síndrome de von Hippel-Lindau."
+        },
+        {
+          "text": "PTCH",
+          "correct": false,
+          "why": "Associa-se ao síndrome de Gorlin (carcinoma basocelular nevoide)."
+        },
+        {
+          "text": "NF1",
+          "correct": false,
+          "why": "Associa-se à neurofibromatose tipo 1."
+        },
+        {
+          "text": "APC",
+          "correct": false,
+          "why": "Associa-se à polipose adenomatosa familiar."
+        }
+      ],
+      "explanation": "O síndrome de Cowden deve-se a mutações germinativas do PTEN, um gene supressor que trava a via PI3K/AKT. Causa hamartomas múltiplos (pele, mucosas, intestino) e risco aumentado de carcinomas da mama, da tiroide e do endométrio.",
+      "ref": "Exame sem data (Compilação de AP, p. 40–44), pergunta 20"
+    },
+    {
+      "id": "apa-0175",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/apoptose"
+        ],
+        "source": [
+          "exame-sem-data"
+        ]
+      },
+      "prompt": "Que tipo de morte celular se caracteriza por lesão da membrana plasmática por peroxidação lipídica, com depleção da glutationa reduzida e mitocôndrias com perda de cristas e rotura da membrana externa?",
+      "choices": [
+        {
+          "text": "Apoptose",
+          "correct": false,
+          "why": "Mantém a membrana plasmática íntegra e depende de caspases."
+        },
+        {
+          "text": "Ferroptose",
+          "correct": true
+        },
+        {
+          "text": "Necrose",
+          "correct": false,
+          "why": "Não depende do ferro nem da glutationa."
+        },
+        {
+          "text": "Necroptose",
+          "correct": false,
+          "why": "Depende da RIPK1, RIPK3 e MLKL."
+        },
+        {
+          "text": "Piroptose",
+          "correct": false,
+          "why": "Depende do inflamassoma e da caspase-1."
+        }
+      ],
+      "explanation": "Na ferroptose, a falta de glutationa reduzida inativa a glutationa peroxidase 4 (GPX4). Sem ela, os peróxidos lipídicos acumulam-se, numa reação catalisada pelo ferro, e rompem a membrana. Morfologicamente, as mitocôndrias ficam pequenas, com cristas reduzidas e rotura da membrana externa.",
+      "ref": "Exame sem data (Compilação de AP, p. 40–44), pergunta 21"
+    },
+    {
+      "id": "apa-0176",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/aguda"
+        ],
+        "source": [
+          "exame-sem-data"
+        ]
+      },
+      "prompt": "Sobre a adesão e a migração dos leucócitos, qual das seguintes afirmações é correta?",
+      "choices": [
+        {
+          "text": "As selectinas e as integrinas são as principais responsáveis",
+          "correct": true
+        },
+        {
+          "text": "O TNF e a IL-1 atuam nas artérias de grande calibre (como a aorta) adjacentes à inflamação",
+          "correct": false,
+          "why": "Atuam sobretudo nas vénulas pós-capilares."
+        },
+        {
+          "text": "As hidrolases e as elastases destroem a membrana basal",
+          "correct": false,
+          "why": "Os leucócitos atravessam a membrana basal por degradação focal, sem a destruir."
+        },
+        {
+          "text": "O TNF e a IL-1 nunca atuam nas vénulas pós-capilares",
+          "correct": false,
+          "why": "É precisamente nas vénulas que induzem as moléculas de adesão."
+        },
+        {
+          "text": "As quimiocinas inibem a ativação das integrinas",
+          "correct": false,
+          "why": "As quimiocinas aumentam a afinidade das integrinas."
+        }
+      ],
+      "explanation": "O rolamento dos leucócitos depende das selectinas, e a adesão firme depende das integrinas (como LFA-1 e VLA-4), ativadas por quimiocinas e ligadas a ICAM-1 e VCAM-1. O TNF e a IL-1 induzem estas moléculas no endotélio das vénulas pós-capilares, onde ocorre a migração.",
+      "ref": "Exame sem data (Compilação de AP, p. 40–44), pergunta 23"
+    },
+    {
+      "id": "apa-0177",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/edema",
+          "inflamacao/padroes"
+        ],
+        "source": [
+          "exame-sem-data"
+        ]
+      },
+      "case": "Uma mulher tem um derrame pleural unilateral. O líquido tem densidade elevada e contém leucócitos polimorfonucleares.",
+      "prompt": "Que tipo de líquido é este?",
+      "choices": [
+        {
+          "text": "Linfedema",
+          "correct": false,
+          "why": "É o edema por obstrução linfática, não um derrame pleural."
+        },
+        {
+          "text": "Transudado",
+          "correct": false,
+          "why": "Teria baixa densidade e poucas células."
+        },
+        {
+          "text": "Exsudado purulento",
+          "correct": true
+        },
+        {
+          "text": "Exsudado serossanguinolento",
+          "correct": false,
+          "why": "Teria eritrócitos, típico de neoplasia ou traumatismo."
+        },
+        {
+          "text": "Exsudado fibrinoso",
+          "correct": false,
+          "why": "Seria rico em fibrina, com poucas células."
+        }
+      ],
+      "explanation": "Um líquido de densidade elevada indica exsudado, rico em proteínas, por aumento da permeabilidade vascular. A presença abundante de neutrófilos indica um exsudado purulento (supurativo), típico de infeção bacteriana. Na pleura chama-se empiema.",
+      "ref": "Exame sem data (Compilação de AP, p. 40–44), pergunta 24"
+    },
+    {
+      "id": "apa-0178",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/hiperemia"
+        ],
+        "source": [
+          "exame-sem-data"
+        ]
+      },
+      "case": "Um doente com cirrose tem uma hemorragia por varizes esofágicas.",
+      "prompt": "Qual é a patogénese da dilatação das veias?",
+      "choices": [
+        {
+          "text": "Aumento da pressão hidrostática",
+          "correct": true
+        },
+        {
+          "text": "Diminuição da pressão oncótica",
+          "correct": false,
+          "why": "Contribui para a ascite, não para a dilatação das veias."
+        },
+        {
+          "text": "Aumento da permeabilidade dos vasos",
+          "correct": false,
+          "why": "Causa edema, não dilatação venosa."
+        },
+        {
+          "text": "Vasodilatação dos capilares",
+          "correct": false,
+          "why": "As varizes são veias, não capilares."
+        },
+        {
+          "text": "Vasoconstrição das arteríolas",
+          "correct": false,
+          "why": "Não causa dilatação venosa."
+        }
+      ],
+      "explanation": "Na cirrose, a fibrose aumenta a resistência ao fluxo portal e causa hipertensão portal. O sangue é desviado por anastomoses portossistémicas, como as veias da submucosa do esófago, que dilatam por aumento da pressão hidrostática e podem romper.",
+      "reasoning": "Cirrose → ↑ resistência intra-hepática → hipertensão portal → ↑ pressão nas colaterais portossistémicas → varizes esofágicas",
+      "ref": "Exame sem data (Compilação de AP, p. 40–44), pergunta 25"
+    },
+    {
+      "id": "apa-0179",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cicatrizacao"
+        ],
+        "source": [
+          "exame-sem-data"
+        ]
+      },
+      "case": "Uma mulher diabética tem uma úlcera de um membro inferior, com tecido de granulação no fundo.",
+      "prompt": "Que células se encontram predominantemente no fundo da úlcera?",
+      "choices": [
+        {
+          "text": "Fibroblastos e células endoteliais",
+          "correct": true
+        },
+        {
+          "text": "Células musculares lisas e células de Merkel",
+          "correct": false,
+          "why": "As células de Merkel são células epidérmicas mecanorrecetoras."
+        },
+        {
+          "text": "Macrófagos e linfócitos",
+          "correct": false,
+          "why": "Estão presentes, mas não são os constituintes que definem o tecido de granulação."
+        },
+        {
+          "text": "Queratinócitos e melanócitos",
+          "correct": false,
+          "why": "Pertencem à epiderme, ausente no fundo de uma úlcera."
+        },
+        {
+          "text": "Osteoblastos e condrócitos",
+          "correct": false,
+          "why": "Não fazem parte do tecido de reparação dos tecidos moles."
+        }
+      ],
+      "explanation": "O tecido de granulação é formado por fibroblastos em proliferação e por capilares neoformados (células endoteliais), num estroma laxo e edematoso, com alguns leucócitos. Tem aspeto rosado e granular e é o tecido de reparação que preenche o fundo das úlceras.",
+      "ref": "Exame sem data (Compilação de AP, p. 40–44), pergunta 26"
+    },
+    {
+      "id": "apa-0180",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/necrose"
+        ],
+        "source": [
+          "exame-sem-data"
+        ]
+      },
+      "case": "Um homem tem abcessos pulmonares.",
+      "prompt": "Que tipo de necrose é mais provável observar?",
+      "choices": [
+        {
+          "text": "Necrose de coagulação",
+          "correct": false,
+          "why": "É típica do enfarte de órgãos sólidos."
+        },
+        {
+          "text": "Necrose de liquefação",
+          "correct": true
+        },
+        {
+          "text": "Necrose caseosa",
+          "correct": false,
+          "why": "É típica da tuberculose."
+        },
+        {
+          "text": "Necrose fibrinoide",
+          "correct": false,
+          "why": "Ocorre na parede dos vasos."
+        },
+        {
+          "text": "Necrose gorda",
+          "correct": false,
+          "why": "Ocorre no pâncreas e no tecido adiposo."
+        }
+      ],
+      "explanation": "Nas infeções bacterianas piogénicas, as enzimas dos neutrófilos digerem o tecido e transformam-no numa massa líquida de pus: é a necrose de liquefação que forma o abcesso.",
+      "ref": "Exame sem data (Compilação de AP, p. 40–44), pergunta 27"
+    },
+    {
+      "id": "apa-0181",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/hipertensao"
+        ],
+        "source": [
+          "exame-sem-data"
+        ]
+      },
+      "case": "Um homem tem hipertrofia ventricular e creatinina elevada. A biópsia renal mostra arteríolas com aspeto em «casca de cebola» e necrose fibrinoide.",
+      "prompt": "Qual é a condição subjacente à insuficiência renal?",
+      "choices": [
+        {
+          "text": "Insuficiência cardíaca congestiva",
+          "correct": false,
+          "why": "Causa hipoperfusão renal, sem estas lesões arteriolares."
+        },
+        {
+          "text": "Diabetes *mellitus*",
+          "correct": false,
+          "why": "Causa arteriolosclerose hialina e glomerulosclerose nodular."
+        },
+        {
+          "text": "Hipertensão maligna",
+          "correct": true
+        },
+        {
+          "text": "Glomerulonefrite pós-estreptocócica",
+          "correct": false,
+          "why": "Atinge os glomérulos, sem lesões arteriolares em «casca de cebola»."
+        },
+        {
+          "text": "Amiloidose renal",
+          "correct": false,
+          "why": "Causa depósitos amorfos vermelho do Congo positivos."
+        }
+      ],
+      "explanation": "Na hipertensão maligna, as arteríolas têm arteriolosclerose hiperplásica (proliferação concêntrica de células musculares lisas em «casca de cebola»), muitas vezes com necrose fibrinoide (arteriolite necrotizante). Isto causa isquemia renal e insuficiência renal rápida. A hipertrofia ventricular reflete a sobrecarga de pressão.",
+      "ref": "Exame sem data (Compilação de AP, p. 40–44), pergunta 28"
+    },
+    {
+      "id": "apa-0233",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/pre-malignas",
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exame-sem-data"
+        ]
+      },
+      "case": "Um homem tem esófago de Barrett.",
+      "prompt": "Quais das seguintes afirmações são **INCORRETAS**? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "A maior parte dos esófagos de Barrett progride para adenocarcinoma",
+          "correct": true
+        },
+        {
+          "text": "A maior parte dos carcinomas pavimentocelulares do esófago tem origem no esófago de Barrett",
+          "correct": true
+        },
+        {
+          "text": "Corresponde à substituição do epitélio esofágico por epitélio gástrico",
+          "correct": true
+        },
+        {
+          "text": "A causa mais comum de adenocarcinoma do esófago é o esófago de Barrett",
+          "correct": false,
+          "why": "Verdadeira: o adenocarcinoma surge quase sempre sobre Barrett."
+        },
+        {
+          "text": "Associa-se ao refluxo gastroesofágico crónico",
+          "correct": false,
+          "why": "Verdadeira: é uma adaptação à agressão ácida crónica."
+        }
+      ],
+      "explanation": "O esófago de Barrett é uma metaplasia intestinal (com células caliciformes) do esófago distal, causada pelo refluxo crónico. É o principal precursor do adenocarcinoma do esófago, mas só uma pequena minoria (menos de 1% ao ano) progride. O carcinoma pavimentocelular não deriva do Barrett; associa-se ao tabaco e ao álcool.",
+      "ref": "Exame sem data (Compilação de AP, p. 40–44), pergunta 5"
+    },
+    {
+      "id": "apa-0234",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/carcinogenese"
+        ],
+        "source": [
+          "exame-sem-data"
+        ]
+      },
+      "prompt": "Para além do pulmão, a que carcinomas se associa o tabaco? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Cérebro",
+          "correct": false,
+          "why": "Não é um local de cancro associado ao tabaco."
+        },
+        {
+          "text": "Intestino delgado",
+          "correct": false,
+          "why": "Não é um local de cancro associado ao tabaco."
+        },
+        {
+          "text": "Fígado",
+          "correct": true
+        },
+        {
+          "text": "Pâncreas",
+          "correct": true
+        },
+        {
+          "text": "Pele",
+          "correct": false,
+          "why": "O carcinoma cutâneo associa-se sobretudo à radiação UV."
+        }
+      ],
+      "explanation": "O tabaco é carcinogénico para muitos órgãos para além do pulmão: cavidade oral, laringe, esófago, estômago, pâncreas, fígado, rim, bexiga e colo do útero. Os carcinogéneos (hidrocarbonetos aromáticos, nitrosaminas) chegam a estes órgãos pela circulação e pela excreção.",
+      "ref": "Exame sem data (Compilação de AP, p. 40–44), pergunta 6"
+    },
+    {
+      "id": "apa-0235",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/aterosclerose"
+        ],
+        "source": [
+          "exame-sem-data"
+        ]
+      },
+      "case": "Um homem fez uma cirurgia de revascularização coronária com um segmento da veia safena, por oclusão de uma coronária.",
+      "prompt": "Quais das seguintes alterações podem, passados alguns anos, tornar o enxerto ineficaz? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Doença do enxerto da safena",
+          "correct": true
+        },
+        {
+          "text": "Microaneurismas",
+          "correct": false,
+          "why": "Não são uma complicação dos enxertos venosos."
+        },
+        {
+          "text": "Aterosclerose do enxerto",
+          "correct": true
+        },
+        {
+          "text": "Vasculite",
+          "correct": false,
+          "why": "Não é uma complicação dos enxertos venosos."
+        },
+        {
+          "text": "Calcificação de Mönckeberg",
+          "correct": false,
+          "why": "Atinge a média de artérias musculares, sem estenose."
+        }
+      ],
+      "explanation": "Os enxertos venosos sujeitos a pressão arterial desenvolvem espessamento da íntima nos primeiros meses e, após alguns anos, aterosclerose acelerada, muitas vezes com trombose sobreposta. Este conjunto é a doença do enxerto, e cerca de metade dos enxertos de safena está ocluída aos 10 anos.",
+      "ref": "Exame sem data (Compilação de AP, p. 40–44), pergunta 29"
+    }
+  ]
+}

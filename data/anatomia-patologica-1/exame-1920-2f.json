@@ -1,0 +1,364 @@
+{
+  "title": "Exame de Anatomia Patológica I 2019/20, 2.ª fase (transcrição de memória)",
+  "questions": [
+    {
+      "id": "apa-0327",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "vascular/hiperemia"
+        ],
+        "source": [
+          "exame-1920-2f"
+        ]
+      },
+      "prompt": "Um doente tem fezes negras, tipo borra de café, sugestivas de hemorragia digestiva alta. Como se designam estas fezes?",
+      "answers": [
+        "melenas",
+        "melena"
+      ],
+      "reject": [
+        "hematoquézias",
+        "hematoquézia",
+        "hematemese"
+      ],
+      "explanation": "As melenas são fezes negras, pastosas e fétidas, resultantes da digestão do sangue de uma hemorragia digestiva alta. As hematoquézias são a emissão de sangue vivo pelo ânus, e a hematemese é o vómito de sangue.",
+      "ref": "Exame 2019/20, 2.ª fase (Compilação de AP, p. 177–179), pergunta de glossário 1"
+    },
+    {
+      "id": "apa-0328",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "neoplasias/genes"
+        ],
+        "source": [
+          "exame-1920-2f"
+        ]
+      },
+      "prompt": "Que gene está mutado no síndrome de Cowden?",
+      "answers": [
+        "PTEN"
+      ],
+      "reject": [
+        "PTCH",
+        "PTPN11"
+      ],
+      "explanation": "O síndrome de Cowden deve-se a mutações germinativas do PTEN, supressor da via PI3K/AKT, com hamartomas múltiplos e risco aumentado de carcinoma da mama, da tiroide e do endométrio.",
+      "ref": "Exame 2019/20, 2.ª fase (Compilação de AP, p. 177–179), pergunta de glossário 2"
+    },
+    {
+      "id": "apa-0329",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "neoplasias/epidemiologia"
+        ],
+        "source": [
+          "exame-1920-2f"
+        ]
+      },
+      "prompt": "Que neoplasia mata mais indivíduos do sexo masculino?",
+      "answers": [
+        "carcinoma do pulmão",
+        "cancro do pulmão",
+        "pulmão",
+        "carcinoma pulmonar"
+      ],
+      "reject": [
+        "carcinoma da próstata",
+        "próstata"
+      ],
+      "explanation": "O carcinoma do pulmão é a principal causa de morte por cancro nos homens. O carcinoma da próstata é o mais incidente, mas tem mortalidade muito inferior.",
+      "ref": "Exame 2019/20, 2.ª fase (Compilação de AP, p. 177–179), pergunta de glossário 3"
+    },
+    {
+      "id": "apa-0330",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "vascular/hiperemia"
+        ],
+        "source": [
+          "exame-1920-2f"
+        ]
+      },
+      "prompt": "Como se designa a presença de sangue na urina?",
+      "answers": [
+        "hematúria",
+        "hematuria"
+      ],
+      "reject": [
+        "hemoglobinúria",
+        "mioglobinúria"
+      ],
+      "explanation": "A hematúria é a presença de eritrócitos na urina. Distingue-se da hemoglobinúria (hemoglobina livre, na hemólise) e da mioglobinúria (na rabdomiólise).",
+      "ref": "Exame 2019/20, 2.ª fase (Compilação de AP, p. 177–179), pergunta de glossário 4"
+    },
+    {
+      "id": "apa-0331",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "vascular/edema"
+        ],
+        "source": [
+          "exame-1920-2f"
+        ]
+      },
+      "prompt": "Que nome tem o líquido que se acumula nos tecidos e nas cavidades corporais e que pode ser um exsudado ou um transudado?",
+      "answers": [
+        "edema",
+        "derrame"
+      ],
+      "reject": [
+        "enfisema",
+        "empiema"
+      ],
+      "explanation": "O edema é a acumulação de líquido no interstício ou nas cavidades (derrames). Pode ser um transudado, pobre em proteínas, por alterações de pressão, ou um exsudado inflamatório, rico em proteínas e células.",
+      "ref": "Exame 2019/20, 2.ª fase (Compilação de AP, p. 177–179), pergunta de glossário 5"
+    },
+    {
+      "id": "apa-0332",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "vascular/trombose"
+        ],
+        "source": [
+          "exame-1920-2f"
+        ]
+      },
+      "prompt": "Como se designa a formação anormal de um coágulo no interior de um vaso, em vida?",
+      "answers": [
+        "trombose",
+        "trombo"
+      ],
+      "reject": [
+        "embolia",
+        "êmbolo",
+        "trombocitose"
+      ],
+      "explanation": "A trombose é a ativação inapropriada da hemostase no interior de um vaso não lesado ou minimamente lesado, em vida. Resulta da tríade de Virchow: lesão endotelial, estase ou turbulência e hipercoagulabilidade.",
+      "ref": "Exame 2019/20, 2.ª fase (Compilação de AP, p. 177–179), pergunta de glossário 6"
+    },
+    {
+      "id": "apa-0333",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/embolia"
+        ],
+        "source": [
+          "exame-1920-2f"
+        ]
+      },
+      "case": "Um homem de 32 anos tem um acidente de viação, com fraturas do fémur e da tíbia direitos e do úmero esquerdo, estabilizadas cirurgicamente. Está estável durante 2 dias, mas de repente fica com dispneia grave.",
+      "prompt": "Qual das seguintes complicações é a causa mais provável da dificuldade respiratória súbita?",
+      "choices": [
+        {
+          "text": "Tamponamento cardíaco",
+          "correct": false,
+          "why": "Seria imediato e com sinais de baixo débito."
+        },
+        {
+          "text": "Embolia gorda",
+          "correct": true
+        },
+        {
+          "text": "Edema pulmonar",
+          "correct": false,
+          "why": "Não explica o quadro súbito ao 2.º dia após fraturas."
+        },
+        {
+          "text": "Enfarte pulmonar",
+          "correct": false,
+          "why": "A tromboembolia surge habitualmente mais tarde e o enfarte é raro em jovens sem insuficiência cardíaca."
+        },
+        {
+          "text": "Hemotórax direito",
+          "correct": false,
+          "why": "Seria imediato, por traumatismo torácico."
+        }
+      ],
+      "explanation": "Nas fraturas de ossos longos, glóbulos de gordura da medula entram na circulação. Um a três dias depois pode surgir o síndrome de embolia gorda: insuficiência respiratória, alterações neurológicas, petéquias, anemia e trombocitopenia, por obstrução e lesão química dos capilares.",
+      "ref": "Exame 2019/20, 2.ª fase (Compilação de AP, p. 177–179), pergunta 8"
+    },
+    {
+      "id": "apa-0334",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/epidemiologia"
+        ],
+        "source": [
+          "exame-1920-2f"
+        ]
+      },
+      "prompt": "Num estudo epidemiológico das mortes por cancro na segunda metade do século XX, a mortalidade por um tipo de cancro diminuiu nos países desenvolvidos, apesar de não existirem programas de rastreio generalizados. Qual é a neoplasia mais provável?",
+      "choices": [
+        {
+          "text": "Glioma cerebral",
+          "correct": false,
+          "why": "A mortalidade não diminuiu significativamente."
+        },
+        {
+          "text": "Adenocarcinoma gástrico",
+          "correct": true
+        },
+        {
+          "text": "Angiossarcoma hepático",
+          "correct": false,
+          "why": "É raro e não teve uma tendência marcada."
+        },
+        {
+          "text": "Leucemia",
+          "correct": false,
+          "why": "A diminuição da mortalidade deveu-se ao tratamento, não a menor incidência."
+        },
+        {
+          "text": "Carcinoma de pequenas células do pulmão",
+          "correct": false,
+          "why": "Aumentou com o tabagismo na maior parte do século."
+        }
+      ],
+      "explanation": "A incidência e a mortalidade do carcinoma gástrico diminuíram muito nos países ocidentais ao longo do século XX, sem rastreio. Atribui-se à refrigeração dos alimentos, menor consumo de alimentos fumados e salgados e menor prevalência de *H. pylori*.",
+      "ref": "Exame 2019/20, 2.ª fase (Compilação de AP, p. 177–179), pergunta 9"
+    },
+    {
+      "id": "apa-0335",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/diagnostico",
+          "neoplasias/metastizacao"
+        ],
+        "source": [
+          "exame-1920-2f"
+        ]
+      },
+      "case": "Um homem de 69 anos tem tosse crónica há 3 meses. A radiografia do tórax mostra uma massa hilar direita de 5 cm, e a biópsia aspirativa mostra carcinoma pavimentocelular. O estadiamento é T2N1M1.",
+      "prompt": "Qual dos seguintes achados é mais provável neste doente?",
+      "choices": [
+        {
+          "text": "Metástases no cérebro",
+          "correct": true
+        },
+        {
+          "text": "ACTH elevada",
+          "correct": false,
+          "why": "É um síndrome paraneoplásico do carcinoma de pequenas células, não dado pelo TNM."
+        },
+        {
+          "text": "Infiltração da parede torácica",
+          "correct": false,
+          "why": "Corresponderia a T3, não a T2."
+        },
+        {
+          "text": "Obstrução de um brônquio",
+          "correct": false,
+          "why": "Pode ocorrer, mas não é deduzida do estadiamento."
+        },
+        {
+          "text": "Células tumorais pouco diferenciadas",
+          "correct": false,
+          "why": "O grau não faz parte do TNM."
+        }
+      ],
+      "explanation": "No TNM, M1 significa metástases à distância. No carcinoma do pulmão, os locais mais frequentes são o cérebro, as suprarrenais, o fígado e o osso. O grau histológico e os síndromes paraneoplásicos não fazem parte do estadiamento.",
+      "ref": "Exame 2019/20, 2.ª fase (Compilação de AP, p. 177–179), pergunta 10"
+    },
+    {
+      "id": "apa-0336",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/marcas"
+        ],
+        "source": [
+          "exame-1920-2f"
+        ]
+      },
+      "case": "Um homem de 60 anos nota um nódulo no pescoço que aumentou rapidamente nos últimos 2 meses: uma massa firme de 10 cm. Tem hepatoesplenomegalia e uma massa no anel de Waldeyer. A biópsia mostra células linfoides anormais com muitas figuras de mitose e muitos núcleos apoptóticos. Após quimioterapia com agentes que atuam no ciclo celular, as massas diminuem muito num mês.",
+      "prompt": "Que característica é provável que as células tumorais tenham?",
+      "choices": [
+        {
+          "text": "Vascularização diminuída",
+          "correct": false,
+          "why": "Não explica a resposta à quimioterapia."
+        },
+        {
+          "text": "Evolução para policlonalidade",
+          "correct": false,
+          "why": "As neoplasias são monoclonais e tornam-se mais heterogéneas, não policlonais."
+        },
+        {
+          "text": "Fração de crescimento elevada",
+          "correct": true
+        },
+        {
+          "text": "Capacidade limitada de metastizar",
+          "correct": false,
+          "why": "O linfoma já está disseminado."
+        },
+        {
+          "text": "Forte expressão de antigénios tumorais",
+          "correct": false,
+          "why": "Não explica a resposta à quimioterapia."
+        }
+      ],
+      "explanation": "Os fármacos que atuam no ciclo celular matam sobretudo células em divisão. Um linfoma agressivo, com muitas mitoses e apoptoses, tem uma grande fração de células em ciclo (fração de crescimento elevada), por isso cresce depressa mas responde bem à quimioterapia.",
+      "ref": "Exame 2019/20, 2.ª fase (Compilação de AP, p. 177–179), pergunta 11"
+    },
+    {
+      "id": "apa-0337",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "lesao/necrose"
+        ],
+        "source": [
+          "exame-1920-2f"
+        ]
+      },
+      "prompt": "Como se designa o processo de mumificação do coto do cordão umbilical de um recém-nascido?",
+      "answers": [
+        "gangrena seca",
+        "gangrena",
+        "necrose gangrenosa seca",
+        "mumificação"
+      ],
+      "reject": [
+        "gangrena húmida",
+        "gangrena gasosa"
+      ],
+      "explanation": "A gangrena seca é uma necrose de coagulação de uma estrutura sem irrigação, que desidrata e mumifica sem infeção significativa, como o coto umbilical. A gangrena húmida tem sobreinfeção bacteriana e liquefação.",
+      "ref": "Exame 2019/20, 2.ª fase (Compilação de AP, p. 177–179), pergunta 12"
+    },
+    {
+      "id": "apa-0338",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "neoplasias/nomenclatura"
+        ],
+        "source": [
+          "exame-1920-2f"
+        ]
+      },
+      "prompt": "Como se designa tecido normal presente num local onde não deveria estar?",
+      "answers": [
+        "coristoma",
+        "heterotopia",
+        "ectopia",
+        "tecido heterotópico"
+      ],
+      "reject": [
+        "hamartoma",
+        "teratoma"
+      ],
+      "explanation": "O coristoma (heterotopia ou ectopia) é tecido normal num local anómalo, como pâncreas na parede gástrica ou mucosa gástrica no divertículo de Meckel. O hamartoma é tecido próprio do órgão, mas desorganizado.",
+      "ref": "Exame 2019/20, 2.ª fase (Compilação de AP, p. 177–179), pergunta 16"
+    }
+  ]
+}

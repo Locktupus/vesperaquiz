@@ -40,14 +40,28 @@ export function amendLastAttempt(qid, score) {
   write(K.attempts, list); invalidate();
 }
 
-/** Estatística por questão: n.º de tentativas, certas e o resultado da última. */
+/** Dia do calendário local de um instante (segundos), como número inteiro. */
+export function dayOf(ts) {
+  const d = new Date(ts * 1000);
+  return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000);
+}
+
+/**
+ * Estatística por questão: n.º de tentativas, certas, o resultado da última e
+ * `streak`, quantas vezes seguidas acertou em dias diferentes (para a revisão
+ * espaçada: duas certas no mesmo dia contam como uma).
+ */
 export function questionStats() {
   if (statsCache) return statsCache;
   const m = new Map();
   for (const [id, ts, score] of attempts()) {
-    const s = m.get(id) || { n: 0, ok: 0, last: 0, lastScore: 0 };
+    const s = m.get(id) || { n: 0, ok: 0, last: 0, lastScore: 0, streak: 0, streakDay: null };
     s.n++; if (score >= 1) s.ok++;
-    if (ts >= s.last) { s.last = ts; s.lastScore = score; }
+    if (ts >= s.last) {
+      s.last = ts; s.lastScore = score;
+      if (score < 1) { s.streak = 0; s.streakDay = null; }
+      else if (dayOf(ts) !== s.streakDay) { s.streak++; s.streakDay = dayOf(ts); }
+    }
     m.set(id, s);
   }
   return (statsCache = m);
@@ -71,8 +85,16 @@ export function toggleStar(id) {
 export function starredIds() { return [...stars()]; }
 
 /* ---------- sessões (testes) ---------- */
-function sessions() { return read(K.sessions, {}); }
-export function getSession(id) { return sessions()[id] || null; }
+// Os testes leem-se do localStorage uma vez e ficam em memória (gravar a cada
+// resposta não volta a ler tudo). Outro separador que grave invalida a cópia.
+let sessionsCache = null;
+function sessions() { return sessionsCache ??= read(K.sessions, {}); }
+addEventListener('storage', (e) => {
+  if (e.key === K.sessions || e.key === null) sessionsCache = null;
+  if (e.key === K.attempts || e.key === null) { attemptsCache = null; invalidate(); }
+  if (e.key === K.stars || e.key === null) starsCache = null;
+});
+export function getSession(id) { const x = sessions()[id]; return x ? structuredClone(x) : null; }
 export function saveSession(s) {
   const all = sessions();
   s.updated = Date.now();
@@ -102,7 +124,7 @@ export function addPreset(p) {
 export function removePreset(id) { write(K.presets, read(K.presets, []).filter((p) => p.id !== id)); }
 
 /* ---------- definições ---------- */
-export function settings() { return { theme: 'auto', ...read(K.settings, {}) }; }
+export function settings() { return { theme: 'light', ...read(K.settings, {}) }; }
 export function setSetting(k, v) { write(K.settings, { ...settings(), [k]: v }); }
 
 /* ---------- bancos importados pelo utilizador ---------- */
@@ -160,10 +182,34 @@ export function wipeEverything() {
       try { localStorage.removeItem(k); } catch { /* ignorar */ }
     }
   }
-  attemptsCache = null; starsCache = null; invalidate();
+  attemptsCache = null; starsCache = null; sessionsCache = null; invalidate();
+}
+
+/** O que está guardado de uma disciplina (pelo prefixo dos IDs): respostas e testes. */
+const ofPrefix = (prefix) => (id) => id.split('-')[0] === prefix;
+const sessionOf = (x, subjectId, mine) => x.subject === subjectId || (!x.subject && x.ids?.length && x.ids.every(mine));
+export function subjectUsage(subjectId, prefix) {
+  const mine = ofPrefix(prefix);
+  return {
+    answers: attempts().filter(([id]) => mine(id)).length,
+    tests: Object.values(sessions()).filter((x) => sessionOf(x, subjectId, mine)).length,
+  };
+}
+/**
+ * Apaga o progresso de uma só disciplina: as respostas às suas questões e os
+ * testes dela (em curso e terminados). As questões marcadas ficam.
+ */
+export function clearSubject(subjectId, prefix) {
+  const mine = ofPrefix(prefix);
+  attemptsCache = attempts().filter(([id]) => !mine(id));
+  write(K.attempts, attemptsCache);
+  const all = sessions();
+  for (const [id, x] of Object.entries(all)) if (sessionOf(x, subjectId, mine)) delete all[id];
+  write(K.sessions, all);
+  invalidate();
 }
 
 export function clearAll() {
   for (const k of [K.attempts, K.stars, K.sessions, K.presets]) localStorage.removeItem(k);
-  attemptsCache = null; starsCache = null; invalidate();
+  attemptsCache = null; starsCache = null; sessionsCache = null; invalidate();
 }

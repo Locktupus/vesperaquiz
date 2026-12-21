@@ -3,12 +3,204 @@
     {
       "id": "topic",
       "label": "Tópicos",
-      "values": []
+      "values": [
+        {
+          "id": "expressoes-gerais",
+          "label": "Fisiopatologia das expressões gerais",
+          "description": "Termorregulação, stress oxidativo, stress biológico, resposta à lesão e envelhecimento. A cianose e a hipóxia vão para «Insuficiência respiratória».",
+          "children": [
+            {
+              "id": "expressoes-gerais/febre",
+              "label": "Termorregulação e febre",
+              "description": "Termorregulação, febre, pirógenos, medição da temperatura, hipertermia, hipertermia maligna e golpe de calor."
+            },
+            {
+              "id": "expressoes-gerais/stress-oxidativo",
+              "label": "Lesão e reparação: stress oxidativo",
+              "description": "ROS e RNS, defesas antioxidantes, Nrf2-Keap1, sinalização redox, isquémia-reperfusão, hiperóxia e efeito celular dos poluentes, mesmo quando a fonte as põe no módulo de stress. O conceito de stress, a alostase e o eixo HPA vão para «Stress em fisiopatologia»; os poluentes como causa de DPOC ou asma vão para essa doença."
+            },
+            {
+              "id": "expressoes-gerais/stress",
+              "label": "Stress em fisiopatologia",
+              "description": "Conceito de stress, alostase e carga alostática, teoria de Selye, eixo HPA, cortisol e catecolaminas na resposta ao stress, stress como fator de risco. As ROS vão para «Lesão e reparação: stress oxidativo»; a resposta a trauma ou cirurgia (fases ebb e flow) vai para «Resposta metabólica e endócrina à lesão»; a placa e o SCA vão para «Cardiopatia isquémica e enfarte»."
+            },
+            {
+              "id": "expressoes-gerais/resposta-lesao",
+              "label": "Resposta metabólica e endócrina à lesão",
+              "description": "Resposta a trauma, cirurgia ou queimadura: fases ebb e flow, catabolismo, hiperglicemia e papel do SNA e do sistema RAA. Perguntas sobre o stress em geral («hormona do stress», Selye) vão para «Stress em fisiopatologia»."
+            },
+            {
+              "id": "expressoes-gerais/envelhecimento",
+              "label": "Envelhecimento: adaptações",
+              "description": "Adaptações fisiológicas e patológicas do envelhecimento: senescência, telómeros, mitocôndria, perda de reserva homeostática e avaliação funcional do idoso."
+            }
+          ]
+        },
+        {
+          "id": "sangue",
+          "label": "Fisiopatologia do sangue e hemostase",
+          "description": "Eritrócitos, anemias, policitémias e alterações da hemostase. A cianose vai para «Insuficiência respiratória»; a CID como complicação do choque vai para «Choque».",
+          "children": [
+            {
+              "id": "sangue/anemia-policitemia",
+              "label": "Síndrome anémica e policitémia",
+              "description": "Eritropoiese e EPO, classificação e tipos de anemia, perfis de ferro, hemólise, hemoglobinopatias e talassémia (incluindo a relação com a malária), policitémias. A cianose e a hipóxia sem hipoxemia vão para «Insuficiência respiratória», mesmo com valores de hemoglobina."
+            },
+            {
+              "id": "sangue/hemostase",
+              "label": "Alterações da hemostase",
+              "description": "Hemostase primária e plaquetas, cascata da coagulação, fibrinólise, hemofilias, doença de von Willebrand, trombocitopenias, trombofilias, tríade de Virchow e mecanismo da CID. A CID como complicação do choque vai para «Choque»."
+            }
+          ]
+        },
+        {
+          "id": "circulatorio",
+          "label": "Fisiopatologia do aparelho circulatório",
+          "description": "Arritmias, pressão arterial, cardiopatia isquémica, insuficiência cardíaca, choque e exames cardíacos. A hipertensão pulmonar, o cor pulmonale e o mecanismo do edema pulmonar vão para «Alterações da circulação pulmonar».",
+          "children": [
+            {
+              "id": "circulatorio/arritmias",
+              "label": "Bases fisiopatológicas das arritmias",
+              "description": "Potencial de ação, automatismo, atividade deflagrada, reentrada, bloqueios, tipos de taqui e bradiarritmias e as suas complicações. As ondas e intervalos do ECG normal vão para «Avaliação morfofuncional cardíaca»."
+            },
+            {
+              "id": "circulatorio/pressao-arterial",
+              "label": "Alterações da pressão arterial",
+              "description": "Regulação da pressão arterial, classificação, HTA essencial e secundária (incluindo a do obeso), lesão de órgão-alvo, emergência hipertensiva e hipotensão. As complicações da HTA, incluindo a insuficiência cardíaca, ficam aqui quando a pergunta parte da HTA."
+            },
+            {
+              "id": "circulatorio/cardiopatia-isquemica",
+              "label": "Cardiopatia isquémica e enfarte",
+              "description": "Aterosclerose, placa vulnerável, angina, SCA, cascata isquémica, ECG e troponinas no enfarte, complicações. O stress como fator de risco vai para «Stress em fisiopatologia»; o ECG fora do contexto isquémico vai para «Avaliação morfofuncional cardíaca»."
+            },
+            {
+              "id": "circulatorio/insuficiencia-cardiaca",
+              "label": "Insuficiência cardíaca",
+              "description": "Débito cardíaco, pré-carga, pós-carga e Frank-Starling, tipos e causas de IC, mecanismos compensadores, sinais de IC esquerda e direita, classe NYHA. O choque cardiogénico vai para «Choque»; o mecanismo do edema pulmonar vai para «Alterações da circulação pulmonar»."
+            },
+            {
+              "id": "circulatorio/choque",
+              "label": "Choque",
+              "description": "Tipos de choque (hipovolémico, cardiogénico, distributivo, obstrutivo), compensação, lactato, falência multiorgânica e CID no choque. O mecanismo da CID isolado vai para «Alterações da hemostase»."
+            },
+            {
+              "id": "circulatorio/avaliacao-cardiaca",
+              "label": "Avaliação morfofuncional cardíaca",
+              "description": "ECG normal (ondas, eixo, intervalos), ecocardiografia e Doppler, fração de ejeção, Holter, MAPA, prova de esforço, cintigrafia, TC, RM e cateterismo, coração de atleta. Os mecanismos das arritmias vão para «Bases fisiopatológicas das arritmias»; o ECG no enfarte vai para «Cardiopatia isquémica e enfarte»."
+            }
+          ]
+        },
+        {
+          "id": "respiratorio",
+          "label": "Fisiopatologia do aparelho respiratório",
+          "description": "Controlo da ventilação, circulação pulmonar, síndromes restritivas, asma, DPOC, insuficiência respiratória, provas funcionais e tosse. Perguntas que comparam asma e DPOC levam as duas etiquetas.",
+          "children": [
+            {
+              "id": "respiratorio/controlo-ventilacao",
+              "label": "Alterações do controlo da ventilação",
+              "description": "Centros respiratórios, quimiorrecetores e mecanorrecetores, recetores J, dispneia, padrões respiratórios e hipoventilação, incluindo a da obesidade. A mecânica da parede torácica e do parênquima vai para «Síndromes restritivas»."
+            },
+            {
+              "id": "respiratorio/circulacao-pulmonar",
+              "label": "Alterações da circulação pulmonar",
+              "description": "Vasoconstrição hipóxica, edema pulmonar (forças de Starling, tipos e causas), hipertensão pulmonar, incluindo a da DPOC, cor pulmonale e tromboembolismo pulmonar. Os sinais clínicos de IC vão para «Insuficiência cardíaca»."
+            },
+            {
+              "id": "respiratorio/restritivas",
+              "label": "Síndromes restritivas",
+              "description": "Classificação e causas de restrição (parênquima, pleura e derrame pleural, parede, neuromusculares), fibrose e complacência. A interpretação geral da pletismografia vai para «Avaliação funcional respiratória»; a hipoventilação da obesidade vai para «Alterações do controlo da ventilação»."
+            },
+            {
+              "id": "respiratorio/asma",
+              "label": "Asma",
+              "description": "Definição, epidemiologia, fenótipos e endotipos (T2 alto e baixo), citocinas, teoria da higiene, hiper-reatividade e remodelação. A interpretação geral das provas vai para «Avaliação funcional respiratória»; comparações com a DPOC levam também «Doença pulmonar obstrutiva crónica»."
+            },
+            {
+              "id": "respiratorio/dpoc",
+              "label": "Doença pulmonar obstrutiva crónica",
+              "description": "Definição e critérios GOLD, fatores de risco (tabaco, biomassa, poluição), efeito do tabaco nas vias aéreas, enfisema e alfa-1-antitripsina, bronquite crónica, hiperinsuflação. A hipertensão pulmonar da DPOC vai para «Alterações da circulação pulmonar»; o critério geral de obstrução vai para «Avaliação funcional respiratória»."
+            },
+            {
+              "id": "respiratorio/insuficiencia-respiratoria",
+              "label": "Insuficiência respiratória",
+              "description": "Hipoxemia, tipos de hipóxia, cianose, tipos de insuficiência respiratória, gradiente alvéolo-arterial, shunt e desequilíbrio V/Q, altitude. Os perfis de ferro e tipos de anemia vão para «Síndrome anémica e policitémia»."
+            },
+            {
+              "id": "respiratorio/avaliacao-funcional",
+              "label": "Avaliação funcional respiratória",
+              "description": "Espirometria, prova de broncodilatação, pletismografia e volumes, DLCO, FeNO, metacolina e resistência das vias aéreas, quando interpretados em geral. Os critérios de diagnóstico de uma doença concreta vão para essa doença."
+            },
+            {
+              "id": "respiratorio/tosse",
+              "label": "Tosse",
+              "description": "Reflexo da tosse e as suas fases, recetores e vias, tosse crónica e refratária, hipersensibilidade, causas e complicações."
+            }
+          ]
+        },
+        {
+          "id": "fora-programa",
+          "label": "Temas fora do programa atual",
+          "description": "Matéria de exames antigos que não sai no exame atual. Usar só quando nenhum outro tópico serve: a altitude vai para «Insuficiência respiratória», a malária e as hemoglobinopatias para «Síndrome anémica e policitémia», o débito cardíaco para «Insuficiência cardíaca».",
+          "children": [
+            {
+              "id": "fora-programa/rim",
+              "label": "Rim e equilíbrio ácido-base",
+              "description": "Hematúria, lesão renal aguda, doença renal crónica, osteodistrofia renal, síndrome nefrótica, poliúria e equilíbrio ácido-base. A HTA renovascular vai para «Alterações da pressão arterial»."
+            },
+            {
+              "id": "fora-programa/digestivo",
+              "label": "Aparelho digestivo",
+              "description": "Gastroparesia, pancreatite, má-absorção e diarreia, doença celíaca, intolerância à lactose e encefalopatia hepática."
+            },
+            {
+              "id": "fora-programa/endocrino",
+              "label": "Sistema endócrino",
+              "description": "Eixo hipotálamo-hipófise, GH e IGF-1, prolactinoma, tiroide, suprarrenal (Cushing, hiperaldosteronismo). O cortisol na resposta ao stress vai para «Stress em fisiopatologia»."
+            },
+            {
+              "id": "fora-programa/exercicio-mergulho",
+              "label": "Exercício e mergulho",
+              "description": "Adaptações cardiovasculares e respiratórias ao exercício, morte súbita no atleta e doença de descompressão. O ECG do atleta vai para «Avaliação morfofuncional cardíaca»."
+            },
+            {
+              "id": "fora-programa/obesidade",
+              "label": "Obesidade",
+              "description": "Definição, incluindo em idade pediátrica, e complicações da obesidade. A HTA do obeso vai para «Alterações da pressão arterial»; a hipoventilação da obesidade para «Alterações do controlo da ventilação»."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "source",
       "label": "Origem",
-      "values": []
+      "values": [
+        {
+          "id": "exame-1819-1f",
+          "label": "Exame de 2018/19, 1.ª fase"
+        },
+        {
+          "id": "exame-2021-1f",
+          "label": "Exame de 2020/21, 1.ª fase"
+        },
+        {
+          "id": "exame-2122-2f",
+          "label": "Exame de 2021/22, 2.ª fase"
+        },
+        {
+          "id": "exame-2425-1f",
+          "label": "Exame de 2024/25, 1.ª fase"
+        },
+        {
+          "id": "exame-2526-1f",
+          "label": "Exame de 2025/26, 1.ª fase"
+        },
+        {
+          "id": "exercicios-gemini",
+          "label": "Exercícios por tema gerados com Gemini",
+          "description": "Compilação de perguntas por tema do programa, geradas por IA (Gemini)."
+        }
+      ]
     }
   ]
 }

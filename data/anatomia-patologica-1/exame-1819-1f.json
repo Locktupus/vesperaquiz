@@ -1,0 +1,1358 @@
+{
+  "title": "Exame de Anatomia Patológica I 2018/19, 1.ª fase (transcrição)",
+  "questions": [
+    {
+      "id": "apa-0237",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "neoplasias/genes"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Que proto-oncogene está implicado na maioria das neoplasias malignas?",
+      "answers": [
+        "RAS",
+        "KRAS",
+        "gene RAS",
+        "K-RAS"
+      ],
+      "reject": [
+        "RB",
+        "RET",
+        "ABL"
+      ],
+      "explanation": "As mutações pontuais do RAS, sobretudo do KRAS, existem em cerca de 30% dos tumores humanos e deixam a proteína ativa, ligada ao GTP. Não confundir com o RB, que é um gene supressor tumoral.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 1"
+    },
+    {
+      "id": "apa-0238",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "neoplasias/genes"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Que gene supressor tumoral está implicado na maioria das neoplasias malignas?",
+      "answers": [
+        "TP53",
+        "p53",
+        "P53",
+        "gene TP53"
+      ],
+      "reject": [
+        "TP63",
+        "p21",
+        "p16"
+      ],
+      "explanation": "O TP53 está mutado em mais de metade dos tumores humanos. A p53, «guardiã do genoma», deteta o dano do DNA e trava o ciclo celular para reparação ou induz apoptose.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 2"
+    },
+    {
+      "id": "apa-0239",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "neoplasias/carcinogenese"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "case": "Um homem de 68 anos tem icterícia e um tumor hepático, diagnosticado como angiossarcoma.",
+      "prompt": "A que agente exógeno poderá ter estado exposto?",
+      "answers": [
+        "cloreto de vinilo",
+        "cloreto de vinil",
+        "cloreto de polivinilo",
+        "PVC"
+      ],
+      "reject": [
+        "cloreto de sódio"
+      ],
+      "explanation": "O angiossarcoma hepático é um tumor raro, associado à exposição ocupacional ao cloreto de vinilo (indústria do PVC), ao arsénio e ao Thorotrast (dióxido de tório).",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 3"
+    },
+    {
+      "id": "apa-0240",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/mecanismos"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Todas as seguintes são causas de lesão celular de reperfusão, **EXCETO**:",
+      "choices": [
+        {
+          "text": "Aumento do stress oxidativo por ROS",
+          "correct": false,
+          "why": "É o principal mecanismo da lesão de reperfusão."
+        },
+        {
+          "text": "Ativação do complemento por ligação de anticorpos",
+          "correct": false,
+          "why": "Contribui para a lesão de reperfusão."
+        },
+        {
+          "text": "Diminuição do cálcio intracelular",
+          "correct": true
+        },
+        {
+          "text": "Influxo de neutrófilos para a zona lesada",
+          "correct": false,
+          "why": "Os neutrófilos libertam ROS e enzimas."
+        },
+        {
+          "text": "Deposição de IgM no tecido",
+          "correct": false,
+          "why": "Os anticorpos IgM ligam-se a antigénios expostos e ativam o complemento."
+        }
+      ],
+      "explanation": "Na reperfusão, o oxigénio gera espécies reativas, a sobrecarga de cálcio abre os poros de transição mitocondrial, os neutrófilos recrutados agravam a lesão e a IgM depositada ativa o complemento. O cálcio intracelular aumenta, não diminui.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 4"
+    },
+    {
+      "id": "apa-0241",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/aterosclerose"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes afirmações sobre a hipercolesterolemia familiar é **FALSA**?",
+      "choices": [
+        {
+          "text": "Nos homozigóticos, a gravidade da aterosclerose não depende da dieta",
+          "correct": false,
+          "why": "Verdadeira: o colesterol é muito alto desde a infância, independentemente da dieta."
+        },
+        {
+          "text": "É uma doença mendeliana muito frequente",
+          "correct": false,
+          "why": "Verdadeira: a forma heterozigótica afeta cerca de 1 em 500 pessoas."
+        },
+        {
+          "text": "É causada por uma mutação do recetor das LDL",
+          "correct": false,
+          "why": "Verdadeira: é a causa mais frequente."
+        },
+        {
+          "text": "A mutação mais frequente é de classe II e diminui o funcionamento da proteína",
+          "correct": false,
+          "why": "Verdadeira: as mutações de classe II impedem o transporte do recetor para a membrana."
+        },
+        {
+          "text": "O colesterol absorvido vai diretamente para as placas de ateroma",
+          "correct": true
+        }
+      ],
+      "explanation": "Na hipercolesterolemia familiar, o défice de recetores das LDL impede a captação hepática das LDL, cujo nível sobe no plasma. O colesterol da dieta segue para o fígado nos quilomícrons; as placas formam-se pela entrada de LDL na íntima, não por passagem direta do colesterol absorvido.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 5"
+    },
+    {
+      "id": "apa-0242",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cronica"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes associações entre doença e célula inflamatória predominante está correta?",
+      "choices": [
+        {
+          "text": "Tuberculose – neutrófilos",
+          "correct": false,
+          "why": "Na tuberculose predominam macrófagos epitelioides e linfócitos."
+        },
+        {
+          "text": "*Streptococcus* – linfócitos",
+          "correct": false,
+          "why": "As infeções piogénicas recrutam neutrófilos."
+        },
+        {
+          "text": "Material exógeno – macrófagos",
+          "correct": true
+        },
+        {
+          "text": "Colecistite crónica – neutrófilos",
+          "correct": false,
+          "why": "Na inflamação crónica predominam linfócitos, plasmócitos e macrófagos."
+        },
+        {
+          "text": "Apendicite aguda – plasmócitos",
+          "correct": false,
+          "why": "Na inflamação aguda predominam neutrófilos."
+        }
+      ],
+      "explanation": "O material estranho (suturas, talco, cristais) é fagocitado por macrófagos, que formam granulomas de corpo estranho com células gigantes multinucleadas. Os neutrófilos caracterizam a inflamação aguda e as infeções piogénicas; os linfócitos e plasmócitos, a inflamação crónica.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 6"
+    },
+    {
+      "id": "apa-0243",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/trombose"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes **NÃO** são evoluções possíveis de um tromboêmbolo? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Replicação",
+          "correct": true
+        },
+        {
+          "text": "Recanalização",
+          "correct": false,
+          "why": "É uma evolução possível do trombo organizado."
+        },
+        {
+          "text": "Organização",
+          "correct": false,
+          "why": "É uma evolução possível."
+        },
+        {
+          "text": "Proliferação",
+          "correct": true
+        },
+        {
+          "text": "Dissolução",
+          "correct": false,
+          "why": "É uma evolução possível, por fibrinólise."
+        }
+      ],
+      "explanation": "Um trombo ou tromboêmbolo pode dissolver-se, propagar-se, organizar-se e recanalizar, ou embolizar. É formado por fibrina, plaquetas e eritrócitos, que não se dividem; não se replica nem prolifera.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 7"
+    },
+    {
+      "id": "apa-0244",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/acumulacoes"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "case": "Numa excisão de pele, a derme tem macrófagos com pigmento castanho-dourado, que cora com azul da Prússia.",
+      "prompt": "Qual é o pigmento presente?",
+      "choices": [
+        {
+          "text": "Melanina",
+          "correct": false,
+          "why": "Não cora com azul da Prússia; cora com Fontana-Masson."
+        },
+        {
+          "text": "Lipofuscina",
+          "correct": false,
+          "why": "É amarelo-acastanhada e não contém ferro."
+        },
+        {
+          "text": "Corpos de Mallory",
+          "correct": false,
+          "why": "São inclusões proteicas eosinófilas dos hepatócitos."
+        },
+        {
+          "text": "Hemossiderina",
+          "correct": true
+        },
+        {
+          "text": "Bilirrubina",
+          "correct": false,
+          "why": "É amarelo-esverdeada e não contém ferro."
+        }
+      ],
+      "explanation": "O azul da Prússia (reação de Perls) cora o ferro férrico. A hemossiderina é ferro armazenado em agregados de ferritina, que os macrófagos acumulam depois de degradar eritrócitos, por exemplo após uma hemorragia local.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 8"
+    },
+    {
+      "id": "apa-0245",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/regeneracao"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "case": "Numa experiência, o fígado de um grupo de animais foi infetado por um vírus e o de outro grupo por bactérias. O fígado do grupo do vírus recuperou totalmente, enquanto o do grupo das bactérias desenvolveu abcessos e fibrose.",
+      "prompt": "Esta diferença deve-se a:",
+      "choices": [
+        {
+          "text": "Lesão dos ductos biliares",
+          "correct": false,
+          "why": "Não explica a diferença na forma de reparação."
+        },
+        {
+          "text": "Extensão da lesão dos hepatócitos",
+          "correct": false,
+          "why": "Os hepatócitos regeneram mesmo após perdas extensas, se o arcabouço estiver íntegro."
+        },
+        {
+          "text": "Localização da lesão",
+          "correct": false,
+          "why": "Não é o fator determinante."
+        },
+        {
+          "text": "Lesão do tecido conjuntivo",
+          "correct": true
+        },
+        {
+          "text": "Diferença na natureza dos agentes",
+          "correct": false,
+          "why": "O agente importa pelo dano que causa à matriz, não por si próprio."
+        }
+      ],
+      "explanation": "A regeneração completa exige que a matriz extracelular de suporte esteja intacta. A hepatite viral mata hepatócitos mas preserva o arcabouço reticulínico, pelo que o fígado regenera. Os abcessos bacterianos destroem também o tecido conjuntivo, e a reparação faz-se por cicatriz (fibrose).",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 9"
+    },
+    {
+      "id": "apa-0246",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/diagnostico"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Qual dos seguintes componentes **NÃO** é um tipo de filamento intermédio do citoesqueleto?",
+      "choices": [
+        {
+          "text": "Queratina",
+          "correct": false,
+          "why": "É o filamento intermédio dos epitélios."
+        },
+        {
+          "text": "Actina",
+          "correct": true
+        },
+        {
+          "text": "Desmina",
+          "correct": false,
+          "why": "É o filamento intermédio das células musculares."
+        },
+        {
+          "text": "Vimentina",
+          "correct": false,
+          "why": "É o filamento intermédio das células mesenquimatosas."
+        },
+        {
+          "text": "Neurofilamentos",
+          "correct": false,
+          "why": "São os filamentos intermédios dos neurónios."
+        },
+        {
+          "text": "Filamentos gliais (GFAP)",
+          "correct": false,
+          "why": "São os filamentos intermédios dos astrócitos."
+        }
+      ],
+      "explanation": "A actina forma microfilamentos, mais finos do que os filamentos intermédios. Os filamentos intermédios são específicos de cada linhagem e usam-se em imuno-histoquímica para determinar a origem dos tumores.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 10"
+    },
+    {
+      "id": "apa-0247",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "case": "Um jogador de futebol profissional tem um acidente de mota, com múltiplas fraturas.",
+      "prompt": "Qual das seguintes alterações é provável encontrar no músculo quadricípite?",
+      "choices": [
+        {
+          "text": "Hiperplasia",
+          "correct": false,
+          "why": "As fibras musculares esqueléticas não se dividem."
+        },
+        {
+          "text": "Hipertrofia patológica",
+          "correct": false,
+          "why": "O estímulo do treino é fisiológico."
+        },
+        {
+          "text": "Atrofia fisiológica",
+          "correct": false,
+          "why": "O treino aumenta a massa muscular."
+        },
+        {
+          "text": "Hipertrofia fisiológica",
+          "correct": true
+        },
+        {
+          "text": "Atrofia patológica",
+          "correct": false,
+          "why": "Não houve tempo de imobilização nem desnervação."
+        }
+      ],
+      "explanation": "O treino aumenta a carga sobre o músculo. Como as fibras esqueléticas não se dividem, adaptam-se aumentando de tamanho por síntese de proteínas contráteis: é uma hipertrofia fisiológica.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 11"
+    },
+    {
+      "id": "apa-0248",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/aneurismas"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "case": "Um doente vai ao hospital com lesão de uma artéria abdominal. Na parede encontram-se neutrófilos e bactérias.",
+      "prompt": "Qual é a patologia?",
+      "choices": [
+        {
+          "text": "Aneurisma verdadeiro",
+          "correct": false,
+          "why": "Descreve a forma (todas as camadas da parede), não a causa infeciosa."
+        },
+        {
+          "text": "Aneurisma falso",
+          "correct": false,
+          "why": "É uma rotura contida pelos tecidos periarteriais."
+        },
+        {
+          "text": "Aneurisma fusiforme",
+          "correct": false,
+          "why": "Descreve apenas a forma."
+        },
+        {
+          "text": "Aneurisma sacular",
+          "correct": false,
+          "why": "Descreve apenas a forma."
+        },
+        {
+          "text": "Aneurisma micótico",
+          "correct": true
+        }
+      ],
+      "explanation": "O aneurisma micótico resulta da infeção da parede arterial, por êmbolos sépticos (por exemplo na endocardite), extensão de um foco vizinho ou bacteriemia. A infeção destrói a média e enfraquece a parede. Apesar do nome, a causa é geralmente bacteriana.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 12"
+    },
+    {
+      "id": "apa-0249",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/acumulacoes"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Onde é mais provável encontrar pigmento de lipofuscina?",
+      "choices": [
+        {
+          "text": "Pâncreas de um homem de 75 anos",
+          "correct": false,
+          "why": "O pâncreas não é um local típico de acumulação de lipofuscina."
+        },
+        {
+          "text": "Fígado de um homem de 25 anos",
+          "correct": false,
+          "why": "Num jovem há pouca lipofuscina."
+        },
+        {
+          "text": "Pâncreas de um homem de 25 anos",
+          "correct": false,
+          "why": "Não é um local típico, e o doente é jovem."
+        },
+        {
+          "text": "Fígado de um homem de 75 anos",
+          "correct": true
+        },
+        {
+          "text": "Sangue periférico de um homem de 25 anos",
+          "correct": false,
+          "why": "A lipofuscina acumula-se em células de vida longa, não no sangue."
+        },
+        {
+          "text": "Sangue periférico de um homem de 75 anos",
+          "correct": false,
+          "why": "A lipofuscina acumula-se em células de vida longa, não no sangue."
+        }
+      ],
+      "explanation": "A lipofuscina é o pigmento de «desgaste»: lípidos peroxidados que se acumulam nos lisossomas de células de vida longa. Aumenta com a idade e com a atrofia, sobretudo no fígado, no coração (atrofia castanha) e nos neurónios.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 13"
+    },
+    {
+      "id": "apa-0250",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/genes"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Qual dos seguintes **NÃO** é um gene supressor tumoral?",
+      "choices": [
+        {
+          "text": "APC",
+          "correct": false,
+          "why": "É supressor; mutado na polipose adenomatosa familiar."
+        },
+        {
+          "text": "NF1",
+          "correct": false,
+          "why": "É supressor; codifica a neurofibromina, que inativa o RAS."
+        },
+        {
+          "text": "TP53",
+          "correct": false,
+          "why": "É o supressor mais frequentemente mutado."
+        },
+        {
+          "text": "WT1",
+          "correct": false,
+          "why": "É supressor; mutado no tumor de Wilms."
+        },
+        {
+          "text": "MYC",
+          "correct": true
+        }
+      ],
+      "explanation": "O MYC é um proto-oncogene que codifica um fator de transcrição que promove a proliferação. É ativado por translocação (linfoma de Burkitt) ou amplificação (N-MYC no neuroblastoma). APC, NF1, TP53 e WT1 são genes supressores tumorais.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 14"
+    },
+    {
+      "id": "apa-0251",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/apoptose"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes são características da apoptose? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Cromatina condensada",
+          "correct": true
+        },
+        {
+          "text": "Vacúolos lipídicos",
+          "correct": false,
+          "why": "Caracterizam a esteatose."
+        },
+        {
+          "text": "Bolhas citoplasmáticas",
+          "correct": true
+        },
+        {
+          "text": "Inflamação",
+          "correct": false,
+          "why": "A apoptose não desencadeia inflamação."
+        },
+        {
+          "text": "Tumefação celular",
+          "correct": false,
+          "why": "Caracteriza a lesão reversível e a necrose; na apoptose a célula retrai-se."
+        }
+      ],
+      "explanation": "Na apoptose, a célula retrai-se, a cromatina condensa-se junto ao invólucro nuclear e o citoplasma forma bolhas que se separam em corpos apoptóticos. Estes são fagocitados rapidamente, sem inflamação.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 15"
+    },
+    {
+      "id": "apa-0252",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/embolia"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes afirmações sobre os êmbolos é **FALSA**?",
+      "choices": [
+        {
+          "text": "No baço, são habitualmente muito sintomáticos",
+          "correct": true
+        },
+        {
+          "text": "A maioria dos tromboêmbolos pulmonares tem origem em trombos venosos profundos dos membros inferiores",
+          "correct": false,
+          "why": "Verdadeira."
+        },
+        {
+          "text": "Os êmbolos sistémicos têm origem sobretudo em trombos murais cardíacos",
+          "correct": false,
+          "why": "Verdadeira: cerca de 80% vêm do coração esquerdo."
+        },
+        {
+          "text": "Podem ser formados por gordura, ar ou líquido amniótico",
+          "correct": false,
+          "why": "Verdadeira."
+        },
+        {
+          "text": "A maioria dos pequenos tromboêmbolos pulmonares é clinicamente silenciosa",
+          "correct": false,
+          "why": "Verdadeira: são removidos por fibrinólise."
+        }
+      ],
+      "explanation": "Os enfartes esplénicos por êmbolos sistémicos são frequentes, mas muitas vezes assintomáticos ou com dor ligeira no hipocôndrio esquerdo. O baço é um dos órgãos mais atingidos por êmbolos sistémicos, a par do cérebro, dos rins e dos membros inferiores.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 17"
+    },
+    {
+      "id": "apa-0253",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/paraneoplasicos"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes afirmações sobre os síndromes paraneoplásicos é verdadeira?",
+      "choices": [
+        {
+          "text": "Ocorrem em 50% dos doentes com neoplasias malignas",
+          "correct": false,
+          "why": "Ocorrem em cerca de 10%."
+        },
+        {
+          "text": "Podem ser autoimunes",
+          "correct": true
+        },
+        {
+          "text": "Surgem após a remissão da neoplasia",
+          "correct": false,
+          "why": "Muitas vezes surgem antes do diagnóstico do tumor."
+        },
+        {
+          "text": "A hipercalcemia é causada pela produção de calcitonina pelo tumor",
+          "correct": false,
+          "why": "Deve-se sobretudo à PTHrP; a calcitonina baixa o cálcio."
+        },
+        {
+          "text": "São causados pela invasão local ou por metástases",
+          "correct": false,
+          "why": "Por definição, não resultam da invasão local nem das metástases."
+        }
+      ],
+      "explanation": "Os síndromes paraneoplásicos são sintomas que não resultam da massa tumoral nem das metástases. Devem-se a hormonas ou citocinas produzidas pelo tumor (PTHrP, ACTH, ADH) ou a respostas imunes cruzadas (síndrome miasténico de Lambert-Eaton, degenerescência cerebelosa).",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 18"
+    },
+    {
+      "id": "apa-0254",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/enfarte",
+          "lesao/necrose"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes alterações caracteriza o miocárdio após 24 horas de isquemia?",
+      "choices": [
+        {
+          "text": "Tumefação das mitocôndrias",
+          "correct": false,
+          "why": "Surge minutos após a isquemia, na lesão reversível."
+        },
+        {
+          "text": "Tumefação do retículo endoplasmático",
+          "correct": false,
+          "why": "É uma alteração precoce e reversível."
+        },
+        {
+          "text": "Cariorrexis",
+          "correct": true
+        },
+        {
+          "text": "Vacúolos lipídicos",
+          "correct": false,
+          "why": "Indicam esteatose ou lesão reversível."
+        },
+        {
+          "text": "Fibrose",
+          "correct": false,
+          "why": "Só surge a partir da 2.ª semana."
+        }
+      ],
+      "explanation": "Às 24 horas, o miocárdio isquémico está necrosado: necrose de coagulação com hipereosinofilia, perda das estriações e alterações nucleares (picnose, cariorrexis, cariólise), com início do infiltrado de neutrófilos. A tumefação dos organelos caracteriza as primeiras horas.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 19"
+    },
+    {
+      "id": "apa-0255",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/nomenclatura"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Em que organelo existe uma alteração nos oncocitomas?",
+      "choices": [
+        {
+          "text": "Centríolos",
+          "correct": false,
+          "why": "Não estão alterados nos oncocitomas."
+        },
+        {
+          "text": "Retículo endoplasmático rugoso",
+          "correct": false,
+          "why": "Não é o organelo característico."
+        },
+        {
+          "text": "Lisossomas",
+          "correct": false,
+          "why": "Não é o organelo característico."
+        },
+        {
+          "text": "Mitocôndrias",
+          "correct": true
+        },
+        {
+          "text": "Complexo de Golgi",
+          "correct": false,
+          "why": "Não é o organelo característico."
+        }
+      ],
+      "explanation": "Os oncocitomas (por exemplo no rim e nas glândulas salivares) são formados por oncócitos: células grandes com citoplasma eosinófilo e granular, cheio de mitocôndrias anómalas. Muitas vezes há mutações do DNA mitocondrial.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 20"
+    },
+    {
+      "id": "apa-0256",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "case": "Um homem morre num acidente de viação por traumatismo craniano, sem lesões abaixo do pescoço. Na autópsia tem uma ligeira estenose da válvula aórtica, e o coração pesa 500 g.",
+      "prompt": "Qual é a alteração presente no coração?",
+      "choices": [
+        {
+          "text": "Hiperplasia",
+          "correct": false,
+          "why": "Os miócitos cardíacos não se dividem."
+        },
+        {
+          "text": "Hipertrofia",
+          "correct": true
+        },
+        {
+          "text": "Atrofia",
+          "correct": false,
+          "why": "O coração está aumentado de peso."
+        },
+        {
+          "text": "Lesão irreversível",
+          "correct": false,
+          "why": "Não há dados de necrose."
+        },
+        {
+          "text": "Lesão reversível",
+          "correct": false,
+          "why": "Não há dados de lesão aguda; é uma adaptação crónica."
+        }
+      ],
+      "explanation": "A estenose aórtica causa sobrecarga de pressão no ventrículo esquerdo. Os miócitos, que não se dividem, aumentam de tamanho e o coração fica hipertrofiado (500 g é bem acima do normal, cerca de 300–350 g no homem).",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 21"
+    },
+    {
+      "id": "apa-0257",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/aneurismas"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "case": "Um homem de 29 anos morre durante um jogo de futebol. Tinha um aneurisma da aorta. Ele e o pai tinham estatura elevada e dedos longos, e o pai fora operado por alterações da válvula aórtica.",
+      "prompt": "Qual é a proteína implicada?",
+      "choices": [
+        {
+          "text": "Merlina",
+          "correct": false,
+          "why": "É o produto do NF2 (neurofibromatose tipo 2)."
+        },
+        {
+          "text": "Fibrilina-1",
+          "correct": true
+        },
+        {
+          "text": "Colagénio",
+          "correct": false,
+          "why": "As alterações do colagénio causam os síndromes de Ehlers-Danlos."
+        },
+        {
+          "text": "Distrofina",
+          "correct": false,
+          "why": "Está alterada nas distrofias musculares de Duchenne e Becker."
+        },
+        {
+          "text": "Elastina",
+          "correct": false,
+          "why": "As suas alterações causam o síndrome de Williams e a cutis laxa."
+        }
+      ],
+      "explanation": "O síndrome de Marfan é autossómico dominante e deve-se a mutações da fibrilina-1. As microfibrilhas defeituosas e o excesso de TGF-β ativo enfraquecem o tecido conjuntivo: estatura alta, aracnodactilia, subluxação do cristalino, prolapso valvular e degenerescência quística da média aórtica, com aneurisma e dissecção.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 22"
+    },
+    {
+      "id": "apa-0258",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/aguda"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Para inibir a diapedese dos neutrófilos sem afetar o rolamento nem a marginação, contra que molécula de adesão se devem usar anticorpos?",
+      "choices": [
+        {
+          "text": "ICAM-1",
+          "correct": false,
+          "why": "Participa sobretudo na adesão firme."
+        },
+        {
+          "text": "PECAM-1",
+          "correct": true
+        },
+        {
+          "text": "E-selectina",
+          "correct": false,
+          "why": "Medeia o rolamento."
+        },
+        {
+          "text": "Integrina",
+          "correct": false,
+          "why": "Medeia a adesão firme."
+        },
+        {
+          "text": "P-selectina",
+          "correct": false,
+          "why": "Medeia o rolamento."
+        }
+      ],
+      "explanation": "A PECAM-1 (CD31) existe nas junções intercelulares do endotélio e nos leucócitos, e as suas interações homofílicas permitem a passagem do leucócito entre as células endoteliais (diapedese). As selectinas medeiam o rolamento, e as integrinas e ICAM-1 a adesão firme.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 24"
+    },
+    {
+      "id": "apa-0259",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/genes"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "case": "Um doente vai ao médico por perda de equilíbrio e é-lhe diagnosticado um schwannoma. Mais tarde são diagnosticados meningiomas.",
+      "prompt": "Em que gene é mais provável que exista uma mutação?",
+      "choices": [
+        {
+          "text": "TP53",
+          "correct": false,
+          "why": "Causa o síndrome de Li-Fraumeni."
+        },
+        {
+          "text": "NF2",
+          "correct": true
+        },
+        {
+          "text": "WT1",
+          "correct": false,
+          "why": "Associa-se ao tumor de Wilms."
+        },
+        {
+          "text": "NF1",
+          "correct": false,
+          "why": "Causa neurofibromas múltiplos e manchas café com leite, não schwannomas vestibulares bilaterais."
+        },
+        {
+          "text": "VHL",
+          "correct": false,
+          "why": "Causa hemangioblastomas e carcinoma de células renais."
+        }
+      ],
+      "explanation": "A neurofibromatose tipo 2 deve-se a mutações do NF2, que codifica a merlina. Caracteriza-se por schwannomas vestibulares (muitas vezes bilaterais, com perda auditiva e de equilíbrio), meningiomas e ependimomas.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 25"
+    },
+    {
+      "id": "apa-0260",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/apoptose"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Numa experiência sobre apoptose, o que se pode fazer para tornar o processo mais rápido?",
+      "choices": [
+        {
+          "text": "Aumentar o BCL-2",
+          "correct": false,
+          "why": "O BCL-2 é antiapoptótico."
+        },
+        {
+          "text": "Aumentar o BCL-XL",
+          "correct": false,
+          "why": "O BCL-XL é antiapoptótico."
+        },
+        {
+          "text": "Diminuir o BAX",
+          "correct": false,
+          "why": "O BAX é pró-apoptótico; diminuí-lo atrasa a apoptose."
+        },
+        {
+          "text": "Diminuir o BAD",
+          "correct": false,
+          "why": "O BAD é pró-apoptótico; diminuí-lo atrasa a apoptose."
+        },
+        {
+          "text": "Aumentar as proteínas BH3-only",
+          "correct": true
+        }
+      ],
+      "explanation": "As proteínas BH3-only (BAD, BIM, PUMA, NOXA) são sensores do stress que neutralizam o BCL-2 e o BCL-XL e ativam o BAX e o BAK. Aumentá-las acelera a permeabilização mitocondrial, a libertação de citocromo c e a apoptose.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 26"
+    },
+    {
+      "id": "apa-0261",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/necrose"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Como se chama o tipo de necrose que ocorre na parede dos vasos?",
+      "choices": [
+        {
+          "text": "Fibrinoide",
+          "correct": true
+        },
+        {
+          "text": "Hialina",
+          "correct": false,
+          "why": "Hialino é um termo descritivo, não um tipo de necrose."
+        },
+        {
+          "text": "Necrotizante",
+          "correct": false,
+          "why": "Não é um tipo de necrose."
+        },
+        {
+          "text": "Liquefação",
+          "correct": false,
+          "why": "Ocorre nos abcessos e no SNC."
+        },
+        {
+          "text": "Caseosa",
+          "correct": false,
+          "why": "Ocorre na tuberculose."
+        }
+      ],
+      "explanation": "A necrose fibrinoide ocorre na parede de vasos em vasculites imunes e na hipertensão maligna: complexos antigénio–anticorpo e fibrina extravasada depositam-se na parede e formam um material eosinófilo, brilhante e amorfo.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 27"
+    },
+    {
+      "id": "apa-0262",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/pre-malignas",
+          "neoplasias/carcinogenese"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "case": "Uma mulher de 36 anos tem uma lesão intraepitelial de baixo grau do colo do útero.",
+      "prompt": "Qual é a característica citológica mais provável?",
+      "choices": [
+        {
+          "text": "Queilócitos",
+          "correct": false,
+          "why": "Não é um termo citológico; não confundir com coilócitos."
+        },
+        {
+          "text": "Policoilócitos",
+          "correct": false,
+          "why": "Não é um termo citológico."
+        },
+        {
+          "text": "Coilócitos",
+          "correct": true
+        },
+        {
+          "text": "Esquizócitos",
+          "correct": false,
+          "why": "São fragmentos de eritrócitos, na hemólise microangiopática."
+        },
+        {
+          "text": "Células em anel de sinete",
+          "correct": false,
+          "why": "Caracterizam o adenocarcinoma de tipo difuso."
+        }
+      ],
+      "explanation": "Os coilócitos são células pavimentosas com um halo claro perinuclear e núcleo aumentado, hipercromático e enrugado (em «passa»). Traduzem o efeito citopático do HPV e caracterizam a lesão intraepitelial de baixo grau.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 28"
+    },
+    {
+      "id": "apa-0263",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/carcinogenese"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Qual dos seguintes é um fator predisponente para o cancro do colo do útero?",
+      "choices": [
+        {
+          "text": "HPV 16",
+          "correct": true
+        },
+        {
+          "text": "HPV 6",
+          "correct": false,
+          "why": "É de baixo risco: causa condilomas."
+        },
+        {
+          "text": "HHV-8",
+          "correct": false,
+          "why": "Associa-se ao sarcoma de Kaposi."
+        },
+        {
+          "text": "HPV 72",
+          "correct": false,
+          "why": "Não é um tipo de alto risco."
+        },
+        {
+          "text": "Citomegalovírus",
+          "correct": false,
+          "why": "Não é oncogénico no colo do útero."
+        }
+      ],
+      "explanation": "Os HPV de alto risco, sobretudo os tipos 16 e 18, causam a grande maioria dos carcinomas do colo. Os tipos 6 e 11 são de baixo risco e causam condilomas acuminados.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 29"
+    },
+    {
+      "id": "apa-0264",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/hiperemia"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "case": "Após uma picada de inseto, surgem vermelhidão e inchaço.",
+      "prompt": "A vermelhidão deve-se a:",
+      "choices": [
+        {
+          "text": "Hiperemia",
+          "correct": true
+        },
+        {
+          "text": "Congestão",
+          "correct": false,
+          "why": "É um processo passivo por diminuição da drenagem venosa, com coloração azulada."
+        },
+        {
+          "text": "Equimose",
+          "correct": false,
+          "why": "É uma hemorragia subcutânea."
+        },
+        {
+          "text": "Trombose",
+          "correct": false,
+          "why": "Não ocorre numa picada."
+        },
+        {
+          "text": "Isquemia",
+          "correct": false,
+          "why": "Causaria palidez, não vermelhidão."
+        }
+      ],
+      "explanation": "A hiperemia é um processo ativo: a dilatação arteriolar, mediada pela histamina, aumenta o afluxo de sangue oxigenado e dá rubor e calor. A congestão é passiva, por dificuldade da drenagem venosa, e dá cor vermelho-azulada (cianose).",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 30"
+    },
+    {
+      "id": "apa-0265",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/acumulacoes",
+          "inflamacao/sistemicos"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "case": "Um homem tem proteína C reativa muito elevada, proteinúria e creatinina elevada. A biópsia renal cora com vermelho do Congo.",
+      "prompt": "Qual dos seguintes é possível encontrar muito elevado no sangue?",
+      "choices": [
+        {
+          "text": "Proteínas de fase aguda",
+          "correct": true
+        },
+        {
+          "text": "Cadeias leves de imunoglobulinas",
+          "correct": false,
+          "why": "Indicariam amiloidose AL, sem relação com a inflamação crónica."
+        },
+        {
+          "text": "Imunoglobulina E",
+          "correct": false,
+          "why": "Não se relaciona com a amiloidose."
+        },
+        {
+          "text": "Calcitonina",
+          "correct": false,
+          "why": "É precursora da amiloide do carcinoma medular da tiroide."
+        },
+        {
+          "text": "β2-microglobulina",
+          "correct": false,
+          "why": "Origina amiloide nos doentes em diálise de longa duração."
+        }
+      ],
+      "explanation": "A PCR muito elevada indica inflamação crónica. Nesse contexto, a amiloidose é do tipo AA: a proteína amiloide sérica A (SAA), uma proteína de fase aguda produzida pelo fígado sob ação da IL-6 e da IL-1, deposita-se nos tecidos, sobretudo no rim.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 32"
+    },
+    {
+      "id": "apa-0266",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/padroes"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes **NÃO** ocorrem num abcesso? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Organização",
+          "correct": false,
+          "why": "O abcesso pode organizar-se e cicatrizar com fibrose."
+        },
+        {
+          "text": "Fistulização",
+          "correct": false,
+          "why": "O abcesso pode drenar através de uma fístula."
+        },
+        {
+          "text": "Malignização",
+          "correct": true
+        },
+        {
+          "text": "Progressão",
+          "correct": false,
+          "why": "O abcesso pode crescer e estender-se aos tecidos vizinhos."
+        },
+        {
+          "text": "Replicação",
+          "correct": true
+        }
+      ],
+      "explanation": "Um abcesso pode crescer, romper ou fistulizar, ser drenado e organizar-se com fibrose. É um processo inflamatório: não se transforma em neoplasia nem se «replica».",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 33"
+    },
+    {
+      "id": "apa-0267",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "vascular/trombose"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Como se chamam as estrias características dos trombos formados em vida, que resultam da disposição em camadas dos seus constituintes?",
+      "answers": [
+        "linhas de Zahn",
+        "Zahn",
+        "estrias de Zahn",
+        "laminações de Zahn"
+      ],
+      "reject": [
+        "linhas de Kerley",
+        "linhas de Harris"
+      ],
+      "explanation": "As linhas de Zahn são camadas alternadas de plaquetas e fibrina (pálidas) e de eritrócitos (escuras), que se formam em sangue em movimento. Distinguem um trombo formado em vida de um coágulo pós-morte.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 34"
+    },
+    {
+      "id": "apa-0268",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cicatrizacao"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Qual dos seguintes **NÃO** afeta a regeneração e a reparação?",
+      "choices": [
+        {
+          "text": "Diabetes",
+          "correct": false,
+          "why": "Atrasa a cicatrização (microangiopatia, infeção)."
+        },
+        {
+          "text": "Perfusão sanguínea",
+          "correct": false,
+          "why": "Uma má perfusão atrasa a cicatrização."
+        },
+        {
+          "text": "Vitamina D",
+          "correct": true
+        },
+        {
+          "text": "Infeção",
+          "correct": false,
+          "why": "É a causa local mais importante de atraso da cicatrização."
+        },
+        {
+          "text": "Glucocorticoides",
+          "correct": false,
+          "why": "Inibem a inflamação e a síntese de colagénio."
+        }
+      ],
+      "explanation": "A cicatrização depende de fatores sistémicos (nutrição, sobretudo vitamina C e proteínas, diabetes, glucocorticoides, perfusão) e locais (infeção, fatores mecânicos, corpos estranhos). A vitamina D não é um fator reconhecido da cicatrização dos tecidos moles.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 35"
+    },
+    {
+      "id": "apa-0269",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cronica"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "prompt": "Que corpos se observam na sarcoidose?",
+      "choices": [
+        {
+          "text": "Corpos de Schaumann",
+          "correct": true
+        },
+        {
+          "text": "Corpos de Lewy",
+          "correct": false,
+          "why": "Ocorrem na doença de Parkinson."
+        },
+        {
+          "text": "Corpos apoptóticos",
+          "correct": false,
+          "why": "Não são característicos da sarcoidose."
+        },
+        {
+          "text": "Corpos de Gamna-Gandy",
+          "correct": false,
+          "why": "São nódulos fibrosos com ferro e cálcio no baço congestivo."
+        },
+        {
+          "text": "Corpos psamomatosos",
+          "correct": false,
+          "why": "Ocorrem no carcinoma papilar da tiroide e nos meningiomas."
+        }
+      ],
+      "explanation": "Nos granulomas não necrotizantes da sarcoidose, as células gigantes contêm muitas vezes corpos de Schaumann (concreções laminadas de cálcio e proteínas) e corpos asteroides (inclusões estreladas).",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 36"
+    },
+    {
+      "id": "apa-0270",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cronica"
+        ],
+        "source": [
+          "exame-1819-1f"
+        ]
+      },
+      "case": "Um doente foi operado por apendicite aguda. Alguns meses depois, observa-se junto à cicatriz um aglomerado de macrófagos.",
+      "prompt": "A que se deve este aglomerado?",
+      "choices": [
+        {
+          "text": "Granulomas",
+          "correct": false,
+          "why": "É o que se forma, mas a pergunta pede a causa."
+        },
+        {
+          "text": "Inflamação crónica",
+          "correct": false,
+          "why": "É demasiado genérico."
+        },
+        {
+          "text": "Corpo estranho",
+          "correct": true
+        },
+        {
+          "text": "Tecido de granulação",
+          "correct": false,
+          "why": "É tecido de reparação com vasos, não um aglomerado de macrófagos."
+        },
+        {
+          "text": "Recidiva da apendicite",
+          "correct": false,
+          "why": "Seria uma inflamação aguda, com neutrófilos."
+        }
+      ],
+      "explanation": "O material de sutura deixado na cicatriz é um corpo estranho. Os macrófagos tentam fagocitá-lo e formam um granuloma de corpo estranho, com células gigantes multinucleadas à volta do material.",
+      "ref": "Exame 2018/19, 1.ª fase, pergunta 37"
+    }
+  ]
+}

@@ -7,8 +7,10 @@ repositório é exatamente o que é servido. JavaScript em módulos ES nativos.
 ## Idioma
 
 - Interface em português de Portugal, norma atual (AO90): «correta», «ação».
-- Conteúdo das questões: manter a grafia do ficheiro de origem. Alguns bancos
-  usam a grafia antiga («activo», «vasoactivo»); não «corrigir» isso.
+- Conteúdo das questões que já estão no repositório: manter a grafia. Alguns
+  bancos usam a grafia antiga («activo», «vasoactivo»); não «corrigir» isso.
+  As transcrições novas de exames vêm reescritas em pt-PT profissional e
+  atual (`docs/QUESTION-FORMAT.md` §10.4).
 - Commits em inglês, no imperativo, curtos.
 
 ## Estrutura
@@ -19,10 +21,11 @@ repositório é exatamente o que é servido. JavaScript em módulos ES nativos.
 | `quiz.html` | Só redireciona endereços antigos (`quiz.html?bank=...`). Não apagar. |
 | `404.html` | O GitHub Pages serve-o para caminhos que não existem; volta ao início. |
 | `manifest.webmanifest` | Instalar no ecrã inicial (nome, cores, ícones). |
+| `sw.js` | Service worker: o site funciona sem ligação (ver «Sem ligação»). |
 | `favicon.png`, `assets/favicon.svg`, `assets/icon-*.png`, `assets/apple-touch-icon.png` | Ícones: o azulejo da marca (gradiente e livro). |
 | `assets/og-image.jpg` | Imagem da pré-visualização quando se partilha a ligação (1200×630). |
 | `assets/kumo/kumo.css` | CSS do Kumo (Cloudflare, MIT), copiado tal como vem. Não editar. |
-| `assets/app.css` | Moldura e partes próprias do site, sobre os tokens do Kumo. Só modo claro. |
+| `assets/app.css` | Moldura e partes próprias do site, sobre os tokens do Kumo. Modo claro e, no fim, o bloco do modo escuro. |
 | `assets/icons.svg` | Sprite de ícones Phosphor (licença em `assets/LICENSE-phosphor.txt`). |
 | `js/kumo-classes.js` | Classes exatas de cada componente do Kumo, geradas. Não editar à mão. |
 | `js/kumo.js` | Componentes do Kumo em DOM simples: botão, cartão, separadores… |
@@ -35,6 +38,8 @@ repositório é exatamente o que é servido. JavaScript em módulos ES nativos.
 | `js/match.js` | Correção tolerante das respostas abertas. |
 | `js/store.js` | Tudo o que é guardado no browser (localStorage). |
 | `js/legacy.js` | Importação de ficheiros e recuperação do progresso da versão antiga. |
+| `js/share.js` | Partilhar um teste: codifica as questões, a ordem, o modo e o tempo numa ligação (`#/partilha?…`) e mostra a folha «Partilhar teste». |
+| `js/print.js` | Imprimir um teste (ou guardar em PDF): folha «Imprimir teste» e a página de impressão. |
 | `js/images.js` | Imagens das questões: figura com ampliação, imagens embutidas, IndexedDB dos bancos importados. |
 | `js/components/` | Questão (todos os formatos), caso clínico, filtros e blocos de página. |
 | `js/components/clinical.js` | Índice de valores clínicos (o que o caso clínico reconhece no texto). |
@@ -42,8 +47,10 @@ repositório é exatamente o que é servido. JavaScript em módulos ES nativos.
 | `data/subjects.json` | Catálogo de disciplinas. |
 | `data/<disciplina>/taxonomy.json` | Tópicos, áreas e origens permitidos nessa disciplina. |
 | `data/<disciplina>/*.json` | Questões, em ficheiros de arrumação («shards»). |
+| `data/<disciplina>/repeats.json` | Gerado pelo validador (`--fix`): questões de exame que voltaram a sair. Não editar à mão. |
 | `data/legacy-map.json` | Usado só para recuperar progresso antigo. Não editar. |
 | `tools/validate_quizzes.py` | Validador. Corre também no GitHub a cada push. |
+| `tools/render_check.py` | Abre o site sem janela (Playwright) e desenha cada questão; falha com erros na consola. Corre no GitHub (`render.yml`). |
 | `tools/icons.py` | Acrescenta ícones Phosphor ao sprite. |
 | `tools/kumo/` | Como atualizar o Kumo (só para quem mantém o site; nada corre no browser). |
 | `docs/QUESTION-FORMAT.md` | Especificação dos ficheiros de questões para outra IA (em inglês, conteúdo em pt-PT). Atualizar quando o formato mudar. |
@@ -51,7 +58,8 @@ repositório é exatamente o que é servido. JavaScript em módulos ES nativos.
 
 Rotas: `#/`, `#/d/<disciplina>`, `#/d/<disciplina>/novo` (construtor, aceita
 filtros no endereço), `#/questoes`, `#/teste/<id>`, `#/resultado/<id>`,
-`#/estatisticas`, `#/definicoes`, `#/valores` (índice de valores clínicos).
+`#/estatisticas`, `#/definicoes`, `#/valores` (índice de valores clínicos),
+`#/partilha?…` (teste partilhado).
 O início aceita `?ano=2` para abrir num ano.
 
 ## Como os dados estão organizados
@@ -88,6 +96,7 @@ o 4.º ano, juntar mais um objeto a `years`.
   "shards": ["exames.json", "..."],
   "presets": [
     { "id": "exames", "name": "Simulação com exames anteriores",
+      "description": "Questões dos exames de 2022/23 e 2023/24, como no dia do exame.",
       "filters": { "source": ["exame-2324-1f"] }, "n": 40, "mode": "exame", "timer": 60 }
   ]
 }
@@ -116,7 +125,9 @@ o 4.º ano, juntar mais um objeto a `years`.
   família da cor: os padrões usam-na como fundo, e um rosa com a primeira
   paragem ameixa passa a parecer roxo. Ver sempre a capa da disciplina
   depois de mudar.
-- `count`: nunca à mão. `python3 tools/validate_quizzes.py --fix` atualiza-o.
+- `count` e `topics` (n.º de tópicos principais da taxonomia, para o início
+  não descarregar as taxonomias): nunca à mão. `python3
+  tools/validate_quizzes.py --fix` atualiza-os.
 - `lastId`: o maior número de questão alguma vez usado na disciplina. Só
   sobe (o `--fix` acerta-o quando aparece uma questão com número maior) e
   nunca desce quando se apaga uma questão, para o número não voltar a ser
@@ -126,8 +137,12 @@ o 4.º ano, juntar mais um objeto a `years`.
 - **Disciplina em preparação**: `shards: []`, `count: 0` e uma
   `taxonomy.json` só com as facetas vazias. Aparece no início com
   «Em preparação», na barra lateral mais discreta e com uma página própria;
-  o construtor reencaminha para essa página. Todo o 2.º ano está assim.
+  o construtor reencaminha para essa página. No 2.º ano, só Anatomia
+  Patológica 1 e Fisiopatologia 1 já têm questões; as outras estão assim.
 - `presets`: predefinições que aparecem no início. `mode` é `treino` ou `exame`.
+  `description`: uma frase muito curta sobre o que a predefinição leva (de
+  que exames ou matéria); aparece no cartão, entre o nome e «40 questões ·
+  modo exame». Sem `n`, leva todas as questões que os filtros deixam.
 
 ### `taxonomy.json`
 
@@ -208,6 +223,8 @@ Campos por tipo:
 ],
 "shuffle": false
 ```
+**Cinco opções**, como nos exames do curso; só um conjunto fechado como
+«Verdadeiro / Falso» pode ter menos.
 As opções são baralhadas e mostradas com letras A, B, C… pela ordem em que
 aparecem. `why` explica cada opção errada e aparece depois de responder.
 Usar `"shuffle": false` só quando uma opção depende da ordem («Nenhuma das
@@ -215,9 +232,9 @@ anteriores», «A e C»). Com mais de uma `correct`, passa a «selecione todas»
 (formato «Várias corretas», em treino e em exame): vale tantos pontos quantas
 as opções corretas; cada certa escolhida dá 1 ponto e cada errada escolhida
 tira 1, nunca abaixo de 0 (2 certas e 1 errada = 1 ponto). Só conta como
-«certa» se escolher exatamente as corretas. A regra aparece antes de
-responder, a conta («2 certas − 1 errada = 1 de 3 pontos») aparece na
-correção, e o resultado mostra o total de pontos quando o teste tem questões
+«certa» se escolher exatamente as corretas. Antes de responder aparece só
+«Selecione todas as corretas.»; na correção, só o veredito («Certa»,
+«Parcialmente certa», «Errada»), sem a conta dos pontos. O resultado mostra o total de pontos quando o teste tem questões
 que valem mais de 1 ponto (`pointsOf` em `engine.js`). Precisa de pelo menos
 uma opção errada.
 
@@ -256,15 +273,29 @@ está em `docs/QUESTION-FORMAT.md`. Resumo:
 1. Ler `taxonomy.json` da disciplina e usar só etiquetas existentes; propor
    ao utilizador as que faltarem antes de as criar.
 2. Continuar a numeração a partir do primeiro ID livre (`lastId + 1`). No
-   site: Definições → «Dados para gerar questões», que mostra para cada
-   disciplina o ID, o prefixo e o primeiro ID livre (lidos do site publicado,
-   sem cache) e descarrega a taxonomia e esta especificação.
+   site: Definições → «Dados para gerar questões», que explica em cinco
+   passos como criar o seu teste com uma IA e mostra para cada disciplina o
+   ID, o prefixo e o primeiro ID livre (lidos do site publicado, sem cache),
+   com «Copiar mensagem» (o pedido pronto a colar na IA, `aiMessage` em
+   `settings.js`), e descarrega a taxonomia e esta especificação.
+2a. **Um ficheiro por fonte**: um exame inteiro num só ficheiro (não em
+   partes nem um por tópico); fontes diferentes em ficheiros diferentes.
 3. Variar os formatos quando o conteúdo se presta: sequências pedem `order`,
    termos com vários pares pedem `cloze`, nomes únicos pedem `open`.
 4. Em cada `choice`, escrever `why` para todas as opções erradas e uma
    `explanation` que ensine, não que repita a resposta.
 4a. Se a questão original tem uma figura, recortá-la e embuti-la em `image`
    (ver «Imagens»).
+4b. **Transcrever exames** (§10.4 da especificação): recriar a pergunta
+   como estaria no exame original, inventando o mínimo. Mesma pergunta,
+   mesma resposta e mesmos valores, em linguagem profissional (sem calão nem
+   gralhas); completar até 5 opções com opções erradas plausíveis; escrever
+   um caso clínico só quando é óbvio que a pergunta original era um caso, e
+   só com os factos que ela dá. A outra IA lista o que mudou numa nota
+   depois do JSON.
+4c. O ficheiro vem com nome `<disciplina>_<origem>_<primeiro id>-<último n.º>.json`
+   (`anatomia-patologica-1_exame-2526-1f_apa-0001-0034.json`). No
+   repositório, o shard fica só com a origem (`exame-2526-1f.json`).
 5. Indicar a fonte em `ref` e acrescentar um valor a `source` na taxonomia se
    for uma fonte nova (por exemplo um exame de outro ano).
 5a. Nos casos clínicos, escrever os valores numa das formas do índice de
@@ -281,10 +312,24 @@ está em `docs/QUESTION-FORMAT.md`. Resumo:
 
 ```sh
 python3 tools/validate_quizzes.py          # valida
-python3 tools/validate_quizzes.py --fix    # e atualiza as contagens
+python3 tools/validate_quizzes.py --fix    # e atualiza as contagens e repeats.json
+python3 tools/render_check.py              # desenha cada questão num browser sem janela
 ```
 
-Também corre automaticamente no GitHub em cada push que toque em `data/`.
+O validador corre no GitHub em cada push que toque em `data/` ou `js/`; o
+`render_check.py` (precisa de `pip install playwright` e
+`playwright install chromium`) corre em cada push que toque no site ou nos
+dados e demora uns minutos.
+
+**Questões repetidas** (`repeats.json`): nas disciplinas com dois ou mais
+exames na taxonomia, o `--fix` compara as questões de exames diferentes (palavras
+sem acentos nem palavras vazias: texto quase igual, ou enunciado parecido com a
+mesma resposta certa) e grava os grupos. O site marca cada questão com
+`q._rep` (n.º de exames, origens, e `main` na do exame mais recente), mostra
+«Saiu em N exames» e filtra com `repeat` (n.º mínimo de exames, uma questão por
+grupo; `r` no endereço). As predefinições «Mais frequentes nos exames» usam
+`"filters": { "repeat": 2 }`. Sem `--fix`, falta o ficheiro dá erro e um
+ficheiro desatualizado dá aviso.
 
 ## O que o browser guarda
 
@@ -293,6 +338,29 @@ questões marcadas, testes em curso e terminados, predefinições do utilizador,
 bancos importados e as definições. Está pensado para sincronização futura com contas:
 IDs estáveis, tentativas com data, importação por união.
 
+- **Revisão espaçada** («Rever hoje», `dueIds`, `isDue` em `engine.js`):
+  caixas de Leitner calculadas das tentativas que já existem, sem guardar
+  nada novo. Uma errada volta no dia seguinte; certa em dias seguidos
+  (`streak` em `questionStats`) volta em 3, 7, 21 e depois 60 dias. Aparece
+  no cartão «Rever hoje» do início, em «Começar já» e no progresso da
+  disciplina («para rever hoje»), no estado «Rever hoje» dos filtros
+  (`e=due`) e nas «Revisões dos próximos dias» das estatísticas. Um teste
+  de revisão leva no máximo 30, das mais atrasadas.
+- Testes de questões escolhidas a dedo (revisão, erradas, marcadas,
+  «Repetir as que falhei») levam `config.picked`: o resultado não oferece
+  «Novo teste igual», porque os filtros não as descrevem. `startMixed` põe o
+  teste na disciplina quando as questões são todas da mesma.
+- As contagens de revisão deixam de fora questões apagadas do banco quando a
+  disciplina já está carregada (`mayExist` em `data.js`).
+- **Pontos fracos** (`weakTopics`, `weakPick`): tópicos ao nível da etiqueta
+  com pelo menos 4 questões respondidas e algum erro na última tentativa,
+  do mais fraco para o menos. Na disciplina, cartão «Pontos fracos»; no
+  resultado e nas estatísticas, «Treinar pontos fracos». O teste leva até
+  20 questões desses tópicos, primeiro as erradas e as novas.
+- **Apagar o progresso de uma disciplina** (Definições → Progresso):
+  `store.subjectUsage` e `store.clearSubject` apagam as respostas (pelo
+  prefixo do ID) e os testes dessa disciplina; as questões marcadas ficam.
+  A folha lista só as disciplinas com alguma coisa guardada e confirma antes.
 - **Não mudar os nomes das chaves nem o formato das tentativas** sem uma
   migração; apagaria o progresso de quem usa o site.
 - As chaves antigas (`mq_progress_*`, `mq_imported_bank`) são lidas uma vez por
@@ -303,7 +371,17 @@ IDs estáveis, tentativas com data, importação por união.
 Tudo usa os estilos do [Kumo](https://kumo-ui.com/) (sistema de design da
 Cloudflare), **sem React e sem passo de compilação**, e ícones
 [Phosphor](https://phosphoricons.com/). Manter assim: é escolha do utilizador.
-**Só modo claro** (`data-mode="light"` em `index.html`).
+**Modo claro por defeito**; o modo escuro liga-se em Definições → Aparência
+(`settings.theme`: `light` ou `dark`; nunca segue o sistema sozinho). Muda
+`data-mode` em `<html>`: um pequeno script em `index.html` aplica-o antes de
+desenhar (para não piscar a branco) e `applyTheme` (`ui.js`) faz o resto.
+Os tokens do Kumo para `[data-mode=dark]` estão numa `@layer` e perdem para
+`app.css`, por isso o bloco «modo escuro» no fim de `app.css` repete os
+tokens que mudámos e acerta as cores fixas da moldura. Os tons da cor de cada
+disciplina (`--accent-soft`, `-ink`, `-wash`) calculam-se em `js/color.js`,
+que também lê o modo (`isDark`); por isso mudar o modo volta a desenhar a
+página. Gradientes, padrões e cores dos botões não mudam. Ao acrescentar uma
+cor fixa a `app.css`, acrescentar também a do modo escuro.
 
 - **Contraste**: o texto secundário do Kumo (`--text-color-kumo-subtle`) está
   redefinido em `app.css` como `#62656B`, para ter pelo menos 4,5:1 sobre o
@@ -333,7 +411,13 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
 - **Ícones**: só Phosphor, peso «regular» (e «fill» para estados como a estrela
   marcada, `star-fill`). Nada de Lucide, emojis ou SVG soltos.
 - **Barra lateral**: a Sidebar do Kumo, recolhível para só ícones (botão no
-  topo ou Ctrl/Cmd+B), com animação curta (170 ms). Distingue-se do conteúdo:
+  topo ou Ctrl/Cmd+B), com animação curta (170 ms) e leve: o fundo, a borda
+  e a sombra estão num `::before` que só desliza (transform); a página muda
+  de largura uma vez e os blocos deslizam até ao sítio (`slideMain` em
+  `main.js`, sem entrar em blocos com barras fixas). Nada de `transition` na
+  margem da página nem variáveis CSS mudadas na `.app` (recalculavam a página
+  inteira): cada elemento que depende da largura tem a sua regra
+  `.app[data-state="collapsed"] …`. Distingue-se do conteúdo:
   fundo com um leve tom da marca, borda e sombra, item ativo em branco com
   anel. O estado fica em `settings.sidebar`. Os grupos «1.º ano · 2.º sem.»
   abrem e fecham no rótulo (`settings.sideGroups`, por grupo); sem escolha,
@@ -372,7 +456,10 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
   e grão), `veus` (fitas translúcidas sobrepostas), `riscas` (riscas onduladas
   em diagonal, repetidas) e `arcos` (arcos largos concêntricos). Usar
   `paintStyle(cor, padrão)` para pôr os dois num elemento; o padrão nunca
-  aparece sem o seu gradiente.
+  aparece sem o seu gradiente. Cada padrão nasce como SVG e, quando o browser
+  está livre, passa a bitmap (WebP num `blob:`, `toBitmap` em `pattern.js`),
+  porque os filtros (desfoque, grão) custavam muito a redesenhar em cada
+  mudança de tamanho.
 - **Anos e semestres** em todo o lado: o início mostra o curso em pastas
   (separadores por ano, um bloco por semestre, pastas vazias fechadas), a
   barra lateral agrupa as disciplinas por «1.º ano · 2.º sem.», a página da
@@ -407,8 +494,20 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
   voltar a ela e rever no resultado, tecla F) e «Descartar» (ícone vermelho,
   sempre com confirmação). No
   corpo: azulejo da disciplina e o **relógio**: com tempo limite, contagem
-  decrescente num anel que se esvazia (vermelho nos últimos 10 % ou 5 min);
-  sem limite, só o tempo decorrido, sem anel. Em baixo, a barra «5 / 20».
+  decrescente num arco SVG de 6/7 de círculo, aberto em baixo, que se esvazia
+  da direita para a esquerda (vermelho nos últimos 10 % ou 5 min; com horas,
+  o texto encolhe para caber);
+  sem limite, só o tempo decorrido, sem anel. Tocar no relógio esconde-o
+  (`settings.hideClock`, para todos os testes): fica «Mostrar tempo» (no
+  telemóvel só o ícone), o tempo continua a contar e, escondido, o botão só
+  fica vermelho nos últimos minutos. Em baixo, a barra «5 / 20».
+- **Copiar a questão** (`copyButton` e `questionText` em `question.js`):
+  «Copiar» no canto da linha do topo de cada questão (teste e resultado; no
+  explorador, na fila de botões). Copia em texto simples o que está à vista:
+  disciplina, origem, tópico, caso, análises, descrição da imagem, enunciado
+  e opções com as letras desta ordem; depois de corrigida, também a escolha,
+  a resposta certa, os porquês, a explicação, o raciocínio e a fonte. Antes
+  de responder nunca leva a resposta.
 - **Lista de questões** (`qrail` em `quiz.js`): em ecrãs com 1100 px ou mais,
   painel encostado à direita, de cima a baixo, como a barra lateral à
   esquerda mas neutro (sem azul da marca, porque está dentro da cor da
@@ -418,8 +517,9 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
   número, início do enunciado (duas linhas), bandeira se assinalada,
   estrela se marcada e marca de estado (certa, errada, parcial, respondida,
   por responder), nunca só por cor; recolhido, o número com as marcas nos
-  cantos. A atual vai com o número no gradiente. Em baixo, quantas faltam,
-  a dica do realce e «Terminar teste». Em ecrãs mais estreitos a mesma lista
+  cantos. O número e o círculo à volta ficam sempre neutros: só a marca diz
+  se está certa ou errada. A atual vai com o número no gradiente. Em baixo, quantas faltam,
+  a dica dos atalhos (só com teclado) e «Terminar teste». Em ecrãs mais estreitos a mesma lista
   abre numa folha pelo botão do rodapé, do mesmo tamanho que «Anterior».
 - **Questão** (`renderQuestion`): quatro partes, `q-top` (enunciado),
   `q-ctx` (imagem, caso, valores), `q-ans` (respostas) e `q-fb` (correção).
@@ -439,10 +539,14 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
   mentalmente; texto riscado e esbatido), só enquanto não está corrigida.
 - **Realce** (`js/components/highlight.js`): selecionar texto no enunciado,
   no caso, na tabela de valores, nas opções, nos porquês, na explicação ou
-  no raciocínio pinta-o a amarelo por trás (`mark.hl`); tocar num realce
-  apaga-o. As zonas têm `data-hl` com uma chave estável e os realces
-  guardam-se como intervalos de caracteres, por isso sobrevivem a cada novo
-  desenho. No ecrã tátil realça-se quando a seleção para de mudar.
+  no raciocínio **não muda nada** (o texto continua selecionado, para copiar
+  com Ctrl+C ou o menu do telemóvel); ao lado da seleção aparece a barra
+  `.hl-bar` com «Realçar» e «Copiar» (por cima no computador, por baixo no
+  ecrã tátil, onde o menu do sistema fica por cima). «Realçar» (ou a tecla H)
+  pinta a amarelo por trás (`mark.hl`); tocar num realce apaga-o (um clique
+  que fecha uma seleção não apaga). As zonas têm `data-hl` com uma chave
+  estável e os realces guardam-se como intervalos de caracteres, por isso
+  sobrevivem a cada novo desenho.
 - Sessão de teste: além das respostas, guarda `flags` (assinaladas),
   `strike` (opções riscadas) e `hl` (realces), só desse teste. O resultado
   mostra as assinaladas (filtro «Assinaladas») e os realces.
@@ -450,12 +554,17 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
   ou âmbar, com ícone e texto), explicação, raciocínio recolhível e fonte em
   rodapé. Depois de responder, a página desce até o veredito ficar a um
   terço do ecrã.
+- **Início e disciplina**: «Rever hoje» (início) e «Começar já» com «Pontos
+  fracos» (disciplina) vão numa coluna própria (`.now-col`, `has-now` na
+  grelha): na horizontal por baixo do progresso, à direita; na vertical logo
+  a seguir ao progresso, antes das disciplinas e dos tópicos.
 - **Progresso** (`progressPanel` em `blocks.js`): no início e na disciplina,
-  um só cartão com anel (parte do banco respondida) e no máximo três
-  números (início: certas, dias seguidos, testes feitos; disciplina: certas,
-  por rever, marcadas). Na horizontal fica na coluna da direita, no topo;
-  na vertical fica antes do conteúdo. Nada de contagens que não ajudam (n.º
-  de disciplinas ou de questões).
+  um só cartão e no máximo três números. No início, em destaque, quantas
+  questões o site tem (`headline`: azulejo `books`, «1949 questões no
+  Véspera, em 5 disciplinas», sem os bancos importados), e certas, dias
+  seguidos, testes feitos. Na disciplina, o anel (parte do banco respondida)
+  e certas, para rever hoje, marcadas. Na horizontal fica na coluna da
+  direita, no topo; na vertical fica antes do conteúdo.
 - Início: o ano escolhe-se em cartões (`yearPicker`, grupo de rádio): número
   num azulejo da marca, nome do ano e o que tem; o escolhido fica com a
   lavagem e o anel da marca.
@@ -481,6 +590,20 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
 - Depois de responder, a altura da questão acompanha a mudança e a correção,
   as explicações e a referência entram por ordem com um desvanecer curto
   (`smoothRedraw` em `quiz.js`; nada com movimento reduzido).
+- Construtor: por defeito o teste leva **todas** as questões que os filtros
+  deixam (sem `n` no endereço; `cfg.all`); escolher um número menor fixa-o.
+  O número de questões e o tempo limite também se escrevem à mão
+  (`numberInput` em `ui.js`, dentro do `stepper`): teclado numérico no
+  telemóvel, Enter ou sair confirma, Esc desfaz, setas sobem e descem,
+  fora do intervalo fica no limite; no tempo, 0 ou vazio é «Sem limite» e o
+  valor escrito fica exato (os botões andam de 5 em 5).
+  As predefinições sem `n` também levam todas.
+- **Filtros, Shift+clique** (`range` em `filters.js`): como num explorador
+  de ficheiros, marca (ou desmarca, se a clicada estava marcada) tudo entre a
+  última linha clicada sem Shift e esta, pela ordem à vista. Vale para as
+  origens, as áreas, os formatos, os tópicos principais e os subtópicos de um
+  mesmo tópico (todos os subtópicos marcados passam a ser o pai). Não se usa
+  nas escolhas de uma só opção (estado, «Saiu em vários exames»).
 - Construtor: só um «Começar» visível; a barra fixa em baixo some quando o
   botão do painel está no ecrã.
 - Construtor, opções: um só **Modo**, em dois cartões (Treino: correção e
@@ -491,9 +614,20 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
   atalhos «Sem limite», 30, 45, 60 e 90 min; e o **ritmo** (tempo por
   questão) com atalhos de 1, 1,5, 2 e 2,5 min por questão, que calculam o
   tempo total arredondado a 5 min.
+- **Partilhar um teste** (`js/share.js`): «Partilhar» no cabeçalho do teste,
+  «Partilhar teste» no resultado e no construtor abrem a mesma folha, com a
+  ligação para copiar ou enviar (`navigator.share`) e, a meio do teste,
+  «Começar na questão N». A ligação leva o conjunto de questões (bits por
+  prefixo, em base64url), a semente (mesma ordem das opções), o modo, o
+  tempo e o título; não leva respostas. Os testes novos nascem com a ordem
+  canónica (`canonicalOrder` em `engine.js`, usada por `pickIds`), por isso a
+  ordem sai da semente; senão vai explícita (`o`). `#/partilha` mostra o
+  teste e começa-o com a mesma semente; a sessão guarda `share` (a chave da
+  ligação), e voltar a abrir a ligação oferece «Continuar teste» ou «Ver o
+  meu resultado». Não mudar o formato da ligação sem continuar a ler o antigo.
 - Um teste em curso pode ser descartado no próprio teste (cabeçalho e mapa de
   questões) e nas faixas «Teste em curso» da disciplina (`discardButton`).
-- O modo escuro do sistema não pode trazer cores: o gerador do Kumo retira as
+- O modo escuro do sistema (não o do site) não pode trazer cores: o gerador do Kumo retira as
   variantes `dark:` das classes, e `-webkit-tap-highlight-color` está desligado
   (o realce azul do toque aparecia por baixo da cor da disciplina).
 - Foco: só se move o foco por código quando a pessoa usa o teclado
@@ -510,6 +644,34 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
 - O teste guarda o tempo de cada questão (`session.times`); o resultado mostra
   o tempo médio por resposta (sem gráfico).
 
+## Sem ligação
+
+`sw.js` guarda uma cópia de cada ficheiro do site que o browser pede, sempre
+com **rede primeiro** (com ligação o site é exatamente o publicado; nunca
+fica uma versão antiga presa). Se a rede falha ou demora mais de 4 s, usa a
+cópia. Ao instalar, guarda a página, os estilos, os ícones e os módulos que
+`index.html` lista (lidos da própria página); depois do arranque, quando o
+browser está livre, `main.js` pede os ecrãs (`js/views/`), para abrirem sem
+rede. As disciplinas ficam guardadas quando se abrem (o início já as
+descarrega em segundo plano); Definições → «Sem ligação» → «Guardar tudo»
+descarrega todas, com as imagens. «Recarregar» e «Apagar tudo» apagam a
+cópia. Só regista em `https:` e em `localhost`. Ao mudar a estratégia, mudar
+o nome da cache (`CACHE`) para a antiga ser apagada.
+
+## Imprimir
+
+«Imprimir» no construtor e no resultado abre a folha «Imprimir teste» com
+três escolhas (só as questões; com as soluções no fim; com a correção depois
+de cada questão; o resultado abre na última). `printTest` monta
+`#print-root` no `body`, espera pelas imagens e chama `window.print()`; o CSS
+de `@media print` (fim de `app.css`) esconde tudo o resto e imprime sempre em
+preto sobre branco. As opções saem com as letras do teste (a semente).
+A folha usa a página com nome `pr` (`@page pr`, A4, sem margens), para o
+browser não imprimir o título, o endereço e a data; as margens vêm da tabela
+`.pr-frame`, cujo `thead` e `tfoot` vazios se repetem em cada página. Durante
+a impressão, `document.title` passa a ser o nome do teste (é o nome do PDF).
+As soluções vão numa página à parte, numeradas, em três colunas.
+
 ## Velocidade
 
 - **O início não descarrega questões**: usa só o catálogo (`count`) e as
@@ -518,6 +680,17 @@ Cloudflare), **sem React e sem passo de compilação**, e ícones
   predefinições carregam a disciplina só ao carregar em «Iniciar». Depois de
   desenhar, descarrega em segundo plano as disciplinas à vista (`prefetch`,
   nunca com «Poupar dados»).
+- **O catálogo** (`subjects.json`) pede-se uma só vez, mesmo com vários
+  pedidos ao mesmo tempo, e começa a chegar enquanto os ícones carregam.
+- **Testes grandes**: a lista lateral só refaz as linhas que mudaram
+  (assinatura por linha em `drawRail`) e não se desenha em ecrãs estreitos;
+  `setAccent` só pinta quando a cor muda; os testes guardados ficam em
+  memória em `store.js` (o separador que grava noutro invalida a cópia pelo
+  evento `storage`; `getSession` devolve uma cópia). Com 800 questões,
+  responder passou de ~100 ms para ~20 ms.
+- **Filtros**: as contagens de cada valor usam o conjunto filtrado pelas
+  outras facetas, calculado uma vez por desenho (`without` em `filters.js`).
+- **Teste**: grava ao esconder a página (além de a cada 5 s e a cada resposta).
 - **Página da disciplina**: se as questões ainda não estão carregadas, a capa
   aparece logo (só precisa do catálogo) e o resto entra quando chegam.
 - **`modulepreload`**: `index.html` lista todos os módulos que `js/main.js`

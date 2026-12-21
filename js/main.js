@@ -1,5 +1,5 @@
 // Arranque, navegação e moldura da aplicação.
-import { h, icon, toast, emptyState, subjectTile, button, applyTextSize } from './ui.js';
+import { h, icon, toast, emptyState, subjectTile, button, applyTextSize, applyTheme } from './ui.js';
 import { K, input as kinput } from './kumo.js';
 import { applyAccent, paintStyle, BRAND, BRAND_PATTERN } from './color.js';
 import { groupSubjects, yearLabel, semesterShort } from './curriculum.js';
@@ -17,6 +17,7 @@ const ROUTES = [
   [/^\/estatisticas\/?$/, () => import('./views/stats.js'), 'stats'],
   [/^\/definicoes\/?$/, () => import('./views/settings.js'), 'settings'],
   [/^\/valores\/?$/, () => import('./views/clinical.js'), 'settings'],
+  [/^\/partilha\/?$/, () => import('./views/share.js'), 'home'],
 ];
 
 const NAV = [
@@ -33,7 +34,15 @@ let cleanup = [];
 let renderToken = 0;
 
 /* ---------- cor da disciplina aberta ---------- */
-function setAccent(color) { applyAccent(document.documentElement, color); }
+// Pintar a página toda obriga o browser a recalcular os estilos: só quando a cor muda.
+let accentKey = '';
+function setAccent(color) {
+  const c = color && typeof color === 'object' ? `${color.id}:${color.color}:${(color.gradient || []).join()}` : String(color ?? '');
+  const key = `${c}|${document.documentElement.dataset.mode || ''}`;
+  if (key === accentKey) return;
+  accentKey = key;
+  applyAccent(document.documentElement, color);
+}
 
 /* ---------- moldura: barra lateral do Kumo, recolhível ---------- */
 const SB = K.sidebar;
@@ -81,10 +90,40 @@ function setGroup(g, open, save) {
 
 function sidebarState() { return store.settings().sidebar === 'collapsed' ? 'collapsed' : 'expanded'; }
 
-function setSidebar(state, save = true) {
+/* A página muda de largura de uma só vez (um desenho) e depois desliza até
+   ao sítio com transform, que não obriga a desenhar de novo. Animar a margem
+   refazia a página e os padrões em cada fotograma. Desliza cada bloco da
+   página, e não a página inteira: um transform no pai tiraria as barras fixas
+   (rodapé do teste, «Começar» do construtor) do fundo do ecrã. */
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+function slideMain(change) {
+  const page = document.querySelector('.main > .page');
+  if (!page || reduceMotion.matches) { change(); return; }
+  const before = page.getBoundingClientRect().left;
+  app.classList.add('sb-anim');
+  change();
+  const dx = before - page.getBoundingClientRect().left;
+  const opts = { duration: 170, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' };
+  const slide = (el) => el.animate([{ transform: `translateX(${dx}px)` }, { transform: 'none' }], opts);
+  // Um bloco que tenha lá dentro uma barra fixa não pode levar transform (a barra
+  // deixava de estar presa ao fundo do ecrã): desce-se aos filhos dele.
+  const FIXED = '.runner-foot, .action-bar, .qrail';
+  const blocks = (box) => [...box.children].flatMap((el) => {
+    if (el.matches(FIXED)) return el.matches('.qrail') ? [] : [el];
+    if (el.querySelector(FIXED)) return blocks(el);
+    return getComputedStyle(el).position === 'fixed' ? [] : [el];
+  });
+  const anims = dx ? blocks(page).map(slide) : [];
+  const done = () => app.classList.remove('sb-anim');
+  if (anims.length) Promise.all(anims.map((a) => a.finished.catch(() => null))).then(done);
+  else setTimeout(done, 200);
+}
+
+function setSidebar(state, save = true, animate = save) {
   const aside = document.getElementById('sidebar');
   if (!aside) return;
   const open = state !== 'collapsed';
+  if (animate) { slideMain(() => setSidebar(state, save, false)); return; }
   for (const el of [aside, app]) el.dataset.state = open ? 'expanded' : 'collapsed';
   aside.style.width = open ? 'var(--sidebar-width)' : 'var(--sidebar-width-icon)';
   aside.querySelector('[data-sidebar="content-container"]').style.width = aside.style.width;
@@ -285,9 +324,22 @@ async function injectIcons() {
   } catch { /* sem ícones, o texto continua legível */ }
 }
 
+/* Sem ligação: o service worker (sw.js) guarda uma cópia do que o site pede.
+   Quando o browser está livre, pede também os outros ecrãs, para abrirem sem
+   rede mesmo que ainda não tenham sido visitados. */
+function offlineReady() {
+  if (!('serviceWorker' in navigator) || !/^https:|^http:\/\/localhost|^http:\/\/127\./.test(location.href)) return;
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+  if (navigator.connection?.saveData) return;
+  const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 2500));
+  idle(() => ROUTES.forEach(([, load]) => load().catch(() => {})), { timeout: 8000 });
+}
+
 async function boot() {
+  loadCatalog().catch(() => {}); // o catálogo chega enquanto os ícones carregam
   await injectIcons();
   applyTextSize(store.settings().textSize);
+  applyTheme(store.settings().theme);
   buildShell();
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   addEventListener('hashchange', render);
@@ -298,6 +350,7 @@ async function boot() {
     keyHandler(e);
   });
   await render();
+  offlineReady();
 
   if (!store.storageWorks()) toast('Este browser não deixa guardar dados. O progresso perde-se ao fechar a página.');
   const result = await migrateOldProgress();

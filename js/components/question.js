@@ -1,5 +1,5 @@
 // Uma questão, em qualquer formato, no modo de responder ou de rever.
-import { h, icon, focusIfKeyboard, usingKeyboard, plural } from '../ui.js';
+import { h, icon, focusIfKeyboard, usingKeyboard, copyText, toast } from '../ui.js';
 import { button, badge, input as kinput } from '../kumo.js';
 import { md } from '../md.js';
 import { caseCard } from './case.js';
@@ -43,10 +43,12 @@ export function renderQuestion(o) {
   const top = h('header', { class: 'q-top' });
   if (o.number || o.topRight || o.showMeta !== false) {
     top.append(h('div', { class: 'q-topline' },
+      copyButton(o),
       o.number ? h('span', { class: 'q-pill' }, h('b', null, String(o.number)), o.total ? h('span', null, ` de ${o.total}`) : null) : null,
       o.showMeta !== false ? h('div', { class: 'q-head' },
         ...(q.tags?.topic || []).map((t) => badge('secondary', topicPath(subject, t))),
         ...(q.tags?.source || []).map((x) => { const b = badge('outline', label(subject, 'source', x)); b.classList.add('q-src'); return b; }),
+        repeatBadge(q, subject),
         badge('outline', FORMATS[formatOf(q)])) : h('span', { class: 'q-head' }),
       o.topRight || null));
   }
@@ -73,6 +75,95 @@ export function renderQuestion(o) {
   return wrap;
 }
 
+/* «Saiu em N exames»: a mesma pergunta noutros exames (data/<disciplina>/repeats.json). */
+export function repeatBadge(q, subject) {
+  if (!q._rep) return null;
+  const b = badge('outline', icon('repeat'), `Saiu em ${q._rep.n} exames`);
+  b.classList.add('q-rep');
+  b.title = `Saiu em: ${q._rep.sources.map((x) => label(subject, 'source', x)).join('; ')}`;
+  return b;
+}
+
+/* ---------- copiar a questão ---------- */
+/**
+ * Botão «Copiar»: põe na área de transferência tudo o que a questão mostra,
+ * em texto simples (para colar numas notas, numa mensagem ou noutra IA).
+ * Com a questão corrigida, leva também a resposta certa, os porquês e a
+ * explicação; antes disso, só o enunciado e as opções.
+ */
+export function copyButton(o, extra = {}) {
+  const label = h('span', { class: 'q-copy-label' }, 'Copiar');
+  const btn = button({
+    variant: 'ghost', size: 'sm', class: `q-copy${extra.class ? ` ${extra.class}` : ''}`,
+    title: 'Copiar a questão, as opções e o que está à vista', 'aria-label': 'Copiar a questão',
+    onclick: async (e) => {
+      e.stopPropagation();
+      const ok = await copyText(questionText(o));
+      if (!ok) { toast('Não foi possível copiar. Tente outra vez.'); return; }
+      btn.classList.add('done');
+      btn.replaceChildren(icon('check'), h('span', { class: 'q-copy-label' }, 'Copiada'));
+      toast('Questão copiada.');
+      setTimeout(() => { btn.classList.remove('done'); btn.replaceChildren(icon('copy'), label); }, 1800);
+    },
+  }, icon('copy'), label);
+  return btn;
+}
+
+/** A questão em texto simples, com o que está à vista (a correção só se já houver). */
+export function questionText(o) {
+  const { q, subject } = o;
+  const locked = !!o.result || !!o.reveal;
+  const seed = o.seed ?? 0;
+  const out = [];
+  const head = [subject?.name, o.number ? `Questão ${o.number}${o.total ? ` de ${o.total}` : ''}` : null,
+    ...(q.tags?.source || []).map((x) => label(subject, 'source', x))].filter(Boolean);
+  if (head.length) out.push(head.join(' · '));
+  if (q._rep) out.push(`Saiu em ${q._rep.n} exames: ${q._rep.sources.map((x) => label(subject, 'source', x)).join('; ')}`);
+  const topics = (q.tags?.topic || []).map((t) => topicPath(subject, t));
+  if (topics.length) out.push(`Tópico: ${topics.join('; ')}`);
+  if (q.case) out.push('', 'Caso clínico:', q.case);
+  if (q.labs?.length) out.push('', 'Análises:', ...q.labs.map((l) => `- ${l.param}: ${l.value}${l.ref ? ` (${l.ref})` : ''}`));
+  if (q.image && (q.image.alt || q.image.caption)) out.push('', `[Imagem: ${[q.image.alt, q.image.caption].filter(Boolean).join('. ')}]`);
+  out.push('', 'Pergunta:', q.prompt);
+
+  if (q.type === 'choice') {
+    const multi = formatOf(q) === 'multi';
+    const order = choiceOrder(q, seed);
+    const chosen = new Set(o.answer || []);
+    if (multi) out.push('(Selecione todas as corretas.)');
+    out.push('');
+    order.forEach((orig, pos) => {
+      const c = q.choices[orig];
+      const marks = [];
+      if (chosen.has(orig)) marks.push('escolhida');
+      if (locked) marks.push(c.correct ? 'correta' : 'errada');
+      out.push(`${LETTERS[pos]}) ${c.text}${marks.length ? ` [${marks.join(', ')}]` : ''}`);
+      if (locked && !c.correct && c.why) out.push(`   Porquê: ${c.why}`);
+    });
+    if (locked) out.push('', `Resposta certa: ${order.map((orig, pos) => (q.choices[orig].correct ? LETTERS[pos] : null)).filter(Boolean).join(', ')}`);
+  } else if (q.type === 'cloze') {
+    out.push('', ...q.sentences.map((x, i) => `${i + 1}. ${x.text}`), '', `Palavras: ${clozeBank(q, seed).join(', ')}`);
+    if (Array.isArray(o.answer) && o.answer.some(Boolean)) out.push(`A minha resposta: ${o.answer.map((a, i) => `${i + 1}. ${a || '—'}`).join('; ')}`);
+    if (locked) out.push(`Respostas certas: ${q.sentences.map((x, i) => `${i + 1}. ${x.answer}`).join('; ')}`);
+  } else if (q.type === 'open') {
+    out.push('(Resposta curta)');
+    if (o.answer?.text) out.push('', `A minha resposta: ${o.answer.text}`);
+    if (locked) out.push(`Resposta certa: ${q.answers[0]}${q.answers.length > 1 ? ` (também: ${q.answers.slice(1).join(', ')})` : ''}`);
+  } else if (q.type === 'order') {
+    const cur = Array.isArray(o.answer) && o.answer.length === q.items.length ? o.answer : orderStart(q, seed);
+    out.push('(Ordenar)', '', ...cur.map((i) => `- ${q.items[i]}`));
+    if (locked) out.push('', 'Ordem certa:', ...q.items.map((x, i) => `${i + 1}. ${x}`));
+  }
+
+  if (o.result) out.push('', `Resultado: ${o.result.correct ? 'Certa' : o.result.score > 0 ? 'Parcialmente certa' : 'Errada'}`);
+  if (locked) {
+    if (q.explanation) out.push('', 'Explicação:', q.explanation);
+    if (q.reasoning) out.push('', 'Raciocínio:', q.reasoning);
+    if (q.ref) out.push('', `Fonte: ${q.ref}`);
+  }
+  return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+
 /* ---------- escolha múltipla ---------- */
 function choiceBody(o, locked) {
   const { q } = o;
@@ -83,7 +174,7 @@ function choiceBody(o, locked) {
   const frag = [];
   if (multi && !locked) {
     frag.push(h('p', { class: 'q-hint multi-hint' }, icon('list-checks'),
-      h('span', null, h('b', null, 'Selecione todas as corretas. '), 'Cada opção certa vale 1 ponto e cada errada desconta 1 (nunca abaixo de 0).')));
+      h('span', null, h('b', null, 'Selecione todas as corretas.'))));
   }
 
   const struck = o.struck || new Set();
@@ -301,13 +392,9 @@ function feedback(o) {
     text = unanswered ? 'Sem resposta' : result.correct ? 'Certa' : part ? 'Parcialmente certa' : 'Errada';
     ic = result.correct ? 'check-circle' : unanswered || part ? 'warning-circle' : 'x-circle';
   }
-  // Várias corretas: a conta dos pontos, para se perceber o desconto.
-  const d = result?.detail;
-  const pointsLine = d?.max ? h('span', { class: 'verdict-points' },
-    `${plural(d.hits, 'certa', 'certas')}${d.misses ? ` − ${plural(d.misses, 'errada', 'erradas')}` : ''} = ${d.points} de ${d.max} ${d.max === 1 ? 'ponto' : 'pontos'}`) : null;
   if (!result && !q.explanation && !q.reasoning && !q.ref) return null;
   return h('section', { class: `q-fb feedback ${cls}`, 'aria-label': 'Correção' },
-    h('header', { class: 'verdict', role: result ? 'status' : null }, icon(ic), h('span', null, text), pointsLine),
+    h('header', { class: 'verdict', role: result ? 'status' : null }, icon(ic), h('span', null, text)),
     q.explanation ? h('div', { class: 'fb-explain' },
       h('h3', null, icon('lightbulb'), 'Explicação'),
       h('div', { class: 'md', html: md(q.explanation), dataset: { hl: 'e' } })) : null,

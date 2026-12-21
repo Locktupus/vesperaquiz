@@ -7,6 +7,9 @@ import { sessionScore, createSession, grade, filtersToParams, pointsOf } from '.
 import { renderQuestion } from '../components/question.js';
 import { applyHighlights } from '../components/highlight.js';
 import { plain } from '../md.js';
+import { shareSheet } from '../share.js';
+import { startWeak } from './home.js';
+import { printSheet } from '../print.js';
 
 export default async function results(ctx) {
   const [sid] = ctx.params;
@@ -70,14 +73,16 @@ export default async function results(ctx) {
     wrongIds.length ? button({
       variant: 'primary', icon: 'arrow-counter-clockwise',
       onclick: () => {
-        const n = createSession({ subject: s.subject, title: `Repetir erradas: ${s.title}`, ids: wrongIds, config: { ...s.config, n: wrongIds.length, feedback: 'imediato', mode: 'treino', timer: 0, seed: undefined } });
+        const n = createSession({ subject: s.subject, title: `Repetir erradas: ${s.title}`, ids: wrongIds, config: { ...s.config, n: wrongIds.length, feedback: 'imediato', mode: 'treino', timer: 0, seed: undefined, picked: true } });
         ctx.navigate(`#/teste/${n.id}`);
       },
     }, `Repetir as que falhei (${wrongIds.length})`) : null,
-    meta && s.config.filters ? button({
+    meta && s.config.filters && !s.config.picked ? button({
       variant: 'secondary', icon: 'shuffle',
-      href: `#/d/${meta.id}/novo?${(() => { const p = filtersToParams(s.config.filters); p.set('n', s.config.n); p.set('m', s.config.mode); p.set('c', s.config.feedback === 'fim' ? 'fim' : 'imediata'); if (s.config.timer) p.set('tm', s.config.timer); return p; })()}`,
+      href: `#/d/${meta.id}/novo?${(() => { const p = filtersToParams(s.config.filters); p.set('n', s.config.n); p.set('m', s.config.mode); if (s.config.timer) p.set('tm', s.config.timer); return p; })()}`,
     }, 'Novo teste igual') : null,
+    button({ variant: 'secondary', icon: 'share-network', 'aria-haspopup': 'dialog', onclick: () => shareSheet({ subject: s.subject, title: s.title, ids: s.ids, seed: s.seed, mode: s.config.feedback === 'fim' ? 'exame' : 'treino', timer: s.config.timer || 0 }) }, 'Partilhar teste'),
+    button({ variant: 'secondary', icon: 'printer', 'aria-haspopup': 'dialog', onclick: () => printSheet({ title: s.title, ids, seed: s.seed, mode: 'full' }) }, 'Imprimir'),
     button({ variant: 'secondary', href: meta ? `#/d/${meta.id}` : '#/' }, 'Concluir'));
   root.append(actions);
 
@@ -88,15 +93,20 @@ export default async function results(ctx) {
     const roots = [...new Set((q.tags.topic || []).map((t) => t.split('/')[0]))];
     for (const t of roots) {
       const key = `${subject.id}:${t}`;
-      const e = byTopic.get(key) || { name: label(subject, 'topic', t), n: 0, ok: 0 };
+      const e = byTopic.get(key) || { name: label(subject, 'topic', t), id: t, subject, n: 0, ok: 0 };
       e.n++; if (s.results[id]?.correct) e.ok++;
       byTopic.set(key, e);
     }
   }
   if (byTopic.size > 1) {
     const rows = [...byTopic.values()].sort((a, b) => a.ok / a.n - b.ok / b.n);
+    // Treinar os tópicos com erros (até três), só nos testes de uma disciplina.
+    const weak = meta ? rows.filter((r) => r.ok < r.n && r.subject.id === meta.id).slice(0, 3) : [];
     root.append(h('section', { class: 'section', 'aria-labelledby': 'h-topic' },
-      sectionHead({ title: 'Por tópico', id: 'h-topic', icon: 'stack', sub: 'Ordenado do tópico com mais erros para o com menos.' }),
+      sectionHead({
+        title: 'Por tópico', id: 'h-topic', icon: 'stack', sub: 'Ordenado do tópico com mais erros para o com menos.',
+        actions: weak.length ? button({ variant: 'secondary', icon: 'target', onclick: () => startWeak(ctx, weak[0].subject, weak.map((r) => r.id)) }, weak.length === 1 ? 'Treinar este tópico' : `Treinar os ${weak.length} mais fracos`) : null,
+      }),
       layerCard({ tag: 'div', bodyClass: 'flush' }, klist(rows.map((r) => listRow({
         title: r.name, chevron: false, trail: h('span', { class: 'topic-trail' }, bar(r.ok / r.n, 'success'), badge('secondary', `${r.ok} de ${r.n}`)),
       }))))));

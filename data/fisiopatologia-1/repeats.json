@@ -1,0 +1,20 @@
+{
+  "note": "Gerado por tools/validate_quizzes.py --fix: questões de exame que voltaram a sair. Não editar à mão.",
+  "groups": [
+    ["fpa-0014", "fpa-0131"],
+    ["fpa-0076", "fpa-0099"],
+    ["fpa-0082", "fpa-0100"],
+    ["fpa-0085", "fpa-0097"],
+    ["fpa-0126", "fpa-0178"],
+    ["fpa-0137", "fpa-0176"],
+    ["fpa-0139", "fpa-0169"],
+    ["fpa-0140", "fpa-0181"],
+    ["fpa-0141", "fpa-0182"],
+    ["fpa-0147", "fpa-0183"],
+    ["fpa-0149", "fpa-0184"],
+    ["fpa-0152", "fpa-0185"],
+    ["fpa-0157", "fpa-0186"],
+    ["fpa-0159", "fpa-0187"],
+    ["fpa-0161", "fpa-0188"]
+  ]
+}

@@ -6,7 +6,7 @@ import { loadCatalog, loadSubject, FORMATS, formatOf, topicPath, loadCurriculum 
 import { groupSubjects } from '../curriculum.js';
 import { filterQuestions, filtersFromParams, filtersToParams, normQuery, createSession, pickIds, newSeed } from '../engine.js';
 import { filterPanel } from '../components/filters.js';
-import { renderQuestion } from '../components/question.js';
+import { renderQuestion, copyButton } from '../components/question.js';
 import { plain } from '../md.js';
 import { esc } from '../ui.js';
 
@@ -104,6 +104,7 @@ export default async function browse(ctx) {
             !subject ? h('span', null, s.name) : null,
             h('span', null, (q.tags.topic || []).map((t) => topicPath(s, t)).join('; ')),
             h('span', null, FORMATS[formatOf(q)]),
+            q._rep ? h('span', { class: 'state rep' }, icon('repeat'), `Saiu em ${q._rep.n} exames`) : null,
             st === 'right' ? h('span', { class: 'state ok' }, icon('check-circle'), 'Certa') : st === 'wrong' ? h('span', { class: 'state bad' }, icon('x-circle'), 'Errada') : null,
             starred ? h('span', { class: 'state star' }, icon('star-fill'), 'Marcada') : null)),
         icon('caret-down', 'chev')),
@@ -113,6 +114,7 @@ export default async function browse(ctx) {
         renderQuestion({ q, subject: s, seed: 0, reveal: revealed, showMeta: false, immediate: false, onAnswer: () => {} }),
         h('div', { class: 'btn-row qdetail-actions' },
           revealed ? null : button({ variant: 'secondary', icon: 'eye', onclick: () => { revealed = true; drawBody(); } }, 'Mostrar resposta'),
+          copyButton({ q, subject: s, seed: 0, reveal: revealed }, { class: 'q-copy-row' }),
           button({
             variant: 'secondary', icon: store.isStarred(q.id) ? 'star-fill' : 'star', class: 'star-btn', 'aria-pressed': String(store.isStarred(q.id)),
             onclick: () => { const on = store.toggleStar(q.id); toast(on ? 'Marcada.' : 'Desmarcada.'); drawBody(); },

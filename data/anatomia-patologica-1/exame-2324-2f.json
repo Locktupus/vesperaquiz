@@ -1,0 +1,878 @@
+{
+  "title": "Exame de Anatomia Patológica I 2023/24, 2.ª fase (transcrição)",
+  "questions": [
+    {
+      "id": "apa-0062",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/carcinogenese"
+        ],
+        "source": [
+          "exame-2324-2f"
+        ]
+      },
+      "prompt": "Após exposição à radiação do acidente de Chernobyl, quanto tempo depois se deve rastrear o cancro da mama?",
+      "choices": [
+        {
+          "text": "3 a 6 meses",
+          "correct": false,
+          "why": "Nenhuma neoplasia radioinduzida surge tão cedo."
+        },
+        {
+          "text": "5 a 7 anos",
+          "correct": false,
+          "why": "É a latência típica das leucemias radioinduzidas, não dos tumores sólidos."
+        },
+        {
+          "text": "1 a 3 meses",
+          "correct": false,
+          "why": "Nenhuma neoplasia radioinduzida surge tão cedo."
+        },
+        {
+          "text": "3 a 10 anos",
+          "correct": false,
+          "why": "Abrange sobretudo o período de pico das leucemias."
+        },
+        {
+          "text": "Mais de 10 anos",
+          "correct": true
+        }
+      ],
+      "explanation": "As neoplasias radioinduzidas têm latências longas. As leucemias surgem primeiro (pico por volta de 5–7 anos), enquanto os tumores sólidos, como os da mama, da tiroide e do pulmão, aparecem uma década ou mais depois da exposição. O rastreio da mama deve, por isso, prolongar-se para lá dos 10 anos.",
+      "ref": "Exame 2023/24, 2.ª fase, pergunta 1"
+    },
+    {
+      "id": "apa-0063",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/regeneracao"
+        ],
+        "source": [
+          "exame-2324-2f"
+        ]
+      },
+      "prompt": "Todas as seguintes células têm capacidade de replicação ao longo da vida, **EXCETO**:",
+      "choices": [
+        {
+          "text": "Células de Sertoli",
+          "correct": true
+        },
+        {
+          "text": "Células uroteliais",
+          "correct": false,
+          "why": "São células lábeis, em renovação contínua."
+        },
+        {
+          "text": "Hepatócitos",
+          "correct": false,
+          "why": "São células estáveis, que proliferam após lesão."
+        },
+        {
+          "text": "Células epiteliais de revestimento",
+          "correct": false,
+          "why": "São células lábeis."
+        },
+        {
+          "text": "Células hematopoiéticas",
+          "correct": false,
+          "why": "São células lábeis, a partir de células estaminais da medula."
+        }
+      ],
+      "explanation": "As células de Sertoli deixam de se dividir na puberdade e comportam-se como células permanentes no adulto. Pelo contrário, os epitélios de revestimento, o urotélio e a medula óssea são lábeis, e os hepatócitos são estáveis: estão quiescentes, mas voltam a proliferar quando há perda de tecido.",
+      "ref": "Exame 2023/24, 2.ª fase, pergunta 2"
+    },
+    {
+      "id": "apa-0064",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/mediadores"
+        ],
+        "source": [
+          "exame-2324-2f"
+        ]
+      },
+      "prompt": "Qual das seguintes células **NÃO** é uma produtora relevante da citocina TNF?",
+      "choices": [
+        {
+          "text": "Linfócito T",
+          "correct": false,
+          "why": "Os linfócitos T ativados produzem TNF."
+        },
+        {
+          "text": "Mastócito",
+          "correct": false,
+          "why": "Os mastócitos têm TNF pré-formado nos grânulos."
+        },
+        {
+          "text": "Macrófago",
+          "correct": false,
+          "why": "É a principal fonte de TNF."
+        },
+        {
+          "text": "Célula epitelial",
+          "correct": true
+        },
+        {
+          "text": "Célula dendrítica",
+          "correct": false,
+          "why": "As células dendríticas ativadas produzem TNF."
+        }
+      ],
+      "explanation": "O TNF é produzido sobretudo por macrófagos e células dendríticas ativados, e também por linfócitos T e mastócitos. É um dos principais mediadores da ativação endotelial e dos efeitos sistémicos da inflamação. Das opções, as células epiteliais são as que menos contribuem para a sua produção.",
+      "ref": "Exame 2023/24, 2.ª fase, pergunta 3"
+    },
+    {
+      "id": "apa-0065",
+      "type": "cloze",
+      "tags": {
+        "topic": [
+          "inflamacao/mediadores"
+        ],
+        "source": [
+          "exame-2324-2f"
+        ]
+      },
+      "prompt": "Complete as frases com a função mais característica de cada célula.",
+      "sentences": [
+        {
+          "text": "Os mastócitos têm um papel central na ___.",
+          "answer": "alergia"
+        },
+        {
+          "text": "Os eosinófilos participam sobretudo na defesa contra ___.",
+          "answer": "parasitas"
+        },
+        {
+          "text": "As células endoteliais são as principais intervenientes na ___.",
+          "answer": "angiogénese"
+        },
+        {
+          "text": "Os osteoclastos participam na ___ óssea.",
+          "answer": "remodelação"
+        }
+      ],
+      "decoys": [
+        "adaptação"
+      ],
+      "explanation": "Os mastócitos libertam histamina e outros mediadores nas reações de hipersensibilidade imediata. Os eosinófilos, com a proteína básica principal, são eficazes contra helmintas. Na angiogénese são as células endoteliais que migram e proliferam, e os osteoclastos reabsorvem osso, em equilíbrio com os osteoblastos.",
+      "ref": "Exame 2023/24, 2.ª fase, pergunta 5"
+    },
+    {
+      "id": "apa-0066",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/metastizacao"
+        ],
+        "source": [
+          "exame-2324-2f"
+        ]
+      },
+      "prompt": "Qual dos seguintes **NÃO** está envolvido na metastização?",
+      "choices": [
+        {
+          "text": "Fator XII",
+          "correct": true
+        },
+        {
+          "text": "E-caderina",
+          "correct": false,
+          "why": "A sua perda diminui a adesão entre as células tumorais e facilita a invasão."
+        },
+        {
+          "text": "Laminina",
+          "correct": false,
+          "why": "As células tumorais aderem à laminina da membrana basal."
+        },
+        {
+          "text": "Colagénio IV",
+          "correct": false,
+          "why": "É o principal componente da membrana basal que as células tumorais degradam."
+        },
+        {
+          "text": "Catepsina D",
+          "correct": false,
+          "why": "É uma protease que degrada a matriz extracelular."
+        }
+      ],
+      "explanation": "A invasão exige perda da adesão intercelular (E-caderina), adesão a componentes da matriz (laminina, fibronectina) e degradação da membrana basal (colagénio IV) por proteases como as metaloproteinases e a catepsina D. O fator XII (fator de Hageman) pertence à cascata da coagulação e não tem papel neste processo.",
+      "ref": "Exame 2023/24, 2.ª fase, pergunta 7"
+    },
+    {
+      "id": "apa-0067",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/genes"
+        ],
+        "source": [
+          "exame-2324-2f"
+        ]
+      },
+      "prompt": "Qual dos seguintes genes está envolvido na reparação do DNA?",
+      "choices": [
+        {
+          "text": "MSH2",
+          "correct": true
+        },
+        {
+          "text": "RET",
+          "correct": false,
+          "why": "É um proto-oncogene (recetor tirosina-cinase), mutado no MEN2."
+        },
+        {
+          "text": "ERBB1",
+          "correct": false,
+          "why": "Codifica o EGFR, um recetor de fatores de crescimento."
+        },
+        {
+          "text": "IDH",
+          "correct": false,
+          "why": "As suas mutações produzem um oncometabolito (2-hidroxiglutarato)."
+        },
+        {
+          "text": "CDH1",
+          "correct": false,
+          "why": "Codifica a E-caderina, uma molécula de adesão."
+        }
+      ],
+      "explanation": "O MSH2, juntamente com o MLH1, o MSH6 e o PMS2, faz parte do sistema de reparação de erros de emparelhamento (*mismatch repair*). As mutações germinativas destes genes causam o síndrome de Lynch, com instabilidade de microssatélites e carcinoma colorretal sem polipose.",
+      "ref": "Exame 2023/24, 2.ª fase, pergunta 8"
+    },
+    {
+      "id": "apa-0068",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/diagnostico"
+        ],
+        "source": [
+          "exame-2324-2f"
+        ]
+      },
+      "prompt": "Qual dos seguintes **NÃO** é um filamento intermédio?",
+      "choices": [
+        {
+          "text": "Actina",
+          "correct": true
+        },
+        {
+          "text": "Queratina",
+          "correct": false,
+          "why": "É o filamento intermédio dos epitélios."
+        },
+        {
+          "text": "Proteína ácida fibrilhar glial (GFAP)",
+          "correct": false,
+          "why": "É o filamento intermédio das células da glia."
+        },
+        {
+          "text": "Vimentina",
+          "correct": false,
+          "why": "É o filamento intermédio das células mesenquimatosas."
+        },
+        {
+          "text": "Desmina",
+          "correct": false,
+          "why": "É o filamento intermédio das células musculares."
+        }
+      ],
+      "explanation": "A actina forma microfilamentos, que são mais finos do que os filamentos intermédios. Os filamentos intermédios são específicos de cada tipo celular, por isso são usados em imuno-histoquímica para identificar a origem de um tumor: queratina (carcinoma), vimentina (sarcoma), desmina (tumor muscular) e GFAP (glioma).",
+      "ref": "Exame 2023/24, 2.ª fase, pergunta 14"
+    },
+    {
+      "id": "apa-0069",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/mecanismos"
+        ],
+        "source": [
+          "exame-2324-2f",
+          "exercicios-robbins"
+        ]
+      },
+      "case": "Um homem de 59 anos, com história de angina instável, sofre um enfarte agudo do miocárdio e é tratado com terapêutica trombolítica com ativador do plasminogénio tecidual (tPA) para restaurar o fluxo coronário.",
+      "prompt": "Apesar do tratamento, o grau de lesão das fibras do miocárdio pode aumentar devido a qual das seguintes alterações?",
+      "choices": [
+        {
+          "text": "Edema mitocondrial",
+          "correct": false,
+          "why": "É uma alteração da lesão isquémica, que a reperfusão não agrava de forma característica."
+        },
+        {
+          "text": "Diminuição do pH intracelular pela glicólise anaeróbica",
+          "correct": false,
+          "why": "Ocorre durante a isquemia e é corrigida com a reperfusão."
+        },
+        {
+          "text": "Perda de filamentos intermédios do citoesqueleto",
+          "correct": false,
+          "why": "Não é o mecanismo da lesão de reperfusão."
+        },
+        {
+          "text": "Aumento da formação de radicais livres",
+          "correct": true
+        },
+        {
+          "text": "Diminuição da síntese proteica",
+          "correct": false,
+          "why": "Acompanha a lesão isquémica, mas não explica o agravamento com a reperfusão."
+        }
+      ],
+      "explanation": "Na lesão de isquemia–reperfusão, o oxigénio que volta a chegar a células lesadas é convertido em espécies reativas de oxigénio, por mitocôndrias danificadas e por leucócitos recrutados. Somam-se a sobrecarga de cálcio e a ativação do complemento. Por isso, a reperfusão pode agravar a lesão de células que eram ainda viáveis.",
+      "reasoning": "Reperfusão → O₂ em células lesadas → ↑ ROS e ↑ Ca²⁺ → lesão de membranas e mitocôndrias → morte de miócitos",
+      "ref": "Exame 2023/24, 2.ª fase, pergunta 15 (também nos casos ao estilo do Robbins, caso 17)"
+    },
+    {
+      "id": "apa-0070",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cronica"
+        ],
+        "source": [
+          "exame-2324-2f"
+        ]
+      },
+      "prompt": "O sistema monócito–macrófago **NÃO** inclui qual das seguintes células?",
+      "choices": [
+        {
+          "text": "Células de Kupffer",
+          "correct": false,
+          "why": "São os macrófagos residentes do fígado."
+        },
+        {
+          "text": "Células da microglia",
+          "correct": false,
+          "why": "São os macrófagos residentes do sistema nervoso central."
+        },
+        {
+          "text": "Histiócitos",
+          "correct": false,
+          "why": "São os macrófagos do tecido conjuntivo."
+        },
+        {
+          "text": "Plasmócitos",
+          "correct": true
+        },
+        {
+          "text": "Osteoclastos",
+          "correct": false,
+          "why": "Derivam da linhagem monócito–macrófago."
+        }
+      ],
+      "explanation": "O sistema monócito–macrófago inclui os monócitos e os macrófagos residentes dos tecidos: células de Kupffer, microglia, histiócitos, macrófagos alveolares e osteoclastos. Os plasmócitos derivam dos linfócitos B e produzem anticorpos.",
+      "ref": "Exame 2023/24, 2.ª fase, pergunta 16"
+    },
+    {
+      "id": "apa-0071",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/metastizacao"
+        ],
+        "source": [
+          "exame-2324-2f"
+        ]
+      },
+      "case": "Uma mulher idosa embateu numa cadeira. A radiografia mostrou uma fratura da tíbia e lesões líticas nas vértebras.",
+      "prompt": "Qual é o principal fator de risco para estas alterações?",
+      "choices": [
+        {
+          "text": "Metastização de neoplasias",
+          "correct": true
+        },
+        {
+          "text": "Ingestão excessiva de cálcio",
+          "correct": false,
+          "why": "Não causa lesões líticas nem fraturas."
+        },
+        {
+          "text": "Exposição prolongada a estrogénios",
+          "correct": false,
+          "why": "Os estrogénios protegem o osso; a sua falta causa osteoporose, sem lesões líticas focais."
+        },
+        {
+          "text": "Aumento do IMC",
+          "correct": false,
+          "why": "O excesso de peso protege contra a osteoporose."
+        },
+        {
+          "text": "Prática de exercício isotónico",
+          "correct": false,
+          "why": "O exercício aumenta a massa óssea."
+        }
+      ],
+      "explanation": "Uma fratura com traumatismo mínimo e lesões líticas vertebrais num idoso sugerem fratura patológica por metástases ósseas (ou mieloma). As metástases líticas são típicas, por exemplo, dos carcinomas do pulmão, do rim e da tiroide. O esqueleto axial é atingido com frequência por causa do plexo venoso vertebral.",
+      "ref": "Exame 2023/24, 2.ª fase, pergunta 17"
+    },
+    {
+      "id": "apa-0072",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/padroes"
+        ],
+        "source": [
+          "exame-2324-2f"
+        ]
+      },
+      "prompt": "Que alteração se encontra no fundo das úlceras pépticas ativas?",
+      "choices": [
+        {
+          "text": "Exsudado fibrinoso",
+          "correct": false,
+          "why": "Pode cobrir a superfície, mas não é a camada característica do fundo da úlcera."
+        },
+        {
+          "text": "Necrose fibrinoide",
+          "correct": true
+        },
+        {
+          "text": "Degenerescência hialina",
+          "correct": false,
+          "why": "Não é uma camada da úlcera ativa."
+        },
+        {
+          "text": "Inflamação granulomatosa",
+          "correct": false,
+          "why": "Os granulomas não fazem parte da úlcera péptica típica."
+        },
+        {
+          "text": "Necrose caseosa",
+          "correct": false,
+          "why": "É típica da tuberculose."
+        }
+      ],
+      "explanation": "A úlcera péptica ativa tem camadas bem definidas: à superfície, detritos necróticos com fibrina; depois, uma zona de necrose fibrinoide; a seguir, tecido de granulação; e, no fundo, tecido cicatricial fibroso. A necrose fibrinoide da base é a camada característica da úlcera em atividade.",
+      "ref": "Exame 2023/24, 2.ª fase, pergunta 18"
+    },
+    {
+      "id": "apa-0073",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exame-2324-2f"
+        ]
+      },
+      "case": "Na autópsia de um homem, o coração está hipertrofiado.",
+      "prompt": "Que doença é mais provável que este homem tivesse em vida?",
+      "choices": [
+        {
+          "text": "Hipertensão arterial",
+          "correct": true
+        },
+        {
+          "text": "Diabetes *mellitus*",
+          "correct": false,
+          "why": "Associa-se a doença coronária, mas não é a causa clássica de hipertrofia cardíaca."
+        },
+        {
+          "text": "Hipotiroidismo",
+          "correct": false,
+          "why": "Tende a causar dilatação e derrame pericárdico, não hipertrofia."
+        },
+        {
+          "text": "Cirrose hepática",
+          "correct": false,
+          "why": "Não causa hipertrofia do miocárdio."
+        },
+        {
+          "text": "Osteoporose",
+          "correct": false,
+          "why": "Não tem efeito sobre o miocárdio."
+        }
+      ],
+      "explanation": "A hipertensão arterial é a causa mais frequente de hipertrofia cardíaca. A sobrecarga de pressão crónica faz os miócitos aumentar de tamanho, com síntese de novos sarcómeros, porque os miócitos são células permanentes que não se podem dividir. O resultado é a hipertrofia concêntrica do ventrículo esquerdo.",
+      "ref": "Exame 2023/24, 2.ª fase, pergunta 19"
+    },
+    {
+      "id": "apa-0074",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/embolia"
+        ],
+        "source": [
+          "exame-2324-2f"
+        ]
+      },
+      "case": "Um homem com doença de Alzheimer apresenta dor torácica. É identificada uma lesão no lobo inferior do pulmão.",
+      "prompt": "Qual é a causa mais provável desta lesão?",
+      "choices": [
+        {
+          "text": "Trombo formado localmente",
+          "correct": false,
+          "why": "A trombose *in situ* das artérias pulmonares é rara."
+        },
+        {
+          "text": "Êmbolo",
+          "correct": true
+        },
+        {
+          "text": "Vasculite pulmonar",
+          "correct": false,
+          "why": "É rara e não explica o contexto."
+        },
+        {
+          "text": "Hemorragia alveolar difusa",
+          "correct": false,
+          "why": "Seria difusa, não uma lesão localizada num lobo."
+        },
+        {
+          "text": "Aterosclerose da artéria pulmonar",
+          "correct": false,
+          "why": "Só ocorre na hipertensão pulmonar e raramente oclui o vaso."
+        }
+      ],
+      "explanation": "Um doente acamado ou com mobilidade reduzida, como na demência avançada, tem estase venosa e risco de trombose venosa profunda. Os trombos dos membros inferiores embolizam para as artérias pulmonares, e os lobos inferiores são os mais atingidos. A dor torácica pleurítica sugere enfarte pulmonar.",
+      "reasoning": "Imobilidade → estase → trombose venosa profunda → tromboembolia pulmonar → enfarte do lobo inferior",
+      "ref": "Exame 2023/24, 2.ª fase, pergunta 20"
+    },
+    {
+      "id": "apa-0075",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/metastizacao"
+        ],
+        "source": [
+          "exame-2324-2f"
+        ]
+      },
+      "prompt": "Num tumor do lobo superior do pulmão, para que local é mais provável a metastização?",
+      "choices": [
+        {
+          "text": "Gânglios hilares",
+          "correct": true
+        },
+        {
+          "text": "Hemisfério cerebral",
+          "correct": false,
+          "why": "É um local frequente de metástases à distância, mas surge depois da disseminação regional."
+        },
+        {
+          "text": "Glândula suprarrenal",
+          "correct": false,
+          "why": "É um local frequente de metástases à distância, mas não o primeiro."
+        },
+        {
+          "text": "Vértebras",
+          "correct": false,
+          "why": "São um local frequente de metástases ósseas, mas não o primeiro."
+        },
+        {
+          "text": "Baço",
+          "correct": false,
+          "why": "É um local raro de metástases."
+        }
+      ],
+      "explanation": "Os carcinomas disseminam-se sobretudo por via linfática, e as primeiras metástases surgem nos gânglios regionais. No pulmão, estes são os gânglios peribrônquicos, hilares e mediastínicos. As metástases à distância (suprarrenal, cérebro, osso, fígado) são mais frequentes do que noutros tumores, mas vêm depois.",
+      "ref": "Exame 2023/24, 2.ª fase, pergunta 21"
+    },
+    {
+      "id": "apa-0076",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exame-2324-2f"
+        ]
+      },
+      "case": "Um rapaz sofreu um traumatismo grave numa perna. Seis meses mais tarde, foram identificadas trabéculas ósseas dentro do músculo estriado, no local da lesão.",
+      "prompt": "Esta alteração é um exemplo de que tipo de adaptação morfológica provocada pelo traumatismo?",
+      "choices": [
+        {
+          "text": "Atrofia",
+          "correct": false,
+          "why": "Seria uma diminuição do tamanho das células."
+        },
+        {
+          "text": "Metaplasia",
+          "correct": true
+        },
+        {
+          "text": "Calcificação distrófica",
+          "correct": false,
+          "why": "Seria uma deposição de sais de cálcio, sem formação de trabéculas de osso."
+        },
+        {
+          "text": "Calcificação metastática",
+          "correct": false,
+          "why": "Ocorre em tecidos normais com hipercalcemia."
+        },
+        {
+          "text": "Displasia",
+          "correct": false,
+          "why": "É uma proliferação desordenada e atípica, considerada pré-neoplásica."
+        }
+      ],
+      "explanation": "A miosite ossificante é uma metaplasia mesenquimatosa: no local de uma hemorragia ou traumatismo muscular formam-se trabéculas de osso verdadeiro, a partir de células estaminais reprogramadas. A diferença em relação à calcificação distrófica é que aqui existe osso organizado, e não apenas depósito de cálcio.",
+      "ref": "Exame 2023/24, 2.ª fase, pergunta 23"
+    },
+    {
+      "id": "apa-0077",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/acumulacoes"
+        ],
+        "source": [
+          "exame-2324-2f"
+        ]
+      },
+      "case": "Sete anos após a remoção cirúrgica de um tumor da mama, uma biópsia do local mostra pigmento castanho.",
+      "prompt": "O que se observa?",
+      "choices": [
+        {
+          "text": "Hemossiderina",
+          "correct": true
+        },
+        {
+          "text": "Recidiva tumoral",
+          "correct": false,
+          "why": "Seriam células neoplásicas, não um pigmento."
+        },
+        {
+          "text": "Lipofuscina",
+          "correct": false,
+          "why": "Acumula-se em células atróficas ou envelhecidas, como neurónios e miócitos, não numa cicatriz."
+        },
+        {
+          "text": "Melanina",
+          "correct": false,
+          "why": "É produzida pelos melanócitos e não se acumula em cicatrizes cirúrgicas."
+        },
+        {
+          "text": "Bilirrubina",
+          "correct": false,
+          "why": "Tem cor amarelo-esverdeada e acumula-se na icterícia."
+        }
+      ],
+      "explanation": "Após uma hemorragia, os macrófagos fagocitam os eritrócitos e degradam a hemoglobina em hemossiderina, um pigmento castanho-dourado que contém ferro. Pode persistir durante anos em cicatrizes e cora de azul pela coloração de Perls.",
+      "ref": "Exame 2023/24, 2.ª fase, pergunta 24"
+    },
+    {
+      "id": "apa-0078",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/sistemicos"
+        ],
+        "source": [
+          "exame-2324-2f"
+        ]
+      },
+      "prompt": "Qual das seguintes **NÃO** é uma consequência da resposta de fase aguda da inflamação?",
+      "choices": [
+        {
+          "text": "Trombocitopenia",
+          "correct": true
+        },
+        {
+          "text": "Anemia",
+          "correct": false,
+          "why": "A anemia da inflamação resulta do aumento da hepcidina."
+        },
+        {
+          "text": "Febre",
+          "correct": false,
+          "why": "É causada pela IL-1, IL-6 e TNF através das prostaglandinas."
+        },
+        {
+          "text": "Leucocitose",
+          "correct": false,
+          "why": "É causada pela libertação de leucócitos da medula estimulada por citocinas."
+        },
+        {
+          "text": "Aumento da velocidade de sedimentação",
+          "correct": false,
+          "why": "Deve-se ao aumento do fibrinogénio, que favorece o empilhamento dos eritrócitos."
+        }
+      ],
+      "explanation": "As citocinas da resposta de fase aguda (IL-1, IL-6, TNF) causam febre, leucocitose, síntese hepática de proteínas de fase aguda e anemia por sequestro do ferro. A IL-6 estimula a trombopoiese, pelo que a inflamação se associa a trombocitose e não a trombocitopenia.",
+      "ref": "Exame 2023/24, 2.ª fase, pergunta 25"
+    },
+    {
+      "id": "apa-0079",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/trombose"
+        ],
+        "source": [
+          "exame-2324-2f"
+        ]
+      },
+      "prompt": "Qual das seguintes **NÃO** é uma possível evolução de um trombo?",
+      "choices": [
+        {
+          "text": "Organização",
+          "correct": false,
+          "why": "O trombo é invadido por tecido de granulação."
+        },
+        {
+          "text": "Recanalização",
+          "correct": false,
+          "why": "Formam-se novos canais que restabelecem parte do fluxo."
+        },
+        {
+          "text": "Propagação",
+          "correct": false,
+          "why": "O trombo cresce por acumulação de plaquetas e fibrina."
+        },
+        {
+          "text": "Reativação",
+          "correct": true
+        },
+        {
+          "text": "Dissolução",
+          "correct": false,
+          "why": "A fibrinólise pode removê-lo, sobretudo se for recente."
+        }
+      ],
+      "explanation": "Um trombo pode propagar-se, embolizar, dissolver-se por fibrinólise ou organizar-se e recanalizar. «Reativação» não descreve nenhuma destas evoluções.",
+      "ref": "Exame 2023/24, 2.ª fase, pergunta 26"
+    },
+    {
+      "id": "apa-0222",
+      "type": "cloze",
+      "tags": {
+        "topic": [
+          "inflamacao/aguda"
+        ],
+        "source": [
+          "exame-2324-2f"
+        ]
+      },
+      "prompt": "Complete as frases com a causa mais característica de cada inflamação.",
+      "sentences": [
+        {
+          "text": "A colecistite associa-se sobretudo à ___.",
+          "answer": "litíase"
+        },
+        {
+          "text": "A estomatite associa-se sobretudo à ___.",
+          "answer": "placa bacteriana"
+        }
+      ],
+      "decoys": [
+        "sífilis",
+        "corticoides",
+        "causa idiopática"
+      ],
+      "explanation": "A obstrução do canal cístico por cálculos é a causa de 90% das colecistites agudas. Na cavidade oral, a acumulação de placa bacteriana causa gengivite e estomatite. Na pergunta original havia mais pares (gastrite, artrite, úlcera péptica), de que a compilação não guarda a correspondência segura.",
+      "ref": "Exame 2023/24, 2.ª fase, pergunta 4"
+    },
+    {
+      "id": "apa-0223",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/genes"
+        ],
+        "source": [
+          "exame-2324-2f"
+        ]
+      },
+      "prompt": "Quais dos seguintes **NÃO** devem ser inativados por um fármaco antineoplásico que inative os promotores do ciclo celular? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "CDK4",
+          "correct": false,
+          "why": "É um promotor do ciclo (G1/S); é um alvo dos inibidores de CDK4/6."
+        },
+        {
+          "text": "TP53",
+          "correct": true
+        },
+        {
+          "text": "KRAS",
+          "correct": false,
+          "why": "É um oncogene que promove a proliferação."
+        },
+        {
+          "text": "p21",
+          "correct": true
+        },
+        {
+          "text": "p16",
+          "correct": true
+        }
+      ],
+      "explanation": "Um fármaco que inative os promotores do ciclo deve atingir oncoproteínas como o KRAS ou a CDK4. A p53, a p21 (induzida pela p53) e a p16 (INK4a) são travões do ciclo celular: inibem as CDK e impedem a passagem G1/S, pelo que não devem ser inativadas.",
+      "ref": "Exame 2023/24, 2.ª fase, pergunta 6"
+    },
+    {
+      "id": "apa-0224",
+      "type": "order",
+      "tags": {
+        "topic": [
+          "inflamacao/padroes"
+        ],
+        "source": [
+          "exame-2324-2f"
+        ]
+      },
+      "prompt": "Ordene as fases da pneumonia lobar, da mais precoce para a mais tardia.",
+      "items": [
+        "Congestão",
+        "Hepatização vermelha",
+        "Hepatização cinzenta",
+        "Resolução"
+      ],
+      "explanation": "Na congestão, os capilares estão ingurgitados e há edema alveolar com bactérias. Na hepatização vermelha, os alvéolos enchem-se de neutrófilos, eritrócitos e fibrina. Na hepatização cinzenta, os eritrócitos desintegram-se e fica um exsudado fibrinopurulento. Na resolução, o exsudado é digerido e removido pelos macrófagos.",
+      "ref": "Exame 2023/24, 2.ª fase, pergunta 9"
+    },
+    {
+      "id": "apa-0225",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/trombose"
+        ],
+        "source": [
+          "exame-2324-2f"
+        ]
+      },
+      "case": "Depois de uma picada num dedo, sai uma gota de sangue e a hemorragia para.",
+      "prompt": "Quais dos seguintes mecanismos contribuem para parar a hemorragia? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Fibrose",
+          "correct": false,
+          "why": "Faz parte da reparação, dias depois."
+        },
+        {
+          "text": "Vasoconstrição",
+          "correct": true
+        },
+        {
+          "text": "Agregação plaquetária",
+          "correct": true
+        },
+        {
+          "text": "Fibrinólise",
+          "correct": false,
+          "why": "Dissolve o coágulo; atua contra a hemostase."
+        },
+        {
+          "text": "Formação de tecido de granulação",
+          "correct": false,
+          "why": "Faz parte da reparação, dias depois."
+        }
+      ],
+      "explanation": "Logo após a lesão, a vasoconstrição arteriolar reflexa e a endotelina reduzem o fluxo. Na hemostase primária, as plaquetas aderem ao colagénio exposto e agregam-se num rolhão que fecha a pequena lesão. A coagulação estabiliza-o depois com fibrina.",
+      "ref": "Exame 2023/24, 2.ª fase, pergunta 10"
+    }
+  ]
+}

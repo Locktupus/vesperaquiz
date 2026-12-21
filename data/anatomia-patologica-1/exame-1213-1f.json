@@ -1,0 +1,3603 @@
+{
+  "title": "Exame de Anatomia Patológica I 2012/13, 1.ª fase",
+  "questions": [
+    {
+      "id": "apa-0575",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/trombose"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes características se associam à formação de trombos? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Podem ocorrer em qualquer parte do sistema cardiovascular",
+          "correct": true
+        },
+        {
+          "text": "Caracterizam-se por serem dolorosos",
+          "correct": false,
+          "why": "A maioria é assintomática."
+        },
+        {
+          "text": "Podem dar origem a êmbolos",
+          "correct": true
+        },
+        {
+          "text": "Os parietais são habitualmente mais graves",
+          "correct": false,
+          "why": "Os oclusivos são mais graves do que os murais."
+        },
+        {
+          "text": "Os arteriais tendem a crescer em sentido retrógrado em relação ao local de inserção",
+          "correct": true
+        }
+      ],
+      "explanation": "Os trombos formam-se em qualquer ponto do sistema cardiovascular. Os arteriais crescem em sentido retrógrado (contra o fluxo) a partir do ponto de fixação, e os venosos no sentido do fluxo; em ambos, a extremidade que cresce está mal fixada e pode fragmentar-se e embolizar.",
+      "ref": "Exame 2012/13, 1.ª fase (Compilação de AP, p. 111–116), questão 1"
+    },
+    {
+      "id": "apa-0576",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/aguda"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "case": "Numa experiência, introduziram-se bactérias num tecido perfundido. Observou-se a saída de leucócitos dos vasos e a sua migração para o local da inoculação.",
+      "prompt": "Que substâncias podem ter um papel no movimento dos leucócitos? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Quimiocinas",
+          "correct": true
+        },
+        {
+          "text": "Bradicinina",
+          "correct": false,
+          "why": "Causa dor e aumento da permeabilidade, não quimiotaxia."
+        },
+        {
+          "text": "Citocinas",
+          "correct": true
+        },
+        {
+          "text": "Histamina",
+          "correct": false,
+          "why": "É vasoativa, não quimiotática."
+        },
+        {
+          "text": "Produtos bacterianos",
+          "correct": true
+        }
+      ],
+      "explanation": "A quimiotaxia é dirigida por produtos bacterianos (péptidos N-formilados), componentes do complemento (C5a), leucotrieno B4 e quimiocinas. As citocinas como o TNF e a IL-1 induzem as moléculas de adesão que permitem a saída dos leucócitos.",
+      "ref": "Exame 2012/13, 1.ª fase (Compilação de AP, p. 111–116), questão 2"
+    },
+    {
+      "id": "apa-0577",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/enfarte"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "case": "Um homem de 50 anos foi internado com dor pré-cordial com irradiação para o membro superior esquerdo. Teve várias complicações e morreu no final do primeiro dia após o início da dor.",
+      "prompt": "Que alterações morfológicas se podem observar no exame histológico do miocárdio deste doente? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Picnose nuclear",
+          "correct": true
+        },
+        {
+          "text": "Perda da basofilia citoplasmática",
+          "correct": true
+        },
+        {
+          "text": "Macrófagos abundantes",
+          "correct": false,
+          "why": "Só aparecem ao 3.º–7.º dia."
+        },
+        {
+          "text": "Necrose de liquefação",
+          "correct": false,
+          "why": "O miocárdio sofre necrose de coagulação."
+        },
+        {
+          "text": "Tecido colagenoso denso",
+          "correct": false,
+          "why": "Só surge semanas depois."
+        }
+      ],
+      "explanation": "Ao fim de 24 horas, o miocárdio enfartado mostra necrose de coagulação: fibras hipereosinófilas (perda da basofilia do RNA citoplasmático), com picnose, cariorrexis e cariólise, e início do infiltrado de neutrófilos.",
+      "ref": "Exame 2012/13, 1.ª fase (Compilação de AP, p. 111–116), questão 3"
+    },
+    {
+      "id": "apa-0578",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/acumulacoes"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes associações entre entidade e proteína fibrilhar depositada estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Discrasia imunocítica – proteína AL",
+          "correct": true
+        },
+        {
+          "text": "Osteomielite – proteína Aβ",
+          "correct": false,
+          "why": "A inflamação crónica origina amiloide AA."
+        },
+        {
+          "text": "Doença de Alzheimer – proteína AA",
+          "correct": false,
+          "why": "Na doença de Alzheimer deposita-se Aβ."
+        },
+        {
+          "text": "Neuropatia amiloidótica familiar – proteína ATTR",
+          "correct": true
+        },
+        {
+          "text": "Carcinoma medular da tiroide – proteína ACal",
+          "correct": true
+        }
+      ],
+      "explanation": "A amiloidose AL deriva de cadeias leves de imunoglobulina nas discrasias de plasmócitos. A ATTR deriva da transtirretina mutada (polineuropatia amiloidótica familiar, a «doença dos pezinhos»). A ACal deriva da calcitonina no carcinoma medular da tiroide.",
+      "ref": "Exame 2012/13, 1.ª fase (Compilação de AP, p. 111–116), questão 4"
+    },
+    {
+      "id": "apa-0579",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "lesao/doenca"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Como se designa genericamente o fator primário das doenças, responsável pela iniciação dos eventos subsequentes?",
+      "answers": [
+        "etiologia",
+        "agente etiológico",
+        "causa",
+        "fator etiológico"
+      ],
+      "reject": [
+        "patogénese",
+        "prognóstico"
+      ],
+      "explanation": "A etiologia é a causa da doença: genética, adquirida (infeciosa, química, física, nutricional) ou multifatorial. A patogénese é a sequência de eventos que a causa desencadeia.",
+      "ref": "Exame 2012/13, 1.ª fase (Compilação de AP, p. 111–116), questão 5"
+    },
+    {
+      "id": "apa-0580",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "lesao/mecanismos"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Como se denomina a alteração reversível que ocorre nas células incapazes de manter a homeostasia de fluidos e iões?",
+      "answers": [
+        "tumefação celular",
+        "tumefacção celular",
+        "tumefação hidrópica",
+        "degenerescência hidrópica",
+        "edema celular",
+        "alteração hidrópica"
+      ],
+      "reject": [
+        "necrose",
+        "apoptose"
+      ],
+      "explanation": "A tumefação celular (alteração hidrópica) é a primeira manifestação da lesão reversível. Resulta da falência das bombas dependentes de ATP: entra sódio e, com ele, água.",
+      "ref": "Exame 2012/13, 1.ª fase (Compilação de AP, p. 111–116), questão 6"
+    },
+    {
+      "id": "apa-0581",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cicatrizacao"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações sobre a cirrose hepática estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Há formação de septos fibrosos",
+          "correct": true
+        },
+        {
+          "text": "Não ocorre regeneração hepatocitária",
+          "correct": false,
+          "why": "Há nódulos de regeneração."
+        },
+        {
+          "text": "Os nódulos podem ter dimensões entre milímetros e vários centímetros",
+          "correct": true
+        },
+        {
+          "text": "É uma alteração focal do fígado",
+          "correct": false,
+          "why": "É difusa."
+        },
+        {
+          "text": "A causa mais frequente é a inflamação autoimune",
+          "correct": false,
+          "why": "As causas mais frequentes são o álcool, as hepatites virais e a esteato-hepatite."
+        }
+      ],
+      "explanation": "A cirrose define-se por três características difusas: septos fibrosos, nódulos de hepatócitos em regeneração (micronodulares ou macronodulares) e reorganização da arquitetura vascular.",
+      "ref": "Exame 2012/13, 1.ª fase (Compilação de AP, p. 111–116), questão 7"
+    },
+    {
+      "id": "apa-0582",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/edema",
+          "inflamacao/padroes"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "case": "Uma mulher de 70 anos com enfisema grave e insuficiência cardíaca direita tem febre há 4 dias e agravamento da dispneia. Foi drenado um derrame pleural, com neutrófilos degenerados e densidade de 1030.",
+      "prompt": "Qual é o fator causal agravante mais provável do derrame?",
+      "choices": [
+        {
+          "text": "Diapedese leucocitária",
+          "correct": false,
+          "why": "Explica a presença de neutrófilos, mas não o mecanismo do derrame."
+        },
+        {
+          "text": "Diminuição da pressão linfática",
+          "correct": false,
+          "why": "Não é o mecanismo."
+        },
+        {
+          "text": "Aumento da permeabilidade vascular",
+          "correct": true
+        },
+        {
+          "text": "Retenção de sódio e água",
+          "correct": false,
+          "why": "Daria um transudado, não um exsudado."
+        },
+        {
+          "text": "Diminuição da pressão osmótica coloidal",
+          "correct": false,
+          "why": "Daria um transudado."
+        }
+      ],
+      "explanation": "Um líquido com densidade de 1030 e neutrófilos degenerados é um exsudado purulento, de origem infeciosa. O mecanismo é o aumento da permeabilidade vascular na inflamação, que deixa sair proteínas e células, sobrepondo-se à congestão da insuficiência cardíaca.",
+      "ref": "Exame 2012/13, 1.ª fase (Compilação de AP, p. 111–116), questão 8"
+    },
+    {
+      "id": "apa-0583",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/regeneracao"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações sobre os nichos das células estaminais dos tecidos adultos estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "No cérebro adulto situam-se no hipocampo",
+          "correct": true
+        },
+        {
+          "text": "No intestino delgado localizam-se nas criptas",
+          "correct": true
+        },
+        {
+          "text": "Na pele, algumas estão nas glândulas sudoríparas écrinas",
+          "correct": true
+        },
+        {
+          "text": "Na córnea estão localizadas no centro desta estrutura",
+          "correct": false,
+          "why": "Estão no limbo, na periferia."
+        },
+        {
+          "text": "No fígado estão nos canais de Hering",
+          "correct": true
+        }
+      ],
+      "explanation": "Cada tecido tem o seu nicho de células estaminais: a zona subgranular do hipocampo e a zona subventricular no cérebro, o fundo das criptas no intestino, a protuberância do folículo piloso e as glândulas écrinas na pele, o limbo na córnea e o canal de Hering no fígado.",
+      "ref": "Exame 2012/13, 1.ª fase (Compilação de AP, p. 111–116), questão 9"
+    },
+    {
+      "id": "apa-0584",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "neoplasias/carcinogenese"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Uma mulher de 70 anos trabalhou 45 anos numa fábrica de fibrocimento e tem náuseas e cansaço há 6 meses. Qual é a lesão maligna da pleura mais provável?",
+      "answers": [
+        "mesotelioma",
+        "mesotelioma maligno",
+        "mesotelioma pleural",
+        "mesotelioma pleural maligno"
+      ],
+      "reject": [
+        "adenocarcinoma",
+        "carcinoma"
+      ],
+      "explanation": "O amianto do fibrocimento causa placas pleurais, fibrose e mesotelioma maligno. Este tem latência de 25 a 45 anos e, ao contrário do carcinoma do pulmão, não é potenciado pelo tabaco.",
+      "ref": "Exame 2012/13, 1.ª fase (Compilação de AP, p. 111–116), questão 10"
+    },
+    {
+      "id": "apa-0585",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "vascular/aneurismas"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Como se designam as dilatações anormais e localizadas de um vaso sanguíneo ou do coração?",
+      "answers": [
+        "aneurisma",
+        "aneurismas"
+      ],
+      "reject": [
+        "varizes",
+        "ectasia",
+        "dissecção"
+      ],
+      "explanation": "O aneurisma é uma dilatação localizada e anormal. É verdadeiro quando a parede dilatada contém todas as camadas, e falso (pseudoaneurisma) quando há rotura contida pelos tecidos vizinhos.",
+      "ref": "Exame 2012/13, 1.ª fase (Compilação de AP, p. 111–116), questão 11"
+    },
+    {
+      "id": "apa-0586",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cicatrizacao"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Quais dos seguintes fatores modulam negativamente a reparação dos tecidos? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Assepsia",
+          "correct": false,
+          "why": "Favorece a cicatrização, por evitar a infeção."
+        },
+        {
+          "text": "Diabetes insípida",
+          "correct": false,
+          "why": "Não interfere na cicatrização."
+        },
+        {
+          "text": "Deficiência em cobre",
+          "correct": true
+        },
+        {
+          "text": "Terapêutica com glucocorticoides",
+          "correct": true
+        },
+        {
+          "text": "Má nutrição",
+          "correct": true
+        }
+      ],
+      "explanation": "A cicatrização é atrasada pela infeção, pela má nutrição (défice de proteínas e de vitamina C), pelos glucocorticoides (inibem a síntese de colagénio), pela diabetes, pela má perfusão e pela carência de cobre, necessário à lisil oxidase.",
+      "ref": "Exame 2012/13, 1.ª fase (Compilação de AP, p. 111–116), questão 12"
+    },
+    {
+      "id": "apa-0587",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/acumulacoes"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações sobre a hemossiderose estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Caracteriza-se por ser uma doença de acumulação proteica",
+          "correct": false,
+          "why": "É uma acumulação de ferro."
+        },
+        {
+          "text": "Nas formas avançadas cursa com policitemia",
+          "correct": false,
+          "why": "Não causa policitemia."
+        },
+        {
+          "text": "A forma generalizada é mais frequente nos homens",
+          "correct": true
+        },
+        {
+          "text": "Pode ser causada por alcoolismo crónico",
+          "correct": true
+        },
+        {
+          "text": "A biópsia hepática é um método de diagnóstico na forma genética",
+          "correct": true
+        }
+      ],
+      "explanation": "A hemossiderose é a acumulação de ferro sob a forma de hemossiderina. A hemocromatose hereditária manifesta-se mais nos homens, porque as mulheres perdem ferro com a menstruação. O álcool aumenta a absorção de ferro, e a biópsia hepática permite quantificar a sobrecarga.",
+      "ref": "Exame 2012/13, 1.ª fase (Compilação de AP, p. 111–116), questão 13"
+    },
+    {
+      "id": "apa-0588",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/genes"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Que características favorecem a hipótese de predisposição genética hereditária numa neoplasia maligna? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Determinado tipo histológico",
+          "correct": true
+        },
+        {
+          "text": "Multifocalidade",
+          "correct": true
+        },
+        {
+          "text": "Bilateralidade",
+          "correct": true
+        },
+        {
+          "text": "História familiar",
+          "correct": true
+        },
+        {
+          "text": "Idade avançada do doente no diagnóstico",
+          "correct": false,
+          "why": "A idade jovem é que sugere predisposição hereditária."
+        }
+      ],
+      "explanation": "Sugerem predisposição hereditária: idade jovem, tumores múltiplos ou bilaterais em órgãos pares, história familiar, tumores sincrónicos ou metacrónicos e certos tipos histológicos (como o carcinoma medular da tiroide ou o carcinoma gástrico difuso).",
+      "ref": "Exame 2012/13, 1.ª fase (Compilação de AP, p. 111–116), questão 14"
+    },
+    {
+      "id": "apa-0589",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/necrose"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações sobre a necrose de liquefação estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "O mecanismo associa-se a atividade enzimática hidrolítica",
+          "correct": true
+        },
+        {
+          "text": "Não pode ocorrer em qualquer tecido",
+          "correct": false,
+          "why": "Pode ocorrer em qualquer tecido, com infeção piogénica."
+        },
+        {
+          "text": "Ocorre devido à saída de citocromo c da mitocôndria",
+          "correct": false,
+          "why": "Esse é o mecanismo da apoptose."
+        },
+        {
+          "text": "Macroscopicamente é dificilmente reconhecível",
+          "correct": false,
+          "why": "É bem reconhecível, pela liquefação e pelo pus."
+        },
+        {
+          "text": "Pode ocorrer na presença de agentes infeciosos",
+          "correct": true
+        }
+      ],
+      "explanation": "Na necrose de liquefação, as enzimas hidrolíticas dos leucócitos ou das próprias células digerem o tecido, que se torna líquido. É típica das infeções bacterianas e fúngicas (abcessos) e do enfarte cerebral.",
+      "ref": "Exame 2012/13, 1.ª fase (Compilação de AP, p. 111–116), questão 15"
+    },
+    {
+      "id": "apa-0590",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "neoplasias/diagnostico"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Que técnica utilizaria numa amostra de tecido para identificar uma neoplasia de origem epitelial?",
+      "answers": [
+        "imuno-histoquímica",
+        "imunohistoquímica",
+        "citoqueratinas",
+        "imuno-histoquímica para citoqueratinas",
+        "IHQ"
+      ],
+      "reject": [
+        "microscopia eletrónica",
+        "citologia"
+      ],
+      "explanation": "A imuno-histoquímica com anticorpos anti-citoqueratinas identifica a origem epitelial de uma neoplasia anaplásica, distinguindo-a de um linfoma (CD45), de um melanoma (S100, HMB45) ou de um sarcoma (vimentina).",
+      "ref": "Exame 2012/13, 1.ª fase (Compilação de AP, p. 111–116), questão 16"
+    },
+    {
+      "id": "apa-0591",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "lesao/calcificacao"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Um homem de 85 anos morreu subitamente. Na histologia encontram-se depósitos amorfos de sais de cálcio na mucosa gástrica, no interstício renal e nas paredes alveolares. Como designaria estes achados?",
+      "answers": [
+        "calcificação metastática",
+        "metastática",
+        "calcificações metastáticas"
+      ],
+      "reject": [
+        "calcificação distrófica",
+        "distrófica"
+      ],
+      "explanation": "A calcificação metastática ocorre em tecidos normais, por hipercalcemia. Atinge preferencialmente a mucosa gástrica, os rins, os pulmões e os vasos, que excretam ácido e têm interior relativamente alcalino.",
+      "ref": "Exame 2012/13, 1.ª fase (Compilação de AP, p. 111–116), questão 17"
+    },
+    {
+      "id": "apa-0592",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/genes"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "case": "Um homem de 34 anos tem aumento do volume abdominal. A TC mostra obstrução intestinal por um tumor de 6 cm, que é ressecado. O exame anatomopatológico identifica um linfoma de Burkitt, com fase S muito elevada na citometria de fluxo.",
+      "prompt": "Que gene deverá estar alterado na análise mutacional?",
+      "choices": [
+        {
+          "text": "TP53",
+          "correct": false,
+          "why": "Não é a alteração definidora do linfoma de Burkitt."
+        },
+        {
+          "text": "RAS",
+          "correct": false,
+          "why": "Não é a alteração característica."
+        },
+        {
+          "text": "MYC",
+          "correct": true
+        },
+        {
+          "text": "APC",
+          "correct": false,
+          "why": "Associa-se ao carcinoma colorretal."
+        },
+        {
+          "text": "ERBB2",
+          "correct": false,
+          "why": "Associa-se ao carcinoma da mama."
+        }
+      ],
+      "explanation": "O linfoma de Burkitt tem a translocação t(8;14), que coloca o MYC sob o promotor das imunoglobulinas. O MYC induz os genes do ciclo celular e do metabolismo, o que explica a fase S muito elevada e o crescimento rapidíssimo.",
+      "ref": "Exame 2012/13, 1.ª fase (Compilação de AP, p. 111–116), questão 18"
+    },
+    {
+      "id": "apa-0593",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/doenca"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes associações entre aspetos morfológicos e doenças estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Arteriolosclerose – diabetes",
+          "correct": true
+        },
+        {
+          "text": "Granulomas caseificantes – sarcoidose",
+          "correct": false,
+          "why": "Na sarcoidose os granulomas são não caseificantes."
+        },
+        {
+          "text": "Fibrose – efeito tardio da irradiação terapêutica",
+          "correct": true
+        },
+        {
+          "text": "Corpos de Lewy – doença de Alzheimer",
+          "correct": false,
+          "why": "Os corpos de Lewy são da doença de Parkinson."
+        },
+        {
+          "text": "Cariólise – necrose de coagulação",
+          "correct": true
+        }
+      ],
+      "explanation": "A diabetes causa arteriolosclerose hialina. A radioterapia causa fibrose tardia por lesão vascular e estimulação dos fibroblastos. A cariólise é uma das alterações nucleares da necrose, incluindo a de coagulação.",
+      "ref": "Exame 2012/13, 1.ª fase (Compilação de AP, p. 111–116), questão 19"
+    },
+    {
+      "id": "apa-0594",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cicatrizacao"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "case": "Uma mulher de 20 anos foi submetida a cesariana, com incisão cirúrgica no hipogastro, suturada. Uma semana depois foram removidos os fios de sutura.",
+      "prompt": "Quais das seguintes afirmações sobre o processo biológico nesta data estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Ainda estará presente tecido de granulação",
+          "correct": true
+        },
+        {
+          "text": "Haverá maior degradação de colagénio do que síntese",
+          "correct": false,
+          "why": "À primeira semana predomina a síntese."
+        },
+        {
+          "text": "A força tênsil da ferida será semelhante à do tecido normal",
+          "correct": false,
+          "why": "É cerca de 10% da normal."
+        },
+        {
+          "text": "Há predomínio da deposição de colagénio tipo IV",
+          "correct": false,
+          "why": "No tecido de granulação predomina o colagénio tipo III, substituído depois pelo tipo I."
+        },
+        {
+          "text": "Será ainda possível obter um aumento da força tênsil da ferida",
+          "correct": true
+        }
+      ],
+      "explanation": "À primeira semana, a ferida tem tecido de granulação e apenas cerca de 10% da força tênsil final. Durante os meses seguintes, a substituição do colagénio tipo III por tipo I e as ligações cruzadas aumentam a resistência até cerca de 70–80% do normal.",
+      "ref": "Exame 2012/13, 1.ª fase (Compilação de AP, p. 111–116), questão 20"
+    },
+    {
+      "id": "apa-0595",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/mecanismos",
+          "lesao/necrose"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "case": "Um homem de 82 anos teve uma hemorragia digestiva alta por úlcera péptica e morreu em choque hipovolémico. Na autópsia havia necrose tubular aguda.",
+      "prompt": "Em comparação com as células tubulares viáveis, que substâncias estarão em maior concentração nas células necrosadas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Ferro",
+          "correct": false,
+          "why": "Não aumenta na necrose."
+        },
+        {
+          "text": "Potássio",
+          "correct": false,
+          "why": "Sai da célula."
+        },
+        {
+          "text": "Cálcio citoplasmático",
+          "correct": true
+        },
+        {
+          "text": "Ácido láctico",
+          "correct": true
+        },
+        {
+          "text": "ATP",
+          "correct": false,
+          "why": "Está depletado."
+        }
+      ],
+      "explanation": "Na lesão isquémica acumulam-se cálcio (entrada pela falência das bombas) e lactato (glicólise anaeróbia). O potássio sai e o ATP esgota-se.",
+      "ref": "Exame 2012/13, 1.ª fase (Compilação de AP, p. 111–116), questão 21"
+    },
+    {
+      "id": "apa-0596",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "neoplasias/nomenclatura"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Como se designa uma lesão tumoral constituída por um ou mais tipos de tecido habitualmente encontrados no órgão onde se origina, com morfologia idêntica à dos tecidos normais?",
+      "answers": [
+        "hamartoma",
+        "hamartomas"
+      ],
+      "reject": [
+        "coristoma",
+        "teratoma",
+        "adenoma"
+      ],
+      "explanation": "O hamartoma é uma massa desorganizada de tecidos maduros próprios do órgão, como o hamartoma pulmonar (cartilagem, epitélio respiratório, gordura). O coristoma é tecido normal num local onde não devia existir.",
+      "ref": "Exame 2012/13, 1.ª fase (Compilação de AP, p. 111–116), questão 22"
+    },
+    {
+      "id": "apa-0597",
+      "type": "cloze",
+      "tags": {
+        "topic": [
+          "neoplasias/marcas"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Complete a frase sobre a capacidade replicativa ilimitada das neoplasias malignas.",
+      "sentences": [
+        {
+          "text": "As células neoplásicas conseguem replicar-se indefinidamente por ___ da telomerase.",
+          "answer": "ativação"
+        },
+        {
+          "text": "A telomerase impede o encurtamento dos ___ a cada divisão celular.",
+          "answer": "telómeros"
+        }
+      ],
+      "decoys": [
+        "inibição",
+        "centrómeros"
+      ],
+      "explanation": "Nas células somáticas normais, os telómeros encurtam a cada divisão até desencadearem senescência. A maioria das células tumorais reativa a telomerase, que repõe as sequências teloméricas e permite a replicação ilimitada.",
+      "ref": "Exame 2012/13, 1.ª fase (Compilação de AP, p. 111–116), questão 23"
+    },
+    {
+      "id": "apa-0598",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/carcinogenese"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Quais dos seguintes são fatores de risco para o carcinoma pavimentocelular da laringe? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Infeção por HPV",
+          "correct": true
+        },
+        {
+          "text": "Exposição ao tabaco",
+          "correct": true
+        },
+        {
+          "text": "Quimioterapia",
+          "correct": false,
+          "why": "Não é um fator de risco reconhecido."
+        },
+        {
+          "text": "Hábitos alcoólicos",
+          "correct": true
+        },
+        {
+          "text": "Predisposição genética",
+          "correct": true
+        }
+      ],
+      "explanation": "O tabaco e o álcool são os principais fatores de risco, com efeito sinérgico. O HPV de alto risco tem um papel crescente nos carcinomas da orofaringe e da laringe, e há suscetibilidade genética na capacidade de metabolizar carcinogéneos.",
+      "ref": "Exame 2012/13, 1.ª fase (Compilação de AP, p. 111–116), questão 24"
+    },
+    {
+      "id": "apa-0599",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/nomenclatura"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "case": "Uma mulher de 27 anos tem um nódulo cutâneo na parede torácica há muitos anos, sem alterações. É elevado, com 5 mm, vermelho-escuro e de superfície regular, e microscopicamente é constituído por uma proliferação vascular.",
+      "prompt": "Qual é o diagnóstico mais provável desta lesão cutânea?",
+      "choices": [
+        {
+          "text": "Fibroadenoma",
+          "correct": false,
+          "why": "É uma lesão da mama."
+        },
+        {
+          "text": "Hemangioma",
+          "correct": true
+        },
+        {
+          "text": "Lipoma",
+          "correct": false,
+          "why": "É formado por tecido adiposo."
+        },
+        {
+          "text": "Melanoma maligno",
+          "correct": false,
+          "why": "Teria crescimento e alterações ao longo do tempo."
+        },
+        {
+          "text": "Leiomioma",
+          "correct": false,
+          "why": "É formado por músculo liso."
+        }
+      ],
+      "explanation": "O hemangioma é uma proliferação vascular benigna, que forma um nódulo vermelho-escuro, estável ao longo do tempo. É uma das lesões cutâneas benignas mais frequentes.",
+      "ref": "Exame 2012/13, 1.ª fase (Compilação de AP, p. 111–116), questão 25"
+    },
+    {
+      "id": "apa-0600",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/apoptose"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "case": "Uma mulher de 48 anos com linfoma maligno nos gânglios para-aórticos foi tratada com quimioterapia. Houve perda de células neoplásicas isoladas, por fragmentação dos núcleos e do citoplasma, e o linfoma diminuiu de tamanho ao longo de dois meses.",
+      "prompt": "Qual foi o principal mecanismo que induziu a resposta da neoplasia?",
+      "choices": [
+        {
+          "text": "Necrose de coagulação",
+          "correct": false,
+          "why": "Causaria inflamação e não é o mecanismo da quimioterapia."
+        },
+        {
+          "text": "Apoptose",
+          "correct": true
+        },
+        {
+          "text": "Autofagia",
+          "correct": false,
+          "why": "Não é o mecanismo principal."
+        },
+        {
+          "text": "Resposta inflamatória aguda",
+          "correct": false,
+          "why": "Não explica a perda de células isoladas."
+        },
+        {
+          "text": "Resposta inflamatória crónica",
+          "correct": false,
+          "why": "Não explica a perda de células isoladas."
+        }
+      ],
+      "explanation": "A perda de células isoladas com fragmentação do núcleo e do citoplasma, sem inflamação, é apoptose. Os citostáticos lesam o DNA e ativam a p53, que induz a via mitocondrial da apoptose.",
+      "ref": "Exame 2012/13, 1.ª fase (Compilação de AP, p. 111–116), questão 26"
+    },
+    {
+      "id": "apa-0601",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/epidemiologia"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Em que neoplasia primária é mais frequente a regressão espontânea?",
+      "choices": [
+        {
+          "text": "Carcinoma hepatocelular",
+          "correct": false,
+          "why": "Não regride espontaneamente."
+        },
+        {
+          "text": "Carcinoma pavimentocelular (queratoacantoma)",
+          "correct": true
+        },
+        {
+          "text": "Carcinoma nasofaríngeo",
+          "correct": false,
+          "why": "Não regride espontaneamente."
+        },
+        {
+          "text": "Carcinoma da bexiga",
+          "correct": false,
+          "why": "Não regride espontaneamente."
+        },
+        {
+          "text": "Carcinoma do estômago",
+          "correct": false,
+          "why": "Não regride espontaneamente."
+        }
+      ],
+      "explanation": "O queratoacantoma é uma lesão pavimentosa cutânea de crescimento rápido que regride espontaneamente em semanas a meses. Entre as neoplasias malignas, a regressão espontânea está sobretudo descrita no melanoma, no neuroblastoma e no carcinoma de células renais.",
+      "ref": "Exame 2012/13, 1.ª fase (Compilação de AP, p. 111–116), questão 27"
+    },
+    {
+      "id": "apa-0602",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "vascular/hiperemia"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Uma mulher de 78 anos cai e bate com a cabeça. Na TC há acumulação de líquido subdural a comprimir o hemisfério esquerdo. Como designa esta coleção, identificando o seu conteúdo?",
+      "answers": [
+        "hematoma subdural",
+        "hematoma sub-dural",
+        "hemorragia subdural"
+      ],
+      "reject": [
+        "hidrocefalia",
+        "higroma",
+        "hematoma epidural"
+      ],
+      "explanation": "O hematoma subdural resulta da rotura das veias em ponte entre o córtex e os seios durais, frequente nos idosos por atrofia cerebral. O sangue acumula-se entre a dura-máter e a aracnoide e comprime o hemisfério.",
+      "ref": "Exame 2012/13, 1.ª fase (Compilação de AP, p. 111–116), questão 28"
+    },
+    {
+      "id": "apa-0603",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "lesao/adaptacao",
+          "lesao/calcificacao"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Numa calcificação distrófica de uma placa de ateroma foram identificadas trabéculas ósseas e células hematopoiéticas. Como denomina o processo biológico subjacente?",
+      "answers": [
+        "metaplasia",
+        "metaplasia óssea",
+        "metaplasia mesenquimatosa",
+        "ossificação metaplásica",
+        "metaplasia ossea"
+      ],
+      "reject": [
+        "calcificação distrófica",
+        "displasia"
+      ],
+      "explanation": "A formação de osso verdadeiro, com trabéculas e medula hematopoiética, num local onde não existia é uma metaplasia mesenquimatosa. Ocorre por diferenciação de células mesenquimatosas da placa em osteoblastos.",
+      "ref": "Exame 2012/13, 1.ª fase (Compilação de AP, p. 111–116), questão 29"
+    },
+    {
+      "id": "apa-0604",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/carcinogenese"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Que alimentos estão mais provavelmente associados a risco aumentado de cancro? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Álcool",
+          "correct": true
+        },
+        {
+          "text": "Chocolate",
+          "correct": false,
+          "why": "Não é um fator de risco reconhecido."
+        },
+        {
+          "text": "Maçãs e laranjas",
+          "correct": false,
+          "why": "A fruta tem efeito protetor."
+        },
+        {
+          "text": "Carne (vermelha e processada)",
+          "correct": true
+        },
+        {
+          "text": "Iogurte",
+          "correct": false,
+          "why": "Não é um fator de risco reconhecido."
+        }
+      ],
+      "explanation": "O álcool associa-se a carcinomas da cavidade oral, faringe, laringe, esófago, fígado e mama. A carne processada e a carne vermelha associam-se ao carcinoma colorretal, por nitrosaminas e aminas heterocíclicas formadas na confeção.",
+      "ref": "Exame 2012/13, 1.ª fase (Compilação de AP, p. 111–116), questão 30"
+    },
+    {
+      "id": "apa-0605",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cronica"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes entidades se podem expressar histologicamente com um padrão de inflamação crónica granulomatosa? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Úlcera péptica",
+          "correct": false,
+          "why": "Não é granulomatosa."
+        },
+        {
+          "text": "Doença de Crohn",
+          "correct": true
+        },
+        {
+          "text": "Colecistite litiásica",
+          "correct": false,
+          "why": "Não é granulomatosa."
+        },
+        {
+          "text": "Sarcoidose",
+          "correct": true
+        },
+        {
+          "text": "Doença de Gaucher",
+          "correct": false,
+          "why": "Os macrófagos cheios de glucocerebrósido não formam granulomas verdadeiros."
+        }
+      ],
+      "explanation": "A doença de Crohn tem granulomas não necrotizantes em cerca de metade dos casos, e a sarcoidose tem granulomas não necrotizantes por definição. Outras causas são a tuberculose, a lepra, a sífilis e as reações a corpo estranho.",
+      "ref": "Exame 2012/13, 1.ª fase (Compilação de AP, p. 111–116), questão 31"
+    },
+    {
+      "id": "apa-0606",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cronica"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "case": "Uma mulher de 43 anos tem tosse crónica, febre e perda de peso há cerca de um mês. A radiografia mostra múltiplos nódulos de 1 a 4 cm, alguns cavitados nos lobos superiores. A expetoração tem bacilos álcool-ácido resistentes.",
+      "prompt": "Qual é a célula mais importante no desenvolvimento destas lesões pulmonares?",
+      "choices": [
+        {
+          "text": "Fibroblasto",
+          "correct": false,
+          "why": "Participa na fibrose tardia."
+        },
+        {
+          "text": "Eosinófilo",
+          "correct": false,
+          "why": "Não tem papel na tuberculose."
+        },
+        {
+          "text": "Macrófago",
+          "correct": true
+        },
+        {
+          "text": "Neutrófilo",
+          "correct": false,
+          "why": "Predomina nas infeções piogénicas."
+        },
+        {
+          "text": "Plasmócito",
+          "correct": false,
+          "why": "Produz anticorpos, pouco úteis contra micobactérias."
+        }
+      ],
+      "explanation": "Na tuberculose, os macrófagos fagocitam os bacilos e, ativados pelo IFN-γ dos linfócitos Th1, transformam-se em células epitelioides e gigantes, formando os granulomas. A necrose caseosa central pode drenar e deixar cavidades.",
+      "ref": "Exame 2012/13, 1.ª fase (Compilação de AP, p. 111–116), questão 32"
+    },
+    {
+      "id": "apa-0607",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/trombose"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "case": "Uma mulher de 60 anos teve fraturas do fémur direito, da pélvis e do úmero direito, estabilizadas, com recuperação sem problemas. Três semanas após o acidente tem edema e aumento da temperatura da perna esquerda, com dor ligeira da coxa.",
+      "prompt": "Qual dos seguintes processos poderá estar a ocorrer na veia femoral?",
+      "choices": [
+        {
+          "text": "Formação de êmbolos gordos",
+          "correct": false,
+          "why": "Ocorreria nos primeiros dias, não 3 semanas depois."
+        },
+        {
+          "text": "Trombose mural",
+          "correct": false,
+          "why": "Refere-se a trombos no coração ou em grandes vasos."
+        },
+        {
+          "text": "Flebotrombose",
+          "correct": true
+        },
+        {
+          "text": "Vegetação",
+          "correct": false,
+          "why": "São massas nas válvulas cardíacas."
+        },
+        {
+          "text": "Congestão passiva crónica",
+          "correct": false,
+          "why": "Não explica o quadro agudo."
+        }
+      ],
+      "explanation": "A imobilização prolongada causa estase venosa e trombose venosa profunda (flebotrombose). Manifesta-se por edema, calor e dor do membro, e é a principal fonte de tromboembolia pulmonar.",
+      "ref": "Exame 2012/13, 1.ª fase (Compilação de AP, p. 111–116), questão 33"
+    },
+    {
+      "id": "apa-0608",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "neoplasias/genes"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Indique o principal gene responsável pela predisposição hereditária familiar para carcinoma da mama e do ovário.",
+      "answers": [
+        "BRCA1",
+        "BRCA",
+        "BRCA2",
+        "BRCA1 e BRCA2",
+        "gene BRCA1"
+      ],
+      "reject": [
+        "TP53",
+        "PTEN",
+        "CDH1"
+      ],
+      "explanation": "As mutações germinativas do BRCA1 (e do BRCA2) causam o síndrome hereditário de cancro da mama e do ovário. Estes genes reparam quebras de dupla cadeia do DNA por recombinação homóloga.",
+      "ref": "Exame 2012/13, 1.ª fase (Compilação de AP, p. 111–116), questão 34"
+    },
+    {
+      "id": "apa-0609",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "neoplasias/pre-malignas"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Como denominaria as alterações de um tecido com células alteradas e irregularidades que ultrapassam as da hiperplasia, mas ainda não são suficientes para se chamar neoplasia?",
+      "answers": [
+        "displasia",
+        "displasias"
+      ],
+      "reject": [
+        "metaplasia",
+        "anaplasia",
+        "neoplasia"
+      ],
+      "explanation": "A displasia é uma proliferação com perda da uniformidade celular e da arquitetura, com pleomorfismo, hipercromasia e mitoses. Quando atinge toda a espessura do epitélio sem romper a membrana basal, chama-se carcinoma *in situ*.",
+      "ref": "Exame 2012/13, 1.ª fase (Compilação de AP, p. 111–116), questão 35"
+    },
+    {
+      "id": "apa-0610",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/carcinogenese"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "case": "Uma mulher de 55 anos, natural de Tóquio, tem cansaço e astenia há duas semanas. Está pálida, sem febre. Tem Hb 11,3 g/dL, hematócrito 33,8%, plaquetas 205 000/mm³ e leucócitos 64 000/mm³. A citometria de fluxo mostra aumento de células linfoides T, clonais.",
+      "prompt": "Que agente viral está possivelmente relacionado com a doença desta mulher?",
+      "choices": [
+        {
+          "text": "HPV",
+          "correct": false,
+          "why": "Associa-se a carcinomas pavimentocelulares."
+        },
+        {
+          "text": "HIV-1",
+          "correct": false,
+          "why": "Causa imunodeficiência e predispõe a linfomas B."
+        },
+        {
+          "text": "EBV",
+          "correct": false,
+          "why": "Associa-se ao linfoma de Burkitt, Hodgkin e carcinoma nasofaríngeo."
+        },
+        {
+          "text": "HTLV-1",
+          "correct": true
+        },
+        {
+          "text": "HBV",
+          "correct": false,
+          "why": "Associa-se ao carcinoma hepatocelular."
+        }
+      ],
+      "explanation": "O HTLV-1 causa a leucemia/linfoma de células T do adulto, endémica no Japão e nas Caraíbas. O vírus infeta linfócitos T CD4+ e a proteína Tax desregula a proliferação, originando uma proliferação clonal de células T.",
+      "ref": "Exame 2012/13, 1.ª fase (Compilação de AP, p. 111–116), questão 36"
+    },
+    {
+      "id": "apa-0611",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/apoptose"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes características ocorrem na morte celular por apoptose? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "É um processo independente de ATP",
+          "correct": false,
+          "why": "A apoptose consome ATP."
+        },
+        {
+          "text": "É necessária a ativação de genes",
+          "correct": true
+        },
+        {
+          "text": "Há ativação das caspases",
+          "correct": true
+        },
+        {
+          "text": "Ocorre no desenvolvimento embrionário",
+          "correct": true
+        },
+        {
+          "text": "Ocorre por laqueação de ductos excretores glandulares",
+          "correct": true
+        }
+      ],
+      "explanation": "A apoptose é um processo ativo, que precisa de energia e de expressão génica, e é executado pelas caspases. É fisiológica na embriogénese (interdigitação, involução de estruturas) e patológica, por exemplo após obstrução ductal, que leva à atrofia por apoptose.",
+      "ref": "Exame 2012/13, 1.ª fase (Compilação de AP, p. 111–116), questão 37"
+    },
+    {
+      "id": "apa-0612",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/acumulacoes",
+          "inflamacao/cronica"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "case": "Um menino de 12 anos teve vários episódios de otalgia com febre; o exsudado amarelo do ouvido direito tinha *Haemophilus influenzae*. Um ano depois, tem nova perda auditiva à direita, sem sinais inflamatórios, e a TC mostra uma massa no ouvido médio direito.",
+      "prompt": "Que material extracelular é mais provável observar no tecido de curetagem do ouvido médio?",
+      "choices": [
+        {
+          "text": "Cristais de colesterol",
+          "correct": true
+        },
+        {
+          "text": "Corpos de Russell",
+          "correct": false,
+          "why": "São inclusões de imunoglobulinas nos plasmócitos."
+        },
+        {
+          "text": "Grânulos de neutrófilos",
+          "correct": false,
+          "why": "Não formam um material extracelular característico."
+        },
+        {
+          "text": "Antracose",
+          "correct": false,
+          "why": "É pigmento de carvão nos pulmões e gânglios."
+        },
+        {
+          "text": "Lipofuscina",
+          "correct": false,
+          "why": "É um pigmento intracelular."
+        }
+      ],
+      "explanation": "A otite média crónica com massa no ouvido médio sugere colesteatoma: uma acumulação de queratina e de restos celulares com epitélio pavimentoso, com cristais de colesterol e reação de células gigantes. Destrói o osso por pressão e pode causar surdez.",
+      "ref": "Exame 2012/13, 1.ª fase (Compilação de AP, p. 111–116), questão 38"
+    },
+    {
+      "id": "apa-0613",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/adaptacao",
+          "neoplasias/pre-malignas"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "case": "Um homem de 58 anos, com dor retroesternal após as refeições, fez endoscopia alta. A biópsia do esófago mostra epitélio colunar com células caliciformes.",
+      "prompt": "Quais das seguintes afirmações sobre o processo biológico subjacente a este achado estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "É sempre uma lesão pré-maligna",
+          "correct": false,
+          "why": "A metaplasia em si é uma adaptação; o risco vem da displasia que pode surgir."
+        },
+        {
+          "text": "É habitualmente devida à reprogramação celular indireta",
+          "correct": true
+        },
+        {
+          "text": "Pode ocorrer por carência vitamínica",
+          "correct": true
+        },
+        {
+          "text": "É um evento macroscópico muito comum",
+          "correct": false,
+          "why": "O diagnóstico é histológico."
+        },
+        {
+          "text": "Pode ser desencadeado por estímulos físicos",
+          "correct": true
+        }
+      ],
+      "explanation": "O epitélio colunar com células caliciformes no esófago distal é o esófago de Barrett, uma metaplasia intestinal por refluxo crónico. A metaplasia resulta da reprogramação de células estaminais e pode ser induzida por irritação química, física ou por carência de vitamina A.",
+      "ref": "Exame 2012/13, 1.ª fase (Compilação de AP, p. 111–116), questão 39"
+    },
+    {
+      "id": "apa-0730",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cicatrizacao"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações sobre a fibrose da inflamação crónica estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "O tamponamento cardíaco é um exemplo clínico desta lesão",
+          "correct": false,
+          "why": "Resulta de acumulação de líquido ou sangue, não de fibrose."
+        },
+        {
+          "text": "O TGF-β está quase sempre envolvido",
+          "correct": true
+        },
+        {
+          "text": "O TGF-β parece ser ativado pela morte celular e por radicais de oxigénio",
+          "correct": true
+        },
+        {
+          "text": "A osteonectina é o principal fator regulador",
+          "correct": false,
+          "why": "Não é um regulador da fibrose."
+        },
+        {
+          "text": "Quando ocorre no fígado pode levar a cirrose",
+          "correct": true
+        }
+      ],
+      "explanation": "O TGF-β é a principal citocina fibrogénica: estimula os fibroblastos e os miofibroblastos a produzir colagénio e inibe as metaloproteinases. É ativado por proteases, por radicais de oxigénio e no contexto da morte celular.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 1"
+    },
+    {
+      "id": "apa-0731",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/doenca"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes associações entre aspetos morfológicos e doenças estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Endarterite – sífilis",
+          "correct": true
+        },
+        {
+          "text": "Papilite necrotizante do rim – diabetes",
+          "correct": true
+        },
+        {
+          "text": "Granulomas hepáticos – tuberculose",
+          "correct": true
+        },
+        {
+          "text": "Corpos de Mallory – doença de Wilson",
+          "correct": true
+        },
+        {
+          "text": "Arterite coronária – doença de Kawasaki",
+          "correct": true
+        },
+        {
+          "text": "Corpos de Lewy – doença de Alzheimer",
+          "correct": false,
+          "why": "Os corpos de Lewy são da doença de Parkinson."
+        }
+      ],
+      "explanation": "A sífilis causa endarterite obliterante dos *vasa vasorum*. A necrose papilar renal é típica da diabetes. A tuberculose dissemina-se ao fígado com granulomas. Os corpos de Mallory surgem na doença alcoólica, na doença de Wilson e na esteato-hepatite. A doença de Kawasaki é uma vasculite das coronárias na criança.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 2"
+    },
+    {
+      "id": "apa-0732",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cronica"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "case": "Um homem de 53 anos com dispneia há anos é grande fumador há mais de 40 anos. Está cianótico, com pressão jugular elevada e edemas periféricos. A TC de alta resolução mostra bolhas em ambos os pulmões.",
+      "prompt": "Que protease libertada no espaço alveolar causa esta doença pulmonar obstrutiva crónica?",
+      "choices": [
+        {
+          "text": "Protease 3",
+          "correct": false,
+          "why": "Não é a principal protease do enfisema."
+        },
+        {
+          "text": "Alfa-1-antitripsina",
+          "correct": false,
+          "why": "É a antiprotease que protege o pulmão."
+        },
+        {
+          "text": "Elastase",
+          "correct": true
+        },
+        {
+          "text": "Alfa-2-macroglobulina",
+          "correct": false,
+          "why": "É uma antiprotease plasmática."
+        },
+        {
+          "text": "Catepsina G",
+          "correct": false,
+          "why": "Contribui, mas não é a principal."
+        }
+      ],
+      "explanation": "No fumador, os neutrófilos e os macrófagos libertam elastase, que degrada a elastina das paredes alveolares. O fumo oxida e inativa a alfa-1-antitripsina, e o desequilíbrio protease–antiprotease causa enfisema.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 3"
+    },
+    {
+      "id": "apa-0733",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/necrose",
+          "lesao/mecanismos"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "case": "Um homem de 82 anos teve uma hemorragia digestiva alta por úlcera péptica e morreu em choque hipovolémico. Na autópsia havia necrose centrolobular no fígado.",
+      "prompt": "Em comparação com os hepatócitos viáveis, as células necrosadas terão menor concentração intracelular de quê? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Potássio",
+          "correct": true
+        },
+        {
+          "text": "Cálcio",
+          "correct": false,
+          "why": "Aumenta na célula lesada."
+        },
+        {
+          "text": "Ácido lático",
+          "correct": false,
+          "why": "Acumula-se pela glicólise anaeróbia."
+        },
+        {
+          "text": "Glicogénio",
+          "correct": true
+        },
+        {
+          "text": "Ferro",
+          "correct": false,
+          "why": "Não diminui com a necrose."
+        }
+      ],
+      "explanation": "Na lesão isquémica, a bomba de Na⁺/K⁺ falha e o potássio sai para o meio extracelular, enquanto o sódio e o cálcio entram. O glicogénio é consumido pela glicólise anaeróbia, que acumula lactato.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 4"
+    },
+    {
+      "id": "apa-0734",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Numa mulher com um tumor renal e aumento do hematócrito à custa do número de eritrócitos, que adaptação celular ocorre na medula óssea?",
+      "answers": [
+        "hiperplasia",
+        "hiperplasia eritroide",
+        "hiperplasia da medula óssea"
+      ],
+      "reject": [
+        "hipertrofia",
+        "metaplasia"
+      ],
+      "explanation": "Alguns carcinomas de células renais produzem eritropoietina ectópica. O estímulo faz proliferar os precursores eritroides: é uma hiperplasia, que causa policitemia paraneoplásica.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 5"
+    },
+    {
+      "id": "apa-0735",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/acumulacoes"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações sobre a hemossiderose estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "A equimose é um bom exemplo de hemossiderose localizada",
+          "correct": true
+        },
+        {
+          "text": "Caracteriza-se por ser sempre uma doença sistémica",
+          "correct": false,
+          "why": "Pode ser localizada."
+        },
+        {
+          "text": "Nas formas hereditárias é frequente a lesão dos hepatócitos",
+          "correct": true
+        },
+        {
+          "text": "É facilmente diagnosticada por biópsia do intestino delgado",
+          "correct": false,
+          "why": "O órgão de eleição é o fígado."
+        },
+        {
+          "text": "Pode ser causada por transfusões múltiplas",
+          "correct": true
+        }
+      ],
+      "explanation": "Numa equimose, os macrófagos degradam a hemoglobina e acumulam hemossiderina, o que explica a mudança de cor. Na hemocromatose hereditária, o ferro deposita-se nos hepatócitos e lesa o fígado; nas transfusões múltiplas, acumula-se primeiro nos macrófagos.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 6"
+    },
+    {
+      "id": "apa-0736",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/genes"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "case": "Um homem de 65 anos, fumador, tem icterícia e perda de peso acentuada nos últimos 4 meses. A TC abdominal mostra um tumor de 5 cm na cabeça do pâncreas, e a análise molecular demonstra ativação de cinases citoplasmáticas.",
+      "prompt": "Que gene pode estar envolvido na ativação de cinases citoplasmáticas nestas células neoplásicas?",
+      "choices": [
+        {
+          "text": "MYC",
+          "correct": false,
+          "why": "Codifica um fator de transcrição nuclear."
+        },
+        {
+          "text": "RAS",
+          "correct": true
+        },
+        {
+          "text": "APC",
+          "correct": false,
+          "why": "É um gene supressor da via WNT."
+        },
+        {
+          "text": "ERBB2",
+          "correct": false,
+          "why": "Codifica um recetor de membrana."
+        },
+        {
+          "text": "SIS",
+          "correct": false,
+          "why": "Codifica um fator de crescimento (PDGF)."
+        }
+      ],
+      "explanation": "O KRAS está mutado em mais de 90% dos adenocarcinomas do pâncreas. A proteína RAS fica presa na forma ativa ligada ao GTP e ativa cinases citoplasmáticas da cascata RAF-MEK-ERK.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 7"
+    },
+    {
+      "id": "apa-0737",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/metastizacao"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "case": "Num carcinoma do estômago, os estudos imuno-histoquímicos mostram expressão nuclear forte de beta-catenina nas células neoplásicas.",
+      "prompt": "Que característica biológica está relacionada com a expressão nuclear forte de beta-catenina?",
+      "choices": [
+        {
+          "text": "Invasão",
+          "correct": true
+        },
+        {
+          "text": "Angiogénese",
+          "correct": false,
+          "why": "Não é a função primária da beta-catenina."
+        },
+        {
+          "text": "Diferenciação",
+          "correct": false,
+          "why": "A beta-catenina nuclear associa-se a perda de diferenciação."
+        },
+        {
+          "text": "Aneuploidia",
+          "correct": false,
+          "why": "Não decorre diretamente da beta-catenina."
+        },
+        {
+          "text": "Heterogeneidade",
+          "correct": false,
+          "why": "Não decorre diretamente da beta-catenina."
+        }
+      ],
+      "explanation": "A beta-catenina liga a E-caderina ao citoesqueleto. Quando passa para o núcleo, deixa de participar na adesão intercelular e ativa genes de proliferação e da transição epitélio-mesenquimatosa, favorecendo a invasão.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 8"
+    },
+    {
+      "id": "apa-0738",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/necrose"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações sobre a necrose fibrinoide estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Nos vasos é causada por depósitos de imunocomplexos",
+          "correct": true
+        },
+        {
+          "text": "É causada por agentes infeciosos como os vírus da hepatite",
+          "correct": false,
+          "why": "Não é causada por vírus."
+        },
+        {
+          "text": "Pode ser identificada em arteríolas de formas malignas de hipertensão",
+          "correct": true
+        },
+        {
+          "text": "Resulta da acumulação de colagénio nos tecidos lesados",
+          "correct": false,
+          "why": "Resulta da deposição de complexos imunes e fibrina."
+        },
+        {
+          "text": "É característica dos enfartes dos órgãos sólidos",
+          "correct": false,
+          "why": "Estes sofrem necrose de coagulação."
+        }
+      ],
+      "explanation": "A necrose fibrinoide ocorre na parede dos vasos, por deposição de complexos antigénio-anticorpo e extravasamento de fibrina. É típica das vasculites imunes e da hipertensão maligna.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 9"
+    },
+    {
+      "id": "apa-0739",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/apoptose"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Quais dos seguintes são fatores indutores de morte celular fisiológica? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Lesão do DNA",
+          "correct": false,
+          "why": "É patológica."
+        },
+        {
+          "text": "Desenvolvimento embrionário",
+          "correct": true
+        },
+        {
+          "text": "Infeções",
+          "correct": false,
+          "why": "São patológicas."
+        },
+        {
+          "text": "Involução de tecidos hormono-dependentes",
+          "correct": true
+        },
+        {
+          "text": "Laqueação de ductos excretores glandulares",
+          "correct": true
+        }
+      ],
+      "explanation": "A apoptose fisiológica ocorre na embriogénese (interdigitação, regressão de estruturas), na involução hormono-dependente (endométrio, mama após o desmame) e na atrofia por obstrução ductal, onde as células perdem o estímulo de sobrevivência.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 10"
+    },
+    {
+      "id": "apa-0740",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/mecanismos"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes caracterizam as lesões celulares reversíveis? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Diminuição da fosforilação oxidativa",
+          "correct": true
+        },
+        {
+          "text": "Diminuição do tamanho das células",
+          "correct": false,
+          "why": "Na lesão reversível a célula tumefaz."
+        },
+        {
+          "text": "Alterações das concentrações iónicas",
+          "correct": true
+        },
+        {
+          "text": "Entrada de água na célula",
+          "correct": true
+        },
+        {
+          "text": "Depleção de ATP",
+          "correct": true
+        }
+      ],
+      "explanation": "Na lesão reversível, a hipóxia reduz a fosforilação oxidativa e o ATP. As bombas iónicas falham, entra sódio e água e a célula tumefaz, com bolhas na membrana e tumefação mitocondrial. Se o estímulo cessar, a célula recupera.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 11"
+    },
+    {
+      "id": "apa-0741",
+      "type": "cloze",
+      "tags": {
+        "topic": [
+          "neoplasias/carcinogenese"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Complete as frases sobre a neoplasia associada ao *Schistosoma haematobium*.",
+      "sentences": [
+        {
+          "text": "O órgão atingido é a ___.",
+          "answer": "bexiga"
+        },
+        {
+          "text": "O tipo histológico mais associado é o carcinoma ___.",
+          "answer": "pavimentocelular"
+        }
+      ],
+      "decoys": [
+        "fígado",
+        "adenocarcinoma"
+      ],
+      "explanation": "Os ovos de *Schistosoma haematobium* alojam-se na parede da bexiga e causam inflamação crónica, com metaplasia pavimentosa e, com o tempo, carcinoma pavimentocelular. É a principal causa deste tipo histológico na bexiga, no Médio Oriente e em África.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 12"
+    },
+    {
+      "id": "apa-0742",
+      "type": "cloze",
+      "tags": {
+        "topic": [
+          "neoplasias/marcas"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Complete as frases sobre o efeito de Warburg nas células neoplásicas.",
+      "sentences": [
+        {
+          "text": "Há um aumento da ___ mesmo na presença de oxigénio.",
+          "answer": "glicólise"
+        },
+        {
+          "text": "Por isso se fala em glicólise ___.",
+          "answer": "aeróbia"
+        }
+      ],
+      "decoys": [
+        "fosforilação oxidativa",
+        "anaeróbia"
+      ],
+      "explanation": "As células tumorais consomem muita glicose e produzem lactato mesmo com oxigénio disponível (glicólise aeróbia). Isto fornece-lhes intermediários para sintetizar membranas, nucleótidos e proteínas, e é a base do exame PET com FDG.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 13"
+    },
+    {
+      "id": "apa-0743",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/acumulacoes"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "case": "Um homem de 85 anos recorre ao médico com edema doloroso do joelho direito com 3 semanas de evolução. A aspiração do líquido articular revela abundantes neutrófilos e cristais romboides de pirofosfato de cálcio.",
+      "prompt": "Qual é o diagnóstico?",
+      "choices": [
+        {
+          "text": "Gota",
+          "correct": false,
+          "why": "Na gota os cristais são de urato, em forma de agulha."
+        },
+        {
+          "text": "Pseudogota (condrocalcinose)",
+          "correct": true
+        },
+        {
+          "text": "Artrite reumatoide",
+          "correct": false,
+          "why": "Não tem cristais."
+        },
+        {
+          "text": "Artrite séptica",
+          "correct": false,
+          "why": "Teria bactérias e nenhum cristal."
+        },
+        {
+          "text": "Osteoartrose",
+          "correct": false,
+          "why": "Não cursa com derrame rico em neutrófilos e cristais."
+        }
+      ],
+      "explanation": "Os cristais romboides de pirofosfato de cálcio caracterizam a doença de deposição de pirofosfato de cálcio (pseudogota ou condrocalcinose), frequente nos idosos. Distinguem-se dos cristais de urato, que são em agulha e fortemente birrefringentes.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 14"
+    },
+    {
+      "id": "apa-0744",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "lesao/necrose"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Como se designa o processo que ocorre quando há lesão grave e extensa das membranas celulares, com perda da sua integridade?",
+      "answers": [
+        "necrose",
+        "morte celular por necrose",
+        "necrose celular"
+      ],
+      "reject": [
+        "apoptose",
+        "atrofia"
+      ],
+      "explanation": "A perda da integridade das membranas é o ponto de não retorno da lesão celular: as enzimas lisossomais extravasam, o conteúdo celular sai e desencadeia inflamação. É a necrose.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 15"
+    },
+    {
+      "id": "apa-0745",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/trombose"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes condições se associam a risco elevado de trombose? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Imobilização prolongada",
+          "correct": true
+        },
+        {
+          "text": "Traumatismo",
+          "correct": true
+        },
+        {
+          "text": "Neoplasia maligna",
+          "correct": true
+        },
+        {
+          "text": "Enfarte do miocárdio",
+          "correct": true
+        },
+        {
+          "text": "Fibrilhação auricular",
+          "correct": true
+        },
+        {
+          "text": "Trombocitopenia grave",
+          "correct": false,
+          "why": "Aumenta o risco hemorrágico, não trombótico."
+        }
+      ],
+      "explanation": "Os fatores de risco seguem a tríade de Virchow: estase (imobilização, fibrilhação auricular), lesão endotelial (traumatismo, enfarte com trombo mural) e hipercoagulabilidade (neoplasias, pós-operatório).",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 16"
+    },
+    {
+      "id": "apa-0746",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/aguda"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "O aumento da permeabilidade vascular na inflamação aguda pode dever-se a: Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Diminuição da espessura das células endoteliais",
+          "correct": false,
+          "why": "Não é um mecanismo reconhecido."
+        },
+        {
+          "text": "Cariólise das células endoteliais",
+          "correct": false,
+          "why": "A necrose extensa não é o mecanismo habitual."
+        },
+        {
+          "text": "Contração das células endoteliais",
+          "correct": true
+        },
+        {
+          "text": "Formação de organelos vesiculovacuolares",
+          "correct": true
+        },
+        {
+          "text": "Lesão das células endoteliais",
+          "correct": true
+        }
+      ],
+      "explanation": "Os mecanismos do aumento da permeabilidade são: contração das células endoteliais (histamina, o mais frequente), lesão endotelial direta, lesão mediada por leucócitos, transcitose por organelos vesiculovacuolares e extravasamento por vasos neoformados.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 17"
+    },
+    {
+      "id": "apa-0747",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "vascular/enfarte"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Como se designam as fibras longas, finas e flexuosas observadas na periferia de uma área suspeita de enfarte agudo do miocárdio?",
+      "answers": [
+        "fibras onduladas",
+        "fibras em onda",
+        "fibras onduladas de contração"
+      ],
+      "reject": [
+        "fibras de Purkinje",
+        "corpos de Aschoff"
+      ],
+      "explanation": "As fibras onduladas aparecem nas primeiras horas: as fibras necrosadas, já sem contração, são esticadas e dobradas pelas fibras viáveis vizinhas que continuam a contrair-se.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 18"
+    },
+    {
+      "id": "apa-0748",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "neoplasias/carcinogenese"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Numa mulher que trabalhou numa fábrica de fibrocimento, qual é a lesão benigna da pleura mais provável?",
+      "answers": [
+        "placas pleurais",
+        "placa pleural",
+        "placas fibrosas pleurais",
+        "placas hialinas pleurais"
+      ],
+      "reject": [
+        "mesotelioma",
+        "derrame pleural"
+      ],
+      "explanation": "As placas pleurais são a manifestação mais comum da exposição ao amianto: placas fibrohialinas, muitas vezes calcificadas, na pleura parietal e no diafragma. São benignas e não evoluem para mesotelioma, mas marcam a exposição.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 19"
+    },
+    {
+      "id": "apa-0749",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/carcinogenese"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Quais dos seguintes são fatores de risco para o desenvolvimento de mieloma múltiplo? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Exposição ao tabaco",
+          "correct": false,
+          "why": "Não é um fator de risco estabelecido."
+        },
+        {
+          "text": "Quimioterapia",
+          "correct": true
+        },
+        {
+          "text": "Alergia ao látex",
+          "correct": false,
+          "why": "Não é um fator de risco."
+        },
+        {
+          "text": "Predisposição genética",
+          "correct": true
+        },
+        {
+          "text": "Radiação ultravioleta",
+          "correct": false,
+          "why": "Associa-se a tumores cutâneos."
+        }
+      ],
+      "explanation": "O mieloma múltiplo associa-se à exposição a radiação ionizante e a agentes alquilantes usados em quimioterapia, e tem agregação familiar, com maior incidência em afrodescendentes.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 20"
+    },
+    {
+      "id": "apa-0750",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/marcas"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "case": "No seguimento de uma doente com carcinoma de pequenas células do pulmão, a TC mostra um tumor esférico de 4 cm de diâmetro. Na TC prévia ao tratamento, o tumor era esférico e tinha 2 cm.",
+      "prompt": "Quais das seguintes afirmações sobre o tumor estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Caracteriza-se por ter grânulos neuroendócrinos",
+          "correct": true
+        },
+        {
+          "text": "Duplicou de volume",
+          "correct": false,
+          "why": "O diâmetro duplicou, logo o volume aumentou cerca de 8 vezes."
+        },
+        {
+          "text": "Triplicou de volume",
+          "correct": false,
+          "why": "O volume aumentou cerca de 8 vezes."
+        },
+        {
+          "text": "Quadruplicou de volume",
+          "correct": false,
+          "why": "O volume aumentou cerca de 8 vezes."
+        },
+        {
+          "text": "É mais frequente em fumadores",
+          "correct": true
+        }
+      ],
+      "explanation": "O volume de uma esfera é proporcional ao cubo do raio: duplicar o diâmetro (2 cm para 4 cm) multiplica o volume por 8. O carcinoma de pequenas células é de origem neuroendócrina, com grânulos de secreção, e está fortemente associado ao tabaco.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 21"
+    },
+    {
+      "id": "apa-0751",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/doenca",
+          "inflamacao/cicatrizacao"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "case": "Uma mulher de 66 anos tem secura e pigmentação anormal da pele. Fez tiroidectomia total por carcinoma da tiroide. A biópsia cutânea mostra atrofia da epiderme, fibrose densa da derme e vasos superficiais dilatados.",
+      "prompt": "A que fator se associam estas alterações cutâneas?",
+      "choices": [
+        {
+          "text": "Quimioterapia",
+          "correct": false,
+          "why": "Não causa fibrose dérmica localizada."
+        },
+        {
+          "text": "Corticoides",
+          "correct": false,
+          "why": "Causam atrofia, mas não fibrose densa com telangiectasias."
+        },
+        {
+          "text": "Iodo orgânico",
+          "correct": false,
+          "why": "Não causa estas alterações."
+        },
+        {
+          "text": "TNF-α",
+          "correct": false,
+          "why": "Não é um agente externo."
+        },
+        {
+          "text": "Radioterapia",
+          "correct": true
+        }
+      ],
+      "explanation": "A radiodermite crónica caracteriza-se por atrofia da epiderme, fibrose densa da derme, telangiectasias e alterações da pigmentação. Resulta da lesão vascular e fibrose tardias induzidas pela radiação.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 22"
+    },
+    {
+      "id": "apa-0752",
+      "type": "cloze",
+      "tags": {
+        "topic": [
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Complete as frases sobre a adaptação celular.",
+      "sentences": [
+        {
+          "text": "A adaptação é uma resposta ___ a estímulos.",
+          "answer": "reversível"
+        },
+        {
+          "text": "Pode implicar alterações do ___ das células, como na hipertrofia.",
+          "answer": "tamanho"
+        },
+        {
+          "text": "Pode implicar alterações do ___ de células, como na hiperplasia.",
+          "answer": "número"
+        },
+        {
+          "text": "Pode implicar alterações do ___ celular, como na metaplasia.",
+          "answer": "fenótipo"
+        }
+      ],
+      "decoys": [
+        "irreversível",
+        "citoplasma"
+      ],
+      "explanation": "As adaptações são respostas reversíveis que mudam o tamanho (hipertrofia, atrofia), o número (hiperplasia), o fenótipo (metaplasia) ou a atividade metabólica das células, permitindo-lhes sobreviver ao novo ambiente.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 23"
+    },
+    {
+      "id": "apa-0753",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "neoplasias/genes"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Que gene é responsável pelas formas hereditárias de carcinoma medular da tiroide?",
+      "answers": [
+        "RET",
+        "proto-oncogene RET",
+        "gene RET"
+      ],
+      "reject": [
+        "BRAF",
+        "RAS",
+        "TP53"
+      ],
+      "explanation": "As mutações germinativas ativadoras do RET causam o carcinoma medular familiar e os síndromes de neoplasia endócrina múltipla tipo 2A e 2B. A deteção da mutação permite propor tiroidectomia profilática.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 24"
+    },
+    {
+      "id": "apa-0754",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/apoptose"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "case": "Numa linha celular com um gene inativado por mutação, observa-se aumento do número de células com citoplasma condensado, núcleo picnótico e prolongamentos citoplasmáticos, e menor sobrevivência do que na linha não mutada.",
+      "prompt": "Que gene poderá ter sido mutado nesta experiência?",
+      "choices": [
+        {
+          "text": "RAS",
+          "correct": false,
+          "why": "A sua perda não induz apoptose."
+        },
+        {
+          "text": "TP53",
+          "correct": false,
+          "why": "A sua perda diminui a apoptose."
+        },
+        {
+          "text": "BCL2",
+          "correct": true
+        },
+        {
+          "text": "MYC",
+          "correct": false,
+          "why": "A sua perda reduz a proliferação."
+        },
+        {
+          "text": "BAX",
+          "correct": false,
+          "why": "É pró-apoptótico; a sua perda reduz a apoptose."
+        }
+      ],
+      "explanation": "Citoplasma condensado, núcleo picnótico, prolongamentos (bolhas) e menor sobrevivência indicam mais apoptose. Isso acontece se for inativado um gene antiapoptótico, como o BCL2.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 25"
+    },
+    {
+      "id": "apa-0755",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/carcinogenese"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações sobre o *Helicobacter pylori* como agente carcinogénico estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "A sua presença associa-se à formação de úlceras pépticas",
+          "correct": true
+        },
+        {
+          "text": "Associa-se a risco aumentado de linfoma de Burkitt gástrico",
+          "correct": false,
+          "why": "O linfoma associado é o MALT."
+        },
+        {
+          "text": "O mecanismo proposto para o desenvolvimento de neoplasias é a inflamação crónica",
+          "correct": true
+        },
+        {
+          "text": "No jejuno é causador de adenocarcinomas",
+          "correct": false,
+          "why": "Coloniza o estômago."
+        },
+        {
+          "text": "A sua presença só é detetável com colorações imuno-histoquímicas",
+          "correct": false,
+          "why": "Vê-se em H&E, Giemsa e outras colorações, e por testes da urease."
+        }
+      ],
+      "explanation": "O *H. pylori* causa gastrite crónica, que leva a atrofia, metaplasia intestinal, displasia e adenocarcinoma. A estimulação imune crónica pode também originar linfoma MALT.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 26"
+    },
+    {
+      "id": "apa-0756",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações sobre a atrofia celular estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Pode progredir para morte celular por apoptose",
+          "correct": true
+        },
+        {
+          "text": "Verifica-se um aumento da atividade celular",
+          "correct": false,
+          "why": "A atividade metabólica diminui."
+        },
+        {
+          "text": "Condiciona um menor número de vacúolos autofágicos",
+          "correct": false,
+          "why": "Os vacúolos autofágicos aumentam."
+        },
+        {
+          "text": "Há aumento da ligação da ubiquitina a proteínas",
+          "correct": true
+        },
+        {
+          "text": "Associa-se à ativação da destruição de proteínas",
+          "correct": true
+        }
+      ],
+      "explanation": "Na atrofia, a célula reduz as suas funções ao mínimo compatível com a sobrevivência: menos síntese e mais degradação proteica pela via ubiquitina-proteassoma, com aumento da autofagia. Se o estímulo persistir, as células podem morrer por apoptose.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 27"
+    },
+    {
+      "id": "apa-0757",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações sobre a hiperplasia estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Implica sempre um aumento do risco de displasia",
+          "correct": false,
+          "why": "Nem toda a hiperplasia é pré-neoplásica."
+        },
+        {
+          "text": "Pode ocorrer por ação de citocinas e hormonas",
+          "correct": true
+        },
+        {
+          "text": "No miocárdio é frequentemente induzida pela hipertensão",
+          "correct": false,
+          "why": "O miocárdio responde com hipertrofia."
+        },
+        {
+          "text": "É reversível quando se retira o estímulo",
+          "correct": true
+        },
+        {
+          "text": "A compensatória é sobretudo descrita no rim e no fígado",
+          "correct": true
+        }
+      ],
+      "explanation": "A hiperplasia resulta da ação de fatores de crescimento e hormonas sobre células capazes de se dividir, e regride quando o estímulo cessa. A hiperplasia compensatória ocorre no fígado após hepatectomia e no rim após nefrectomia.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 28"
+    },
+    {
+      "id": "apa-0758",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "lesao/acumulacoes"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Qual é o aspeto mais relevante para a patogénese da artrite da gota?",
+      "answers": [
+        "precipitação de cristais de urato monossódico",
+        "deposição de cristais de urato",
+        "cristais de urato monossódico",
+        "precipitação de urato monossódico",
+        "deposição de urato monossódico nas articulações"
+      ],
+      "reject": [
+        "deposição de pirofosfato de cálcio"
+      ],
+      "explanation": "A hiperuricemia leva à precipitação de cristais de urato monossódico no líquido sinovial. Os cristais são fagocitados pelos neutrófilos, ativam o inflamassoma e a libertação de IL-1, desencadeando a artrite aguda.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 29"
+    },
+    {
+      "id": "apa-0759",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "vascular/trombose"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Como se denominam os trombos que ocorrem nas válvulas cardíacas?",
+      "answers": [
+        "vegetações",
+        "vegetação",
+        "vegetacoes"
+      ],
+      "reject": [
+        "trombos murais",
+        "linhas de Zahn"
+      ],
+      "explanation": "As vegetações são massas trombóticas sobre as válvulas. Podem ser infeciosas (endocardite bacteriana), estéreis (endocardite trombótica não bacteriana, nas neoplasias) ou de doenças imunes (Libman-Sacks, no lúpus).",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 30"
+    },
+    {
+      "id": "apa-0760",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/aguda"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "case": "Uma mulher de 38 anos com ardor epigástrico há cerca de 1 ano faz endoscopia alta, que mostra placas avermelhadas na mucosa do esófago distal. A histologia mostra hiperplasia basal do epitélio pavimentoso, alongamento das papilas da lâmina própria e infiltrado intraepitelial de neutrófilos com alguns eosinófilos.",
+      "prompt": "Qual é o diagnóstico mais provável?",
+      "choices": [
+        {
+          "text": "Metaplasia de Barrett",
+          "correct": false,
+          "why": "Exigiria epitélio colunar com células caliciformes."
+        },
+        {
+          "text": "Varizes esofágicas",
+          "correct": false,
+          "why": "São veias dilatadas na submucosa."
+        },
+        {
+          "text": "Esofagite de refluxo",
+          "correct": true
+        },
+        {
+          "text": "Esclerodermia",
+          "correct": false,
+          "why": "Causa atrofia do músculo liso e fibrose."
+        },
+        {
+          "text": "Deficiência de ferro",
+          "correct": false,
+          "why": "Associa-se a membranas esofágicas (síndrome de Plummer-Vinson)."
+        }
+      ],
+      "explanation": "A esofagite de refluxo caracteriza-se por hiperplasia da zona basal, alongamento das papilas da lâmina própria e infiltrado intraepitelial de eosinófilos e neutrófilos, sem metaplasia glandular.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 31"
+    },
+    {
+      "id": "apa-0761",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/acumulacoes"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "case": "Um homem de 88 anos, saudável, faleceu inesperadamente. Na autópsia, o coração pesava 230 g, o miocárdio era firme e difusamente castanho-escuro, e as coronárias tinham escassas placas de aterosclerose.",
+      "prompt": "Que componente esperaria encontrar aumentado no interior dos miócitos?",
+      "choices": [
+        {
+          "text": "Lipofuscina",
+          "correct": true
+        },
+        {
+          "text": "Hematoidina",
+          "correct": false,
+          "why": "Resulta da degradação da hemoglobina em hemorragias."
+        },
+        {
+          "text": "Bilirrubina",
+          "correct": false,
+          "why": "Acumula-se na icterícia."
+        },
+        {
+          "text": "Hemossiderina",
+          "correct": false,
+          "why": "Acumula-se na sobrecarga de ferro."
+        },
+        {
+          "text": "Melanina",
+          "correct": false,
+          "why": "É produzida pelos melanócitos."
+        }
+      ],
+      "explanation": "Um coração pequeno (230 g), firme e castanho-escuro num idoso corresponde a atrofia castanha: a diminuição do tamanho dos miócitos acompanha-se de acumulação de lipofuscina, o pigmento do envelhecimento.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 32"
+    },
+    {
+      "id": "apa-0762",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/necrose"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Que aspetos em microscopia eletrónica caracterizam a necrose? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Aparecimento de figuras de mielina",
+          "correct": true
+        },
+        {
+          "text": "Condensação marcada do retículo endoplasmático",
+          "correct": false,
+          "why": "O retículo dilata, não condensa."
+        },
+        {
+          "text": "Perda da integridade da membrana celular",
+          "correct": true
+        },
+        {
+          "text": "Acumulação de densidades amorfas floculentas nas mitocôndrias",
+          "correct": true
+        },
+        {
+          "text": "Perda de microvilosidades",
+          "correct": false,
+          "why": "Ocorre já na lesão reversível."
+        }
+      ],
+      "explanation": "Os sinais ultraestruturais de irreversibilidade são a rotura das membranas e as densidades amorfas floculentas nas mitocôndrias (precipitados de cálcio e lípidos). As figuras de mielina são abundantes nas células necrosadas.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 33"
+    },
+    {
+      "id": "apa-0763",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/apoptose"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "case": "Um homem de 26 anos, com infeção por VIH, tem febre e icterícia. Na biópsia hepática identificam-se, no citoplasma dos hepatócitos, corpos ovais e eosinófilos.",
+      "prompt": "Como se designam estas estruturas?",
+      "choices": [
+        {
+          "text": "Corpos psamomatosos",
+          "correct": false,
+          "why": "São calcificações lamelares."
+        },
+        {
+          "text": "Corpos de Russell",
+          "correct": false,
+          "why": "São acumulações de imunoglobulinas nos plasmócitos."
+        },
+        {
+          "text": "Corpos virais do VIH",
+          "correct": false,
+          "why": "Não existem como inclusão histológica."
+        },
+        {
+          "text": "Corpos de Councilman",
+          "correct": true
+        },
+        {
+          "text": "Corpos de Mallory",
+          "correct": false,
+          "why": "São agregados de queratina, típicos da doença alcoólica."
+        }
+      ],
+      "explanation": "Os corpos de Councilman (ou acidófilos) são hepatócitos em apoptose: células retraídas, eosinófilas e arredondadas. São característicos das hepatites virais agudas.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 34"
+    },
+    {
+      "id": "apa-0764",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "lesao/doenca"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Que termo designa a remoção de um tecido durante a vida, para diagnóstico?",
+      "answers": [
+        "biópsia",
+        "biopsia"
+      ],
+      "reject": [
+        "autópsia",
+        "necrópsia",
+        "citologia"
+      ],
+      "explanation": "A biópsia é a colheita de tecido de um organismo vivo para exame histológico. Distingue-se da autópsia (exame post-mortem) e da citologia (colheita de células isoladas).",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 35"
+    },
+    {
+      "id": "apa-0765",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "lesao/necrose"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "A necrose fibrinoide acomete essencialmente que estruturas?",
+      "answers": [
+        "vasos",
+        "os vasos",
+        "parede dos vasos",
+        "vasos sanguíneos",
+        "arteríolas",
+        "artérias"
+      ],
+      "reject": [
+        "miocárdio",
+        "glomérulos"
+      ],
+      "explanation": "A necrose fibrinoide ocorre na parede dos vasos, por deposição de complexos imunes e fibrina. Observa-se nas vasculites imunes e na hipertensão maligna.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 36"
+    },
+    {
+      "id": "apa-0766",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/acumulacoes"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "case": "Uma mulher de 69 anos tem agravamento da insuficiência cardíaca congestiva e artrite de tipo pseudogota desde há 6 anos. A pele tem cor bronzeada e o pulso é irregular. Tem ligeira hepatomegalia, HbA1c elevada e aumento da ferritina sérica.",
+      "prompt": "Que gene pode albergar mutações que justifiquem este quadro clínico?",
+      "choices": [
+        {
+          "text": "Alfa-1-antitripsina (variante Z)",
+          "correct": false,
+          "why": "Causa doença hepática e enfisema, sem sobrecarga de ferro."
+        },
+        {
+          "text": "Hepcidina",
+          "correct": true
+        },
+        {
+          "text": "HNF1",
+          "correct": false,
+          "why": "Associa-se à diabetes MODY."
+        },
+        {
+          "text": "UGT1A1",
+          "correct": false,
+          "why": "Associa-se ao síndrome de Gilbert e de Crigler-Najjar."
+        },
+        {
+          "text": "ATP7B",
+          "correct": false,
+          "why": "Causa a doença de Wilson, por acumulação de cobre."
+        }
+      ],
+      "explanation": "Pele bronzeada, diabetes (HbA1c elevada), hepatomegalia, artropatia por pirofosfato e ferritina elevada indicam hemocromatose. Para além do HFE, podem estar mutados os genes da hepcidina ou da hemojuvelina, que regulam a absorção de ferro.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 37"
+    },
+    {
+      "id": "apa-0767",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/mecanismos"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Que fatores modulam a lesão isquémica? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Viscosidade do sangue",
+          "correct": true
+        },
+        {
+          "text": "Temperatura dos tecidos",
+          "correct": true
+        },
+        {
+          "text": "Glicemia",
+          "correct": true
+        },
+        {
+          "text": "Concentração de oxigénio no sangue",
+          "correct": true
+        },
+        {
+          "text": "Ritmo de desenvolvimento da oclusão",
+          "correct": true
+        },
+        {
+          "text": "Grupo sanguíneo",
+          "correct": false,
+          "why": "Não influencia a lesão isquémica."
+        }
+      ],
+      "explanation": "A gravidade da lesão isquémica depende da anatomia vascular, da rapidez da oclusão, da vulnerabilidade do tecido, do conteúdo de oxigénio do sangue, da viscosidade, da temperatura (a hipotermia protege) e do substrato energético disponível.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 38"
+    },
+    {
+      "id": "apa-0768",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/embolia"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Quais são fatores de risco de tromboembolia pulmonar? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Idade inferior a 30 anos",
+          "correct": false,
+          "why": "O risco aumenta com a idade."
+        },
+        {
+          "text": "Grande cirurgia",
+          "correct": true
+        },
+        {
+          "text": "Neoplasia maligna",
+          "correct": true
+        },
+        {
+          "text": "Hipertensão arterial",
+          "correct": false,
+          "why": "Não é um fator de risco de trombose venosa."
+        },
+        {
+          "text": "Imobilização prolongada",
+          "correct": true
+        }
+      ],
+      "explanation": "Os fatores de risco são os da trombose venosa profunda: cirurgia major, imobilização, neoplasias, gravidez e puerpério, contracetivos orais, trombofilias e idade avançada.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 39"
+    },
+    {
+      "id": "apa-0769",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/acumulacoes"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações sobre a polineuropatia amiloidótica familiar estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "É uma doença hereditária",
+          "correct": true
+        },
+        {
+          "text": "Tem transmissão autossómica recessiva",
+          "correct": false,
+          "why": "É autossómica dominante."
+        },
+        {
+          "text": "Afeta exclusivamente o sistema nervoso autónomo",
+          "correct": false,
+          "why": "Afeta também os nervos sensitivos e motores e outros órgãos."
+        },
+        {
+          "text": "É causada por alterações da proteína transtirretina",
+          "correct": true
+        },
+        {
+          "text": "Na maioria dos doentes os primeiros sintomas ocorrem após os 50 anos",
+          "correct": false,
+          "why": "Na forma portuguesa começam habitualmente entre os 25 e os 35 anos."
+        }
+      ],
+      "explanation": "A polineuropatia amiloidótica familiar («doença dos pezinhos»), descrita por Corino de Andrade, é autossómica dominante e resulta de mutações da transtirretina (mais frequentemente V30M). Começa habitualmente no adulto jovem, com polineuropatia sensitivo-motora e disautonomia.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 40"
+    },
+    {
+      "id": "apa-0770",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cicatrizacao",
+          "lesao/doenca"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes associações entre doenças e alterações do colagénio estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Escorbuto – hidroxilação deficiente",
+          "correct": true
+        },
+        {
+          "text": "Hipertensão – ligações cruzadas excessivas",
+          "correct": false,
+          "why": "Não é uma alteração do colagénio."
+        },
+        {
+          "text": "Deficiência de cobre – ligações cruzadas excessivas",
+          "correct": false,
+          "why": "A falta de cobre reduz as ligações cruzadas."
+        },
+        {
+          "text": "Diabetes *mellitus* – ligações cruzadas deficientes",
+          "correct": false,
+          "why": "Na diabetes há glicação e ligações cruzadas excessivas."
+        },
+        {
+          "text": "Homocistinúria – ligações cruzadas deficientes",
+          "correct": true
+        }
+      ],
+      "explanation": "A vitamina C é cofator da prolil e lisil hidroxilase; a sua falta (escorbuto) impede a hidroxilação e a formação de colagénio estável. O cobre é cofator da lisil oxidase. Na homocistinúria, a homocisteína interfere com as ligações cruzadas.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 41"
+    },
+    {
+      "id": "apa-0771",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/acumulacoes"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "case": "Um homem de 62 anos teve uma doença progressiva e morreu em demência. Na autópsia descrevem-se depósitos eosinófilos intracelulares nos neurónios.",
+      "prompt": "Que componentes podem fazer parte destes depósitos? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "IgG",
+          "correct": false,
+          "why": "Não faz parte das inclusões neuronais."
+        },
+        {
+          "text": "Proteína tau",
+          "correct": true
+        },
+        {
+          "text": "Fibrina",
+          "correct": false,
+          "why": "Não faz parte das inclusões neuronais."
+        },
+        {
+          "text": "MAP2",
+          "correct": false,
+          "why": "Não é o componente característico."
+        },
+        {
+          "text": "Ubiquitina",
+          "correct": true
+        }
+      ],
+      "explanation": "As tranças neurofibrilhares da doença de Alzheimer são formadas por proteína tau hiperfosforilada, e as inclusões neuronais de várias doenças neurodegenerativas contêm ubiquitina, por falência da degradação pelo proteassoma.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 42"
+    },
+    {
+      "id": "apa-0772",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/enfarte"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Que fatores se associam a um enfarte anémico (branco)?",
+      "choices": [
+        {
+          "text": "Tecidos com circulação ramificada e anastomosada",
+          "correct": false,
+          "why": "Favorecem o enfarte vermelho."
+        },
+        {
+          "text": "Tecidos com dupla circulação arterial",
+          "correct": false,
+          "why": "Favorecem o enfarte vermelho."
+        },
+        {
+          "text": "Tecidos parenquimatosos densos, como o rim",
+          "correct": true
+        },
+        {
+          "text": "Tecidos moles, como o músculo esquelético",
+          "correct": false,
+          "why": "Favorecem o enfarte vermelho."
+        },
+        {
+          "text": "Miocárdio submetido a reperfusão precoce com angioplastia",
+          "correct": false,
+          "why": "A reperfusão torna o enfarte hemorrágico."
+        }
+      ],
+      "explanation": "O enfarte branco ocorre em órgãos sólidos com circulação arterial terminal, como o rim, o baço e o coração sem reperfusão: o tecido denso impede o sangue de entrar na zona necrosada.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 43"
+    },
+    {
+      "id": "apa-0773",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/diagnostico"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "case": "Um homem de 34 anos recorre ao médico por um nódulo testicular com 5,5 cm de maior diâmetro.",
+      "prompt": "Que marcadores podem ser úteis para o diagnóstico? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Enolase específica dos neurónios (NSE)",
+          "correct": false,
+          "why": "É marcador de tumores neuroendócrinos."
+        },
+        {
+          "text": "Alfa-fetoproteína",
+          "correct": true
+        },
+        {
+          "text": "CA 15-3",
+          "correct": false,
+          "why": "É marcador do carcinoma da mama."
+        },
+        {
+          "text": "Antigénio carcinoembrionário (CEA)",
+          "correct": false,
+          "why": "É marcador de carcinomas do tubo digestivo."
+        },
+        {
+          "text": "Beta-hCG",
+          "correct": true
+        }
+      ],
+      "explanation": "Nos tumores de células germinativas do testículo, a alfa-fetoproteína (tumor do saco vitelino, carcinoma embrionário) e a beta-hCG (coriocarcinoma, seminoma com sinciciotrofoblasto) são essenciais no diagnóstico, no estadiamento e no seguimento.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 44"
+    },
+    {
+      "id": "apa-0774",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "inflamacao/cicatrizacao"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Qual é o fator de crescimento mais importante para a resposta angiogénica fisiológica nos tecidos adultos?",
+      "answers": [
+        "VEGF",
+        "fator de crescimento do endotélio vascular",
+        "VEGF-A"
+      ],
+      "reject": [
+        "FGF",
+        "PDGF",
+        "EGF"
+      ],
+      "explanation": "O VEGF é o principal regulador da angiogénese: induz a migração e a proliferação das células endoteliais e aumenta a permeabilidade vascular. É induzido pelo HIF-1α em situações de hipóxia.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 45"
+    },
+    {
+      "id": "apa-0775",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/metastizacao"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "case": "Um homem de 66 anos consultou o médico por dores. A radiografia mostra lesões líticas ósseas, e a citologia aspirativa guiada por imagem de uma delas identifica células neoplásicas.",
+      "prompt": "Que neoplasias metastizam frequentemente para esta localização? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Carcinoma da tiroide",
+          "correct": true
+        },
+        {
+          "text": "Carcinoma do pulmão",
+          "correct": true
+        },
+        {
+          "text": "Rabdomiossarcoma",
+          "correct": false,
+          "why": "Metastiza sobretudo para o pulmão."
+        },
+        {
+          "text": "Mieloma múltiplo",
+          "correct": true
+        },
+        {
+          "text": "Carcinoma basocelular",
+          "correct": false,
+          "why": "Praticamente não metastiza."
+        }
+      ],
+      "explanation": "As lesões líticas ósseas são típicas do mieloma múltiplo e das metástases de carcinomas do pulmão, da tiroide e do rim. As metástases osteoblásticas são características do carcinoma da próstata.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 46"
+    },
+    {
+      "id": "apa-0776",
+      "type": "cloze",
+      "tags": {
+        "topic": [
+          "vascular/enfarte",
+          "lesao/necrose"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Complete a frase sobre o diagnóstico morfológico do enfarte do miocárdio.",
+      "sentences": [
+        {
+          "text": "O enfarte do miocárdio é um exemplo de necrose de ___.",
+          "answer": "coagulação"
+        },
+        {
+          "text": "É causada por ___, isto é, pela redução do fluxo sanguíneo.",
+          "answer": "isquemia"
+        }
+      ],
+      "decoys": [
+        "liquefação",
+        "hipóxia"
+      ],
+      "explanation": "Na necrose de coagulação, a acidose desnatura as enzimas e impede a autólise, pelo que a arquitetura do tecido se mantém durante dias, apesar de as células estarem mortas. É o padrão dos enfartes de todos os órgãos sólidos, exceto o cérebro.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 47"
+    },
+    {
+      "id": "apa-0777",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "neoplasias/nomenclatura"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Como se designa um pólipo com base alargada de inserção, sem pedículo visível?",
+      "answers": [
+        "séssil",
+        "sessil",
+        "pólipo séssil"
+      ],
+      "reject": [
+        "pediculado",
+        "pedunculado"
+      ],
+      "explanation": "Um pólipo séssil assenta diretamente na mucosa por uma base larga; um pólipo pediculado tem um pedículo com eixo fibrovascular. A distinção importa para a técnica de remoção e para avaliar as margens.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 48"
+    },
+    {
+      "id": "apa-0778",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cronica"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes associações entre macrófagos e os tecidos onde residem estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Micróglia – sistema nervoso central",
+          "correct": true
+        },
+        {
+          "text": "Células de Paneth – duodeno",
+          "correct": false,
+          "why": "São células secretoras das criptas intestinais, não macrófagos."
+        },
+        {
+          "text": "Células de Langerhans – pele",
+          "correct": true
+        },
+        {
+          "text": "Células de Kupffer – pulmão",
+          "correct": false,
+          "why": "As células de Kupffer são do fígado."
+        },
+        {
+          "text": "Osteoclastos – osso",
+          "correct": true
+        }
+      ],
+      "explanation": "O sistema fagocítico mononuclear inclui a micróglia (SNC), as células de Kupffer (fígado), os macrófagos alveolares (pulmão), as células de Langerhans (pele), os histiócitos do conjuntivo e os osteoclastos.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 49"
+    },
+    {
+      "id": "apa-0779",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cronica"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações sobre a inflamação crónica estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Pode ser causada por infeções persistentes por microrganismos",
+          "correct": true
+        },
+        {
+          "text": "Ocorre por exposição a agentes tóxicos como a sílica",
+          "correct": true
+        },
+        {
+          "text": "Pode formar granulomas imunes ou de tipo corpo estranho",
+          "correct": true
+        },
+        {
+          "text": "Tem sido implicada como fator que condiciona a progressão para neoplasias malignas",
+          "correct": true
+        },
+        {
+          "text": "É característica de doenças como o Crohn, o Alport e o Graves",
+          "correct": false,
+          "why": "O síndrome de Alport é uma doença hereditária do colagénio IV, não inflamatória."
+        }
+      ],
+      "explanation": "A inflamação crónica resulta de infeções persistentes, exposição prolongada a agentes tóxicos ou doenças imunes. A proliferação e a lesão repetidas favorecem a carcinogénese, como na gastrite por *H. pylori* ou na doença inflamatória intestinal.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 50"
+    },
+    {
+      "id": "apa-0780",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cronica"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "case": "Uma mulher de 40 anos tem dificuldade em engolir e sensação de inchaço na região anterior do pescoço há uma semana. Recupera de uma infeção respiratória alta há 4 semanas. Tem T 37,4 ºC, FC 74/min e PA 125/80 mmHg. A tiroide está aumentada e dolorosa à palpação, com T4 livre aumentada e TSH diminuída. Dois meses depois está sem queixas e com T4 livre normal.",
+      "prompt": "Qual é o diagnóstico mais provável?",
+      "choices": [
+        {
+          "text": "Carcinoma medular",
+          "correct": false,
+          "why": "Não causa tireotoxicose transitória nem dor."
+        },
+        {
+          "text": "Tiroidite subaguda",
+          "correct": true
+        },
+        {
+          "text": "Bócio multinodular tóxico",
+          "correct": false,
+          "why": "Não é doloroso nem transitório."
+        },
+        {
+          "text": "Adenoma folicular tóxico",
+          "correct": false,
+          "why": "Não é doloroso nem transitório."
+        },
+        {
+          "text": "Tiroidite de Riedel",
+          "correct": false,
+          "why": "Causa fibrose densa e indolor."
+        }
+      ],
+      "explanation": "A tiroidite subaguda (de De Quervain) surge após uma infeção viral das vias respiratórias superiores. A tiroide fica dolorosa e aumentada, com libertação de hormonas pré-formadas (tireotoxicose transitória) e recuperação espontânea em semanas a meses.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 51"
+    },
+    {
+      "id": "apa-0781",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/genes"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Que genes podem ter mutações que conferem risco familiar de neoplasia da mama? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "TP53",
+          "correct": true
+        },
+        {
+          "text": "BRCA2",
+          "correct": true
+        },
+        {
+          "text": "CHEK2",
+          "correct": true
+        },
+        {
+          "text": "LKB1 (STK11)",
+          "correct": true
+        },
+        {
+          "text": "PTEN",
+          "correct": true
+        },
+        {
+          "text": "APC",
+          "correct": false,
+          "why": "Associa-se à polipose adenomatosa familiar."
+        }
+      ],
+      "explanation": "Para além do BRCA1 e do BRCA2, conferem risco familiar de carcinoma da mama o TP53 (Li-Fraumeni), o PTEN (Cowden), o STK11/LKB1 (Peutz-Jeghers), o CHEK2, o ATM e o CDH1.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 52"
+    },
+    {
+      "id": "apa-0782",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/choque"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "case": "Uma mulher de 27 anos foi baleada no abdómen e chega à urgência meia hora depois. Está pálida, suada, com taquicardia e PA 70/30 mmHg.",
+      "prompt": "Que alterações podem ocorrer nas primeiras 48 horas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Lesão alveolar difusa",
+          "correct": true
+        },
+        {
+          "text": "Coartação da aorta",
+          "correct": false,
+          "why": "É uma malformação congénita."
+        },
+        {
+          "text": "Necrose tubular aguda",
+          "correct": true
+        },
+        {
+          "text": "Isquemia subendocárdica",
+          "correct": true
+        },
+        {
+          "text": "Síndrome carcinoide",
+          "correct": false,
+          "why": "É paraneoplásico."
+        }
+      ],
+      "explanation": "No choque hipovolémico, a hipoperfusão lesa os órgãos: necrose tubular aguda no rim, lesão alveolar difusa no pulmão, necrose centrolobular no fígado e hemorragias e necrose subendocárdica no coração.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 53"
+    },
+    {
+      "id": "apa-0783",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "neoplasias/metastizacao"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Num homem de 82 anos com lesões vertebrais osteoscleróticas interpretadas como metástases, qual é o órgão onde é mais provável encontrar a neoplasia primária?",
+      "answers": [
+        "próstata",
+        "a próstata"
+      ],
+      "reject": [
+        "pulmão",
+        "rim",
+        "tiroide"
+      ],
+      "explanation": "As metástases osteoblásticas (osteoscleróticas) são características do carcinoma da próstata, que atinge a coluna através do plexo venoso de Batson. A maioria das outras metástases ósseas é lítica.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 54"
+    },
+    {
+      "id": "apa-0784",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "inflamacao/padroes"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Que tipo de infiltrado inflamatório é característico das infeções piogénicas?",
+      "answers": [
+        "neutrófilos",
+        "neutrofilos",
+        "polimorfonucleares neutrófilos",
+        "polimorfonucleares",
+        "leucócitos polimorfonucleares"
+      ],
+      "reject": [
+        "linfócitos",
+        "eosinófilos",
+        "plasmócitos"
+      ],
+      "explanation": "As bactérias piogénicas (estafilococos, estreptococos) recrutam neutrófilos em grande número. A sua acumulação, com restos celulares liquefeitos, forma o pus.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 55"
+    },
+    {
+      "id": "apa-0785",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/apoptose"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "case": "Num projeto de biologia molecular propõe-se desenvolver um agente que se liga exclusivamente ao recetor 1 do TNF (TNFR1), um ativador das caspases intracelulares.",
+      "prompt": "Em que condição poderá ser mais útil um agente que bloqueie o recetor 1 do TNF?",
+      "choices": [
+        {
+          "text": "Adenocarcinoma",
+          "correct": false,
+          "why": "Bloquear a apoptose favoreceria o tumor."
+        },
+        {
+          "text": "Cirrose",
+          "correct": false,
+          "why": "Não é a principal indicação."
+        },
+        {
+          "text": "Demência",
+          "correct": false,
+          "why": "Não é a principal indicação."
+        },
+        {
+          "text": "Osteoporose",
+          "correct": false,
+          "why": "Não é a principal indicação."
+        },
+        {
+          "text": "Enfarte do miocárdio",
+          "correct": true
+        }
+      ],
+      "explanation": "O TNFR1 ativa a via extrínseca da apoptose. Bloqueá-lo pode limitar a morte de miócitos ainda viáveis na periferia de um enfarte, reduzindo a área final de necrose.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 56"
+    },
+    {
+      "id": "apa-0786",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/pre-malignas",
+          "neoplasias/nomenclatura"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações sobre um adenoma do intestino estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "É um tumor constituído por células glandulares",
+          "correct": true
+        },
+        {
+          "text": "É uma lesão pré-maligna",
+          "correct": true
+        },
+        {
+          "text": "É uma proliferação maligna",
+          "correct": false,
+          "why": "O adenoma é benigno."
+        },
+        {
+          "text": "É uma lesão de hiperplasia",
+          "correct": false,
+          "why": "É uma neoplasia, não uma hiperplasia."
+        },
+        {
+          "text": "É um agregado de macrófagos epitelioides",
+          "correct": false,
+          "why": "Isso é um granuloma."
+        }
+      ],
+      "explanation": "O adenoma do cólon é uma neoplasia epitelial benigna com displasia, por definição. É o precursor do adenocarcinoma na sequência adenoma–carcinoma, e o risco aumenta com o tamanho e o componente viloso.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 57"
+    },
+    {
+      "id": "apa-0787",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/metastizacao"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "case": "Uma mulher de 70 anos recorre ao oftalmologista por alterações do olho direito. Tem enoftalmia, miose, anidrose e ptose. A radiografia do tórax mostra opacidade no lobo superior direito com destruição da 1.ª costela.",
+      "prompt": "Qual é o diagnóstico mais provável?",
+      "choices": [
+        {
+          "text": "Broncopneumonia",
+          "correct": false,
+          "why": "Não causa síndrome de Horner nem destruição óssea."
+        },
+        {
+          "text": "Carcinoma broncogénico",
+          "correct": true
+        },
+        {
+          "text": "Bronquiectasias",
+          "correct": false,
+          "why": "Não destroem a 1.ª costela."
+        },
+        {
+          "text": "Sarcoidose",
+          "correct": false,
+          "why": "Não destrói osso."
+        },
+        {
+          "text": "Tuberculose",
+          "correct": false,
+          "why": "Raramente destrói a 1.ª costela com síndrome de Horner."
+        }
+      ],
+      "explanation": "Um tumor do sulco superior (de Pancoast) invade a parede torácica, a 1.ª costela, o plexo braquial e a cadeia simpática cervical, causando síndrome de Horner (ptose, miose, anidrose e enoftalmia).",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 58"
+    },
+    {
+      "id": "apa-0788",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/nomenclatura"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "case": "Uma criança de 3 anos tem uma mancha grande, cor de vinho, na face esquerda: uma área da pele ligeiramente elevada, de contornos irregulares, vermelho-azulada e indolor.",
+      "prompt": "A que corresponde histologicamente esta lesão?",
+      "choices": [
+        {
+          "text": "Proliferação de neuroblastos",
+          "correct": false,
+          "why": "Formaria um neuroblastoma."
+        },
+        {
+          "text": "Proliferação de linfáticos",
+          "correct": false,
+          "why": "Formaria um linfangioma, de cor clara."
+        },
+        {
+          "text": "Proliferação de fibroblastos",
+          "correct": false,
+          "why": "Não daria cor vermelho-azulada."
+        },
+        {
+          "text": "Proliferação de linfoblastos",
+          "correct": false,
+          "why": "Corresponderia a uma leucemia ou linfoma."
+        },
+        {
+          "text": "Proliferação de capilares",
+          "correct": true
+        }
+      ],
+      "explanation": "A mancha em vinho do Porto é uma malformação vascular formada por capilares e vénulas dilatados na derme. Ao contrário do hemangioma da infância, não regride e pode escurecer com a idade.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 59"
+    },
+    {
+      "id": "apa-0789",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exame-1213-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações sobre as células atróficas estão corretas?",
+      "choices": [
+        {
+          "text": "São sempre caracterizadas por menor volume celular e anaplasia",
+          "correct": false,
+          "why": "A anaplasia é uma característica das neoplasias malignas."
+        },
+        {
+          "text": "O tempo de duplicação é habitualmente igual ao das células normais",
+          "correct": false,
+          "why": "A atrofia não se define por tempos de duplicação."
+        },
+        {
+          "text": "Caracterizam-se por estar na fase G2M do ciclo celular",
+          "correct": false,
+          "why": "Não estão em divisão."
+        },
+        {
+          "text": "Podem acumular substâncias no citoplasma, como lipofuscina",
+          "correct": true
+        },
+        {
+          "text": "Só surgem em órgãos parenquimatosos",
+          "correct": false,
+          "why": "A atrofia ocorre em qualquer tecido, incluindo o músculo e o osso."
+        }
+      ],
+      "explanation": "Na atrofia, as células diminuem de volume por perda de organelos e proteínas, mas continuam vivas. Acumulam frequentemente vacúolos autofágicos e lipofuscina, o que dá a cor castanha da atrofia castanha.",
+      "ref": "Exame de 2012/13 (Compilação de AP, p. 144–155), questão 60"
+    }
+  ]
+}

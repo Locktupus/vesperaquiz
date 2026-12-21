@@ -1,0 +1,1279 @@
+{
+  "title": "Exame de Anatomia Patológica I 2023/24, 1.ª fase (transcrição)",
+  "questions": [
+    {
+      "id": "apa-0035",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/apoptose"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes opções melhor caracteriza a cascata de sinalização da necroptose?",
+      "choices": [
+        {
+          "text": "Sobre-expressão de BCL-2",
+          "correct": false,
+          "why": "A BCL-2 é antiapoptótica; a sua sobre-expressão inibe a via mitocondrial da apoptose."
+        },
+        {
+          "text": "Sinalização dependente de RIPK1/RIPK3",
+          "correct": true
+        },
+        {
+          "text": "Formação do inflamassoma",
+          "correct": false,
+          "why": "Caracteriza a piroptose, com ativação da caspase-1 e libertação de IL-1β."
+        },
+        {
+          "text": "Ativação da caspase-3",
+          "correct": false,
+          "why": "É a caspase executora da apoptose; a necroptose é independente de caspases."
+        },
+        {
+          "text": "Inativação da via mTOR",
+          "correct": false,
+          "why": "A inibição do mTOR induz autofagia, não necroptose."
+        }
+      ],
+      "explanation": "A necroptose é uma morte celular programada, independente de caspases, desencadeada por exemplo pelo TNF: as cinases RIPK1 e RIPK3 formam o necrossoma, que fosforila a MLKL e rompe a membrana plasmática. O resultado morfológico assemelha-se à necrose, mas o mecanismo é regulado geneticamente. A armadilha é confundi-la com a apoptose (caspases) ou com a piroptose (inflamassoma).",
+      "ref": "Exame 2023/24, 1.ª fase, pergunta 1"
+    },
+    {
+      "id": "apa-0036",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/diagnostico"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "No adenocarcinoma do endométrio, qual dos seguintes parâmetros tem maior utilidade na caracterização do grau de diferenciação?",
+      "choices": [
+        {
+          "text": "Proporção de áreas sólidas (perda de formação glandular)",
+          "correct": true
+        },
+        {
+          "text": "Profundidade de invasão do miométrio",
+          "correct": false,
+          "why": "É um parâmetro de estadiamento (T), não de grau."
+        },
+        {
+          "text": "Disseminação metastática para outros órgãos",
+          "correct": false,
+          "why": "Corresponde ao estadiamento (M)."
+        },
+        {
+          "text": "Tamanho do tumor",
+          "correct": false,
+          "why": "Não define o grau de diferenciação."
+        },
+        {
+          "text": "Número de gânglios linfáticos com metástases",
+          "correct": false,
+          "why": "Corresponde ao estadiamento (N)."
+        }
+      ],
+      "explanation": "O grau mede quanto o tumor se assemelha ao tecido de origem. No adenocarcinoma endometrioide, a graduação FIGO baseia-se na percentagem de crescimento sólido não glandular (≤5%, 6–50%, >50%). A invasão do miométrio, os gânglios e as metástases são parâmetros de estadiamento, que é o erro mais comum nesta pergunta.",
+      "ref": "Exame 2023/24, 1.ª fase, pergunta 2"
+    },
+    {
+      "id": "apa-0037",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/apoptose"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "case": "Um doente com carcinoma da próstata foi tratado com radioterapia externa e desenvolveu hematoquézias graves. A biópsia revelou apenas perda de células epiteliais.",
+      "prompt": "Qual dos seguintes processos melhor explica a morte celular?",
+      "choices": [
+        {
+          "text": "Ferroptose",
+          "correct": false,
+          "why": "Depende da peroxidação lipídica dependente de ferro; não é o mecanismo típico da lesão por radiação."
+        },
+        {
+          "text": "Apoptose",
+          "correct": true
+        },
+        {
+          "text": "Necrose",
+          "correct": false,
+          "why": "Causaria inflamação e destruição tecidular, não uma perda isolada de células epiteliais."
+        },
+        {
+          "text": "Autofagia",
+          "correct": false,
+          "why": "É sobretudo um mecanismo de sobrevivência em privação de nutrientes."
+        },
+        {
+          "text": "Piroptose",
+          "correct": false,
+          "why": "É desencadeada por microrganismos via inflamassoma e é muito inflamatória."
+        }
+      ],
+      "explanation": "A radiação ionizante lesa o DNA; quando a lesão não pode ser reparada, a p53 desencadeia a apoptose. Por isso, as células epiteliais em proliferação rápida (como as do intestino) desaparecem sem reação inflamatória significativa. A ausência de inflamação e a perda celular isolada distinguem a apoptose da necrose.",
+      "reasoning": "Radiação → dano no DNA → ativação da p53 → via mitocondrial → apoptose das células epiteliais em divisão",
+      "ref": "Exame 2023/24, 1.ª fase, pergunta 3"
+    },
+    {
+      "id": "apa-0038",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/edema"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes afirmações sobre o edema dos tecidos é **FALSA**?",
+      "choices": [
+        {
+          "text": "No cérebro, associa-se frequentemente a tumores",
+          "correct": false,
+          "why": "Verdadeira: o edema vasogénico peritumoral é muito frequente."
+        },
+        {
+          "text": "Na pele, nem sempre é de tipo inflamatório",
+          "correct": false,
+          "why": "Verdadeira: pode ser um transudado, como na insuficiência cardíaca."
+        },
+        {
+          "text": "Quando é localizado, pode dever-se a obstrução linfática",
+          "correct": false,
+          "why": "Verdadeira: é o caso do linfedema após esvaziamento ganglionar ou na filaríase."
+        },
+        {
+          "text": "Facilita a mobilidade dos polimorfonucleares nesse tecido",
+          "correct": true
+        },
+        {
+          "text": "A altitude é um dos mecanismos causais",
+          "correct": false,
+          "why": "Verdadeira: a altitude pode causar edema pulmonar e cerebral."
+        }
+      ],
+      "explanation": "O edema resulta de aumento da pressão hidrostática, diminuição da pressão oncótica, obstrução linfática, retenção de sódio ou aumento da permeabilidade. A migração dos polimorfonucleares depende de quimiotaxia e de moléculas de adesão, não do edema. As restantes afirmações descrevem situações reais de edema.",
+      "ref": "Exame 2023/24, 1.ª fase, pergunta 4"
+    },
+    {
+      "id": "apa-0039",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/diagnostico"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "case": "Um homem de 60 anos, antigo nadador-salvador, apresenta uma lesão cutânea, que foi biopsada.",
+      "image": {
+        "src": "data/anatomia-patologica-1/img/apa-0039.webp",
+        "alt": "Corte histológico de pele corado com H&E: epiderme à superfície e, na derme subjacente, um ninho de células basófilas pequenas, separado do estroma por um espaço claro."
+      },
+      "prompt": "Com base na lâmina, qual é a alteração presente?",
+      "choices": [
+        {
+          "text": "Carcinoma pavimentocelular da pele",
+          "correct": false,
+          "why": "Teria células eosinófilas com queratinização e pérolas córneas."
+        },
+        {
+          "text": "Melanoma maligno",
+          "correct": false,
+          "why": "Teria melanócitos atípicos, muitas vezes com pigmento, e disseminação pagetoide."
+        },
+        {
+          "text": "Carcinoma basocelular",
+          "correct": true
+        },
+        {
+          "text": "Nevo melanocítico",
+          "correct": false,
+          "why": "Teria tecas de melanócitos benignos, sem paliçada periférica."
+        },
+        {
+          "text": "Carcinoma neuroendócrino da pele",
+          "correct": false,
+          "why": "O carcinoma de Merkel forma lâminas de células pequenas com cromatina em «sal e pimenta»."
+        }
+      ],
+      "explanation": "A exposição solar crónica (nadador-salvador) é o principal fator de risco do carcinoma basocelular. Na histologia vêem-se ninhos de células basaloides com paliçada periférica e fenda de retração entre os ninhos e o estroma. É localmente invasivo, mas raramente metastiza.",
+      "ref": "Exame 2023/24, 1.ª fase, pergunta 5 (e 34)"
+    },
+    {
+      "id": "apa-0040",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/epidemiologia"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Qual é o tipo de cancro com maior mortalidade nas mulheres no mundo ocidental?",
+      "choices": [
+        {
+          "text": "Colorretal",
+          "correct": false,
+          "why": "É a terceira causa de morte por cancro na mulher."
+        },
+        {
+          "text": "Mama",
+          "correct": true
+        },
+        {
+          "text": "Pâncreas",
+          "correct": false,
+          "why": "Tem mortalidade muito alta por caso, mas é menos frequente."
+        },
+        {
+          "text": "Pulmão",
+          "correct": false,
+          "why": "Tem vindo a aproximar-se e, em alguns países, ultrapassou a mama."
+        },
+        {
+          "text": "Corpo uterino",
+          "correct": false,
+          "why": "Tem bom prognóstico quando diagnosticado precocemente."
+        }
+      ],
+      "explanation": "O cancro da mama é o mais incidente na mulher e, na Europa, a principal causa de morte por cancro no sexo feminino. Atenção: nos EUA e em alguns países europeus, o cancro do pulmão já o ultrapassou em mortalidade feminina, pelo que a resposta depende da fonte epidemiológica usada.",
+      "ref": "Exame 2023/24, 1.ª fase, pergunta 6"
+    },
+    {
+      "id": "apa-0041",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cronica"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "case": "Uma biópsia da tiroide mostra folículos de tamanhos diferentes e folículos linfoides com centros germinativos.",
+      "prompt": "Qual é o diagnóstico mais provável?",
+      "choices": [
+        {
+          "text": "Tiroidite subaguda",
+          "correct": false,
+          "why": "A tiroidite granulomatosa (de De Quervain) tem granulomas com células gigantes à volta de coloide."
+        },
+        {
+          "text": "Tiroidite aguda necrotizante",
+          "correct": false,
+          "why": "É supurativa, com neutrófilos e necrose."
+        },
+        {
+          "text": "Tiroidite de Riedel",
+          "correct": false,
+          "why": "Caracteriza-se por fibrose densa que ultrapassa a cápsula."
+        },
+        {
+          "text": "Tiroidite autoimune",
+          "correct": true
+        },
+        {
+          "text": "Bócio multinodular",
+          "correct": false,
+          "why": "Tem folículos de tamanhos variáveis, mas sem folículos linfoides com centros germinativos."
+        }
+      ],
+      "explanation": "Na tiroidite autoimune (de Hashimoto), o parênquima é infiltrado por linfócitos e plasmócitos que formam folículos linfoides com centros germinativos, e os folículos tiroideus atrofiam ou têm células de Hürthle. A presença de centros germinativos é a chave que a distingue do bócio multinodular.",
+      "ref": "Exame 2023/24, 1.ª fase, pergunta 7"
+    },
+    {
+      "id": "apa-0042",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cicatrizacao"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Na cicatrização, qual dos seguintes processos **NÃO** ocorre durante a angiogénese?",
+      "choices": [
+        {
+          "text": "Aumento da permeabilidade vascular",
+          "correct": false,
+          "why": "Ocorre: o VEGF aumenta a permeabilidade dos vasos preexistentes."
+        },
+        {
+          "text": "Recrutamento de células endoteliais",
+          "correct": false,
+          "why": "Ocorre: as células endoteliais migram em direção ao estímulo angiogénico."
+        },
+        {
+          "text": "Degradação da membrana basal",
+          "correct": false,
+          "why": "Ocorre: a proteólise da membrana basal permite a formação do broto capilar."
+        },
+        {
+          "text": "Deslocação das células periendoteliais",
+          "correct": false,
+          "why": "Ocorre: os pericitos separam-se para permitir o brotamento."
+        },
+        {
+          "text": "Contração da ferida",
+          "correct": true
+        },
+        {
+          "text": "Vasodilatação",
+          "correct": false,
+          "why": "Ocorre: a vasodilatação mediada por NO é o primeiro passo da angiogénese."
+        }
+      ],
+      "explanation": "A angiogénese a partir de vasos preexistentes segue esta ordem: vasodilatação e aumento da permeabilidade, separação dos pericitos, degradação da membrana basal, migração e proliferação endotelial, e maturação do vaso. A contração da ferida é outro processo da cicatrização, feito pelos miofibroblastos, e não faz parte da angiogénese.",
+      "ref": "Exame 2023/24, 1.ª fase, pergunta 8"
+    },
+    {
+      "id": "apa-0043",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/genes"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes afirmações sobre o retinoblastoma é mais correta?",
+      "choices": [
+        {
+          "text": "Nos casos esporádicos, é geralmente unilateral",
+          "correct": true
+        },
+        {
+          "text": "Resulta da mutação do oncogene RB",
+          "correct": false,
+          "why": "O RB é um gene supressor tumoral, não um oncogene."
+        },
+        {
+          "text": "Na maioria dos casos, é hereditário",
+          "correct": false,
+          "why": "Cerca de 60% dos casos são esporádicos."
+        },
+        {
+          "text": "É um tumor benigno do globo ocular",
+          "correct": false,
+          "why": "É um tumor maligno."
+        },
+        {
+          "text": "É frequente em adultos",
+          "correct": false,
+          "why": "É o tumor ocular maligno mais frequente da infância."
+        }
+      ],
+      "explanation": "Pela hipótese dos dois «hits» de Knudson, nos casos esporádicos as duas mutações do RB têm de ocorrer na mesma célula, o que torna o tumor geralmente unilateral e único. Nos casos familiares, um alelo já vem mutado na linha germinativa, pelo que os tumores são muitas vezes bilaterais e multifocais.",
+      "ref": "Exame 2023/24, 1.ª fase, pergunta 9"
+    },
+    {
+      "id": "apa-0044",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/carcinogenese"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes correspondências é mais correta?",
+      "choices": [
+        {
+          "text": "*Helicobacter pylori* – carcinoma do esófago",
+          "correct": false,
+          "why": "O *H. pylori* associa-se ao adenocarcinoma gástrico e ao linfoma MALT."
+        },
+        {
+          "text": "Carcinoma da orofaringe – vírus HPV",
+          "correct": true
+        },
+        {
+          "text": "Esófago de Barrett – metaplasia pavimentosa",
+          "correct": false,
+          "why": "O esófago de Barrett é uma metaplasia glandular (intestinal)."
+        },
+        {
+          "text": "Envelhecimento – hiperplasia da próstata",
+          "correct": false,
+          "why": "A hiperplasia benigna da próstata surge com a idade, mas deve-se à estimulação androgénica (DHT), não ao envelhecimento em si."
+        },
+        {
+          "text": "Défice de iodo – atrofia da tiroide",
+          "correct": false,
+          "why": "O défice de iodo causa bócio (hiperplasia), não atrofia."
+        }
+      ],
+      "explanation": "O HPV de alto risco (sobretudo o 16) causa uma parte crescente dos carcinomas pavimentocelulares da orofaringe (amígdalas e base da língua). As oncoproteínas E6 e E7 inativam a p53 e a RB. Os outros pares misturam associações verdadeiras com o órgão ou o tipo de lesão errados.",
+      "ref": "Exame 2023/24, 1.ª fase, pergunta 10 (e 36)"
+    },
+    {
+      "id": "apa-0045",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/genes"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Qual é a alteração genética inicial da via clássica (adenoma–carcinoma) do carcinoma do cólon?",
+      "choices": [
+        {
+          "text": "APC",
+          "correct": true
+        },
+        {
+          "text": "KRAS",
+          "correct": false,
+          "why": "A mutação do KRAS ocorre mais tarde, na progressão do adenoma."
+        },
+        {
+          "text": "TP53",
+          "correct": false,
+          "why": "A perda da p53 é tardia, na transição para carcinoma."
+        },
+        {
+          "text": "BRAF",
+          "correct": false,
+          "why": "Caracteriza a via serreada, não a via clássica."
+        },
+        {
+          "text": "MLH1",
+          "correct": false,
+          "why": "A inativação dos genes de reparação define a via da instabilidade de microssatélites."
+        }
+      ],
+      "explanation": "Na sequência adenoma–carcinoma, a perda do gene supressor APC (via WNT/β-catenina) é o primeiro acontecimento e origina o adenoma. Seguem-se mutações do KRAS, a perda de outros supressores e, por fim, a perda da TP53, que marca a transição para carcinoma invasivo.",
+      "reasoning": "Perda do APC → adenoma → KRAS → crescimento do adenoma → perda da TP53 → carcinoma",
+      "ref": "Exame 2023/24, 1.ª fase, pergunta 11"
+    },
+    {
+      "id": "apa-0046",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/genes"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "case": "Uma mulher faz uma biópsia que revela um padrão em «céu estrelado», com células neoplásicas CD20 positivas.",
+      "prompt": "Qual é o gene cuja translocação está mais provavelmente envolvida?",
+      "choices": [
+        {
+          "text": "MYC",
+          "correct": true
+        },
+        {
+          "text": "BCL2",
+          "correct": false,
+          "why": "A t(14;18) com o BCL2 caracteriza o linfoma folicular."
+        },
+        {
+          "text": "CCND1",
+          "correct": false,
+          "why": "A t(11;14) com a ciclina D1 caracteriza o linfoma de células do manto."
+        },
+        {
+          "text": "BCL6",
+          "correct": false,
+          "why": "As alterações do BCL6 associam-se ao linfoma difuso de grandes células B."
+        },
+        {
+          "text": "ABL1",
+          "correct": false,
+          "why": "A t(9;22) BCR-ABL caracteriza a leucemia mieloide crónica."
+        }
+      ],
+      "explanation": "O padrão em «céu estrelado» (macrófagos com corpos apoptóticos entre células B neoplásicas) é típico do linfoma de Burkitt. Este linfoma resulta da translocação t(8;14), que coloca o MYC sob o promotor das imunoglobulinas e causa uma proliferação muito rápida.",
+      "ref": "Exame 2023/24, 1.ª fase, pergunta 12"
+    },
+    {
+      "id": "apa-0047",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/mediadores"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "case": "Uma mulher picou-se num dedo e surgiram rubor, edema e dor.",
+      "prompt": "Qual é o primeiro mediador responsável por estas alterações?",
+      "choices": [
+        {
+          "text": "Leucotrienos",
+          "correct": false,
+          "why": "São sintetizados de novo e atuam mais tarde."
+        },
+        {
+          "text": "Tromboxano A2",
+          "correct": false,
+          "why": "Causa vasoconstrição e agregação plaquetária, não rubor."
+        },
+        {
+          "text": "Histamina",
+          "correct": true
+        },
+        {
+          "text": "TNF",
+          "correct": false,
+          "why": "Atua sobretudo na ativação endotelial e nos efeitos sistémicos, numa fase posterior."
+        },
+        {
+          "text": "Interferão gama",
+          "correct": false,
+          "why": "É uma citocina da imunidade celular e da inflamação crónica."
+        }
+      ],
+      "explanation": "A histamina está pré-formada nos grânulos dos mastócitos e é libertada de imediato com o traumatismo. Causa dilatação arteriolar (rubor) e aumento da permeabilidade das vénulas (edema), sendo o mediador da fase imediata. Os mediadores sintetizados de novo, como os leucotrienos, chegam mais tarde.",
+      "ref": "Exame 2023/24, 1.ª fase, pergunta 13"
+    },
+    {
+      "id": "apa-0048",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Qual é a única afirmação correta sobre a metaplasia mesenquimatosa?",
+      "choices": [
+        {
+          "text": "Ocorre em casos de hemorragia intramuscular",
+          "correct": true
+        },
+        {
+          "text": "Ocorre quando existe uma articulação conjugada",
+          "correct": false,
+          "why": "Não tem relação com a formação de osso ou cartilagem metaplásicos."
+        },
+        {
+          "text": "Surge em indivíduos com défice de vitamina A",
+          "correct": false,
+          "why": "O défice de vitamina A causa metaplasia pavimentosa epitelial."
+        },
+        {
+          "text": "Dá-se por transdiferenciação direta",
+          "correct": false,
+          "why": "A metaplasia resulta da reprogramação de células estaminais, não da transformação de células diferenciadas."
+        },
+        {
+          "text": "Corresponde ao esófago de Barrett",
+          "correct": false,
+          "why": "O esófago de Barrett é uma metaplasia epitelial (glandular)."
+        }
+      ],
+      "explanation": "Na metaplasia mesenquimatosa forma-se osso ou cartilagem onde não existiam. O exemplo clássico é a miosite ossificante, em que surge osso no músculo após uma hemorragia intramuscular. Tal como toda a metaplasia, deve-se à reprogramação de células estaminais.",
+      "ref": "Exame 2023/24, 1.ª fase, pergunta 16"
+    },
+    {
+      "id": "apa-0049",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Qual dos seguintes é um exemplo de atrofia fisiológica?",
+      "choices": [
+        {
+          "text": "Do pâncreas, por litíase com obstrução do canal de Wirsung",
+          "correct": false,
+          "why": "É atrofia patológica, por obstrução."
+        },
+        {
+          "text": "Dos ductos de Wolff no feto do sexo feminino",
+          "correct": true
+        },
+        {
+          "text": "Dos testículos no criptorquidismo",
+          "correct": false,
+          "why": "É atrofia patológica."
+        },
+        {
+          "text": "Do timo na vida embrionária",
+          "correct": false,
+          "why": "O timo involui depois da puberdade, não na vida embrionária."
+        },
+        {
+          "text": "Do endométrio na pré-menopausa",
+          "correct": false,
+          "why": "A atrofia endometrial fisiológica ocorre depois da menopausa."
+        }
+      ],
+      "explanation": "A atrofia fisiológica faz parte do desenvolvimento normal: estruturas embrionárias como os ductos de Wolff no feto feminino ou o ducto tireoglosso regridem. A atrofia por obstrução, isquemia ou temperatura anormal (criptorquidismo) é patológica.",
+      "ref": "Exame 2023/24, 1.ª fase, pergunta 17"
+    },
+    {
+      "id": "apa-0050",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/trombose"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Com que componente da tríade de Virchow está mais relacionada a mutação do fator V de Leiden?",
+      "choices": [
+        {
+          "text": "Disfunção endotelial",
+          "correct": false,
+          "why": "Resulta, por exemplo, de hipertensão, tabaco ou toxinas."
+        },
+        {
+          "text": "Hipercoagulabilidade",
+          "correct": true
+        },
+        {
+          "text": "Défice de antitrombina III",
+          "correct": false,
+          "why": "É outra causa de trombofilia hereditária, sem relação com o fator V."
+        },
+        {
+          "text": "Estase sanguínea",
+          "correct": false,
+          "why": "Resulta de imobilização, insuficiência cardíaca ou varizes."
+        },
+        {
+          "text": "Trombocitopenia",
+          "correct": false,
+          "why": "Não é um componente da tríade e não resulta da mutação de Leiden."
+        }
+      ],
+      "explanation": "A mutação de Leiden torna o fator V resistente à inativação pela proteína C ativada, o que prolonga a geração de trombina. É a causa hereditária mais frequente de hipercoagulabilidade e predispõe sobretudo para trombose venosa profunda.",
+      "ref": "Exame 2023/24, 1.ª fase, pergunta 19"
+    },
+    {
+      "id": "apa-0051",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/regeneracao"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Qual dos seguintes tecidos **NÃO** tem capacidade de replicação significativa?",
+      "choices": [
+        {
+          "text": "Epitélio intestinal",
+          "correct": false,
+          "why": "É um tecido lábil, em renovação contínua."
+        },
+        {
+          "text": "Músculo esquelético",
+          "correct": true
+        },
+        {
+          "text": "Medula óssea",
+          "correct": false,
+          "why": "É um tecido lábil, com células estaminais hematopoiéticas."
+        },
+        {
+          "text": "Epiderme",
+          "correct": false,
+          "why": "É um tecido lábil."
+        },
+        {
+          "text": "Hepatócitos",
+          "correct": false,
+          "why": "São células estáveis, que voltam a proliferar após lesão."
+        }
+      ],
+      "explanation": "Os tecidos dividem-se em lábeis (em renovação contínua), estáveis (quiescentes, mas capazes de proliferar após lesão, como o fígado) e permanentes (neurónios, miócitos cardíacos e músculo esquelético). O músculo esquelético tem apenas uma capacidade regenerativa limitada, através das células satélite.",
+      "ref": "Exame 2023/24, 1.ª fase, pergunta 23"
+    },
+    {
+      "id": "apa-0052",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/acumulacoes"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "case": "Numa biópsia hepática de uma criança de 2 anos observa-se uma substância PAS positiva, que deixa de corar após digestão com diastase.",
+      "prompt": "Qual é a substância acumulada?",
+      "choices": [
+        {
+          "text": "Glicogénio",
+          "correct": true
+        },
+        {
+          "text": "Lípidos",
+          "correct": false,
+          "why": "Dissolvem-se no processamento e coram com Sudão ou Oil Red O em tecido congelado."
+        },
+        {
+          "text": "Água",
+          "correct": false,
+          "why": "A tumefação hidrópica não é PAS positiva."
+        },
+        {
+          "text": "Glicose",
+          "correct": false,
+          "why": "É uma molécula solúvel e não se deposita no tecido."
+        },
+        {
+          "text": "Ubiquitina",
+          "correct": false,
+          "why": "Acumula-se em inclusões proteicas, como os corpos de Mallory, que não são removidos pela diastase."
+        }
+      ],
+      "explanation": "A coloração PAS cora hidratos de carbono; a diastase digere especificamente o glicogénio. Uma substância PAS positiva e diastase sensível é, portanto, glicogénio, como nas glicogenoses da infância. Se a substância persistisse após diastase, seria outro hidrato de carbono, como mucinas ou glicoproteínas.",
+      "ref": "Exame 2023/24, 1.ª fase, pergunta 25"
+    },
+    {
+      "id": "apa-0053",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/carcinogenese"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes afirmações sobre o HPV é **FALSA**?",
+      "choices": [
+        {
+          "text": "A principal neoplasia associada é o carcinoma pavimentocelular",
+          "correct": false,
+          "why": "Verdadeira: colo do útero, orofaringe, ânus, vulva e pénis."
+        },
+        {
+          "text": "Os tipos 1, 2, 4 e 7 são de baixo risco",
+          "correct": false,
+          "why": "Verdadeira: causam verrugas cutâneas benignas."
+        },
+        {
+          "text": "A sua oncogenicidade deve-se às proteínas E2 e E4",
+          "correct": true
+        },
+        {
+          "text": "Dá origem a papilomas",
+          "correct": false,
+          "why": "Verdadeira: os tipos de baixo risco causam papilomas e condilomas."
+        },
+        {
+          "text": "Os tipos de baixo risco não se integram no DNA do hospedeiro",
+          "correct": false,
+          "why": "Verdadeira: mantêm-se em forma epissomal."
+        }
+      ],
+      "explanation": "O potencial oncogénico do HPV de alto risco deve-se às oncoproteínas E6 (que degrada a p53) e E7 (que inativa a RB). A integração do DNA viral interrompe o gene E2, que normalmente reprime E6 e E7, e por isso aumenta a sua expressão. E2 e E4 não são as proteínas transformadoras.",
+      "ref": "Exame 2023/24, 1.ª fase, pergunta 26"
+    },
+    {
+      "id": "apa-0054",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/necrose",
+          "inflamacao/cronica"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "case": "Um rapaz de 20 anos regressa de Singapura com dispneia. São identificados bacilos álcool-ácido resistentes e um complexo de Ghon.",
+      "prompt": "Que tipo de necrose se observa nos gânglios linfáticos mediastínicos?",
+      "choices": [
+        {
+          "text": "Necrose fibrinoide",
+          "correct": false,
+          "why": "Ocorre na parede dos vasos, em vasculites e na hipertensão maligna."
+        },
+        {
+          "text": "Necrose de coagulação",
+          "correct": false,
+          "why": "É típica do enfarte de órgãos sólidos."
+        },
+        {
+          "text": "Necrose de liquefação",
+          "correct": false,
+          "why": "É típica de infeções bacterianas piogénicas e do enfarte cerebral."
+        },
+        {
+          "text": "Necrose gorda",
+          "correct": false,
+          "why": "Ocorre na pancreatite aguda e no traumatismo da mama."
+        },
+        {
+          "text": "Necrose caseosa",
+          "correct": true
+        }
+      ],
+      "explanation": "O complexo de Ghon é a lesão da tuberculose primária: um foco no parênquima pulmonar e o envolvimento dos gânglios hilares ou mediastínicos. Ambos têm granulomas com necrose caseosa central, de aspeto friável e esbranquiçado, semelhante a queijo.",
+      "ref": "Exame 2023/24, 1.ª fase, pergunta 31"
+    },
+    {
+      "id": "apa-0055",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/mecanismos"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "case": "Um tecido é submetido experimentalmente a um ambiente hipóxico. As células começam a tumefazer-se, há condensação da cromatina, ativação de ATPases e diminuição da produção de ATP.",
+      "prompt": "Qual dos seguintes iões contribui mais para estas alterações e para a eventual morte celular?",
+      "choices": [
+        {
+          "text": "Ca²⁺",
+          "correct": true
+        },
+        {
+          "text": "Cl⁻",
+          "correct": false,
+          "why": "Não tem um papel central na lesão celular hipóxica."
+        },
+        {
+          "text": "HCO₃⁻",
+          "correct": false,
+          "why": "Participa no tamponamento do pH, mas não ativa enzimas lesivas."
+        },
+        {
+          "text": "K⁺",
+          "correct": false,
+          "why": "Sai da célula por falência da bomba de Na⁺/K⁺, mas não ativa enzimas."
+        },
+        {
+          "text": "Na⁺",
+          "correct": false,
+          "why": "A sua entrada contribui para a tumefação, mas não ativa ATPases, fosfolipases nem endonucleases."
+        },
+        {
+          "text": "PO₄³⁻",
+          "correct": false,
+          "why": "Não é o mediador da lesão irreversível."
+        }
+      ],
+      "explanation": "Na hipóxia, a falência das bombas dependentes de ATP aumenta o cálcio citosólico. O cálcio ativa ATPases (que esgotam ainda mais o ATP), fosfolipases (lesão das membranas), proteases e endonucleases (lesão da cromatina) e aumenta a permeabilidade mitocondrial. Por isso é o ião central na progressão para morte celular.",
+      "reasoning": "Hipóxia → ↓ ATP → falência das bombas → ↑ Ca²⁺ citosólico → ativação de ATPases, fosfolipases, proteases e endonucleases → morte celular",
+      "ref": "Exame 2023/24, 1.ª fase, pergunta 35"
+    },
+    {
+      "id": "apa-0056",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/enfarte",
+          "vascular/embolia"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "image": {
+        "src": "data/anatomia-patologica-1/img/apa-0056.webp",
+        "alt": "Peça macroscópica de coração aberto: ventrículo esquerdo com uma extensa área amarelada da parede e, aderente ao endocárdio dessa área, uma massa vermelho-escura."
+      },
+      "prompt": "Qual das seguintes complicações é mais provável ter acontecido a este doente?",
+      "choices": [
+        {
+          "text": "Estenose da válvula aórtica",
+          "correct": false,
+          "why": "A imagem mostra o ventrículo, não a válvula; a estenose aórtica causaria hipertrofia concêntrica."
+        },
+        {
+          "text": "AVC",
+          "correct": true
+        },
+        {
+          "text": "Tromboembolia pulmonar",
+          "correct": false,
+          "why": "Os êmbolos do coração esquerdo seguem para a circulação sistémica, não para o pulmão."
+        },
+        {
+          "text": "Aneurisma de uma coronária",
+          "correct": false,
+          "why": "É raro e não explica as alterações do ventrículo."
+        },
+        {
+          "text": "Miocardiopatia hipertrófica",
+          "correct": false,
+          "why": "Causaria hipertrofia assimétrica do septo, sem enfarte nem trombo."
+        }
+      ],
+      "explanation": "A imagem mostra um enfarte extenso do ventrículo esquerdo (área amarelada) com um trombo mural aderente à zona enfartada. A lesão do endocárdio e a acinesia favorecem a trombose mural, e fragmentos deste trombo podem embolizar para a circulação sistémica, sobretudo para o cérebro, causando um AVC.",
+      "reasoning": "Enfarte → lesão endocárdica e estase → trombo mural no VE → embolia sistémica → AVC",
+      "ref": "Exame 2023/24, 1.ª fase, pergunta 37 (e 14)"
+    },
+    {
+      "id": "apa-0057",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/apoptose"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes proteínas tem o papel mais importante na apoptose?",
+      "choices": [
+        {
+          "text": "Citocromo c",
+          "correct": true
+        },
+        {
+          "text": "Superóxido dismutase",
+          "correct": false,
+          "why": "É uma enzima antioxidante que elimina radicais superóxido."
+        },
+        {
+          "text": "Catalase",
+          "correct": false,
+          "why": "É uma enzima antioxidante que decompõe o peróxido de hidrogénio."
+        },
+        {
+          "text": "Glutationa peroxidase",
+          "correct": false,
+          "why": "É uma enzima antioxidante que reduz peróxidos."
+        },
+        {
+          "text": "Mieloperoxidase",
+          "correct": false,
+          "why": "É uma enzima dos neutrófilos que produz ácido hipocloroso."
+        }
+      ],
+      "explanation": "Na via intrínseca (mitocondrial), o aumento da permeabilidade da membrana mitocondrial externa liberta citocromo c para o citosol. Aí liga-se à APAF-1 e forma o apoptossoma, que ativa a caspase-9 e, a seguir, as caspases executoras. As outras enzimas são antioxidantes ou microbicidas.",
+      "ref": "Exame 2023/24, 1.ª fase, pergunta 38"
+    },
+    {
+      "id": "apa-0058",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/diagnostico"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes associações entre um marcador sérico e uma neoplasia é correta?",
+      "choices": [
+        {
+          "text": "Lactato desidrogenase – adenocarcinoma gástrico",
+          "correct": false,
+          "why": "A LDH é inespecífica; usa-se sobretudo em linfomas e tumores germinativos."
+        },
+        {
+          "text": "Alfa-fetoproteína – carcinoma hepatocelular",
+          "correct": true
+        },
+        {
+          "text": "CA-125 – melanoma",
+          "correct": false,
+          "why": "O CA-125 associa-se ao carcinoma do ovário."
+        },
+        {
+          "text": "PSA – carcinoma do ovário",
+          "correct": false,
+          "why": "O PSA é específico do tecido prostático."
+        },
+        {
+          "text": "Calcitonina – carcinoma papilar da tiroide",
+          "correct": false,
+          "why": "A calcitonina é marcador do carcinoma medular, das células C."
+        }
+      ],
+      "explanation": "A alfa-fetoproteína é uma proteína fetal que volta a ser expressa no carcinoma hepatocelular e nos tumores do saco vitelino. Os marcadores séricos servem sobretudo para seguir a resposta ao tratamento e a recidiva, porque poucos são específicos o suficiente para o diagnóstico.",
+      "ref": "Exame 2023/24, 1.ª fase, pergunta 39"
+    },
+    {
+      "id": "apa-0059",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/carcinogenese"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes condições é necessária para a carcinogénese química?",
+      "choices": [
+        {
+          "text": "Ativação de oncogenes",
+          "correct": false,
+          "why": "Pode resultar da ação dos carcinogéneos, mas não define o mecanismo de todos."
+        },
+        {
+          "text": "Ativação de genes supressores tumorais",
+          "correct": false,
+          "why": "A carcinogénese envolve a inativação, não a ativação, dos supressores."
+        },
+        {
+          "text": "Ligação a locais ricos em eletrões (nucleófilos) do DNA",
+          "correct": true
+        },
+        {
+          "text": "Ativação metabólica de um pró-carcinogéneo em carcinogéneo",
+          "correct": false,
+          "why": "Os carcinogéneos de ação direta não precisam de ativação metabólica."
+        },
+        {
+          "text": "Presença de células em replicação ativa",
+          "correct": false,
+          "why": "Favorece a fixação da mutação, mas não é a propriedade que define o carcinogéneo químico."
+        }
+      ],
+      "explanation": "Todos os carcinogéneos químicos iniciadores são eletrófilos (ou são convertidos em eletrófilos) e reagem com átomos ricos em eletrões do DNA, formando aductos que causam mutações. Só os de ação indireta precisam de ativação metabólica pelo citocromo P450, por isso essa opção não é universal.",
+      "ref": "Exame 2023/24, 1.ª fase, pergunta 40"
+    },
+    {
+      "id": "apa-0060",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/aneurismas"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Qual é a principal causa de degenerescência quística da média da aorta aos 50 anos?",
+      "choices": [
+        {
+          "text": "Síndrome de Marfan",
+          "correct": false,
+          "why": "Causa degenerescência quística em doentes jovens, não é a causa principal aos 50 anos."
+        },
+        {
+          "text": "Síndrome de Turner",
+          "correct": false,
+          "why": "É uma causa rara, associada à coartação e à válvula bicúspide."
+        },
+        {
+          "text": "Hipertensão arterial",
+          "correct": true
+        },
+        {
+          "text": "Idiopática",
+          "correct": false,
+          "why": "Na maioria dos casos nesta idade existe uma causa identificável."
+        },
+        {
+          "text": "Aortite sifilítica",
+          "correct": false,
+          "why": "Lesa os *vasa vasorum* e causa aneurismas da aorta torácica, não degenerescência quística da média."
+        }
+      ],
+      "explanation": "A dissecção da aorta ocorre sobretudo em dois grupos: homens de 40–60 anos com hipertensão arterial (a grande maioria) e doentes mais jovens com doenças do tecido conjuntivo, como o síndrome de Marfan. Nos hipertensos, a média tem degenerescência com perda de células musculares lisas e acumulação de matriz, por isso aos 50 anos a causa principal é a hipertensão.",
+      "ref": "Exame 2023/24, 1.ª fase, pergunta 41"
+    },
+    {
+      "id": "apa-0061",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "A hiperplasia da próstata surge nos homens com o envelhecimento. Sobre esta condição, qual das seguintes afirmações é correta?",
+      "choices": [
+        {
+          "text": "Há menor expressão de PSA (antigénio específico da próstata)",
+          "correct": false,
+          "why": "O PSA pode até aumentar na hiperplasia."
+        },
+        {
+          "text": "Há proliferação de células epiteliais e estromais, com aumento do peso da glândula",
+          "correct": true
+        },
+        {
+          "text": "Há aumento de todas as células da próstata",
+          "correct": false,
+          "why": "A proliferação envolve sobretudo o epitélio glandular e o estroma da zona de transição."
+        },
+        {
+          "text": "Há diminuição da expressão dos recetores de androgénios",
+          "correct": false,
+          "why": "A hiperplasia depende da ação da DHT sobre os recetores de androgénios."
+        },
+        {
+          "text": "Há degenerescência das células epiteliais e proliferação das células estromais",
+          "correct": false,
+          "why": "As células epiteliais também proliferam."
+        }
+      ],
+      "explanation": "A hiperplasia benigna da próstata é uma hiperplasia nodular do epitélio glandular e do estroma da zona de transição, dependente da di-hidrotestosterona. O aumento do número de células aumenta o volume e o peso da glândula e pode comprimir a uretra.",
+      "ref": "Exame 2023/24, 1.ª fase, pergunta 42"
+    },
+    {
+      "id": "apa-0218",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/carcinogenese",
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes associações estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Défice de iodo – atrofia da tiroide",
+          "correct": false,
+          "why": "O défice de iodo causa bócio, isto é, hiperplasia."
+        },
+        {
+          "text": "Metaplasia pavimentosa – esófago de Barrett",
+          "correct": false,
+          "why": "O esófago de Barrett é uma metaplasia glandular (intestinal)."
+        },
+        {
+          "text": "Hemólise – hiperplasia da medula óssea",
+          "correct": true
+        },
+        {
+          "text": "Carcinoma da orofaringe – HPV",
+          "correct": true
+        },
+        {
+          "text": "*Helicobacter pylori* – carcinoma do esófago",
+          "correct": false,
+          "why": "O *H. pylori* associa-se ao carcinoma gástrico e ao linfoma MALT."
+        }
+      ],
+      "explanation": "Na hemólise crónica, a eritropoietina estimula a proliferação dos precursores eritroides e a medula fica hiperplásica. O HPV de alto risco causa uma parte crescente dos carcinomas pavimentocelulares da orofaringe. O défice de iodo e o esófago de Barrett estão associados ao tipo de lesão errado.",
+      "ref": "Exame 2023/24, 1.ª fase, pergunta 15"
+    },
+    {
+      "id": "apa-0219",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "neoplasias/genes"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "A translocação t(9;22) forma o cromossoma Filadélfia. Que atividade enzimática tem o produto do gene de fusão?",
+      "answers": [
+        "tirosina-cinase",
+        "tirosina cinase",
+        "tirosina quinase",
+        "tirosina-quinase",
+        "atividade tirosina-cinase",
+        "cinase de tirosina"
+      ],
+      "reject": [
+        "serina-cinase",
+        "serina/treonina-cinase",
+        "fosfatase"
+      ],
+      "explanation": "A t(9;22) funde o BCR com o ABL. A proteína BCR-ABL é uma tirosina-cinase constitutivamente ativa, que estimula a proliferação dos precursores mieloides na leucemia mieloide crónica. É o alvo do imatinib.",
+      "ref": "Exame 2023/24, 1.ª fase, pergunta 20"
+    },
+    {
+      "id": "apa-0220",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "inflamacao/cronica"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "O complexo de Ghon é a lesão característica da forma primária de que doença?",
+      "answers": [
+        "tuberculose",
+        "tuberculose pulmonar",
+        "tuberculose primária",
+        "TB"
+      ],
+      "reject": [
+        "sarcoidose",
+        "silicose"
+      ],
+      "explanation": "O complexo de Ghon é formado por um foco granulomatoso com necrose caseosa no parênquima pulmonar (foco de Ghon), em geral subpleural, e pelo envolvimento dos gânglios hilares. É a lesão da tuberculose primária e pode calcificar (complexo de Ranke).",
+      "ref": "Exame 2023/24, 1.ª fase, pergunta 21"
+    },
+    {
+      "id": "apa-0221",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/regeneracao"
+        ],
+        "source": [
+          "exame-2324-1f"
+        ]
+      },
+      "prompt": "Sobre a regeneração, qual das seguintes afirmações é **FALSA**?",
+      "choices": [
+        {
+          "text": "A trombose é imprescindível",
+          "correct": true
+        },
+        {
+          "text": "Há ativação de recetores com atividade tirosina-cinase",
+          "correct": false,
+          "why": "Verdadeira: os fatores de crescimento atuam sobretudo por recetores tirosina-cinase."
+        },
+        {
+          "text": "Há aumento da atividade de fatores de transcrição",
+          "correct": false,
+          "why": "Verdadeira: a sinalização dos fatores de crescimento ativa fatores de transcrição que levam ao ciclo celular."
+        },
+        {
+          "text": "Depende de células com capacidade proliferativa",
+          "correct": false,
+          "why": "Verdadeira: só tecidos lábeis e estáveis regeneram."
+        },
+        {
+          "text": "Requer um arcabouço de matriz extracelular íntegro",
+          "correct": false,
+          "why": "Verdadeira: sem ele, a reparação faz-se por cicatriz."
+        }
+      ],
+      "explanation": "A regeneração é a reposição das células perdidas por células do mesmo tipo. Depende de fatores de crescimento (com recetores tirosina-cinase e fatores de transcrição), de células capazes de proliferar e de uma matriz íntegra. A trombose não é necessária à regeneração.",
+      "ref": "Exame 2023/24, 1.ª fase, pergunta 24"
+    }
+  ]
+}

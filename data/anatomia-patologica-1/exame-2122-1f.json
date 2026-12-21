@@ -1,0 +1,1638 @@
+{
+  "title": "Exame de Anatomia Patológica I 2021/22, 1.ª fase (transcrição)",
+  "questions": [
+    {
+      "id": "apa-0124",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/doenca"
+        ],
+        "source": [
+          "exame-2122-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes afirmações sobre a autópsia é **FALSA**?",
+      "choices": [
+        {
+          "text": "Pode ser usada para colheita de órgãos para transplante",
+          "correct": false,
+          "why": "Verdadeira: a colheita de órgãos é uma das utilizações possíveis."
+        },
+        {
+          "text": "A autópsia clínica é essencial para confirmar se a morte foi violenta",
+          "correct": true
+        },
+        {
+          "text": "Começou a ser usada no século XIV para fins de saúde pública",
+          "correct": false,
+          "why": "Verdadeira: foi usada durante as epidemias de peste."
+        },
+        {
+          "text": "Há relatórios de autópsias desde a Antiguidade",
+          "correct": false,
+          "why": "Verdadeira."
+        },
+        {
+          "text": "Pode realizar-se em idade pediátrica",
+          "correct": false,
+          "why": "Verdadeira: inclui a autópsia fetal e perinatal."
+        }
+      ],
+      "explanation": "A autópsia anátomo-clínica (hospitalar) estuda a doença e as causas de morte natural, para correlacionar a clínica com as lesões. Quando existe suspeita de morte violenta (acidente, suicídio, homicídio), faz-se uma autópsia médico-legal, por um médico legista e com outros objetivos.",
+      "ref": "Exame 2021/22, 1.ª fase, pergunta 1"
+    },
+    {
+      "id": "apa-0125",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cronica"
+        ],
+        "source": [
+          "exame-2122-1f"
+        ]
+      },
+      "prompt": "O sistema monócito–macrófago **NÃO** inclui qual das seguintes células?",
+      "choices": [
+        {
+          "text": "Células de Kupffer",
+          "correct": false,
+          "why": "São os macrófagos residentes do fígado."
+        },
+        {
+          "text": "Células da microglia",
+          "correct": false,
+          "why": "São os macrófagos residentes do sistema nervoso central."
+        },
+        {
+          "text": "Histiócitos",
+          "correct": false,
+          "why": "São os macrófagos do tecido conjuntivo."
+        },
+        {
+          "text": "Plasmócitos",
+          "correct": true
+        },
+        {
+          "text": "Osteoclastos",
+          "correct": false,
+          "why": "Derivam da linhagem monócito–macrófago."
+        }
+      ],
+      "explanation": "O sistema monócito–macrófago inclui os monócitos circulantes e os macrófagos residentes: células de Kupffer, microglia, histiócitos, macrófagos alveolares e osteoclastos. Os plasmócitos são linfócitos B diferenciados que produzem anticorpos.",
+      "ref": "Exame 2021/22, 1.ª fase, pergunta 2"
+    },
+    {
+      "id": "apa-0126",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/mediadores"
+        ],
+        "source": [
+          "exame-2122-1f"
+        ]
+      },
+      "case": "Uma mulher tem crises de espirros desencadeadas por pólenes, com aumento da IgE.",
+      "prompt": "Que células são as principais responsáveis pelos sinais e sintomas?",
+      "choices": [
+        {
+          "text": "Eosinófilos",
+          "correct": false,
+          "why": "Participam na fase tardia e na inflamação crónica alérgica, mas não causam a reação imediata."
+        },
+        {
+          "text": "Plasmócitos",
+          "correct": false,
+          "why": "Produzem a IgE, mas não causam os sintomas."
+        },
+        {
+          "text": "Linfócitos",
+          "correct": false,
+          "why": "Os Th2 orientam a resposta, mas não libertam os mediadores dos sintomas."
+        },
+        {
+          "text": "Mastócitos",
+          "correct": true
+        },
+        {
+          "text": "Neutrófilos",
+          "correct": false,
+          "why": "Não têm papel central na hipersensibilidade imediata."
+        }
+      ],
+      "explanation": "Na hipersensibilidade tipo I, a IgE liga-se aos recetores Fcε dos mastócitos. Uma nova exposição ao alergénio faz a ligação cruzada da IgE e a desgranulação imediata do mastócito, com libertação de histamina, leucotrienos e prostaglandinas, que causam espirros, rinorreia e prurido.",
+      "ref": "Exame 2021/22, 1.ª fase, pergunta 3"
+    },
+    {
+      "id": "apa-0127",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/acumulacoes"
+        ],
+        "source": [
+          "exame-2122-1f"
+        ]
+      },
+      "prompt": "Numa anemia hemolítica crónica, qual das seguintes alterações se espera encontrar?",
+      "choices": [
+        {
+          "text": "Hemossiderina nos hepatócitos",
+          "correct": false,
+          "why": "É típica da hemocromatose hereditária, por excesso de absorção de ferro."
+        },
+        {
+          "text": "Hemossiderina nas células de Kupffer",
+          "correct": true
+        },
+        {
+          "text": "Glicogénio nos hepatócitos",
+          "correct": false,
+          "why": "Ocorre na diabetes e nas glicogenoses."
+        },
+        {
+          "text": "Amiloide nos espaços porta",
+          "correct": false,
+          "why": "Não se relaciona com a hemólise."
+        },
+        {
+          "text": "Hemossiderina nos macrófagos alveolares",
+          "correct": false,
+          "why": "Ocorre na congestão pulmonar crónica da insuficiência cardíaca."
+        }
+      ],
+      "explanation": "Na hemólise, os eritrócitos são destruídos pelos macrófagos do baço, da medula e do fígado. O ferro da hemoglobina fica armazenado como hemossiderina nesses macrófagos, como as células de Kupffer. Na hemocromatose primária, pelo contrário, o ferro deposita-se sobretudo nos hepatócitos.",
+      "ref": "Exame 2021/22, 1.ª fase, pergunta 4"
+    },
+    {
+      "id": "apa-0128",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/hipertensao"
+        ],
+        "source": [
+          "exame-2122-1f"
+        ]
+      },
+      "prompt": "Na diabetes *mellitus*, que coloração permite evidenciar o material eosinófilo e hialino da parede das arteríolas?",
+      "choices": [
+        {
+          "text": "PAS e azul de metileno",
+          "correct": false,
+          "why": "O azul de metileno não acrescenta especificidade ao estudo do material hialino."
+        },
+        {
+          "text": "PAS e azul alciano",
+          "correct": false,
+          "why": "O azul alciano cora mucinas ácidas."
+        },
+        {
+          "text": "Vermelho do Congo",
+          "correct": false,
+          "why": "Cora a amiloide."
+        },
+        {
+          "text": "Vermelho do Congo e azul de metileno",
+          "correct": false,
+          "why": "O vermelho do Congo cora a amiloide."
+        },
+        {
+          "text": "PAS e vermelho do Congo",
+          "correct": false,
+          "why": "O material hialino não é amiloide."
+        },
+        {
+          "text": "PAS",
+          "correct": true
+        }
+      ],
+      "explanation": "Na arteriolosclerose hialina, típica da diabetes e da hipertensão, a parede das arteríolas é espessada por material eosinófilo homogéneo, formado por proteínas plasmáticas e membrana basal em excesso. Este material é rico em glicoproteínas e é PAS positivo; não é amiloide.",
+      "ref": "Exame 2021/22, 1.ª fase, pergunta 5"
+    },
+    {
+      "id": "apa-0129",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/enfarte"
+        ],
+        "source": [
+          "exame-2122-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes **NÃO** é uma complicação do enfarte do miocárdio?",
+      "choices": [
+        {
+          "text": "Arritmia",
+          "correct": false,
+          "why": "É a causa mais frequente de morte súbita após o enfarte."
+        },
+        {
+          "text": "Fibrose pulmonar",
+          "correct": true
+        },
+        {
+          "text": "Embolia cerebral",
+          "correct": false,
+          "why": "Pode resultar de um trombo mural no ventrículo esquerdo."
+        },
+        {
+          "text": "Insuficiência valvular aguda",
+          "correct": false,
+          "why": "Pode resultar de disfunção ou rotura de um músculo papilar."
+        },
+        {
+          "text": "Aneurisma ventricular",
+          "correct": false,
+          "why": "É uma complicação tardia de enfartes transmurais extensos."
+        }
+      ],
+      "explanation": "As complicações do enfarte incluem arritmias, insuficiência cardíaca e choque cardiogénico, rotura cardíaca, insuficiência mitral aguda, pericardite, trombo mural com embolia e aneurisma ventricular. A fibrose pulmonar não é uma consequência do enfarte.",
+      "ref": "Exame 2021/22, 1.ª fase, pergunta 6"
+    },
+    {
+      "id": "apa-0130",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cronica"
+        ],
+        "source": [
+          "exame-2122-1f"
+        ]
+      },
+      "case": "Um homem trabalha numa central nuclear. Desde há 5 anos tem dificuldade respiratória após o exercício físico. A biópsia pulmonar mostra granulomas sem necrose.",
+      "prompt": "Qual é o agente mais provavelmente implicado?",
+      "choices": [
+        {
+          "text": "Ferro",
+          "correct": false,
+          "why": "A siderose é pouco fibrogénica e não forma granulomas."
+        },
+        {
+          "text": "Amianto",
+          "correct": false,
+          "why": "Causa fibrose intersticial, placas pleurais e mesotelioma, sem granulomas."
+        },
+        {
+          "text": "Sílica",
+          "correct": false,
+          "why": "Forma nódulos silicóticos de colagénio hialinizado, não granulomas epitelioides."
+        },
+        {
+          "text": "Berílio",
+          "correct": true
+        },
+        {
+          "text": "Urânio",
+          "correct": false,
+          "why": "Associa-se sobretudo ao carcinoma do pulmão (radão)."
+        }
+      ],
+      "explanation": "O berílio, usado nas indústrias aeroespacial e nuclear, causa uma hipersensibilidade tipo IV. Formam-se granulomas não necrotizantes semelhantes aos da sarcoidose, com fibrose pulmonar progressiva. A beriliose também aumenta o risco de carcinoma do pulmão.",
+      "ref": "Exame 2021/22, 1.ª fase, pergunta 7"
+    },
+    {
+      "id": "apa-0131",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/embolia"
+        ],
+        "source": [
+          "exame-2122-1f"
+        ]
+      },
+      "case": "Uma mulher passou 10 dias nos Açores, onde praticou mergulho. Durante o voo de regresso começou a sentir dor no ombro e no joelho e, depois, dificuldade respiratória. À chegada não sentia os membros inferiores e não os conseguia mexer. Morreu por insuficiência respiratória aguda.",
+      "prompt": "O que poderia ter evitado este desfecho?",
+      "choices": [
+        {
+          "text": "Adiar o voo em 48 horas",
+          "correct": true
+        },
+        {
+          "text": "Andar pelo avião durante a maior parte da viagem",
+          "correct": false,
+          "why": "Previne a trombose venosa, não a embolia gasosa."
+        },
+        {
+          "text": "Tomar aspirina diariamente na semana anterior à viagem",
+          "correct": false,
+          "why": "Não impede a formação de bolhas de azoto."
+        },
+        {
+          "text": "Não fazer higiene dentária no mês anterior",
+          "correct": false,
+          "why": "Não tem relação com o quadro."
+        },
+        {
+          "text": "Usar repelente de insetos",
+          "correct": false,
+          "why": "Não tem relação com o quadro."
+        }
+      ],
+      "explanation": "No mergulho, o azoto dissolve-se nos tecidos sob pressão elevada. Uma descida rápida da pressão, como num voo pouco depois de mergulhar, faz o azoto formar bolhas nos tecidos e nos vasos (doença de descompressão): dores articulares, dificuldade respiratória e lesão medular. Esperar pelo menos 24–48 horas antes de voar permite eliminar o azoto.",
+      "reasoning": "Mergulho → azoto dissolvido → ↓ pressão no avião → bolhas de gás → dores articulares, embolia gasosa pulmonar e medular → morte",
+      "ref": "Exame 2021/22, 1.ª fase, pergunta 8"
+    },
+    {
+      "id": "apa-0132",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/metastizacao"
+        ],
+        "source": [
+          "exame-2122-1f"
+        ]
+      },
+      "prompt": "Qual dos seguintes **NÃO** está envolvido na invasão dos tecidos adjacentes por um tumor?",
+      "choices": [
+        {
+          "text": "E-caderina",
+          "correct": false,
+          "why": "A sua perda diminui a adesão intercelular e facilita a invasão."
+        },
+        {
+          "text": "Colagénio IV",
+          "correct": false,
+          "why": "É o componente da membrana basal degradado na invasão."
+        },
+        {
+          "text": "Fator XII",
+          "correct": true
+        },
+        {
+          "text": "Catepsina D",
+          "correct": false,
+          "why": "É uma protease que degrada a matriz extracelular."
+        },
+        {
+          "text": "Laminina",
+          "correct": false,
+          "why": "As células tumorais aderem à laminina da membrana basal."
+        }
+      ],
+      "explanation": "A invasão segue quatro passos: perda da adesão intercelular (E-caderina), degradação da membrana basal e da matriz (metaloproteinases, catepsina D), adesão a novos componentes da matriz (laminina, fibronectina) e migração. O fator XII pertence à cascata da coagulação.",
+      "ref": "Exame 2021/22, 1.ª fase, pergunta 9"
+    },
+    {
+      "id": "apa-0133",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/genes"
+        ],
+        "source": [
+          "exame-2122-1f"
+        ]
+      },
+      "prompt": "Que gene, mutado no melanoma maligno, é um alvo terapêutico com boa resposta?",
+      "choices": [
+        {
+          "text": "NRAS",
+          "correct": false,
+          "why": "Está mutado em cerca de 20% dos melanomas, mas não há inibidores diretos eficazes."
+        },
+        {
+          "text": "c-KIT",
+          "correct": false,
+          "why": "Está mutado sobretudo em melanomas acrais e mucosos, uma minoria."
+        },
+        {
+          "text": "MSH2",
+          "correct": false,
+          "why": "É um gene de reparação do DNA, associado ao síndrome de Lynch."
+        },
+        {
+          "text": "BRAF",
+          "correct": true
+        },
+        {
+          "text": "MEK",
+          "correct": false,
+          "why": "É um alvo terapêutico a jusante, mas não é o gene mutado."
+        }
+      ],
+      "explanation": "Cerca de metade dos melanomas tem a mutação BRAF V600E, que ativa constitutivamente a via MAPK. Os inibidores do BRAF (vemurafenib, dabrafenib), em combinação com inibidores do MEK, dão boas respostas nestes doentes.",
+      "ref": "Exame 2021/22, 1.ª fase, pergunta 10"
+    },
+    {
+      "id": "apa-0134",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/enfarte"
+        ],
+        "source": [
+          "exame-2122-1f"
+        ]
+      },
+      "prompt": "Em que período após um enfarte do miocárdio há mais macrófagos a fagocitar o miocárdio necrosado?",
+      "choices": [
+        {
+          "text": "3 a 7 dias",
+          "correct": true
+        },
+        {
+          "text": "8 a 10 dias",
+          "correct": false,
+          "why": "Nesta fase predomina já o tecido de granulação."
+        },
+        {
+          "text": "Mais de 2 semanas",
+          "correct": false,
+          "why": "Nesta fase há deposição de colagénio e cicatriz."
+        },
+        {
+          "text": "10 a 14 dias",
+          "correct": false,
+          "why": "Nesta fase há tecido de granulação bem formado."
+        },
+        {
+          "text": "Primeiras 48 horas",
+          "correct": false,
+          "why": "Nesta fase predominam os neutrófilos."
+        }
+      ],
+      "explanation": "Após o enfarte, os neutrófilos chegam nas primeiras 24–72 horas. Entre o 3.º e o 7.º dia, os macrófagos fagocitam os miócitos necrosados nos bordos do enfarte. A partir do 7.º–10.º dia surge tecido de granulação, e às 2–8 semanas a cicatriz.",
+      "ref": "Exame 2021/22, 1.ª fase, pergunta 11"
+    },
+    {
+      "id": "apa-0135",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/calcificacao"
+        ],
+        "source": [
+          "exame-2122-1f"
+        ]
+      },
+      "case": "Uma mulher caiu numa aula de pilates, sem lesões traumáticas. Tinha calcificações nas paredes das artérias do plexo periuterino.",
+      "prompt": "Que alteração é esta?",
+      "choices": [
+        {
+          "text": "Traumatismo",
+          "correct": false,
+          "why": "Não houve lesões traumáticas, e o traumatismo não calcifica artérias."
+        },
+        {
+          "text": "Calcificação distrófica",
+          "correct": false,
+          "why": "É um termo genérico; esta entidade tem um nome próprio."
+        },
+        {
+          "text": "Calcificação metastática",
+          "correct": false,
+          "why": "Exige hipercalcemia e atinge vários tecidos normais."
+        },
+        {
+          "text": "Calcificação de Mönckeberg",
+          "correct": true
+        },
+        {
+          "text": "Aterosclerose",
+          "correct": false,
+          "why": "Atinge a íntima, com placas de lípidos, não a média."
+        }
+      ],
+      "explanation": "A esclerose de Mönckeberg é uma calcificação da túnica média de artérias musculares de médio calibre, sobretudo depois dos 50 anos. Atinge com frequência as artérias pélvicas e dos membros. Não reduz o lúmen e tem pouco significado clínico, ao contrário da aterosclerose, que é uma doença da íntima.",
+      "ref": "Exame 2021/22, 1.ª fase, pergunta 12"
+    },
+    {
+      "id": "apa-0136",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exame-2122-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes afirmações sobre a menopausa é correta?",
+      "choices": [
+        {
+          "text": "O aumento dos androgénios promove a hiperplasia do endométrio",
+          "correct": false,
+          "why": "Na menopausa não há estímulo para hiperplasia."
+        },
+        {
+          "text": "A diminuição da estimulação endócrina promove a hiperplasia do endométrio e da mama",
+          "correct": false,
+          "why": "A perda de estímulo causa atrofia, não hiperplasia."
+        },
+        {
+          "text": "O aumento da estimulação endócrina promove a hiperplasia do endométrio e da mama",
+          "correct": false,
+          "why": "Na menopausa, a estimulação estrogénica diminui."
+        },
+        {
+          "text": "A diminuição da estimulação endócrina promove a atrofia do aparelho reprodutor e da mama",
+          "correct": true
+        },
+        {
+          "text": "O aumento da estimulação endócrina promove a hiperplasia fisiológica do endométrio",
+          "correct": false,
+          "why": "Descreve o ciclo menstrual, não a menopausa."
+        }
+      ],
+      "explanation": "Com a falência ovárica na menopausa, os estrogénios e a progesterona diminuem. Os tecidos dependentes deles (endométrio, vagina, mama) perdem o estímulo trófico e atrofiam. É um exemplo de atrofia fisiológica por perda de estimulação endócrina.",
+      "ref": "Exame 2021/22, 1.ª fase, pergunta 13"
+    },
+    {
+      "id": "apa-0137",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/acumulacoes"
+        ],
+        "source": [
+          "exame-2122-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes afirmações sobre a diabetes *mellitus* tipo 2 é mais correta?",
+      "choices": [
+        {
+          "text": "Resulta de uma reação autoimune dos linfócitos T",
+          "correct": false,
+          "why": "Descreve a diabetes tipo 1."
+        },
+        {
+          "text": "Há uma diminuição marcada do número de ilhéus",
+          "correct": false,
+          "why": "É característica da diabetes tipo 1."
+        },
+        {
+          "text": "Há deposição de amiloide nos ilhéus, junto às células beta",
+          "correct": true
+        },
+        {
+          "text": "Há insulite nos ilhéus de Langerhans",
+          "correct": false,
+          "why": "É a lesão inicial da diabetes tipo 1."
+        },
+        {
+          "text": "Associa-se a alterações genéticas do HLA",
+          "correct": false,
+          "why": "É a associação genética característica da diabetes tipo 1."
+        }
+      ],
+      "explanation": "Na diabetes tipo 2, a lesão mais característica dos ilhéus é a deposição de amiloide, derivada da amilina (IAPP), entre as células endócrinas. A insulite, a perda marcada de ilhéus e a associação ao HLA caracterizam a diabetes tipo 1, autoimune.",
+      "ref": "Exame 2021/22, 1.ª fase, pergunta 15"
+    },
+    {
+      "id": "apa-0138",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/carcinogenese"
+        ],
+        "source": [
+          "exame-2122-1f"
+        ]
+      },
+      "case": "Uma mulher tem uma lesão intraepitelial de alto grau do exocolo.",
+      "prompt": "Qual é o mecanismo oncogénico do vírus responsável?",
+      "choices": [
+        {
+          "text": "Ativação da p21",
+          "correct": false,
+          "why": "A p21 é um inibidor do ciclo; a sua ativação travaria a proliferação."
+        },
+        {
+          "text": "Inibição da p53 e da RB",
+          "correct": true
+        },
+        {
+          "text": "Inibição da telomerase",
+          "correct": false,
+          "why": "O HPV ativa a telomerase (E6), não a inibe."
+        },
+        {
+          "text": "Inibição da CDK4 e da ciclina D",
+          "correct": false,
+          "why": "Travaria o ciclo celular."
+        },
+        {
+          "text": "Ativação do RAS",
+          "correct": false,
+          "why": "Não é o mecanismo do HPV."
+        }
+      ],
+      "explanation": "Nas lesões de alto grau, o DNA do HPV de alto risco integra-se no genoma da célula. As oncoproteínas E6 e E7 passam a ser muito expressas: a E6 promove a degradação da p53 e a E7 liga-se à RB e liberta o E2F, o que leva a proliferação descontrolada e instabilidade genómica.",
+      "ref": "Exame 2021/22, 1.ª fase, pergunta 16"
+    },
+    {
+      "id": "apa-0139",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/necrose",
+          "inflamacao/cronica"
+        ],
+        "source": [
+          "exame-2122-1f"
+        ]
+      },
+      "case": "Um homem natural da Índia chega a Portugal com dispneia. Tem lesões pulmonares cavitadas e a pesquisa de bacilos álcool-ácido resistentes é positiva.",
+      "prompt": "Que tipo de necrose é mais provável encontrar?",
+      "choices": [
+        {
+          "text": "Necrose fibrinoide",
+          "correct": false,
+          "why": "Ocorre na parede dos vasos, em vasculites e na hipertensão maligna."
+        },
+        {
+          "text": "Necrose de liquefação",
+          "correct": false,
+          "why": "É típica das infeções piogénicas e do enfarte cerebral."
+        },
+        {
+          "text": "Necrose gorda (esteatonecrose)",
+          "correct": false,
+          "why": "Ocorre no pâncreas e no tecido adiposo."
+        },
+        {
+          "text": "Necrose de coagulação",
+          "correct": false,
+          "why": "É típica do enfarte de órgãos sólidos."
+        },
+        {
+          "text": "Abcesso",
+          "correct": false,
+          "why": "É uma coleção de pus por infeção piogénica."
+        },
+        {
+          "text": "Necrose caseosa",
+          "correct": true
+        }
+      ],
+      "explanation": "A tuberculose forma granulomas com necrose caseosa central, de aspeto friável, branco-amarelado e semelhante a queijo. Na tuberculose de reativação, a necrose caseosa pode drenar para um brônquio e deixar cavidades.",
+      "ref": "Exame 2021/22, 1.ª fase, pergunta 17"
+    },
+    {
+      "id": "apa-0140",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cronica"
+        ],
+        "source": [
+          "exame-2122-1f"
+        ]
+      },
+      "case": "Um homem tem dispneia. Há zonas fibróticas e calcificadas no lobo superior direito e uma adenopatia hilar.",
+      "prompt": "Qual das seguintes alterações também poderia apresentar?",
+      "choices": [
+        {
+          "text": "Cicatriz no ápex do pulmão",
+          "correct": true
+        },
+        {
+          "text": "Carcinoma pavimentocelular",
+          "correct": false,
+          "why": "Não decorre das alterações descritas."
+        },
+        {
+          "text": "Placas pleurais",
+          "correct": false,
+          "why": "São típicas da exposição ao amianto."
+        },
+        {
+          "text": "Placas diafragmáticas",
+          "correct": false,
+          "why": "São também típicas da exposição ao amianto."
+        },
+        {
+          "text": "Placas hilares",
+          "correct": false,
+          "why": "Não é uma lesão reconhecida."
+        }
+      ],
+      "explanation": "Focos fibróticos e calcificados no lobo superior com adenopatia hilar calcificada sugerem tuberculose curada (complexo de Ghon calcificado ou foco de reativação). Estas lesões cicatrizam com fibrose apical, frequentemente com calcificação distrófica.",
+      "ref": "Exame 2021/22, 1.ª fase, pergunta 18"
+    },
+    {
+      "id": "apa-0141",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/acumulacoes"
+        ],
+        "source": [
+          "exame-2122-1f"
+        ]
+      },
+      "case": "Um homem recorre à urgência com dor, edema e rubor do primeiro dedo do pé, com início no próprio dia.",
+      "prompt": "Qual das seguintes afirmações é mais correta?",
+      "choices": [
+        {
+          "text": "60% das pessoas com hiperuricemia têm gota",
+          "correct": false,
+          "why": "Só uma pequena minoria (cerca de 10%) dos hiperuricémicos desenvolve gota."
+        },
+        {
+          "text": "O síndrome de Lesch-Nyhan é uma forma primária da doença",
+          "correct": false,
+          "why": "É uma forma secundária, por défice completo de HGPRT."
+        },
+        {
+          "text": "Há dissolução de cristais de urato nas articulações",
+          "correct": false,
+          "why": "Há precipitação de cristais de urato monossódico."
+        },
+        {
+          "text": "Na biópsia observam-se células gigantes multinucleadas",
+          "correct": true
+        },
+        {
+          "text": "O ácido úrico é quase todo reabsorvido na ansa de Henle",
+          "correct": false,
+          "why": "É reabsorvido sobretudo no túbulo proximal."
+        }
+      ],
+      "explanation": "Na gota, os cristais de urato monossódico precipitam nas articulações e desencadeiam inflamação aguda, com ativação do inflamassoma e libertação de IL-1. Os cristais são rodeados por macrófagos e células gigantes multinucleadas de corpo estranho, sobretudo nos tofos.",
+      "ref": "Exame 2021/22, 1.ª fase, pergunta 19"
+    },
+    {
+      "id": "apa-0142",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/trombose",
+          "neoplasias/paraneoplasicos"
+        ],
+        "source": [
+          "exame-2122-1f"
+        ]
+      },
+      "case": "Uma mulher teve vários episódios de tromboembolia pulmonar nos últimos 3 meses.",
+      "prompt": "Qual das seguintes situações pode ter contribuído?",
+      "choices": [
+        {
+          "text": "Adenocarcinoma do pâncreas",
+          "correct": true
+        },
+        {
+          "text": "Diabetes *mellitus*",
+          "correct": false,
+          "why": "Associa-se a aterosclerose, não a tromboembolia venosa recorrente."
+        },
+        {
+          "text": "Hipercolesterolemia familiar",
+          "correct": false,
+          "why": "Causa aterosclerose precoce, não trombose venosa."
+        },
+        {
+          "text": "Hipertensão arterial",
+          "correct": false,
+          "why": "Não é um estado de hipercoagulabilidade."
+        },
+        {
+          "text": "Anemia ferropénica",
+          "correct": false,
+          "why": "Não é causa de tromboembolia recorrente."
+        }
+      ],
+      "explanation": "Os carcinomas, sobretudo o adenocarcinoma do pâncreas e do pulmão, produzem fatores pró-coagulantes (fator tecidual, mucinas). Causam hipercoagulabilidade e tromboses venosas recorrentes e migratórias (síndrome de Trousseau). Uma tromboembolia recorrente sem causa óbvia deve levar a procurar uma neoplasia oculta.",
+      "ref": "Exame 2021/22, 1.ª fase, pergunta 20"
+    },
+    {
+      "id": "apa-0143",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cronica"
+        ],
+        "source": [
+          "exame-2122-1f"
+        ]
+      },
+      "case": "Uma mulher com uma carga tabágica de 75 unidades-maço-ano perdeu peso e tem dispneia.",
+      "prompt": "Qual é o mecanismo que pode explicar a dispneia?",
+      "choices": [
+        {
+          "text": "Aumento da alfa-1-antitripsina",
+          "correct": false,
+          "why": "Protegeria contra o enfisema; é o seu défice que causa a doença."
+        },
+        {
+          "text": "Aumento da catepsina D",
+          "correct": false,
+          "why": "Não é o mecanismo principal do enfisema."
+        },
+        {
+          "text": "Aumento da elastase",
+          "correct": true
+        },
+        {
+          "text": "Diminuição das metaloproteinases da matriz",
+          "correct": false,
+          "why": "No enfisema há aumento, não diminuição, da atividade proteolítica."
+        },
+        {
+          "text": "Diminuição da elastase",
+          "correct": false,
+          "why": "A elastase está aumentada nos fumadores."
+        }
+      ],
+      "explanation": "O fumo do tabaco recruta neutrófilos e macrófagos para os pulmões, que libertam elastase e metaloproteinases, e oxida e inativa a alfa-1-antitripsina. O desequilíbrio protease–antiprotease destrói as fibras elásticas das paredes alveolares e causa o enfisema.",
+      "reasoning": "Tabaco → neutrófilos e macrófagos → ↑ elastase e ↓ antiproteases → destruição das paredes alveolares → enfisema → dispneia",
+      "ref": "Exame 2021/22, 1.ª fase, pergunta 21"
+    },
+    {
+      "id": "apa-0144",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/genes"
+        ],
+        "source": [
+          "exame-2122-1f"
+        ]
+      },
+      "case": "Uma mulher de 68 anos tem um carcinoma do cólon com perda de MLH1 e PMS2.",
+      "prompt": "Qual das seguintes afirmações é **INCORRETA**?",
+      "choices": [
+        {
+          "text": "Esta neoplasia tem melhor prognóstico do que uma neoplasia com estabilidade de microssatélites",
+          "correct": false,
+          "why": "Verdadeira: os tumores com instabilidade de microssatélites têm, em geral, melhor prognóstico."
+        },
+        {
+          "text": "A alteração foi detetada por imuno-histoquímica",
+          "correct": false,
+          "why": "Verdadeira: a perda de expressão das proteínas de reparação vê-se por imuno-histoquímica."
+        },
+        {
+          "text": "Tem fenótipo mucinoso e infiltrado linfocítico peritumoral",
+          "correct": false,
+          "why": "Verdadeira: é o fenótipo típico dos tumores com instabilidade de microssatélites."
+        },
+        {
+          "text": "Deve ser feita a pesquisa da mutação BRAF e da metilação do MLH1",
+          "correct": false,
+          "why": "Verdadeira: permite distinguir os casos esporádicos do síndrome de Lynch."
+        },
+        {
+          "text": "A doente tem provavelmente um síndrome de Lynch",
+          "correct": true
+        }
+      ],
+      "explanation": "A perda conjunta de MLH1 e PMS2 numa doente idosa deve-se, na maioria dos casos, à hipermetilação esporádica do promotor do MLH1, muitas vezes com mutação BRAF V600E. O síndrome de Lynch é menos provável nesta idade e só se confirma por estudo germinativo, depois de excluídas a metilação e a mutação BRAF.",
+      "ref": "Exame 2021/22, 1.ª fase, pergunta 22"
+    },
+    {
+      "id": "apa-0145",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/genes"
+        ],
+        "source": [
+          "exame-2122-1f"
+        ]
+      },
+      "prompt": "Qual dos seguintes genes supressores tumorais está envolvido na reparação do DNA?",
+      "choices": [
+        {
+          "text": "IDH",
+          "correct": false,
+          "why": "As suas mutações produzem o oncometabolito 2-hidroxiglutarato."
+        },
+        {
+          "text": "CDH1",
+          "correct": false,
+          "why": "Codifica a E-caderina, uma molécula de adesão."
+        },
+        {
+          "text": "RET",
+          "correct": false,
+          "why": "É um proto-oncogene (recetor tirosina-cinase)."
+        },
+        {
+          "text": "ERBB1",
+          "correct": false,
+          "why": "Codifica o EGFR, um recetor de fatores de crescimento."
+        },
+        {
+          "text": "MSH2",
+          "correct": true
+        }
+      ],
+      "explanation": "O MSH2 faz parte do sistema de reparação de erros de emparelhamento (*mismatch repair*), com o MLH1, o MSH6 e o PMS2. A perda de função destes genes causa instabilidade de microssatélites e, quando a mutação é germinativa, o síndrome de Lynch.",
+      "ref": "Exame 2021/22, 1.ª fase, pergunta 23"
+    },
+    {
+      "id": "apa-0146",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/apoptose"
+        ],
+        "source": [
+          "exame-2122-1f"
+        ]
+      },
+      "case": "Uma mulher na menopausa tem hemorragia uterina.",
+      "prompt": "Qual é o mecanismo associado à atrofia do endométrio?",
+      "choices": [
+        {
+          "text": "Necrose de coagulação",
+          "correct": false,
+          "why": "Ocorre na isquemia, com inflamação."
+        },
+        {
+          "text": "Apoptose",
+          "correct": true
+        },
+        {
+          "text": "Piroptose",
+          "correct": false,
+          "why": "É uma morte inflamatória desencadeada por microrganismos."
+        },
+        {
+          "text": "Necrose fibrinoide",
+          "correct": false,
+          "why": "Ocorre na parede dos vasos."
+        },
+        {
+          "text": "Necroptose",
+          "correct": false,
+          "why": "É uma necrose programada, inflamatória, independente de caspases."
+        }
+      ],
+      "explanation": "A privação hormonal na menopausa elimina o estímulo de sobrevivência das células endometriais. Estas morrem por apoptose, sem inflamação, e o endométrio atrofia. A apoptose por perda de hormonas ou fatores de crescimento é um exemplo de apoptose fisiológica.",
+      "ref": "Exame 2021/22, 1.ª fase, pergunta 24"
+    },
+    {
+      "id": "apa-0147",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exame-2122-1f"
+        ]
+      },
+      "case": "Uma mulher teve de imobilizar a perna durante algum tempo e verificou uma diminuição do perímetro da coxa.",
+      "prompt": "Qual é a substância mais importante para explicar esta alteração?",
+      "choices": [
+        {
+          "text": "Caspases",
+          "correct": false,
+          "why": "Executam a apoptose; a atrofia não depende da morte celular."
+        },
+        {
+          "text": "Ubiquitina",
+          "correct": true
+        },
+        {
+          "text": "DNases",
+          "correct": false,
+          "why": "Degradam o DNA na morte celular."
+        },
+        {
+          "text": "Inibidores das metaloproteinases",
+          "correct": false,
+          "why": "Regulam a degradação da matriz extracelular."
+        },
+        {
+          "text": "Colagenase",
+          "correct": false,
+          "why": "Degrada o colagénio da matriz, não as proteínas musculares."
+        }
+      ],
+      "explanation": "Na atrofia por desuso, há menos síntese proteica e mais degradação. As proteínas do citoesqueleto e as proteínas contráteis são marcadas com ubiquitina por ubiquitina-ligases (como a atrogina-1) e degradadas no proteassoma. A autofagia contribui também.",
+      "ref": "Exame 2021/22, 1.ª fase, pergunta 25"
+    },
+    {
+      "id": "apa-0148",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/apoptose"
+        ],
+        "source": [
+          "exame-2122-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes afirmações sobre a morte celular é correta?",
+      "choices": [
+        {
+          "text": "A apoptose só é fisiológica nos tecidos embrionários",
+          "correct": false,
+          "why": "Também é fisiológica no adulto: involução hormonal, renovação de epitélios, seleção de linfócitos."
+        },
+        {
+          "text": "Na ferroptose há rotura das cristas e da membrana mitocondrial interna",
+          "correct": false,
+          "why": "Na ferroptose, as mitocôndrias ficam pequenas, com cristas reduzidas e rotura da membrana externa."
+        },
+        {
+          "text": "A necroptose caracteriza-se pela depleção de ATP e pode ser fisiológica",
+          "correct": true
+        },
+        {
+          "text": "A piroptose é uma forma de apoptose com ativação da IL-6",
+          "correct": false,
+          "why": "É uma morte inflamatória com ativação da IL-1β."
+        },
+        {
+          "text": "O inflamassoma é um recetor membranar envolvido na piroptose",
+          "correct": false,
+          "why": "É um complexo proteico citoplasmático."
+        }
+      ],
+      "explanation": "A necroptose tem a morfologia da necrose (depleção de ATP, tumefação e rotura da membrana), mas é regulada pela RIPK1, RIPK3 e MLKL. Pode ser fisiológica, por exemplo na formação da placa de crescimento dos ossos. O inflamassoma é um sensor citosólico que ativa a caspase-1.",
+      "ref": "Exame 2021/22, 1.ª fase, pergunta 26"
+    },
+    {
+      "id": "apa-0149",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/metastizacao"
+        ],
+        "source": [
+          "exame-2122-1f"
+        ]
+      },
+      "case": "Uma mulher idosa embateu numa cadeira. A radiografia mostrou uma fratura da tíbia e lesões líticas nas vértebras.",
+      "prompt": "Qual é o principal fator de risco para estas alterações?",
+      "choices": [
+        {
+          "text": "Metastização de neoplasias",
+          "correct": true
+        },
+        {
+          "text": "Ingestão excessiva de cálcio",
+          "correct": false,
+          "why": "Não causa lesões líticas nem fraturas."
+        },
+        {
+          "text": "Exposição prolongada a estrogénios",
+          "correct": false,
+          "why": "Os estrogénios protegem o osso; não causam lesões líticas focais."
+        },
+        {
+          "text": "Aumento do IMC",
+          "correct": false,
+          "why": "O excesso de peso protege contra a osteoporose."
+        },
+        {
+          "text": "Prática de exercício isotónico",
+          "correct": false,
+          "why": "O exercício aumenta a massa óssea."
+        }
+      ],
+      "explanation": "Uma fratura por traumatismo mínimo com lesões líticas vertebrais num idoso sugere metástases ósseas (ou mieloma). As metástases líticas são frequentes nos carcinomas do pulmão, do rim e da tiroide, e o esqueleto axial é muito atingido por causa do plexo venoso vertebral.",
+      "ref": "Exame 2021/22, 1.ª fase, pergunta 27"
+    },
+    {
+      "id": "apa-0150",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exame-2122-1f"
+        ]
+      },
+      "case": "Um doente tem dor e tumefação da região mandibular durante as refeições, que melhoram depois de comer. É diagnosticada uma sialolitíase.",
+      "prompt": "O que acontece na glândula salivar?",
+      "choices": [
+        {
+          "text": "Atrofia por obstrução do ducto",
+          "correct": true
+        },
+        {
+          "text": "Hiperplasia por estímulo hormonal",
+          "correct": false,
+          "why": "Não há estímulo hormonal envolvido."
+        },
+        {
+          "text": "Hipertrofia por pressão local",
+          "correct": false,
+          "why": "A pressão e a obstrução causam perda, não aumento, do parênquima."
+        },
+        {
+          "text": "Hiperplasia por aumento da carga funcional",
+          "correct": false,
+          "why": "A obstrução impede a função secretora."
+        },
+        {
+          "text": "Atrofia por isquemia",
+          "correct": false,
+          "why": "O mecanismo é a obstrução ductal, não a diminuição da irrigação."
+        }
+      ],
+      "explanation": "O cálculo obstrui o ducto excretor: a saliva acumula-se, a pressão aumenta e o parênquima acinar atrofia, com fibrose e inflamação crónica. A dor aparece durante as refeições porque a secreção é estimulada e não consegue drenar.",
+      "ref": "Exame 2021/22, 1.ª fase, pergunta 29"
+    },
+    {
+      "id": "apa-0151",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exame-2122-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes alterações ocorre na hipertrofia do miocárdio?",
+      "choices": [
+        {
+          "text": "Aumento da expressão de isoformas de miosina fetais",
+          "correct": true
+        },
+        {
+          "text": "Na sobrecarga de pressão, os novos sarcómeros depositam-se em série, com aumento do maior eixo",
+          "correct": false,
+          "why": "Na sobrecarga de pressão, os sarcómeros depositam-se em paralelo (hipertrofia concêntrica)."
+        },
+        {
+          "text": "Na sobrecarga de volume, os novos sarcómeros depositam-se em paralelo",
+          "correct": false,
+          "why": "Na sobrecarga de volume, depositam-se em série (hipertrofia excêntrica)."
+        },
+        {
+          "text": "Com cavidades dilatadas, a espessura das paredes reflete a hipertrofia melhor do que o peso do coração",
+          "correct": false,
+          "why": "Com dilatação, a parede pode ter espessura normal; o peso do coração é o melhor indicador."
+        },
+        {
+          "text": "Os miócitos aumentam em número por divisão",
+          "correct": false,
+          "why": "Os miócitos cardíacos são células permanentes e não se dividem."
+        }
+      ],
+      "explanation": "Na hipertrofia patológica, os miócitos reativam genes fetais, como a cadeia pesada β da miosina e o peptídeo natriurético auricular. Na sobrecarga de pressão, os sarcómeros acrescentam-se em paralelo e a parede espessa; na sobrecarga de volume, acrescentam-se em série e a cavidade dilata.",
+      "ref": "Exame 2021/22, 1.ª fase, pergunta 30 (e 40)"
+    },
+    {
+      "id": "apa-0152",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/mecanismos"
+        ],
+        "source": [
+          "exame-2122-1f"
+        ]
+      },
+      "prompt": "Na acumulação de proteínas mal enroladas (*misfolding*) no retículo endoplasmático, o que acontece?",
+      "choices": [
+        {
+          "text": "Aumento da síntese proteica",
+          "correct": false,
+          "why": "A resposta às proteínas mal enroladas diminui a tradução."
+        },
+        {
+          "text": "Diminuição da degradação de proteínas",
+          "correct": false,
+          "why": "A degradação associada ao retículo aumenta."
+        },
+        {
+          "text": "Diminuição da atividade do proteassoma",
+          "correct": false,
+          "why": "O proteassoma é usado para eliminar as proteínas anómalas."
+        },
+        {
+          "text": "Aumento da fosforilação oxidativa",
+          "correct": false,
+          "why": "Não é a resposta ao stress do retículo."
+        },
+        {
+          "text": "Ativação de caspases",
+          "correct": true
+        }
+      ],
+      "explanation": "O stress do retículo desencadeia a resposta às proteínas mal enroladas: diminui a tradução, aumenta as chaperonas e a degradação pelo proteassoma. Se a acumulação persistir, ativam-se as caspases e a célula morre por apoptose, como acontece em várias doenças neurodegenerativas.",
+      "ref": "Exame 2021/22, 1.ª fase, pergunta 31"
+    },
+    {
+      "id": "apa-0153",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/mecanismos"
+        ],
+        "source": [
+          "exame-2122-1f"
+        ]
+      },
+      "case": "A obstrução da artéria renal levou a alteração hidrópica das células do túbulo contornado proximal.",
+      "prompt": "Qual é a causa desta alteração?",
+      "choices": [
+        {
+          "text": "Aumento da reabsorção de proteínas",
+          "correct": false,
+          "why": "Causaria gotículas hialinas, não tumefação hidrópica."
+        },
+        {
+          "text": "Aumento da concentração de sódio nas células",
+          "correct": true
+        },
+        {
+          "text": "Aumento da atividade endocítica",
+          "correct": false,
+          "why": "Não é o mecanismo da tumefação."
+        },
+        {
+          "text": "Aumento da atividade fagocítica",
+          "correct": false,
+          "why": "As células tubulares não são fagócitos."
+        },
+        {
+          "text": "Aumento da produção de ácidos gordos",
+          "correct": false,
+          "why": "Causaria esteatose."
+        }
+      ],
+      "explanation": "A isquemia reduz o ATP, e a bomba de Na⁺/K⁺ deixa de funcionar. O sódio acumula-se dentro da célula e arrasta água por osmose, o que causa a tumefação hidrópica. É a primeira alteração da lesão celular reversível.",
+      "reasoning": "Isquemia → ↓ ATP → falência da Na⁺/K⁺-ATPase → ↑ Na⁺ intracelular → entrada de água → tumefação hidrópica",
+      "ref": "Exame 2021/22, 1.ª fase, pergunta 32"
+    },
+    {
+      "id": "apa-0154",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/hipertensao"
+        ],
+        "source": [
+          "exame-2122-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes alterações é **MENOS** provável no rim de um doente diabético?",
+      "choices": [
+        {
+          "text": "Nódulos de Kimmelstiel-Wilson",
+          "correct": false,
+          "why": "São a lesão característica da nefropatia diabética."
+        },
+        {
+          "text": "Necrose das papilas renais",
+          "correct": false,
+          "why": "É mais frequente nos diabéticos, sobretudo com pielonefrite."
+        },
+        {
+          "text": "Espessamento hialino da membrana basal",
+          "correct": false,
+          "why": "É a alteração mais precoce da nefropatia diabética."
+        },
+        {
+          "text": "Hipertensão maligna com arteriolite hiperplásica",
+          "correct": true
+        },
+        {
+          "text": "Rim de menores dimensões com cicatrizes na superfície",
+          "correct": false,
+          "why": "A nefrosclerose e a pielonefrite crónica causam rins pequenos e cicatriciais."
+        }
+      ],
+      "explanation": "O rim diabético tem espessamento da membrana basal, glomerulosclerose difusa e nodular (Kimmelstiel-Wilson), arteriolosclerose hialina, pielonefrite e necrose papilar. A arteriolosclerose hiperplásica (em «casca de cebola») é característica da hipertensão maligna, não da diabetes.",
+      "ref": "Exame 2021/22, 1.ª fase, pergunta 33"
+    },
+    {
+      "id": "apa-0155",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/padroes"
+        ],
+        "source": [
+          "exame-2122-1f"
+        ]
+      },
+      "case": "Um doente tem dispneia de instalação súbita. A radiografia do tórax mostra uma opacidade contínua no lobo inferior direito.",
+      "prompt": "Qual das seguintes alterações é mais provável?",
+      "choices": [
+        {
+          "text": "Abcesso pulmonar",
+          "correct": false,
+          "why": "Seria uma cavidade com nível hidroaéreo."
+        },
+        {
+          "text": "Broncopneumonia multifocal",
+          "correct": false,
+          "why": "Daria opacidades em focos, não uma opacidade lobar contínua."
+        },
+        {
+          "text": "Hepatização vermelha de uma pneumonia lobar",
+          "correct": true
+        },
+        {
+          "text": "Inflamação granulomatosa crónica não necrotizante",
+          "correct": false,
+          "why": "Não causa quadro agudo nem consolidação lobar."
+        },
+        {
+          "text": "Inflamação granulomatosa crónica necrotizante",
+          "correct": false,
+          "why": "Seria a tuberculose, de evolução arrastada."
+        }
+      ],
+      "explanation": "Uma opacidade contínua que ocupa um lobo corresponde a consolidação lobar. A pneumonia lobar evolui em congestão, hepatização vermelha (alvéolos com neutrófilos, eritrócitos e fibrina), hepatização cinzenta e resolução. O início súbito corresponde às fases precoces.",
+      "ref": "Exame 2021/22, 1.ª fase, pergunta 34"
+    },
+    {
+      "id": "apa-0156",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/necrose"
+        ],
+        "source": [
+          "exame-2122-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes características corresponde à necrose de liquefação?",
+      "choices": [
+        {
+          "text": "Células fantasma sem núcleo",
+          "correct": false,
+          "why": "Descreve a necrose de coagulação."
+        },
+        {
+          "text": "Massa amorfa e eosinófila",
+          "correct": false,
+          "why": "Descreve a necrose fibrinoide ou a caseosa."
+        },
+        {
+          "text": "Pseudoquisto com tecido digerido",
+          "correct": true
+        },
+        {
+          "text": "Granulomas com necrose central",
+          "correct": false,
+          "why": "Descreve a necrose caseosa."
+        },
+        {
+          "text": "Depósitos de sabões de cálcio",
+          "correct": false,
+          "why": "Descrevem a necrose gorda."
+        }
+      ],
+      "explanation": "Na necrose de liquefação, as enzimas digerem completamente o tecido, que se transforma numa massa líquida, como num abcesso ou no enfarte cerebral. Depois de removido o tecido digerido, fica uma cavidade (pseudoquisto). Ocorre nas infeções piogénicas e no sistema nervoso central.",
+      "ref": "Exame 2021/22, 1.ª fase, pergunta 35"
+    },
+    {
+      "id": "apa-0157",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/aguda",
+          "vascular/edema"
+        ],
+        "source": [
+          "exame-2122-1f"
+        ]
+      },
+      "case": "Um rapaz de 18 anos sofre um traumatismo da região tibiotársica, com edema, rubor e calor.",
+      "prompt": "Qual das seguintes afirmações é mais correta?",
+      "choices": [
+        {
+          "text": "Pode chamar-se empiema",
+          "correct": false,
+          "why": "O empiema é uma coleção de pus numa cavidade preexistente, como a pleura."
+        },
+        {
+          "text": "O transudado tem poucas células",
+          "correct": true
+        },
+        {
+          "text": "O exsudado inflamatório tem poucas proteínas",
+          "correct": false,
+          "why": "O exsudado é rico em proteínas e células."
+        },
+        {
+          "text": "A histamina causa vasoconstrição por contração do músculo liso vascular",
+          "correct": false,
+          "why": "A histamina causa vasodilatação arteriolar."
+        },
+        {
+          "text": "As alterações da permeabilidade vascular não são importantes na inflamação",
+          "correct": false,
+          "why": "São a base do edema inflamatório."
+        }
+      ],
+      "explanation": "O transudado é um ultrafiltrado do plasma, pobre em proteínas e em células, que resulta de alterações das pressões hidrostática ou oncótica. O exsudado inflamatório resulta do aumento da permeabilidade vascular e é rico em proteínas, células e restos celulares.",
+      "ref": "Exame 2021/22, 1.ª fase, pergunta 36"
+    },
+    {
+      "id": "apa-0158",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/enfarte"
+        ],
+        "source": [
+          "exame-2122-1f"
+        ]
+      },
+      "case": "Um homem morre 7 dias após um enfarte do miocárdio.",
+      "prompt": "Qual é o aspeto macroscópico mais provável do coração?",
+      "choices": [
+        {
+          "text": "Branco-acastanhado, firme, com halo vermelho em redor",
+          "correct": false,
+          "why": "Corresponde a uma fase mais tardia, de cicatrização."
+        },
+        {
+          "text": "Centro vermelho com halo pálido em redor",
+          "correct": false,
+          "why": "Não corresponde ao padrão desta fase."
+        },
+        {
+          "text": "Amarelo-acastanhado, mole, com halo vermelho-escuro em redor",
+          "correct": true
+        },
+        {
+          "text": "Sem alterações macroscópicas",
+          "correct": false,
+          "why": "Corresponde às primeiras horas."
+        },
+        {
+          "text": "Cicatriz cinzento-esbranquiçada e firme",
+          "correct": false,
+          "why": "Corresponde às 2–8 semanas ou mais."
+        }
+      ],
+      "explanation": "Entre o 7.º e o 10.º dia, os macrófagos removeram muito miocárdio necrosado: a área enfartada fica amarelo-acastanhada e mole, com bordos vermelho-acastanhados deprimidos (tecido de granulação). É a fase de maior risco de rotura. Depois, a área fica cinzento-esbranquiçada e firme com a cicatrização.",
+      "ref": "Exame 2021/22, 1.ª fase, pergunta 37"
+    },
+    {
+      "id": "apa-0159",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/aterosclerose"
+        ],
+        "source": [
+          "exame-2122-1f"
+        ]
+      },
+      "prompt": "Qual das seguintes afirmações sobre a aterosclerose é **MAIS** correta?",
+      "choices": [
+        {
+          "text": "É a principal causa de lesão vascular periférica no diabético",
+          "correct": true
+        },
+        {
+          "text": "É multifatorial e ocorre sobretudo nas arteríolas",
+          "correct": false,
+          "why": "Ocorre nas artérias elásticas e musculares de grande e médio calibre."
+        },
+        {
+          "text": "O tabaco e a hiper-homocisteinemia são fatores *minor* para o seu desenvolvimento",
+          "correct": false,
+          "why": "O tabaco é um fator de risco *major*."
+        },
+        {
+          "text": "É frequente em grandes artérias como a pulmonar, a umeral e a poplítea",
+          "correct": false,
+          "why": "A artéria pulmonar e a umeral são pouco atingidas."
+        },
+        {
+          "text": "É exclusivamente poligénica",
+          "correct": false,
+          "why": "Também tem formas monogénicas, como a hipercolesterolemia familiar."
+        }
+      ],
+      "explanation": "A diabetes acelera a aterosclerose e é responsável por grande parte da doença arterial periférica e das amputações. A aterosclerose atinge sobretudo a aorta abdominal, as coronárias, as poplíteas, as carótidas e o polígono de Willis.",
+      "ref": "Exame 2021/22, 1.ª fase, pergunta 39"
+    },
+    {
+      "id": "apa-0230",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exame-2122-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações sobre a hiperplasia miofibroglandular da próstata estão corretas? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "A testosterona é o principal ativador, por ter mais afinidade para os recetores de androgénios",
+          "correct": false,
+          "why": "A DHT tem mais afinidade do que a testosterona e é o principal ativador."
+        },
+        {
+          "text": "A di-hidrotestosterona tem como função principal inibir a proliferação celular",
+          "correct": false,
+          "why": "A DHT estimula a produção de fatores de crescimento e a proliferação."
+        },
+        {
+          "text": "A 5-alfa-redutase tipo 2 do tecido promove a hiperplasia",
+          "correct": true
+        },
+        {
+          "text": "Os estrogénios estão relacionados com a proliferação celular e a apoptose",
+          "correct": true
+        },
+        {
+          "text": "Há regulação negativa do TGF-β e do FGF",
+          "correct": false,
+          "why": "Os fatores de crescimento estão aumentados, não diminuídos."
+        }
+      ],
+      "explanation": "A 5-alfa-redutase tipo 2, nas células do estroma, converte a testosterona em DHT. A DHT liga-se aos recetores de androgénios e aumenta fatores de crescimento como o FGF, que estimulam a proliferação do epitélio e do estroma. Os estrogénios aumentam a expressão dos recetores de DHT. Por isso a finasterida reduz o volume da próstata.",
+      "ref": "Exame 2021/22, 1.ª fase, pergunta 14"
+    },
+    {
+      "id": "apa-0231",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/acumulacoes"
+        ],
+        "source": [
+          "exame-2122-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações sobre os tofos gotosos são **FALSAS**? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Para os visualizar é preciso fixar em álcool, que impede a dissolução dos cristais",
+          "correct": false,
+          "why": "Verdadeira: o formol dissolve os cristais de urato."
+        },
+        {
+          "text": "São patognomónicos da gota e podem aparecer no interstício do rim",
+          "correct": false,
+          "why": "Verdadeira."
+        },
+        {
+          "text": "São mais comuns no 1.º dedo do pé e nas proeminências ósseas",
+          "correct": false,
+          "why": "Verdadeira."
+        },
+        {
+          "text": "60% das pessoas com hiperuricemia têm gota",
+          "correct": true
+        },
+        {
+          "text": "Podem chamar-se condrocalcinoses devido à sua localização",
+          "correct": true
+        }
+      ],
+      "explanation": "Os tofos são depósitos de urato monossódico rodeados por macrófagos e células gigantes; são patognomónicos da gota. Apenas uma minoria (cerca de 10%) dos doentes com hiperuricemia desenvolve gota. A condrocalcinose é a deposição de pirofosfato de cálcio na cartilagem (pseudogota), outra doença.",
+      "ref": "Exame 2021/22, 1.ª fase, pergunta 28"
+    },
+    {
+      "id": "apa-0232",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/enfarte",
+          "vascular/trombose"
+        ],
+        "source": [
+          "exame-2122-1f"
+        ]
+      },
+      "prompt": "Qual dos seguintes se poderia administrar para tratar um enfarte agudo do miocárdio?",
+      "choices": [
+        {
+          "text": "Injeção de trombina guiada por eletrocardiograma",
+          "correct": false,
+          "why": "A trombina promove a coagulação e agravaria a oclusão."
+        },
+        {
+          "text": "Selante de fibrina",
+          "correct": false,
+          "why": "É um hemostático local, usado em cirurgia."
+        },
+        {
+          "text": "Ativador do plasminogénio tecidual",
+          "correct": true
+        },
+        {
+          "text": "Transfusão de plaquetas",
+          "correct": false,
+          "why": "Favoreceria a trombose coronária."
+        },
+        {
+          "text": "Vitamina K",
+          "correct": false,
+          "why": "Promove a síntese de fatores da coagulação."
+        }
+      ],
+      "explanation": "O enfarte agudo resulta de um trombo sobre uma placa de ateroma rota. O ativador do plasminogénio tecidual (t-PA) converte o plasminogénio em plasmina, que dissolve a fibrina do trombo e permite a reperfusão. A reperfusão precoce salva miocárdio, embora possa causar lesão de reperfusão.",
+      "ref": "Exame 2021/22, 1.ª fase, pergunta 38"
+    }
+  ]
+}

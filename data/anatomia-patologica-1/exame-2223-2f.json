@@ -1,0 +1,467 @@
+{
+  "title": "Exame de Anatomia Patológica I 2022/23, 2.ª fase (transcrição)",
+  "questions": [
+    {
+      "id": "apa-0114",
+      "type": "cloze",
+      "tags": {
+        "topic": [
+          "lesao/apoptose",
+          "lesao/necrose"
+        ],
+        "source": [
+          "exame-2223-2f"
+        ]
+      },
+      "prompt": "Complete as frases com o tipo de morte celular correspondente.",
+      "sentences": [
+        {
+          "text": "A ___ caracteriza-se pela exposição de fosfatidilserina na face externa da membrana plasmática.",
+          "answer": "apoptose"
+        },
+        {
+          "text": "A ___ associa-se à ativação da IL-1 pelo inflamassoma.",
+          "answer": "piroptose"
+        },
+        {
+          "text": "A ___ resulta da peroxidação lipídica dependente de ferro.",
+          "answer": "ferroptose"
+        },
+        {
+          "text": "A ___ é uma morte celular não regulada que desencadeia uma resposta inflamatória.",
+          "answer": "necrose"
+        },
+        {
+          "text": "A ___ depende das cinases RIPK1 e RIPK3.",
+          "answer": "necroptose"
+        }
+      ],
+      "decoys": [
+        "autofagia"
+      ],
+      "explanation": "A fosfatidilserina exposta é o sinal «coma-me» que permite a fagocitose dos corpos apoptóticos sem inflamação. A piroptose ativa a caspase-1 e liberta IL-1β; a ferroptose depende do ferro e da falência da GPX4. A necrose é acidental e inflamatória, e a necroptose é uma necrose programada mediada pelo necrossoma (RIPK1, RIPK3 e MLKL).",
+      "ref": "Exame 2022/23, 2.ª fase, pergunta 2"
+    },
+    {
+      "id": "apa-0115",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exame-2223-2f"
+        ]
+      },
+      "case": "Um jovem futebolista profissional morre num acidente de mota, com fraturas das costelas e do crânio.",
+      "prompt": "O que é mais provável encontrar na autópsia do músculo quadricípite da coxa?",
+      "choices": [
+        {
+          "text": "Hiperplasia fisiológica",
+          "correct": false,
+          "why": "As fibras musculares esqueléticas não se dividem; respondem aumentando de tamanho."
+        },
+        {
+          "text": "Hiperplasia patológica",
+          "correct": false,
+          "why": "Não há estímulo patológico e as fibras não se dividem."
+        },
+        {
+          "text": "Atrofia fisiológica",
+          "correct": false,
+          "why": "O treino aumenta, não diminui, a massa muscular."
+        },
+        {
+          "text": "Atrofia patológica",
+          "correct": false,
+          "why": "Não houve tempo de imobilização nem desnervação."
+        },
+        {
+          "text": "Hipertrofia fisiológica",
+          "correct": true
+        },
+        {
+          "text": "Hipertrofia patológica",
+          "correct": false,
+          "why": "O aumento de carga do treino é um estímulo fisiológico."
+        }
+      ],
+      "explanation": "O exercício intenso e regular aumenta a carga de trabalho do músculo esquelético. Como as fibras musculares não se dividem, a adaptação é a hipertrofia, por síntese de novas proteínas contráteis. É fisiológica porque o estímulo é normal e a alteração reverte se o treino parar.",
+      "ref": "Exame 2022/23, 2.ª fase, pergunta 3"
+    },
+    {
+      "id": "apa-0116",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/trombose"
+        ],
+        "source": [
+          "exame-2223-2f"
+        ]
+      },
+      "prompt": "Qual das seguintes evoluções **NÃO** é possível num tromboêmbolo?",
+      "choices": [
+        {
+          "text": "Dissolução",
+          "correct": false,
+          "why": "A fibrinólise pode removê-lo, sobretudo se for recente."
+        },
+        {
+          "text": "Propagação",
+          "correct": false,
+          "why": "Pode crescer por acumulação de plaquetas e fibrina."
+        },
+        {
+          "text": "Organização",
+          "correct": false,
+          "why": "Pode ser invadido por tecido de granulação."
+        },
+        {
+          "text": "Replicação",
+          "correct": true
+        },
+        {
+          "text": "Recanalização",
+          "correct": false,
+          "why": "Podem formar-se novos canais através do trombo organizado."
+        }
+      ],
+      "explanation": "Um trombo ou tromboêmbolo pode propagar-se, dissolver-se, organizar-se e recanalizar, ou embolizar. Não é constituído por células que se dividam, por isso não se «replica»: cresce apenas por deposição de mais plaquetas e fibrina.",
+      "ref": "Exame 2022/23, 2.ª fase, pergunta 4"
+    },
+    {
+      "id": "apa-0117",
+      "type": "cloze",
+      "tags": {
+        "topic": [
+          "inflamacao/mediadores"
+        ],
+        "source": [
+          "exame-2223-2f"
+        ]
+      },
+      "prompt": "Complete as frases sobre as células e os mediadores da inflamação.",
+      "sentences": [
+        {
+          "text": "Os mastócitos libertam ___ pré-formada dos seus grânulos.",
+          "answer": "histamina"
+        },
+        {
+          "text": "O endotélio é o principal interveniente na ___.",
+          "answer": "angiogénese"
+        },
+        {
+          "text": "Os eosinófilos participam sobretudo na resposta à ___.",
+          "answer": "infeção parasitária"
+        },
+        {
+          "text": "As plaquetas produzem o ___.",
+          "answer": "fator de ativação das plaquetas"
+        },
+        {
+          "text": "Os linfócitos participam nas ___.",
+          "answer": "alergias"
+        }
+      ],
+      "decoys": [
+        "bradicinina",
+        "fagocitose"
+      ],
+      "explanation": "A histamina está armazenada nos grânulos dos mastócitos e é o primeiro mediador da resposta vascular. O endotélio prolifera e migra na angiogénese; os eosinófilos combatem helmintas; o PAF, um lípido bioativo, é produzido por plaquetas e leucócitos. Nas alergias, os linfócitos Th2 coordenam a produção de IgE e o recrutamento de eosinófilos.",
+      "ref": "Exame 2022/23, 2.ª fase, pergunta 5"
+    },
+    {
+      "id": "apa-0118",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cronica"
+        ],
+        "source": [
+          "exame-2223-2f"
+        ]
+      },
+      "case": "Uma mulher tem uma prova tuberculínica positiva. A radiografia do tórax mostra um nódulo solitário de 3 cm de maior eixo no lobo superior.",
+      "prompt": "Qual é a causa mais provável?",
+      "choices": [
+        {
+          "text": "Infeção por *Mycobacterium tuberculosis*",
+          "correct": true
+        },
+        {
+          "text": "Abcesso pulmonar",
+          "correct": false,
+          "why": "Seria uma cavidade com nível hidroaéreo num doente febril, muitas vezes por aspiração."
+        },
+        {
+          "text": "Sarcoidose",
+          "correct": false,
+          "why": "Dá adenopatias hilares bilaterais e, tipicamente, anergia à tuberculina."
+        },
+        {
+          "text": "Pneumonia lobar",
+          "correct": false,
+          "why": "Ocupa um lobo inteiro, não forma um nódulo solitário."
+        },
+        {
+          "text": "Enfarte pulmonar",
+          "correct": false,
+          "why": "É periférico, em cunha, e surge no contexto de embolia."
+        }
+      ],
+      "explanation": "Uma prova tuberculínica positiva indica infeção por *M. tuberculosis*. Um nódulo solitário no lobo superior corresponde provavelmente a um tuberculoma ou foco de reativação, porque os lobos superiores têm maior tensão de oxigénio. Histologicamente, terá granulomas com necrose caseosa.",
+      "ref": "Exame 2022/23, 2.ª fase, pergunta 7"
+    },
+    {
+      "id": "apa-0119",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/calcificacao"
+        ],
+        "source": [
+          "exame-2223-2f"
+        ]
+      },
+      "case": "Um homem com uma luxação grave da perna teve uma cicatriz por segunda intenção. Algum tempo depois, surgiu uma massa nessa cicatriz que, após excisão, era dura e tinha um material amorfo no centro.",
+      "prompt": "Que tipo de calcificação é mais provável?",
+      "choices": [
+        {
+          "text": "Calcificação metastática",
+          "correct": false,
+          "why": "Ocorre em tecidos normais por hipercalcemia."
+        },
+        {
+          "text": "Calcificação neoplásica",
+          "correct": false,
+          "why": "Não é uma categoria de calcificação patológica."
+        },
+        {
+          "text": "Calcificação distrófica",
+          "correct": true
+        },
+        {
+          "text": "Calcificação metaplásica",
+          "correct": false,
+          "why": "Corresponderia a formação de osso, não a depósito amorfo."
+        },
+        {
+          "text": "Calcificação fisiológica",
+          "correct": false,
+          "why": "Ocorre apenas no osso e nos dentes."
+        }
+      ],
+      "explanation": "A calcificação distrófica ocorre em tecidos lesados ou necróticos, com calcemia normal. Numa cicatriz de traumatismo, os sais de cálcio depositam-se no tecido lesado e formam uma massa dura com material amorfo e basófilo. A calcificação metastática exige hipercalcemia e atinge tecidos normais.",
+      "ref": "Exame 2022/23, 2.ª fase, pergunta 10"
+    },
+    {
+      "id": "apa-0120",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "inflamacao/cicatrizacao"
+        ],
+        "source": [
+          "exame-2223-2f"
+        ]
+      },
+      "image": {
+        "src": "data/anatomia-patologica-1/img/apa-0120.webp",
+        "alt": "Fotografia do dorso da mão com uma cicatriz elevada, rosada e brilhante, alongada, junto ao punho."
+      },
+      "prompt": "Como se designa esta lesão?",
+      "answers": [
+        "queloide",
+        "quelóide",
+        "cicatriz queloide",
+        "queloides"
+      ],
+      "reject": [
+        "cicatriz hipertrófica",
+        "hipertrófica"
+      ],
+      "explanation": "O queloide é uma cicatriz com deposição excessiva de colagénio (sobretudo tipo III) que ultrapassa os limites da ferida original e não regride. Tem predisposição familiar e é mais frequente em pessoas de pele escura. A cicatriz hipertrófica, ao contrário, fica confinada à ferida e tende a regredir.",
+      "ref": "Exame 2022/23, 2.ª fase, pergunta 11"
+    },
+    {
+      "id": "apa-0121",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "neoplasias/genes"
+        ],
+        "source": [
+          "exame-2223-2f"
+        ]
+      },
+      "prompt": "Que gene está envolvido na translocação característica do linfoma de Burkitt?",
+      "answers": [
+        "MYC",
+        "c-MYC",
+        "cMYC",
+        "C-MYC"
+      ],
+      "reject": [
+        "MYCN",
+        "N-MYC",
+        "MYB"
+      ],
+      "explanation": "O linfoma de Burkitt tem uma translocação do MYC (cromossoma 8) para um *locus* das imunoglobulinas, quase sempre t(8;14). O MYC passa a ser expresso de forma constante e conduz a uma proliferação muito rápida, com índice Ki-67 próximo de 100%. O MYCN é outro gene da família, amplificado no neuroblastoma.",
+      "ref": "Exame 2022/23, 2.ª fase, pergunta 13"
+    },
+    {
+      "id": "apa-0122",
+      "type": "open",
+      "tags": {
+        "topic": [
+          "lesao/adaptacao",
+          "inflamacao/regeneracao"
+        ],
+        "source": [
+          "exame-2223-2f"
+        ]
+      },
+      "case": "Foi removido um lobo hepático a um adolescente. Algum tempo depois, o fígado recuperou o tamanho original.",
+      "prompt": "Que processo de adaptação explica esta recuperação?",
+      "answers": [
+        "hiperplasia",
+        "hiperplasia compensatória",
+        "hiperplasia compensadora"
+      ],
+      "reject": [
+        "hipertrofia",
+        "hipoplasia"
+      ],
+      "explanation": "Após hepatectomia parcial, os hepatócitos remanescentes, que são células estáveis, voltam a entrar no ciclo celular estimulados por fatores de crescimento (HGF) e citocinas (IL-6, TNF). O fígado recupera a massa por aumento do número de células, isto é, por hiperplasia compensatória.",
+      "ref": "Exame 2022/23, 2.ª fase, pergunta 14"
+    },
+    {
+      "id": "apa-0123",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/carcinogenese"
+        ],
+        "source": [
+          "exame-2223-2f"
+        ]
+      },
+      "case": "Uma mulher esteve exposta à radiação do acidente de Chernobyl.",
+      "prompt": "Ao fim de quanto tempo pode surgir uma neoplasia da mama radioinduzida?",
+      "choices": [
+        {
+          "text": "3 a 6 meses",
+          "correct": false,
+          "why": "Nenhuma neoplasia radioinduzida surge tão cedo."
+        },
+        {
+          "text": "1 a 3 anos",
+          "correct": false,
+          "why": "É demasiado cedo até para as leucemias."
+        },
+        {
+          "text": "3 a 6 anos",
+          "correct": false,
+          "why": "Corresponde ao início do pico das leucemias, não dos tumores sólidos."
+        },
+        {
+          "text": "10 anos ou mais",
+          "correct": true
+        },
+        {
+          "text": "Algumas semanas",
+          "correct": false,
+          "why": "Nesta fase surgem apenas os efeitos agudos da radiação."
+        }
+      ],
+      "explanation": "Os tumores sólidos radioinduzidos, como os da mama, da tiroide e do pulmão, têm latências longas, em geral de uma década ou mais. As leucemias surgem mais cedo, com pico por volta de 5–7 anos após a exposição.",
+      "ref": "Exame 2022/23, 2.ª fase, pergunta 15"
+    },
+    {
+      "id": "apa-0228",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/diagnostico"
+        ],
+        "source": [
+          "exame-2223-2f"
+        ]
+      },
+      "prompt": "Quais das seguintes **NÃO** são filamentos intermédios? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Vimentina",
+          "correct": false,
+          "why": "É o filamento intermédio das células mesenquimatosas."
+        },
+        {
+          "text": "Queratina",
+          "correct": false,
+          "why": "É o filamento intermédio dos epitélios."
+        },
+        {
+          "text": "Actina",
+          "correct": true
+        },
+        {
+          "text": "Microglia",
+          "correct": true
+        },
+        {
+          "text": "Microtúbulos",
+          "correct": true
+        },
+        {
+          "text": "Desmina",
+          "correct": false,
+          "why": "É o filamento intermédio das células musculares."
+        }
+      ],
+      "explanation": "Os filamentos intermédios (queratinas, vimentina, desmina, GFAP, neurofilamentos) são específicos de cada tipo celular e servem de marcadores em imuno-histoquímica. A actina forma microfilamentos e a tubulina forma microtúbulos. A microglia é um tipo de célula, não um filamento.",
+      "ref": "Exame 2022/23, 2.ª fase, pergunta 1"
+    },
+    {
+      "id": "apa-0229",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/padroes"
+        ],
+        "source": [
+          "exame-2223-2f"
+        ]
+      },
+      "prompt": "Qual das seguintes **NÃO** é uma evolução possível de um abcesso?",
+      "choices": [
+        {
+          "text": "Fistulização",
+          "correct": false,
+          "why": "Um abcesso pode drenar para a pele ou para uma víscera através de uma fístula."
+        },
+        {
+          "text": "Malignização",
+          "correct": true
+        },
+        {
+          "text": "Cicatrização com fibrose",
+          "correct": false,
+          "why": "Após drenagem, a cavidade é preenchida por tecido de granulação e cicatriz."
+        },
+        {
+          "text": "Rotura para uma cavidade adjacente",
+          "correct": false,
+          "why": "Pode romper para a pleura (empiema) ou para o peritoneu."
+        },
+        {
+          "text": "Calcificação distrófica",
+          "correct": false,
+          "why": "Os abcessos antigos e encapsulados podem calcificar."
+        }
+      ],
+      "explanation": "Um abcesso pode ser drenado (espontaneamente por fistulização ou rotura, ou cirurgicamente) e depois cicatriza com fibrose. Se persistir, encapsula-se e pode calcificar. A inflamação aguda não se transforma em neoplasia.",
+      "ref": "Exame 2022/23, 2.ª fase, pergunta 6"
+    }
+  ]
+}

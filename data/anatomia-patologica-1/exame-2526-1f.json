@@ -1,0 +1,540 @@
+{
+  "title": "Exame de Anatomia Patológica 1, 2025/26, 1.ª fase",
+  "questions": [
+    {
+      "id": "apa-0001",
+      "type": "choice",
+      "tags": { "topic": ["neoplasias/marcas"], "source": ["exame-2526-1f"] },
+      "prompt": "Um tumor sólido com 1–2 mm de diâmetro não consegue crescer mais sem recrutar novos vasos. Qual é o principal fator pró-angiogénico estimulado pela hipóxia (via HIF-1α) e pela perda de p53?",
+      "choices": [
+        { "text": "TGF-β", "correct": false, "why": "É uma citocina sobretudo inibidora da proliferação e fibrogénica; não é o principal indutor da angiogénese tumoral pela via HIF-1α." },
+        { "text": "Trombospondina-1", "correct": false, "why": "É um inibidor da angiogénese, induzido pela p53 normal; a perda de p53 diminui-a." },
+        { "text": "Angiostatina", "correct": false, "why": "É um inibidor endógeno da angiogénese, derivado do plasminogénio." },
+        { "text": "E-caderina", "correct": false, "why": "É uma molécula de adesão intercelular; a sua perda favorece a invasão, não a angiogénese." },
+        { "text": "VEGF", "correct": true }
+      ],
+      "explanation": "Para crescer além de 1–2 mm, um tumor precisa de angiogénese. A hipóxia estabiliza o HIF-1α, que ativa a transcrição do VEGF; a p53 normal estimula inibidores como a trombospondina-1, pelo que a sua perda desvia o equilíbrio para a angiogénese. A armadilha é escolher a trombospondina-1 ou a angiostatina, que são inibidores.",
+      "reasoning": "Tumor > 1–2 mm → hipóxia → HIF-1α estável → ↑ VEGF; perda de p53 → ↓ trombospondina-1 → ativação do interruptor angiogénico",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 1"
+    },
+    {
+      "id": "apa-0002",
+      "type": "choice",
+      "tags": { "topic": ["neoplasias/genes"], "source": ["exame-2526-1f"] },
+      "prompt": "Qual das seguintes é uma característica genética dos síndromes neoplásicos hereditários?",
+      "choices": [
+        { "text": "Mutação somática isolada", "correct": false, "why": "É típica do cancro esporádico; nos síndromes hereditários, a primeira mutação está na linha germinativa." },
+        { "text": "Mutações germinativas", "correct": true },
+        { "text": "Ausência de história familiar", "correct": false, "why": "Pelo contrário, há tipicamente vários familiares afetados, porque a mutação germinativa é transmitida." },
+        { "text": "Início tardio", "correct": false, "why": "O início é tipicamente precoce, porque a primeira mutação já está presente em todas as células desde o nascimento." },
+        { "text": "Tumores exclusivamente benignos", "correct": false, "why": "Há risco aumentado de neoplasias malignas, como o carcinoma colorretal na PAF ou o da mama e do ovário com BRCA1/2." }
+      ],
+      "explanation": "Os síndromes neoplásicos hereditários resultam de uma mutação germinativa, presente em todas as células, muitas vezes num gene supressor; basta uma segunda mutação somática para iniciar o tumor. Por isso surgem cedo, muitas vezes com tumores múltiplos ou bilaterais e com história familiar. A armadilha é confundir com a mutação somática isolada, que caracteriza o cancro esporádico.",
+      "ref": "Exame 2025/26, 1.ª fase, perguntas 2 e 21"
+    },
+    {
+      "id": "apa-0003",
+      "type": "choice",
+      "tags": { "topic": ["inflamacao/cronica"], "source": ["exame-2526-1f"] },
+      "case": "Um homem de 38 anos, com infeção por VIH, recorre ao serviço de urgência por febre, tosse, dispneia e emagrecimento, com três semanas de evolução. T 38,6 ºC, FR 26/min, SpO₂ 91% (aa). A biópsia pulmonar mostra agregados de macrófagos epitelioides com células gigantes multinucleadas e necrose central amorfa e granular, rodeados por linfócitos. Observam-se também depósitos dispersos de pigmento negro.",
+      "prompt": "Qual é o diagnóstico mais provável?",
+      "choices": [
+        { "text": "Antracose", "correct": false, "why": "O pigmento negro é carvão inalado, um achado frequente e inócuo que não explica a febre nem os granulomas." },
+        { "text": "Tuberculose", "correct": true },
+        { "text": "Carcinoma do pulmão", "correct": false, "why": "Mostraria proliferação de células epiteliais atípicas, não granulomas com necrose central." },
+        { "text": "Necrose associada ao VIH", "correct": false, "why": "O VIH não causa, por si, necrose granulomatosa no pulmão; a imunossupressão favorece infeções oportunistas como a tuberculose." },
+        { "text": "Pneumonia bacteriana", "correct": false, "why": "Daria um exsudado intra-alveolar rico em neutrófilos, não granulomas." }
+      ],
+      "explanation": "Granulomas com células epitelioides, células gigantes e necrose caseosa central (amorfa e granular) são característicos da tuberculose. A imunossupressão pelo VIH aumenta muito o risco de tuberculose ativa. A antracose, visível como pigmento negro, é um achado acessório comum no pulmão de adultos e não é a causa do quadro.",
+      "reasoning": "VIH → imunossupressão celular → tuberculose ativa → granulomas com necrose caseosa → febre, tosse, emagrecimento",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 3"
+    },
+    {
+      "id": "apa-0004",
+      "type": "cloze",
+      "tags": { "topic": ["neoplasias/marcas", "inflamacao/mediadores"], "source": ["exame-2526-1f"] },
+      "prompt": "Complete as frases sobre moléculas relacionadas com a angiogénese.",
+      "sentences": [
+        { "text": "O ___ é o principal fator pró-angiogénico, cuja produção aumenta com a hipóxia.", "answer": "VEGF" },
+        { "text": "A ___ é um fragmento proteolítico do plasminogénio que inibe a angiogénese.", "answer": "angiostatina" },
+        { "text": "O ___ é uma citocina pró-inflamatória que ativa o endotélio e é um mediador major da caquexia.", "answer": "TNF" }
+      ],
+      "decoys": ["FGF", "endostatina", "IL-10"],
+      "explanation": "O VEGF, induzido pelo HIF-1α na hipóxia, é o principal estimulador da angiogénese, tanto tumoral como da reparação. A angiostatina (fragmento do plasminogénio) e a endostatina (fragmento do colagénio XVIII) são inibidores endógenos. O TNF é sobretudo uma citocina inflamatória: ativa o endotélio, causa febre e, quando a sua produção é crónica, caquexia.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 4"
+    },
+    {
+      "id": "apa-0005",
+      "type": "choice",
+      "tags": { "topic": ["lesao/apoptose"], "source": ["exame-2526-1f"] },
+      "prompt": "Um investigador pretende desenvolver uma molécula que estimule a apoptose e reduza assim a sobrevida das células neoplásicas. Qual das seguintes estratégias teria esse efeito?",
+      "choices": [
+        { "text": "Aumentar a concentração de BCL-2", "correct": false, "why": "A BCL-2 é antiapoptótica: aumentá-la prolongaria a sobrevida das células neoplásicas." },
+        { "text": "Diminuir a concentração de BAK", "correct": false, "why": "A BAK forma canais na membrana mitocondrial externa; diminuí-la inibe a apoptose." },
+        { "text": "Aumentar a concentração de proteínas BH3", "correct": true },
+        { "text": "Diminuir a concentração de BAX", "correct": false, "why": "A BAX, tal como a BAK, é efetora pró-apoptótica; diminuí-la inibe a apoptose." },
+        { "text": "Aumentar a concentração de BCL-XL", "correct": false, "why": "A BCL-XL é antiapoptótica, da família da BCL-2." }
+      ],
+      "explanation": "A via mitocondrial da apoptose depende do equilíbrio entre proteínas antiapoptóticas (BCL-2, BCL-XL) e efetoras pró-apoptóticas (BAX, BAK). As proteínas só-BH3 (BIM, BID, BAD, PUMA, NOXA) são sensores de stress que neutralizam a BCL-2 e a BCL-XL e ativam a BAX e a BAK, levando à libertação de citocromo c. Os fármacos que imitam o domínio BH3, como o venetoclax, usam este princípio.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 5"
+    },
+    {
+      "id": "apa-0006",
+      "type": "choice",
+      "tags": { "topic": ["lesao/calcificacao", "neoplasias/paraneoplasicos"], "source": ["exame-2526-1f"] },
+      "case": "Um homem de 63 anos, fumador, com carcinoma do pulmão, tem hipercalcemia, com cálcio total 13,8 mg/dL. Os exames de imagem e, mais tarde, a autópsia mostram depósitos de cálcio nos rins, nos pulmões e na mucosa gástrica, em tecidos sem lesão prévia.",
+      "prompt": "Qual é o processo patológico responsável por estes depósitos?",
+      "choices": [
+        { "text": "Atrofia", "correct": false, "why": "É uma redução do tamanho das células ou do órgão, não uma deposição de cálcio." },
+        { "text": "Calcificação distrófica", "correct": false, "why": "Ocorre em tecidos lesados ou necróticos, com calcemia normal; aqui os tecidos eram sãos e havia hipercalcemia." },
+        { "text": "Calcificação metastática", "correct": true },
+        { "text": "Calcificação excessiva", "correct": false, "why": "Não é uma categoria de calcificação patológica; distinguem-se apenas a distrófica e a metastática." },
+        { "text": "Calcificação displásica", "correct": false, "why": "Não é uma designação usada; a displasia refere-se a alterações pré-neoplásicas dos epitélios." }
+      ],
+      "explanation": "A calcificação metastática ocorre em tecidos normais sempre que há hipercalcemia. No carcinoma do pulmão, a hipercalcemia é muitas vezes paraneoplásica, por secreção de PTHrP, ou deve-se a metástases ósseas osteolíticas. Atinge sobretudo tecidos que perdem ácido e ficam com meio alcalino: interstício gástrico, rins, pulmões e vasos. A distrófica, pelo contrário, surge em tecidos lesados com calcemia normal.",
+      "reasoning": "Carcinoma do pulmão → PTHrP → hipercalcemia → deposição de cálcio em tecidos normais (rim, pulmão, estômago)",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 6"
+    },
+    {
+      "id": "apa-0007",
+      "type": "choice",
+      "tags": { "topic": ["inflamacao/regeneracao"], "source": ["exame-2526-1f"] },
+      "case": "Um homem de 52 anos é submetido a hepatectomia parcial, com remoção de 60% do fígado, por metástases de carcinoma colorretal. Nas semanas seguintes, o fígado remanescente recupera a massa hepática original.",
+      "prompt": "Qual é o principal mecanismo desta regeneração?",
+      "choices": [
+        { "text": "As células dos canais de Hering proliferam por estímulo da IL-6", "correct": false, "why": "As células progenitoras dos canais de Hering só intervêm quando a proliferação dos hepatócitos está bloqueada, como na lesão crónica." },
+        { "text": "Os hepatócitos quiescentes passam de G0 a G1 e ficam sensíveis ao HGF", "correct": true },
+        { "text": "As metaloproteinases destroem a reticulina e formam-se novos lóbulos", "correct": false, "why": "A regeneração faz-se por crescimento dos lobos remanescentes, não por formação de novos lóbulos; a destruição da rede de reticulina leva antes a regeneração desorganizada." },
+        { "text": "Os hepatócitos recebem estímulos mitogénicos diretos e entram logo na fase S", "correct": false, "why": "Os hepatócitos quiescentes precisam primeiro de ser preparados por citocinas (G0 → G1) antes de responderem aos fatores mitogénicos." },
+        { "text": "As células estaminais da medula óssea diferenciam-se em hepatócitos", "correct": false, "why": "As células da medula óssea não têm papel relevante na regeneração após hepatectomia." }
+      ],
+      "explanation": "Após hepatectomia parcial, o fígado regenera sobretudo por proliferação dos hepatócitos remanescentes (hiperplasia compensatória). Numa fase de preparação, citocinas como o TNF e a IL-6, produzidas pelas células de Kupffer, fazem os hepatócitos passar de G0 a G1 e tornam-nos competentes para responder a fatores de crescimento como o HGF e o TGF-α, que os fazem progredir no ciclo. As células progenitoras só são recrutadas quando a proliferação dos hepatócitos está comprometida.",
+      "reasoning": "Hepatectomia → TNF, IL-6 (células de Kupffer) → hepatócitos G0 → G1 → HGF, TGF-α → fase S → reposição da massa hepática",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 7"
+    },
+    {
+      "id": "apa-0008",
+      "type": "cloze",
+      "tags": { "topic": ["inflamacao/padroes", "inflamacao/cronica"], "source": ["exame-2526-1f"] },
+      "prompt": "Complete as frases sobre os padrões morfológicos da inflamação.",
+      "sentences": [
+        { "text": "Na inflamação ___, o exsudado é um líquido pobre em proteínas e em células.", "answer": "serosa" },
+        { "text": "Na inflamação ___, o grande aumento da permeabilidade vascular deixa extravasar moléculas grandes, como o fibrinogénio.", "answer": "fibrinosa" },
+        { "text": "A inflamação ___, ou supurativa, é rica em neutrófilos e restos celulares.", "answer": "purulenta" },
+        { "text": "Uma ___ é uma escavação da superfície de uma mucosa ou da pele, por perda do tecido necrosado e inflamado.", "answer": "úlcera" },
+        { "text": "Um ___ é um agregado de células epitelioides, muitas vezes rodeado por uma coroa de linfócitos.", "answer": "granuloma" }
+      ],
+      "decoys": ["abcesso", "hemorrágica", "fístula"],
+      "explanation": "Os padrões morfológicos refletem a intensidade da lesão e o tipo de exsudado. Na inflamação serosa, o líquido é pobre em células e proteínas; na fibrinosa, a permeabilidade é tão alta que sai fibrinogénio, que se deposita como fibrina; na purulenta, predominam neutrófilos e restos celulares necróticos. A úlcera é um defeito escavado da superfície, e o granuloma é um padrão de inflamação crónica formado por macrófagos ativados (células epitelioides).",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 8"
+    },
+    {
+      "id": "apa-0009",
+      "type": "choice",
+      "tags": { "topic": ["neoplasias/genes"], "source": ["exame-2526-1f"] },
+      "case": "Uma mulher de 29 anos faz uma colonoscopia por retorragias. Identificam-se centenas de pólipos adenomatosos no cólon e no reto, e é diagnosticada polipose adenomatosa familiar (PAF).",
+      "prompt": "Qual é a função do gene mutado nesta doença?",
+      "choices": [
+        { "text": "Regulação negativa da β-catenina", "correct": true },
+        { "text": "Atividade de tirosina-cinase", "correct": false, "why": "É própria de oncogenes como o ERBB2, o ABL ou o RET; o APC é um gene supressor." },
+        { "text": "Ativação constitutiva da via RAS-MAPK", "correct": false, "why": "É o efeito de mutações ativadoras do RAS ou do BRAF, não a função do APC." },
+        { "text": "Ativação da E-caderina", "correct": false, "why": "A E-caderina mantém a adesão intercelular e a sua perda favorece a invasão; o APC não a ativa." },
+        { "text": "Ativação da angiogénese", "correct": false, "why": "O APC não tem função angiogénica; a angiogénese tumoral depende sobretudo do VEGF." }
+      ],
+      "explanation": "A PAF deve-se a uma mutação germinativa do APC, um gene supressor. A proteína APC faz parte do complexo que fosforila a β-catenina e a envia para degradação. Sem APC funcional, a β-catenina acumula-se, entra no núcleo e ativa genes de proliferação como o MYC e a ciclina D1, como se a via WNT estivesse sempre ligada. Com a segunda mutação somática formam-se centenas de adenomas, e o risco de carcinoma é praticamente de 100% sem colectomia.",
+      "reasoning": "Mutação germinativa do APC + segunda mutação → β-catenina não degradada → ativação transcricional (MYC, ciclina D1) → adenomas múltiplos",
+      "ref": "Exame 2025/26, 1.ª fase, perguntas 9 e 20"
+    },
+    {
+      "id": "apa-0010",
+      "type": "choice",
+      "tags": { "topic": ["inflamacao/mediadores"], "source": ["exame-2526-1f"] },
+      "prompt": "Numa infeção parasitária por helmintas, que tipo de célula predomina no infiltrado inflamatório?",
+      "choices": [
+        { "text": "Eosinófilos", "correct": true },
+        { "text": "Mastócitos", "correct": false, "why": "Participam na resposta Th2 libertando histamina, mas não são as células predominantes do infiltrado." },
+        { "text": "Plasmócitos", "correct": false, "why": "Produzem anticorpos e predominam na inflamação crónica, como na sífilis ou nas doenças autoimunes." },
+        { "text": "Linfócitos", "correct": false, "why": "Predominam nas infeções víricas e na inflamação crónica." },
+        { "text": "Monócitos", "correct": false, "why": "Diferenciam-se em macrófagos e predominam na inflamação crónica e granulomatosa." }
+      ],
+      "explanation": "Os eosinófilos são recrutados pela eotaxina e ativados pela IL-5, numa resposta Th2, e predominam nas infeções por helmintas e nas reações alérgicas. A proteína básica major dos seus grânulos é tóxica para os parasitas.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 10"
+    },
+    {
+      "id": "apa-0011",
+      "type": "choice",
+      "tags": { "topic": ["inflamacao/mediadores"], "source": ["exame-2526-1f"] },
+      "prompt": "Que par de mediadores é o principal responsável pela dor na inflamação aguda?",
+      "choices": [
+        { "text": "Prostaglandinas e bradicinina", "correct": true },
+        { "text": "Leucotrienos e C5a", "correct": false, "why": "Atuam sobretudo na quimiotaxia (LTB₄, C5a) e na permeabilidade vascular." },
+        { "text": "Histamina e prostaglandinas", "correct": false, "why": "São os principais mediadores da vasodilatação; a histamina não é um mediador major da dor." },
+        { "text": "TNF-α e IL-1", "correct": false, "why": "São os principais mediadores da febre e dos efeitos sistémicos da inflamação." },
+        { "text": "Serotonina e óxido nítrico", "correct": false, "why": "A serotonina aumenta a permeabilidade vascular e o NO causa vasodilatação; não são os mediadores principais da dor." }
+      ],
+      "explanation": "As prostaglandinas, sobretudo a PGE₂, sensibilizam as terminações nervosas e potenciam a dor; a bradicinina, do sistema das cininas, ativa diretamente as terminações nervosas sensitivas. É por isso que os AINE, ao inibirem a síntese de prostaglandinas, são analgésicos.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 11"
+    },
+    {
+      "id": "apa-0012",
+      "type": "choice",
+      "tags": { "topic": ["neoplasias/marcas"], "source": ["exame-2526-1f"] },
+      "prompt": "Qual é a função do estroma numa neoplasia mesenquimatosa?",
+      "choices": [
+        { "text": "Fornecer suporte vascular e nutrição às células neoplásicas", "correct": true },
+        { "text": "Evoluir para células com características mesenquimatosas malignas", "correct": false, "why": "O estroma é reativo e não neoplásico; as células malignas são as do parênquima." },
+        { "text": "Conferir à neoplasia autonomia em relação ao organismo", "correct": false, "why": "A autonomia é uma propriedade das células neoplásicas; o tumor continua dependente do hospedeiro para a nutrição e a vascularização." },
+        { "text": "Determinar o comportamento biológico, benigno ou maligno, da neoplasia", "correct": false, "why": "O comportamento biológico é determinado pelo parênquima, isto é, pelas células neoplásicas." },
+        { "text": "Definir a designação da neoplasia, pelo tecido que a compõe", "correct": false, "why": "O nome do tumor deriva do parênquima (por exemplo, lipossarcoma, de células adiposas malignas)." }
+      ],
+      "explanation": "Todas as neoplasias têm parênquima, formado pelas células neoplásicas clonais, que determinam o comportamento e o nome do tumor, e estroma, formado por tecido conjuntivo, vasos e células inflamatórias não neoplásicos. O estroma suporta mecanicamente o tumor e traz-lhe a irrigação, pelo que é essencial ao seu crescimento.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 12"
+    },
+    {
+      "id": "apa-0013",
+      "type": "choice",
+      "tags": { "topic": ["neoplasias/nomenclatura"], "source": ["exame-2526-1f"] },
+      "case": "Uma mulher de 26 anos recorre à consulta por um nódulo indolor na mama direita, com 2 cm, móvel e de limites bem definidos. O estudo da lesão não revela características macroscópicas nem microscópicas de malignidade ou de potencial de metastização. O médico propõe a excisão cirúrgica completa.",
+      "prompt": "Qual é a classificação mais adequada desta lesão?",
+      "choices": [
+        { "text": "Tumor maligno", "correct": false, "why": "Implicaria características de malignidade, como invasão ou potencial de metastização, ausentes neste caso." },
+        { "text": "Tumor benigno", "correct": true },
+        { "text": "Carcinoma in situ", "correct": false, "why": "Tem células com atipia citológica de malignidade, apenas confinadas pela membrana basal." },
+        { "text": "Carcinoma lobular", "correct": false, "why": "É um tumor epitelial maligno, o que contradiz a ausência de características de malignidade." },
+        { "text": "Carcinoma ductal", "correct": false, "why": "É um tumor epitelial maligno, o que contradiz a ausência de características de malignidade." }
+      ],
+      "explanation": "Um tumor benigno mantém-se localizado, cresce lentamente por expansão, é em geral bem delimitado ou encapsulado e não metastiza; por isso, a excisão cirúrgica completa é em regra curativa. Na mama de uma mulher jovem, o exemplo típico é o fibroadenoma. Os carcinomas, mesmo in situ, têm células com características citológicas de malignidade.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 13"
+    },
+    {
+      "id": "apa-0014",
+      "type": "choice",
+      "tags": { "topic": ["inflamacao/cicatrizacao"], "source": ["exame-2526-1f"] },
+      "case": "Uma mulher de 58 anos com artrite reumatoide, medicada há vários anos com prednisolona em dose elevada, é submetida a colecistectomia. Três semanas depois, a ferida operatória cicatriza lentamente, com pouco tecido de granulação e deiscência parcial.",
+      "prompt": "Qual é o efeito dos glucocorticoides que melhor explica este atraso da cicatrização?",
+      "choices": [
+        { "text": "Hiperativação das metaloproteinases que degradam a MEC", "correct": false, "why": "A degradação excessiva da MEC por metaloproteinases associa-se a feridas crónicas com inflamação persistente, não ao efeito dos glucocorticoides." },
+        { "text": "Inibição da produção de TGF-β", "correct": true },
+        { "text": "Diferenciação precoce dos fibroblastos em miofibroblastos", "correct": false, "why": "O efeito é o oposto: ao inibirem o TGF-β, reduzem a ativação dos fibroblastos e a contração da ferida." },
+        { "text": "Angiogénese excessiva no tecido de granulação", "correct": false, "why": "Os glucocorticoides reduzem a angiogénese e a formação de tecido de granulação." },
+        { "text": "Aumento da deposição de colagénio tipo I", "correct": false, "why": "Reduzem a síntese de colagénio, o que diminui a resistência da cicatriz." }
+      ],
+      "explanation": "Os glucocorticoides são anti-inflamatórios e atrasam a cicatrização: inibem a produção de TGF-β e reduzem a síntese de colagénio, a angiogénese e o tecido de granulação. O resultado é uma cicatriz fraca, com risco de deiscência. O mesmo efeito antifibrótico é aproveitado nalgumas situações, como certas infeções da córnea.",
+      "reasoning": "Glucocorticoides → ↓ TGF-β → ↓ ativação de fibroblastos e ↓ síntese de colagénio → ↓ tecido de granulação → cicatriz fraca, deiscência",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 14"
+    },
+    {
+      "id": "apa-0015",
+      "type": "choice",
+      "tags": { "topic": ["vascular/trombose"], "source": ["exame-2526-1f"] },
+      "prompt": "O que distingue um trombo de um coágulo pós-morte?",
+      "choices": [
+        { "text": "O trombo tem linhas de Zahn e está aderente à parede", "correct": true },
+        { "text": "Não há diferenças macroscópicas entre os dois", "correct": false, "why": "Há diferenças: o trombo é firme, friável, laminado e aderente; o coágulo pós-morte é elástico e solto." },
+        { "text": "O trombo tem aspeto de «gordura de galinha» na porção superior", "correct": false, "why": "O aspeto de gordura de galinha (plasma amarelo sobre os eritrócitos sedimentados) é próprio do coágulo pós-morte." },
+        { "text": "O trombo é gelatinoso e não adere à parede", "correct": false, "why": "Esta descrição corresponde ao coágulo pós-morte." },
+        { "text": "O coágulo pós-morte é duro e está fixo à parede", "correct": false, "why": "É o contrário: o coágulo pós-morte é gelatinoso e não está fixo à parede." }
+      ],
+      "explanation": "Os trombos formam-se em sangue em movimento, com camadas alternadas de plaquetas e fibrina e de eritrócitos (linhas de Zahn), e estão aderentes ao local de origem. Os coágulos pós-morte formam-se em sangue parado: são gelatinosos, não aderem à parede e, por sedimentação, têm uma porção inferior vermelho-escura e uma porção superior amarela, em «gordura de galinha».",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 15"
+    },
+    {
+      "id": "apa-0016",
+      "type": "choice",
+      "tags": { "topic": ["lesao/necrose"], "source": ["exame-2526-1f"] },
+      "prompt": "Numa célula necrosada, o núcleo está pequeno, condensado e intensamente basófilo. Como se designa esta alteração?",
+      "choices": [
+        { "text": "Cariorrexis", "correct": false, "why": "O núcleo fragmenta-se em vários pedaços; não fica como uma massa única condensada." },
+        { "text": "Cariólise", "correct": false, "why": "A basofilia diminui e o núcleo desvanece, por digestão da cromatina." },
+        { "text": "Picnose", "correct": true },
+        { "text": "Ação de DNases que torna o núcleo mais denso", "correct": false, "why": "As DNases digerem a cromatina e levam ao desvanecimento do núcleo (cariólise), não à sua condensação." },
+        { "text": "Cromatólise", "correct": false, "why": "Designa a dissolução da substância de Nissl no corpo do neurónio após lesão do axónio, não uma alteração nuclear da necrose." }
+      ],
+      "explanation": "Na necrose, o núcleo pode seguir três padrões: picnose (núcleo pequeno, retraído e intensamente basófilo, por condensação da cromatina), cariorrexis (fragmentação do núcleo picnótico) e cariólise (esbatimento da basofilia por ação das DNases). A sequência habitual é picnose, cariorrexis e, por fim, desaparecimento do núcleo.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 16"
+    },
+    {
+      "id": "apa-0017",
+      "type": "choice",
+      "tags": { "topic": ["vascular/aterosclerose"], "source": ["exame-2526-1f"] },
+      "case": "Um homem de 59 anos, com hipertensão arterial, diabetes mellitus tipo 2 e hábitos tabágicos de longa data, refere dor nas pernas quando caminha, que alivia quando para. PA 152/94 mmHg, FC 78/min. Os pulsos pediosos estão diminuídos bilateralmente.",
+      "prompt": "Qual é a causa mais provável destas queixas?",
+      "choices": [
+        { "text": "Tromboflebite", "correct": false, "why": "É a inflamação de uma veia com trombose; dá dor contínua, edema e rubor locais, sem relação com o esforço." },
+        { "text": "Aterosclerose das artérias femorais", "correct": true },
+        { "text": "Aneurisma da aorta torácica", "correct": false, "why": "Manifesta-se por compressão do mediastino, tosse, disfagia ou dor torácica, não por claudicação." },
+        { "text": "Aneurisma da aorta abdominal", "correct": false, "why": "É muitas vezes assintomático e, quando dá sintomas, causa dor abdominal ou lombar." },
+        { "text": "Insuficiência venosa crónica", "correct": false, "why": "Causa peso, edema e varizes, que pioram com o ortostatismo, não dor que surge com a marcha e cede em repouso." }
+      ],
+      "explanation": "A claudicação intermitente, dor muscular com o esforço que alivia em repouso, traduz isquemia por estenose arterial, quase sempre aterosclerótica. Hipertensão, diabetes e tabagismo são fatores de risco major de aterosclerose, que nos membros inferiores atinge sobretudo as artérias ilíacas, femorais e poplíteas.",
+      "reasoning": "Hipertensão + diabetes + tabagismo → aterosclerose femoral → estenose → fluxo insuficiente no esforço → claudicação intermitente",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 17"
+    },
+    {
+      "id": "apa-0018",
+      "type": "choice",
+      "tags": { "topic": ["neoplasias/nomenclatura"], "source": ["exame-2526-1f"] },
+      "prompt": "Qual dos seguintes tumores é maligno, apesar de o nome terminar em «-oma»?",
+      "choices": [
+        { "text": "Condroma", "correct": false, "why": "É um tumor benigno da cartilagem; o maligno é o condrossarcoma." },
+        { "text": "Fibroma", "correct": false, "why": "É um tumor benigno de fibroblastos; o maligno é o fibrossarcoma." },
+        { "text": "Adenoma", "correct": false, "why": "É um tumor epitelial benigno com padrão glandular; o maligno é o adenocarcinoma." },
+        { "text": "Papiloma", "correct": false, "why": "É um tumor epitelial benigno com projeções digitiformes." },
+        { "text": "Mesotelioma", "correct": true }
+      ],
+      "explanation": "Em regra, o sufixo «-oma» designa tumores benignos, e os malignos recebem os nomes de carcinoma ou sarcoma. Há exceções consagradas pelo uso que são malignas apesar do nome: mesotelioma, melanoma, linfoma e seminoma.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 18"
+    },
+    {
+      "id": "apa-0019",
+      "type": "choice",
+      "tags": { "topic": ["neoplasias/pre-malignas"], "source": ["exame-2526-1f"] },
+      "prompt": "Qual das seguintes é uma característica da displasia?",
+      "choices": [
+        { "text": "Tem potencial de reversibilidade", "correct": true },
+        { "text": "Não apresenta atipia celular", "correct": false, "why": "A atipia (pleomorfismo, hipercromasia, perda de polaridade) é precisamente o que define a displasia." },
+        { "text": "Pode dar metástases", "correct": false, "why": "Sem invasão da membrana basal, as células não alcançam vasos, pelo que não há metastização." },
+        { "text": "É um tumor maligno não invasivo", "correct": false, "why": "Essa é a definição de carcinoma in situ, o extremo da displasia de alto grau em toda a espessura do epitélio." },
+        { "text": "Atravessa a membrana basal", "correct": false, "why": "A passagem da membrana basal é invasão, que define o carcinoma invasivo." }
+      ],
+      "explanation": "A displasia é uma proliferação desordenada com atipia, sobretudo nos epitélios, e é uma lesão pré-maligna. Está confinada pela membrana basal, por isso não metastiza. As formas de baixo grau podem regredir se o estímulo for removido; a displasia de alto grau em toda a espessura do epitélio corresponde ao carcinoma in situ e tem elevado risco de progressão.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 19"
+    },
+    {
+      "id": "apa-0020",
+      "type": "choice",
+      "tags": { "topic": ["inflamacao/cronica"], "source": ["exame-2526-1f"] },
+      "prompt": "Quais são as funções dos macrófagos M2? Selecione todas as corretas.",
+      "choices": [
+        { "text": "Ativam os linfócitos Th1", "correct": false, "why": "É o contrário: os linfócitos Th1 (IFN-γ) ativam os macrófagos M1; os M2 são induzidos por citocinas Th2 (IL-4, IL-13)." },
+        { "text": "Libertam TNF-α", "correct": false, "why": "O TNF-α é produto dos macrófagos M1, pró-inflamatórios." },
+        { "text": "Produzem VEGF", "correct": true },
+        { "text": "Promovem a regeneração", "correct": true },
+        { "text": "Têm ação microbicida", "correct": false, "why": "A ação microbicida, por espécies reativas de oxigénio, NO e enzimas lisossómicas, é própria dos M1." }
+      ],
+      "explanation": "Os macrófagos M2 (ativação alternativa) são induzidos pela IL-4 e pela IL-13 e têm funções anti-inflamatórias e reparadoras: produzem IL-10 e TGF-β e fatores de crescimento como o VEGF e o PDGF, que estimulam a angiogénese, os fibroblastos e a síntese de colagénio. Os M1 (ativação clássica, por IFN-γ e produtos microbianos) são microbicidas e pró-inflamatórios, com produção de TNF, IL-1 e IL-12.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 22"
+    },
+    {
+      "id": "apa-0021",
+      "type": "choice",
+      "tags": { "topic": ["neoplasias/carcinogenese"], "source": ["exame-2526-1f"] },
+      "case": "Um homem de 62 anos, que trabalhou durante décadas numa fundição de metais com exposição prolongada a arsénio, recorre à consulta por lesões cutâneas hiperqueratósicas múltiplas e dispneia progressiva.",
+      "prompt": "Que tumores estão mais provavelmente na origem deste quadro?",
+      "choices": [
+        { "text": "Carcinoma da orofaringe", "correct": false, "why": "Associa-se ao tabaco, ao álcool e ao HPV, não ao arsénio." },
+        { "text": "Carcinoma hepatocelular", "correct": false, "why": "Associa-se ao VHB, ao VHC, ao álcool e à aflatoxina B1." },
+        { "text": "Angiossarcoma hepático", "correct": false, "why": "O arsénio também se associa a angiossarcoma, mas as lesões cutâneas e a dispneia apontam para a pele e o pulmão; o agente clássico do angiossarcoma hepático é o cloreto de vinilo." },
+        { "text": "Carcinomas da pele e do pulmão", "correct": true },
+        { "text": "Mesotelioma", "correct": false, "why": "Associa-se à exposição a amianto." }
+      ],
+      "explanation": "O arsénio, presente em pesticidas, na fundição de metais e em água contaminada, é carcinogéneo sobretudo para a pele e para o pulmão, e associa-se também a angiossarcoma. As lesões cutâneas (hiperqueratoses e carcinomas basocelulares e pavimentocelulares) e a dispneia apontam para tumores destes dois órgãos.",
+      "reasoning": "Exposição a arsénio → carcinomas cutâneos (lesões da pele) + carcinoma do pulmão (dispneia)",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 23"
+    },
+    {
+      "id": "apa-0022",
+      "type": "choice",
+      "tags": { "topic": ["neoplasias/metastizacao"], "source": ["exame-2526-1f"] },
+      "case": "Um homem de 64 anos, fumador de 45 unidades maço-ano (UMA), tem um carcinoma no lobo superior do pulmão direito.",
+      "prompt": "Para que local é mais provável que este tumor metastize?",
+      "choices": [
+        { "text": "Polpa vermelha do baço", "correct": false, "why": "Apesar de muito vascularizado, o baço é um local raro de metástases." },
+        { "text": "Medula óssea das vértebras", "correct": false, "why": "As metástases ósseas são frequentes no carcinoma do pulmão, mas são hematogéneas e mais tardias do que as ganglionares." },
+        { "text": "Hemisférios cerebrais", "correct": false, "why": "O cérebro é um local frequente de metástases hematogéneas do pulmão, mas a disseminação linfática para os gânglios regionais vem primeiro." },
+        { "text": "Gânglios do hilo pulmonar", "correct": true },
+        { "text": "Músculos da caixa torácica", "correct": false, "why": "O músculo esquelético raramente é sede de metástases." }
+      ],
+      "explanation": "Os carcinomas disseminam-se habitualmente primeiro por via linfática, seguindo a drenagem natural do órgão. No pulmão, as primeiras estações são os gânglios peribrônquicos e do hilo e, depois, os mediastínicos. Suprarrenais, fígado, cérebro e osso são os locais típicos de metástases hematogéneas, mais tardias.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 24"
+    },
+    {
+      "id": "apa-0023",
+      "type": "choice",
+      "tags": { "topic": ["vascular/enfarte"], "source": ["exame-2526-1f"] },
+      "case": "Um homem de 89 anos, fumador de cerca de 60 UMA desde os 15 anos, é trazido ao serviço de urgência por dor abdominal intensa de início súbito, desproporcionada em relação aos achados do exame objetivo. Morre nas horas seguintes. Na autópsia, um segmento extenso do intestino delgado está vermelho-escuro, com a parede edemaciada e hemorrágica.",
+      "prompt": "Qual é o processo patológico mais provável?",
+      "choices": [
+        { "text": "Isquemia", "correct": true },
+        { "text": "Atrofia", "correct": false, "why": "É uma adaptação lenta, com redução do tamanho das células, que não causa dor súbita nem morte em horas." },
+        { "text": "Úlcera", "correct": false, "why": "É um defeito localizado da mucosa, não um segmento extenso de parede hemorrágica." },
+        { "text": "Estase", "correct": false, "why": "Corresponde a fluxo lento ou congestão; num fumador idoso com dor súbita, o mecanismo primário é a interrupção da irrigação arterial." },
+        { "text": "Enterite", "correct": false, "why": "É uma inflamação, geralmente infeciosa, com diarreia; não explica um enfarte hemorrágico extenso com morte em horas." }
+      ],
+      "explanation": "Num doente idoso com aterosclerose grave (tabagismo intenso), a oclusão aguda das artérias mesentéricas causa isquemia intestinal. O intestino, com dupla irrigação e tecido laxo, faz tipicamente um enfarte vermelho (hemorrágico). A dor desproporcionada em relação ao exame objetivo é característica, e a mortalidade é muito elevada.",
+      "reasoning": "Tabagismo intenso → aterosclerose → oclusão mesentérica → isquemia → enfarte hemorrágico do intestino → morte",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 27"
+    },
+    {
+      "id": "apa-0024",
+      "type": "choice",
+      "tags": { "topic": ["vascular/trombose"], "source": ["exame-2526-1f"] },
+      "prompt": "Que fatores secreta o endotélio normal para limitar a formação de trombos?",
+      "choices": [
+        { "text": "Prostaciclina e NO", "correct": true },
+        { "text": "Inibidor do ativador do plasminogénio (PAI-1)", "correct": false, "why": "O PAI-1 inibe a fibrinólise, por isso é pró-trombótico." },
+        { "text": "Inibição da via da proteína C", "correct": false, "why": "O endotélio faz o oposto: a trombomodulina liga a trombina e ativa a proteína C, que inativa os fatores Va e VIIIa." },
+        { "text": "Ativação direta do fator X", "correct": false, "why": "Seria pró-coagulante; o endotélio normal não ativa o fator X." },
+        { "text": "Libertação de fator tecidual", "correct": false, "why": "O fator tecidual inicia a coagulação; o endotélio só o expressa quando ativado por citocinas ou lesão." }
+      ],
+      "explanation": "O endotélio íntegro é antitrombótico: liberta prostaciclina (PGI₂) e NO, que inibem a agregação plaquetária e causam vasodilatação. Também expressa trombomodulina e moléculas semelhantes à heparina e produz t-PA. Quando lesado ou ativado, torna-se pró-trombótico, com fator de von Willebrand, fator tecidual e PAI-1.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 28"
+    },
+    {
+      "id": "apa-0025",
+      "type": "choice",
+      "tags": { "topic": ["lesao/acumulacoes"], "source": ["exame-2526-1f"] },
+      "case": "Um homem de 89 anos morre por insuficiência cardíaca. Na autópsia, o fígado está aumentado de volume e tem coloração amarela. Em cortes de congelação, o citoplasma dos hepatócitos cora com Sudão IV.",
+      "prompt": "Qual é a alteração metabólica responsável por estes achados?",
+      "choices": [
+        { "text": "Acumulação de lipofuscina", "correct": false, "why": "É um pigmento castanho de desgaste, perinuclear, que não aumenta o volume do fígado nem o torna amarelo." },
+        { "text": "Desequilíbrio entre a entrada e a saída de triglicéridos", "correct": true },
+        { "text": "Acumulação de glicogénio no citoplasma", "correct": false, "why": "Aparece como vacúolos claros PAS-positivos e não cora com Sudão IV." },
+        { "text": "Acumulação de hemossiderina", "correct": false, "why": "É um pigmento castanho-dourado que cora pelo azul da Prússia, não pelo Sudão IV." },
+        { "text": "Acumulação de proteínas mal dobradas no RE", "correct": false, "why": "Dá inclusões proteicas eosinófilas (por exemplo, de α1-antitripsina), não lípidos." }
+      ],
+      "explanation": "Um fígado aumentado, amarelo e com lípidos corados pelo Sudão IV corresponde a esteatose. Resulta de um desequilíbrio entre a entrada de ácidos gordos e a sua utilização ou exportação: excesso de aporte, menor oxidação ou défice de síntese de apoproteínas e de secreção de lipoproteínas. As causas mais frequentes são o álcool e a doença metabólica (obesidade, diabetes).",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 29"
+    },
+    {
+      "id": "apa-0026",
+      "type": "choice",
+      "tags": { "topic": ["inflamacao/cronica", "inflamacao/padroes"], "source": ["exame-2526-1f"] },
+      "prompt": "Qual dos seguintes achados é característico de um abcesso e não de um granuloma?",
+      "choices": [
+        { "text": "Células gigantes de Langhans", "correct": false, "why": "As células gigantes multinucleadas de Langhans são próprias dos granulomas." },
+        { "text": "Coroa de linfócitos", "correct": false, "why": "Rodeia tipicamente o granuloma." },
+        { "text": "Fibroblastos", "correct": false, "why": "Existem em ambos: formam a cápsula do abcesso e o anel periférico de alguns granulomas." },
+        { "text": "Células epitelioides", "correct": false, "why": "São macrófagos ativados e definem o granuloma." },
+        { "text": "Neutrófilos e restos celulares", "correct": true }
+      ],
+      "explanation": "O abcesso é uma coleção localizada de pus, formada por neutrófilos, restos celulares necróticos e exsudado, rodeada com o tempo por tecido de granulação e fibrose. O granuloma é um padrão de inflamação crónica formado por macrófagos ativados (células epitelioides), por vezes com células gigantes, uma coroa de linfócitos e, eventualmente, necrose caseosa central.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 30"
+    },
+    {
+      "id": "apa-0027",
+      "type": "cloze",
+      "tags": { "topic": ["neoplasias/genes"], "source": ["exame-2526-1f"] },
+      "prompt": "Complete as frases com o gene correspondente.",
+      "sentences": [
+        { "text": "O gene ___ tem uma mutação ativadora em cerca de 60% dos melanomas malignos.", "answer": "BRAF" },
+        { "text": "O gene ___ codifica uma fosfatase lipídica que trava a via da AKT.", "answer": "PTEN" },
+        { "text": "O gene ___ codifica uma proteína ativadora da GTPase que funciona como travão do RAS.", "answer": "NF1" },
+        { "text": "O gene ___ tem mutações pontuais ativadoras em mais de 90% dos adenocarcinomas do pâncreas.", "answer": "RAS" },
+        { "text": "O gene ___ codifica uma cinase lipídica que ativa a AKT; as suas mutações ativadoras imitam parte da sinalização do RAS.", "answer": "PI3K" }
+      ],
+      "decoys": ["APC", "MYC", "TP53"],
+      "explanation": "O BRAF, cinase a jusante do RAS na via MAPK, tem a mutação V600E em cerca de 60% dos melanomas. O KRAS está mutado em mais de 90% dos adenocarcinomas do pâncreas. A neurofibromina (NF1) é uma proteína ativadora da GTPase que desliga o RAS, e o PTEN é uma fosfatase que trava a via PI3K/AKT. Mutações ativadoras da PI3K reproduzem, pela via da AKT, parte da sinalização do RAS.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 31"
+    },
+    {
+      "id": "apa-0028",
+      "type": "cloze",
+      "tags": { "topic": ["lesao/adaptacao", "lesao/apoptose", "lesao/calcificacao"], "source": ["exame-2526-1f"] },
+      "prompt": "Complete as frases com o processo correspondente.",
+      "sentences": [
+        { "text": "A ___ é a redução do tamanho de uma célula ou de um órgão por perda de substância celular.", "answer": "atrofia" },
+        { "text": "A ___ patológica é a deposição anormal de sais de cálcio nos tecidos.", "answer": "calcificação" },
+        { "text": "A ___ é uma morte celular programada que não desencadeia inflamação.", "answer": "apoptose" },
+        { "text": "A ___ é a substituição de um tipo celular diferenciado por outro tipo celular diferenciado.", "answer": "metaplasia" }
+      ],
+      "decoys": ["necrose", "displasia", "hipoplasia"],
+      "explanation": "A atrofia é uma adaptação por perda de substância celular (desuso, desnervação, isquemia, envelhecimento). A calcificação patológica pode ser distrófica ou metastática. A apoptose fragmenta a célula em corpos apoptóticos com membrana íntegra, removidos sem inflamação, ao contrário da necrose. A metaplasia é adaptativa e reversível, como a metaplasia pavimentosa do epitélio brônquico nos fumadores.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 32"
+    },
+    {
+      "id": "apa-0029",
+      "type": "choice",
+      "tags": { "topic": ["lesao/acumulacoes"], "source": ["exame-2526-1f"] },
+      "case": "Um homem de 58 anos, com consumo excessivo de álcool há mais de 20 anos e fumador, morre num acidente de viação. Na autópsia, o fígado está aumentado de peso e tem coloração amarelada. Ao microscópio, a maioria dos hepatócitos contém um vacúolo volumoso que desloca o núcleo para a periferia e cora com Sudão IV.",
+      "prompt": "Qual é o diagnóstico mais provável?",
+      "choices": [
+        { "text": "Esteatose", "correct": true },
+        { "text": "Necrose", "correct": false, "why": "Daria eosinofilia do citoplasma e alterações nucleares, não vacúolos lipídicos." },
+        { "text": "Angiossarcoma", "correct": false, "why": "É um tumor vascular maligno, associado ao cloreto de vinilo, não uma acumulação difusa de lípidos." },
+        { "text": "Apoptose", "correct": false, "why": "Atinge células isoladas, que retraem e formam corpos apoptóticos eosinófilos." },
+        { "text": "Adenocarcinoma", "correct": false, "why": "Formaria massas com estruturas glandulares atípicas, não vacúolos lipídicos difusos." }
+      ],
+      "explanation": "O álcool é a causa mais frequente de esteatose hepática: aumenta a síntese de ácidos gordos, reduz a sua oxidação e prejudica a exportação de lipoproteínas. O fígado fica aumentado, pesado e amarelado, e os hepatócitos têm um vacúolo lipídico grande que empurra o núcleo para a periferia (esteatose macrovesicular). Os lípidos coram com Sudão IV ou Oil Red O em cortes de congelação.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 33"
+    },
+    {
+      "id": "apa-0030",
+      "type": "choice",
+      "tags": { "topic": ["lesao/acumulacoes"], "source": ["exame-2526-1f"] },
+      "case": "Um homem de 85 anos morre por pneumonia. Na autópsia, o coração está diminuído de volume e tem coloração castanho-escura. Ao microscópio, os cardiomiócitos contêm grânulos de pigmento amarelo-acastanhado, de localização perinuclear.",
+      "prompt": "Que pigmento se acumulou nestas células?",
+      "choices": [
+        { "text": "Hemossiderina", "correct": false, "why": "É um pigmento castanho-dourado derivado da hemoglobina, que cora pelo azul da Prússia e surge em contextos de hemorragia ou sobrecarga de ferro." },
+        { "text": "Lipofuscina", "correct": true },
+        { "text": "Melanina", "correct": false, "why": "É produzida pelos melanócitos e não se acumula nos cardiomiócitos." },
+        { "text": "Acantose", "correct": false, "why": "É um espessamento da epiderme, não um pigmento." },
+        { "text": "Bilirrubina", "correct": false, "why": "Dá uma coloração amarela difusa dos tecidos (icterícia), não grânulos perinucleares nos miócitos." }
+      ],
+      "explanation": "A lipofuscina é o pigmento de desgaste: grânulos amarelo-acastanhados, perinucleares, formados por lípidos peroxidados nos lisossomas. Acumula-se com a idade e na atrofia, sobretudo no coração, no fígado e no cérebro. Num coração pequeno e castanho, chama-se atrofia castanha.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 34"
+    },
+    {
+      "id": "apa-0031",
+      "type": "choice",
+      "tags": { "topic": ["neoplasias/genes"], "source": ["exame-2526-1f"] },
+      "prompt": "Qual é a alteração genética que tipicamente afeta o gene ERBB2 (HER2) no carcinoma da mama?",
+      "choices": [
+        { "text": "Amplificação génica", "correct": true },
+        { "text": "Mutação pontual", "correct": false, "why": "É o mecanismo típico de ativação do RAS." },
+        { "text": "Translocação", "correct": false, "why": "Ativa oncogenes como o ABL (BCR-ABL, na leucemia mieloide crónica) ou o MYC (no linfoma de Burkitt)." },
+        { "text": "Deleção", "correct": false, "why": "Associa-se sobretudo à perda de genes supressores, como o RB ou o CDKN2A." },
+        { "text": "Hipermetilação do promotor", "correct": false, "why": "É um mecanismo epigenético que silencia genes supressores (por exemplo, o MLH1), não ativa oncogenes." }
+      ],
+      "explanation": "O ERBB2 (HER2) é um proto-oncogene que codifica um recetor com atividade de tirosina-cinase. Em cerca de 20% dos carcinomas da mama está amplificado: as múltiplas cópias levam a sobre-expressão do recetor, detetável por imuno-histoquímica ou FISH, que é alvo de terapêutica com trastuzumab.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 35"
+    },
+    {
+      "id": "apa-0032",
+      "type": "choice",
+      "tags": { "topic": ["neoplasias/marcas"], "source": ["exame-2526-1f"] },
+      "prompt": "Qual das seguintes alterações torna as células neoplásicas resistentes à apoptose?",
+      "choices": [
+        { "text": "Aumento da expressão de BAX", "correct": false, "why": "A BAX é pró-apoptótica: o seu aumento facilita a apoptose." },
+        { "text": "Diminuição da expressão de BCL-XL", "correct": false, "why": "A BCL-XL é antiapoptótica: a sua diminuição facilita a apoptose." },
+        { "text": "Mutação do TP53", "correct": true },
+        { "text": "Aumento das proteínas só-BH3", "correct": false, "why": "São sensores pró-apoptóticos que neutralizam a BCL-2 e a BCL-XL e ativam a BAX e a BAK." },
+        { "text": "Aumento da libertação de citocromo c", "correct": false, "why": "A saída de citocromo c da mitocôndria ativa a caspase-9 e desencadeia a apoptose." }
+      ],
+      "explanation": "Perante dano no DNA, a p53 normal para o ciclo celular e, se o dano não for reparável, induz apoptose, sobretudo por ativação da transcrição de proteínas só-BH3 (PUMA, NOXA) e de BAX. Com o TP53 mutado, as células com DNA lesado sobrevivem e acumulam mutações. Outro mecanismo de resistência é a sobre-expressão de BCL-2, como no linfoma folicular com t(14;18).",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 36"
+    },
+    {
+      "id": "apa-0033",
+      "type": "choice",
+      "tags": { "topic": ["vascular/enfarte"], "source": ["exame-2526-1f"] },
+      "case": "Um homem de 78 anos, com hipertensão e dislipidemia, recorre ao serviço de urgência por dor pré-cordial opressiva com irradiação para o membro superior esquerdo. Morre cerca de 4 horas depois do início da dor. Na autópsia, o miocárdio não apresenta alterações macroscópicas nem à microscopia ótica.",
+      "prompt": "Qual é a explicação para a ausência de alterações morfológicas?",
+      "choices": [
+        { "text": "As alterações morfológicas da necrose demoram horas a surgir", "correct": true },
+        { "text": "A microscopia eletrónica só deteta alterações após 24 horas", "correct": false, "why": "A microscopia eletrónica deteta alterações, como a tumefação mitocondrial e a perda de glicogénio, logo nos primeiros 30 minutos." },
+        { "text": "O miocárdio tolera a isquemia durante 12 horas", "correct": false, "why": "A lesão dos cardiomiócitos torna-se irreversível após 20–40 minutos de isquemia grave." },
+        { "text": "As alterações só surgem com a formação do tecido de granulação", "correct": false, "why": "O tecido de granulação só aparece por volta do 7.º–10.º dia; a necrose de coagulação vê-se muito antes." },
+        { "text": "A coloração com TTC só deteta necrose após 24 horas", "correct": false, "why": "O cloreto de trifeniltetrazólio (TTC) revela a área enfartada, que não cora, a partir de 2–3 horas." }
+      ],
+      "explanation": "A célula morre antes de a necrose se tornar visível: as enzimas precisam de horas para degradar a célula. No enfarte do miocárdio, a lesão é irreversível ao fim de 20–40 minutos de isquemia grave e a microscopia eletrónica deteta alterações em menos de 1 hora, mas a necrose de coagulação só se vê ao microscópio ótico a partir de cerca de 4–12 horas, e as alterações macroscópicas só se tornam evidentes mais tarde.",
+      "reasoning": "Isquemia → lesão irreversível em 20–40 min → morte celular → horas até haver alterações visíveis → às 4 h, macro e microscopia ótica ainda normais",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 37"
+    },
+    {
+      "id": "apa-0034",
+      "type": "choice",
+      "tags": { "topic": ["inflamacao/cicatrizacao"], "source": ["exame-2526-1f"] },
+      "prompt": "Relativamente à cicatrização, qual das seguintes afirmações é correta?",
+      "choices": [
+        { "text": "Formam-se ligações cruzadas entre as moléculas de colagénio", "correct": true },
+        { "text": "A ativação do fator tecidual estimula a deposição de colagénio", "correct": false, "why": "O fator tecidual inicia a coagulação; a deposição de colagénio é estimulada sobretudo pelo TGF-β." },
+        { "text": "O colagénio tipo I é substituído por colagénio tipo III", "correct": false, "why": "A substituição é a inversa: o colagénio tipo III inicial dá lugar ao tipo I." },
+        { "text": "A cicatriz recupera toda a força tênsil da pele ao fim de 3 meses", "correct": false, "why": "Ao fim de 3 meses, a cicatriz atinge só cerca de 70–80% da força tênsil da pele normal." },
+        { "text": "A segunda intenção causa menos contração do que a primeira", "correct": false, "why": "É o contrário: na cicatrização por segunda intenção, os miofibroblastos causam uma contração muito maior." }
+      ],
+      "explanation": "Na remodelação da cicatriz, as ligações cruzadas entre moléculas de colagénio, catalisadas pela lisil-oxidase, e o aumento do tamanho das fibras aumentam a força tênsil. O colagénio tipo III, depositado primeiro no tecido de granulação, é progressivamente substituído por tipo I. Mesmo assim, a cicatriz atinge só cerca de 70–80% da resistência da pele normal ao fim de 3 meses.",
+      "ref": "Exame 2025/26, 1.ª fase, pergunta 38"
+    }
+  ]
+}

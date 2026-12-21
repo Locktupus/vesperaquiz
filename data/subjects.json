@@ -96,6 +96,7 @@
       "color": "#D3125B",
       "pattern": "seda",
       "count": 400,
+      "topics": 16,
       "lastId": 400,
       "shards": [
         "exames.json",
@@ -109,6 +110,7 @@
         {
           "id": "exames",
           "name": "Simulação com exames anteriores",
+          "description": "Questões dos exames de 2022/23 e 2023/24, como no dia do exame.",
           "filters": {
             "source": [
               "exame-2223-1f",
@@ -123,6 +125,7 @@
         {
           "id": "embriologia",
           "name": "Só embriologia",
+          "description": "Treino só com questões de embriologia.",
           "filters": {
             "area": [
               "embriologia"
@@ -134,6 +137,7 @@
         {
           "id": "histologia",
           "name": "Só histologia",
+          "description": "Treino só com questões de histologia.",
           "filters": {
             "area": [
               "histologia"
@@ -156,6 +160,7 @@
       "color": "#2E7D32",
       "pattern": "feixes",
       "count": 147,
+      "topics": 5,
       "lastId": 147,
       "shards": [
         "compilacao-luisa-pinto.json",
@@ -165,6 +170,7 @@
         {
           "id": "exame",
           "name": "Simulação de exame",
+          "description": "Questões de toda a matéria, como no dia do exame.",
           "filters": {},
           "n": 40,
           "mode": "exame",
@@ -173,6 +179,7 @@
         {
           "id": "glicidos",
           "name": "Glícidos",
+          "description": "Treino só com questões sobre glícidos.",
           "filters": {
             "topic": [
               "glicidos"
@@ -184,6 +191,7 @@
         {
           "id": "lipidos",
           "name": "Lípidos",
+          "description": "Treino só com questões sobre lípidos.",
           "filters": {
             "topic": [
               "lipidos"
@@ -206,6 +214,7 @@
       "color": "#A8102E",
       "pattern": "nevoa",
       "count": 22,
+      "topics": 1,
       "lastId": 22,
       "shards": [
         "renal-casos-clinicos.json",
@@ -215,6 +224,7 @@
         {
           "id": "casos",
           "name": "Casos clínicos renais",
+          "description": "Casos clínicos de fisiologia renal, do capítulo 6 do Costanzo.",
           "filters": {
             "source": [
               "costanzo-cap6"
@@ -236,6 +246,7 @@
       "color": "#0E7C86",
       "pattern": "colinas",
       "count": 0,
+      "topics": 0,
       "lastId": 0,
       "shards": [],
       "presets": []
@@ -256,10 +267,116 @@
         "#FBD3E6"
       ],
       "pattern": "relevo",
-      "count": 0,
-      "lastId": 0,
-      "shards": [],
-      "presets": []
+      "count": 799,
+      "topics": 4,
+      "lastId": 799,
+      "shards": [
+        "exame-9900-1f.json",
+        "exame-0203-1f.json",
+        "exame-0506-1f.json",
+        "exame-0607-1f.json",
+        "exame-0809-1f.json",
+        "exame-1011-1f.json",
+        "exame-1213-1f.json",
+        "exame-1213-2f.json",
+        "exame-1314-1f.json",
+        "exame-1314-2f.json",
+        "exame-1516-1f.json",
+        "exame-1516-2f.json",
+        "exame-1617-1f.json",
+        "exame-1617-2f.json",
+        "exame-1718-1f.json",
+        "exame-1718-2f.json",
+        "exame-1819-1f.json",
+        "exame-1920-1f.json",
+        "exame-1920-2f.json",
+        "exame-2122-1f.json",
+        "exame-2223-1f.json",
+        "exame-2223-2f.json",
+        "exame-2324-1f.json",
+        "exame-2324-2f.json",
+        "exame-2526-1f.json",
+        "exame-sem-data.json",
+        "exercicios-robbins.json"
+      ],
+      "presets": [
+        {
+          "id": "exames",
+          "name": "Simulação de exame",
+          "description": "Questões de todos os exames, de 1999/00 a 2025/26, como no dia do exame.",
+          "filters": {
+            "source": [
+              "exame-9900-1f",
+              "exame-0203-1f",
+              "exame-0506-1f",
+              "exame-0607-1f",
+              "exame-0809-1f",
+              "exame-1011-1f",
+              "exame-1213-1f",
+              "exame-1213-2f",
+              "exame-1314-1f",
+              "exame-1314-2f",
+              "exame-1516-1f",
+              "exame-1516-2f",
+              "exame-1617-1f",
+              "exame-1617-2f",
+              "exame-1718-1f",
+              "exame-1718-2f",
+              "exame-1819-1f",
+              "exame-1920-1f",
+              "exame-1920-2f",
+              "exame-2122-1f",
+              "exame-2223-1f",
+              "exame-2223-2f",
+              "exame-2324-1f",
+              "exame-2324-2f",
+              "exame-2526-1f"
+            ]
+          },
+          "n": 40,
+          "mode": "exame",
+          "timer": 60
+        },
+        {
+          "id": "exames-recentes",
+          "name": "Exames recentes (2021 a 2026)",
+          "description": "Só os exames dos últimos anos, de 2021/22 a 2025/26.",
+          "filters": {
+            "source": [
+              "exame-2122-1f",
+              "exame-2223-1f",
+              "exame-2223-2f",
+              "exame-2324-1f",
+              "exame-2324-2f",
+              "exame-2526-1f"
+            ]
+          },
+          "n": 40,
+          "mode": "exame",
+          "timer": 60
+        },
+        {
+          "id": "exame-2526",
+          "name": "Exame de 2025/26",
+          "description": "O exame de 2025/26 completo.",
+          "filters": {
+            "source": [
+              "exame-2526-1f"
+            ]
+          },
+          "mode": "exame",
+          "timer": 50
+        },
+        {
+          "id": "frequentes",
+          "name": "Mais frequentes nos exames",
+          "description": "As perguntas que saíram em dois ou mais exames, uma de cada.",
+          "filters": {
+            "repeat": 2
+          },
+          "mode": "treino"
+        }
+      ]
     },
     {
       "id": "farmacologia-1",
@@ -278,6 +395,7 @@
       ],
       "pattern": "veus",
       "count": 0,
+      "topics": 0,
       "lastId": 0,
       "shards": [],
       "presets": []
@@ -298,10 +416,94 @@
         "#F2545A"
       ],
       "pattern": "riscas",
-      "count": 0,
-      "lastId": 0,
-      "shards": [],
-      "presets": []
+      "count": 581,
+      "topics": 5,
+      "lastId": 581,
+      "shards": [
+        "exame-1819-1f.json",
+        "exame-2021-1f.json",
+        "exame-2122-2f.json",
+        "exame-2425-1f.json",
+        "exame-2526-1f.json",
+        "exercicios-gemini.json"
+      ],
+      "presets": [
+        {
+          "id": "exames",
+          "name": "Simulação de exame",
+          "description": "Questões dos cinco exames, de 2018/19 a 2025/26, como no dia do exame.",
+          "filters": {
+            "source": [
+              "exame-1819-1f",
+              "exame-2021-1f",
+              "exame-2122-2f",
+              "exame-2425-1f",
+              "exame-2526-1f"
+            ]
+          },
+          "n": 60,
+          "mode": "exame",
+          "timer": 90
+        },
+        {
+          "id": "exame-2526",
+          "name": "Exame de 2025/26",
+          "description": "O exame de 2025/26 completo, reconstituído por alunos.",
+          "filters": {
+            "source": [
+              "exame-2526-1f"
+            ]
+          },
+          "mode": "exame",
+          "timer": 45
+        },
+        {
+          "id": "frequentes",
+          "name": "Mais frequentes nos exames",
+          "description": "As perguntas que saíram em dois ou mais exames, uma de cada.",
+          "filters": {
+            "repeat": 2
+          },
+          "mode": "treino"
+        },
+        {
+          "id": "respiratorio",
+          "name": "Aparelho respiratório",
+          "description": "Ventilação, asma, DPOC, insuficiência respiratória e provas funcionais.",
+          "filters": {
+            "topic": [
+              "respiratorio"
+            ]
+          },
+          "n": 20,
+          "mode": "treino"
+        },
+        {
+          "id": "circulatorio",
+          "name": "Aparelho circulatório",
+          "description": "Arritmias, pressão arterial, isquemia, insuficiência cardíaca e choque.",
+          "filters": {
+            "topic": [
+              "circulatorio"
+            ]
+          },
+          "n": 20,
+          "mode": "treino"
+        },
+        {
+          "id": "sangue-gerais",
+          "name": "Sangue e expressões gerais",
+          "description": "Anemias, hemostase, febre, stress, stress oxidativo e envelhecimento.",
+          "filters": {
+            "topic": [
+              "sangue",
+              "expressoes-gerais"
+            ]
+          },
+          "n": 20,
+          "mode": "treino"
+        }
+      ]
     },
     {
       "id": "neurociencias",
@@ -314,6 +516,7 @@
       "color": "#A3127F",
       "pattern": "arcos",
       "count": 0,
+      "topics": 16,
       "lastId": 0,
       "shards": [],
       "presets": []
@@ -335,6 +538,7 @@
       ],
       "pattern": "relevo",
       "count": 0,
+      "topics": 0,
       "lastId": 0,
       "shards": [],
       "presets": []
@@ -356,6 +560,7 @@
       ],
       "pattern": "riscas",
       "count": 0,
+      "topics": 0,
       "lastId": 0,
       "shards": [],
       "presets": []
@@ -377,6 +582,7 @@
       ],
       "pattern": "colinas",
       "count": 0,
+      "topics": 0,
       "lastId": 0,
       "shards": [],
       "presets": []
@@ -398,6 +604,7 @@
       ],
       "pattern": "veus",
       "count": 0,
+      "topics": 0,
       "lastId": 0,
       "shards": [],
       "presets": []
@@ -419,6 +626,7 @@
       ],
       "pattern": "arcos",
       "count": 0,
+      "topics": 0,
       "lastId": 0,
       "shards": [],
       "presets": []

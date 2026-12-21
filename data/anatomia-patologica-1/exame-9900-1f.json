@@ -1,0 +1,325 @@
+{
+  "title": "Exame de Anatomia Patológica I 1999/00 (afirmações de verdadeiro/falso, p. 122–124)",
+  "questions": [
+    {
+      "id": "apa-0691",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/acumulacoes",
+          "lesao/necrose"
+        ],
+        "source": [
+          "exame-9900-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações são verdadeiras? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "A tromboflebite migratória é característica do carcinoma do pâncreas",
+          "correct": true
+        },
+        {
+          "text": "A lipofuscina acumula-se por lesão peroxidativa das membranas subcelulares",
+          "correct": true
+        },
+        {
+          "text": "A isquemia cerebral dá origem a necrose de coagulação",
+          "correct": false,
+          "why": "O cérebro sofre necrose de liquefação."
+        },
+        {
+          "text": "A respiração anaeróbia é a primeira consequência celular da isquemia",
+          "correct": true
+        },
+        {
+          "text": "O neurónio é o principal local de origem dos tumores cerebrais",
+          "correct": false,
+          "why": "A maioria dos tumores cerebrais primários deriva da glia."
+        }
+      ],
+      "explanation": "A síndrome de Trousseau associa-se aos adenocarcinomas produtores de mucina, sobretudo do pâncreas. Na isquemia, a célula passa de imediato à glicólise anaeróbia. O cérebro é a exceção à necrose de coagulação dos enfartes, por ser pobre em estroma e rico em enzimas.",
+      "ref": "Exame de 1999/00 (Compilação de AP, p. 122–124), grupo de afirmações 1"
+    },
+    {
+      "id": "apa-0692",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/trombose",
+          "lesao/adaptacao"
+        ],
+        "source": [
+          "exame-9900-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações são verdadeiras? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "O endotélio tem propriedades antitrombóticas porque segrega trombomodulina",
+          "correct": true
+        },
+        {
+          "text": "A metaplasia é uma alteração da diferenciação celular",
+          "correct": true
+        },
+        {
+          "text": "Na amiloidose de tipo português há acumulação de transtirretina",
+          "correct": true
+        },
+        {
+          "text": "A acumulação de imunoglobulinas é típica da amiloidose de tipo português",
+          "correct": false,
+          "why": "Essa é a amiloidose AL."
+        },
+        {
+          "text": "Os corpos de Russell são acumulações de imunoglobulinas no citoplasma dos macrófagos",
+          "correct": false,
+          "why": "São nos plasmócitos."
+        }
+      ],
+      "explanation": "A trombomodulina endotelial liga a trombina e ativa a proteína C, que é anticoagulante. A polineuropatia amiloidótica familiar («doença dos pezinhos»), descrita em Portugal, resulta da deposição de transtirretina mutada.",
+      "ref": "Exame de 1999/00 (Compilação de AP, p. 122–124), grupo de afirmações 2"
+    },
+    {
+      "id": "apa-0693",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "neoplasias/genes",
+          "lesao/acumulacoes"
+        ],
+        "source": [
+          "exame-9900-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações são verdadeiras? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "As pessoas com síndrome de Li-Fraumeni têm uma mutação germinativa do TP53",
+          "correct": true
+        },
+        {
+          "text": "A expressão dos recetores de estrogénio e progesterona é o fator mais importante no estadiamento do cancro da mama",
+          "correct": false,
+          "why": "O estadiamento baseia-se no TNM; os recetores são fatores preditivos."
+        },
+        {
+          "text": "Os focos de tuberculose podem calcificar por calcificação distrófica",
+          "correct": true
+        },
+        {
+          "text": "As lesões renais são consequência característica da calcificação metaplásica",
+          "correct": false,
+          "why": "O rim é atingido pela calcificação metastática."
+        },
+        {
+          "text": "A calcificação metastática afeta o rim",
+          "correct": true
+        }
+      ],
+      "explanation": "O síndrome de Li-Fraumeni resulta de mutação germinativa do TP53. A necrose caseosa da tuberculose calcifica por calcificação distrófica (calcemia normal); na hipercalcemia, o rim é dos órgãos mais atingidos pela calcificação metastática.",
+      "ref": "Exame de 1999/00 (Compilação de AP, p. 122–124), grupo de afirmações 3"
+    },
+    {
+      "id": "apa-0694",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/cronica",
+          "vascular/aneurismas"
+        ],
+        "source": [
+          "exame-9900-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações são verdadeiras? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "A tuberculose é uma complicação frequente da silicose",
+          "correct": true
+        },
+        {
+          "text": "A silicose, em comparação com a antracose, é mais fibrótica e menos celular",
+          "correct": true
+        },
+        {
+          "text": "A endarterite obliterante é típica da sífilis",
+          "correct": true
+        },
+        {
+          "text": "Os aneurismas ateroscleróticos ocorrem principalmente na crossa da aorta",
+          "correct": false,
+          "why": "Ocorrem na aorta abdominal."
+        },
+        {
+          "text": "Os aneurismas em baga do polígono de Willis podem romper e causar hemorragia subaracnoideia",
+          "correct": true
+        }
+      ],
+      "explanation": "A sílica lesa os macrófagos e é muito fibrogénica, ao contrário do carvão; também prejudica a imunidade celular, o que explica a associação à tuberculose (silicotuberculose). Na sífilis, a endarterite obliterante dos *vasa vasorum* causa aneurismas da aorta torácica.",
+      "ref": "Exame de 1999/00 (Compilação de AP, p. 122–124), grupo de afirmações 4"
+    },
+    {
+      "id": "apa-0695",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "lesao/apoptose",
+          "vascular/embolia"
+        ],
+        "source": [
+          "exame-9900-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações são verdadeiras? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "Os corpos de Councilman são hepatócitos apoptóticos",
+          "correct": true
+        },
+        {
+          "text": "Os macrófagos podem ser ativados por estimulação não imune",
+          "correct": true
+        },
+        {
+          "text": "A maioria das embolias pulmonares é clinicamente silenciosa",
+          "correct": true
+        },
+        {
+          "text": "A hemorragia intracerebral é a causa mais frequente de AVC",
+          "correct": false,
+          "why": "A causa mais frequente é a isquémica."
+        },
+        {
+          "text": "Uma mutação do gene TP53 leva ao aumento da apoptose",
+          "correct": false,
+          "why": "A perda da p53 diminui a apoptose."
+        }
+      ],
+      "explanation": "Os corpos de Councilman (ou acidófilos) são hepatócitos em apoptose, típicos das hepatites virais. Os macrófagos podem ser ativados pela via clássica (IFN-γ, imune) ou por produtos microbianos e outros estímulos não imunes.",
+      "ref": "Exame de 1999/00 (Compilação de AP, p. 122–124), grupo de afirmações 5"
+    },
+    {
+      "id": "apa-0696",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/padroes",
+          "lesao/acumulacoes"
+        ],
+        "source": [
+          "exame-9900-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações são verdadeiras? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "A serosite é uma consequência comum do lúpus eritematoso sistémico",
+          "correct": true
+        },
+        {
+          "text": "As células T citotóxicas provocam morte celular por apoptose",
+          "correct": true
+        },
+        {
+          "text": "As aminas aromáticas são carcinogéneos de ação direta",
+          "correct": false,
+          "why": "Precisam de ativação metabólica."
+        },
+        {
+          "text": "A cariorrexis é uma alteração reversível com diminuição do volume do núcleo",
+          "correct": false,
+          "why": "É a fragmentação do núcleo, irreversível."
+        },
+        {
+          "text": "A peroxidação lipídica pode provocar esteatose e necrose",
+          "correct": true
+        }
+      ],
+      "explanation": "O lúpus atinge frequentemente as serosas (pleurite, pericardite). Os linfócitos T citotóxicos matam por perforina e granzimas e pela via Fas, ambos levando à apoptose.",
+      "ref": "Exame de 1999/00 (Compilação de AP, p. 122–124), grupo de afirmações 6"
+    },
+    {
+      "id": "apa-0697",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "vascular/hipertensao",
+          "neoplasias/nomenclatura"
+        ],
+        "source": [
+          "exame-9900-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações são verdadeiras? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "A microangiopatia é uma consequência característica da diabetes",
+          "correct": true
+        },
+        {
+          "text": "A diabetes caracteriza-se por espessamento difuso das membranas basais",
+          "correct": true
+        },
+        {
+          "text": "Depósitos hialinos nos vasos são típicos da hipertensão maligna",
+          "correct": false,
+          "why": "São da hipertensão benigna e da diabetes; a maligna tem lesões hiperplásicas e necrose fibrinoide."
+        },
+        {
+          "text": "O gene APC é um oncogene ativado por amplificação",
+          "correct": false,
+          "why": "É um gene supressor inativado por mutação ou deleção."
+        },
+        {
+          "text": "Os testículos são os únicos locais onde se desenvolvem teratomas",
+          "correct": false,
+          "why": "Também ocorrem no ovário e em locais extragonadais."
+        }
+      ],
+      "explanation": "A marca da microangiopatia diabética é o espessamento difuso das membranas basais dos capilares, que se torna paradoxalmente mais permeável às proteínas plasmáticas.",
+      "ref": "Exame de 1999/00 (Compilação de AP, p. 122–124), grupo de afirmações 7"
+    },
+    {
+      "id": "apa-0698",
+      "type": "choice",
+      "tags": {
+        "topic": [
+          "inflamacao/mediadores",
+          "vascular/hiperemia"
+        ],
+        "source": [
+          "exame-9900-1f"
+        ]
+      },
+      "prompt": "Quais das seguintes afirmações são verdadeiras? Selecione todas as corretas.",
+      "choices": [
+        {
+          "text": "A ascite, as varizes esofágicas e a hemorragia do fundo gástrico são consequências comuns da cirrose",
+          "correct": true
+        },
+        {
+          "text": "Os eosinófilos são as células predominantes na inflamação aguda bacteriana",
+          "correct": false,
+          "why": "Predominam os neutrófilos."
+        },
+        {
+          "text": "As radiações podem ser cancerígenas e teratogénicas",
+          "correct": true
+        },
+        {
+          "text": "A retinopatia é uma das principais complicações da diabetes",
+          "correct": true
+        },
+        {
+          "text": "A amiloidose familiar portuguesa é do tipo AL",
+          "correct": false,
+          "why": "É do tipo ATTR."
+        }
+      ],
+      "explanation": "A hipertensão portal da cirrose causa ascite e colaterais portossistémicas (varizes esofágicas e gástricas), que podem sangrar. A radiação lesa o DNA e é simultaneamente carcinogénica e teratogénica.",
+      "ref": "Exame de 1999/00 (Compilação de AP, p. 122–124), grupo de afirmações 8"
+    }
+  ]
+}
