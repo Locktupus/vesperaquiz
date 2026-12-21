@@ -66,8 +66,10 @@ async function renderSubject(ctx, s) {
   const weak = weakTopics(s);
   const topicFacet = s.taxonomy.facets.find((f) => f.id === 'topic');
   const presets = [...(s.presets || []).map((x) => ({ ...x, builtIn: true })), ...store.userPresets(s.id)];
-  const start = (title, ids) => {
-    const sess = createSession({ subject: s.id, title, ids, config: { filters: EMPTY_FILTERS, n: ids.length, mode: 'treino', feedback: 'imediato', timer: 0 } });
+  // `picked`: questões escolhidas a dedo (revisão, erradas, marcadas), que os
+  // filtros não descrevem; o resultado não oferece «Novo teste igual».
+  const start = (title, ids, picked = true) => {
+    const sess = createSession({ subject: s.id, title, ids, config: { filters: EMPTY_FILTERS, n: ids.length, mode: 'treino', feedback: 'imediato', timer: 0, picked } });
     ctx.navigate(`#/teste/${sess.id}`);
   };
 
@@ -110,17 +112,17 @@ async function renderSubject(ctx, s) {
   /* começar já */
   const quick = [
     due.length ? ['calendar-dots', 'Rever hoje', plural(due.length, 'questão para rever', 'questões para rever'), () => start('Revisão de hoje', canonicalOrder(due.slice(0, REVIEW_MAX).map((q) => q.id), newSeed()))] : null,
-    ['shuffle', 'Teste aleatório', `${Math.min(20, s.questions.length)} questões de todos os tópicos`, () => start('Teste aleatório', pickIds(s.questions, 20, newSeed()))],
+    ['shuffle', 'Teste aleatório', `${Math.min(20, s.questions.length)} questões de todos os tópicos`, () => start('Teste aleatório', pickIds(s.questions, 20, newSeed()), false)],
     unseen.length && unseen.length < s.questions.length ? ['circle', 'Só questões novas', plural(unseen.length, 'por responder', 'por responder'), () => start('Questões novas', pickIds(unseen, 20, newSeed()))] : null,
     wrong.length ? ['arrow-counter-clockwise', 'Rever as que errei', plural(wrong.length, 'questão', 'questões'), () => start('Revisão de erros', pickIds(wrong, 40, newSeed()))] : null,
     starred.length ? ['star', 'Questões marcadas', plural(starred.length, 'questão', 'questões'), () => start('Questões marcadas', starred.map((q) => q.id))] : null,
   ].filter(Boolean);
-  aside.append(layerCard({ title: h('span', { class: 'kcard-title' }, icon('play'), 'Começar já'), class: 'side-card', bodyClass: 'flush' },
+  const now = h('div', { class: 'side-col now-col' }, layerCard({ title: h('span', { class: 'kcard-title' }, icon('play'), 'Começar já'), class: 'side-card', bodyClass: 'flush' },
     list(quick.map(([ic, title, sub, fn]) => listRow({ onclick: fn, lead: h('span', { class: 'row-icon' }, icon(ic)), title, sub })))));
 
   /* pontos fracos: os tópicos com mais erros na última tentativa */
   if (weak.length) {
-    aside.append(layerCard({ title: h('span', { class: 'kcard-title' }, icon('target'), 'Pontos fracos'), class: 'side-card weak-card', bodyClass: 'flush' },
+    now.append(layerCard({ title: h('span', { class: 'kcard-title' }, icon('target'), 'Pontos fracos'), class: 'side-card weak-card', bodyClass: 'flush' },
       list(weak.map((t) => listRow({
         href: `#/d/${s.id}/novo?t=${encodeURIComponent(t.id)}`, title: label(s, 'topic', t.id),
         sub: `${t.right} de ${t.n} certas`, trail: bar(t.right / t.n, 'success'),
@@ -185,6 +187,6 @@ async function renderSubject(ctx, s) {
         },
       }, 'Apagar banco importado')));
   }
-  root.append(h('div', { class: 'home-grid section' }, progress, mainCol, aside));
+  root.append(h('div', { class: 'home-grid has-now section' }, progress, now, mainCol, aside.childElementCount ? aside : null));
   return root;
 }

@@ -2,6 +2,7 @@
 import * as store from './store.js';
 
 let catalog = null;
+let catalogP = null;
 const subjects = new Map();   // id -> { ...meta, taxonomy, questions, byId, labels }
 const loading = new Map();
 
@@ -26,7 +27,11 @@ async function getJSON(url) {
 }
 
 export async function loadCatalog() {
-  if (!catalog) catalog = await getJSON('data/subjects.json');
+  // Um só pedido, mesmo que várias partes da página peçam o catálogo ao mesmo tempo.
+  if (!catalog) {
+    catalogP ??= getJSON('data/subjects.json').finally(() => { catalogP = null; });
+    catalog = await catalogP;
+  }
   const local = store.imports().map((b) => ({
     id: b.id, name: b.name, prefix: b.prefix, icon: 'folder-open', color: '#5E5E63',
     count: b.questions.length, presets: [], local: true,
@@ -62,8 +67,9 @@ export async function loadLite() {
       const full = await loadSubject(meta.id);
       return { ...full, nQ: full.questions.length, topicsN: topicCount(full.taxonomy) };
     }
-    let topicsN = 0;
-    if (meta.count) { try { topicsN = topicCount(await loadTaxonomy(meta.id)); } catch { /* sem taxonomia, sem contagem */ } }
+    // `topics` vem no catálogo (o validador escreve-o); só sem ele se lê a taxonomia.
+    let topicsN = Number.isInteger(meta.topics) ? meta.topics : 0;
+    if (meta.count && !Number.isInteger(meta.topics)) { try { topicsN = topicCount(await loadTaxonomy(meta.id)); } catch { /* sem taxonomia, sem contagem */ } }
     return { ...meta, nQ: meta.count || 0, topicsN, lite: true };
   }));
 }
@@ -145,6 +151,12 @@ export async function loadAll() {
 }
 
 export const isLoaded = (id) => subjects.has(id);
+/** Se a disciplina da questão já está carregada, diz se a questão ainda existe; senão, presume que sim. */
+export function mayExist(qid) {
+  const prefix = qid.split('-')[0];
+  for (const s of subjects.values()) if (s.prefix === prefix) return s.byId.has(qid);
+  return true;
+}
 export function forget(id) { subjects.delete(id); }
 export function resetCatalog() { catalog = null; for (const [id, s] of subjects) if (s.local) subjects.delete(id); }
 

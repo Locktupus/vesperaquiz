@@ -34,7 +34,15 @@ let cleanup = [];
 let renderToken = 0;
 
 /* ---------- cor da disciplina aberta ---------- */
-function setAccent(color) { applyAccent(document.documentElement, color); }
+// Pintar a página toda obriga o browser a recalcular os estilos: só quando a cor muda.
+let accentKey = '';
+function setAccent(color) {
+  const c = color && typeof color === 'object' ? `${color.id}:${color.color}:${(color.gradient || []).join()}` : String(color ?? '');
+  const key = `${c}|${document.documentElement.dataset.mode || ''}`;
+  if (key === accentKey) return;
+  accentKey = key;
+  applyAccent(document.documentElement, color);
+}
 
 /* ---------- moldura: barra lateral do Kumo, recolhível ---------- */
 const SB = K.sidebar;
@@ -298,6 +306,7 @@ function offlineReady() {
 }
 
 async function boot() {
+  loadCatalog().catch(() => {}); // o catálogo chega enquanto os ícones carregam
   await injectIcons();
   applyTextSize(store.settings().textSize);
   applyTheme(store.settings().theme);

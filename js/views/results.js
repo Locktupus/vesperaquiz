@@ -73,13 +73,13 @@ export default async function results(ctx) {
     wrongIds.length ? button({
       variant: 'primary', icon: 'arrow-counter-clockwise',
       onclick: () => {
-        const n = createSession({ subject: s.subject, title: `Repetir erradas: ${s.title}`, ids: wrongIds, config: { ...s.config, n: wrongIds.length, feedback: 'imediato', mode: 'treino', timer: 0, seed: undefined } });
+        const n = createSession({ subject: s.subject, title: `Repetir erradas: ${s.title}`, ids: wrongIds, config: { ...s.config, n: wrongIds.length, feedback: 'imediato', mode: 'treino', timer: 0, seed: undefined, picked: true } });
         ctx.navigate(`#/teste/${n.id}`);
       },
     }, `Repetir as que falhei (${wrongIds.length})`) : null,
-    meta && s.config.filters ? button({
+    meta && s.config.filters && !s.config.picked ? button({
       variant: 'secondary', icon: 'shuffle',
-      href: `#/d/${meta.id}/novo?${(() => { const p = filtersToParams(s.config.filters); p.set('n', s.config.n); p.set('m', s.config.mode); p.set('c', s.config.feedback === 'fim' ? 'fim' : 'imediata'); if (s.config.timer) p.set('tm', s.config.timer); return p; })()}`,
+      href: `#/d/${meta.id}/novo?${(() => { const p = filtersToParams(s.config.filters); p.set('n', s.config.n); p.set('m', s.config.mode); if (s.config.timer) p.set('tm', s.config.timer); return p; })()}`,
     }, 'Novo teste igual') : null,
     button({ variant: 'secondary', icon: 'share-network', 'aria-haspopup': 'dialog', onclick: () => shareSheet({ subject: s.subject, title: s.title, ids: s.ids, seed: s.seed, mode: s.config.feedback === 'fim' ? 'exame' : 'treino', timer: s.config.timer || 0 }) }, 'Partilhar teste'),
     button({ variant: 'secondary', icon: 'printer', 'aria-haspopup': 'dialog', onclick: () => printSheet({ title: s.title, ids, seed: s.seed, mode: 'full' }) }, 'Imprimir'),

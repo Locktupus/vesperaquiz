@@ -125,7 +125,9 @@ o 4.º ano, juntar mais um objeto a `years`.
   família da cor: os padrões usam-na como fundo, e um rosa com a primeira
   paragem ameixa passa a parecer roxo. Ver sempre a capa da disciplina
   depois de mudar.
-- `count`: nunca à mão. `python3 tools/validate_quizzes.py --fix` atualiza-o.
+- `count` e `topics` (n.º de tópicos principais da taxonomia, para o início
+  não descarregar as taxonomias): nunca à mão. `python3
+  tools/validate_quizzes.py --fix` atualiza-os.
 - `lastId`: o maior número de questão alguma vez usado na disciplina. Só
   sobe (o `--fix` acerta-o quando aparece uma questão com número maior) e
   nunca desce quando se apaga uma questão, para o número não voltar a ser
@@ -340,6 +342,12 @@ IDs estáveis, tentativas com data, importação por união.
   disciplina («para rever hoje»), no estado «Rever hoje» dos filtros
   (`e=due`) e nas «Revisões dos próximos dias» das estatísticas. Um teste
   de revisão leva no máximo 30, das mais atrasadas.
+- Testes de questões escolhidas a dedo (revisão, erradas, marcadas,
+  «Repetir as que falhei») levam `config.picked`: o resultado não oferece
+  «Novo teste igual», porque os filtros não as descrevem. `startMixed` põe o
+  teste na disciplina quando as questões são todas da mesma.
+- As contagens de revisão deixam de fora questões apagadas do banco quando a
+  disciplina já está carregada (`mayExist` em `data.js`).
 - **Pontos fracos** (`weakTopics`, `weakPick`): tópicos ao nível da etiqueta
   com pelo menos 4 questões respondidas e algum erro na última tentativa,
   do mais fraco para o menos. Na disciplina, cartão «Pontos fracos»; no
@@ -525,6 +533,10 @@ cor fixa a `app.css`, acrescentar também a do modo escuro.
   ou âmbar, com ícone e texto), explicação, raciocínio recolhível e fonte em
   rodapé. Depois de responder, a página desce até o veredito ficar a um
   terço do ecrã.
+- **Início e disciplina**: «Rever hoje» (início) e «Começar já» com «Pontos
+  fracos» (disciplina) vão numa coluna própria (`.now-col`, `has-now` na
+  grelha): na horizontal por baixo do progresso, à direita; na vertical logo
+  a seguir ao progresso, antes das disciplinas e dos tópicos.
 - **Progresso** (`progressPanel` em `blocks.js`): no início e na disciplina,
   um só cartão com anel (parte do banco respondida) e no máximo três
   números (início: certas, dias seguidos, testes feitos; disciplina: certas,
@@ -635,6 +647,17 @@ preto sobre branco. As opções saem com as letras do teste (a semente).
   predefinições carregam a disciplina só ao carregar em «Iniciar». Depois de
   desenhar, descarrega em segundo plano as disciplinas à vista (`prefetch`,
   nunca com «Poupar dados»).
+- **O catálogo** (`subjects.json`) pede-se uma só vez, mesmo com vários
+  pedidos ao mesmo tempo, e começa a chegar enquanto os ícones carregam.
+- **Testes grandes**: a lista lateral só refaz as linhas que mudaram
+  (assinatura por linha em `drawRail`) e não se desenha em ecrãs estreitos;
+  `setAccent` só pinta quando a cor muda; os testes guardados ficam em
+  memória em `store.js` (o separador que grava noutro invalida a cópia pelo
+  evento `storage`; `getSession` devolve uma cópia). Com 800 questões,
+  responder passou de ~100 ms para ~20 ms.
+- **Filtros**: as contagens de cada valor usam o conjunto filtrado pelas
+  outras facetas, calculado uma vez por desenho (`without` em `filters.js`).
+- **Teste**: grava ao esconder a página (além de a cada 5 s e a cada resposta).
 - **Página da disciplina**: se as questões ainda não estão carregadas, a capa
   aparece logo (só precisa do catálogo) e o resto entra quando chegam.
 - **`modulepreload`**: `index.html` lista todos os módulos que `js/main.js`

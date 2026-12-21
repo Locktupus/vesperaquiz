@@ -85,8 +85,16 @@ export function toggleStar(id) {
 export function starredIds() { return [...stars()]; }
 
 /* ---------- sessões (testes) ---------- */
-function sessions() { return read(K.sessions, {}); }
-export function getSession(id) { return sessions()[id] || null; }
+// Os testes leem-se do localStorage uma vez e ficam em memória (gravar a cada
+// resposta não volta a ler tudo). Outro separador que grave invalida a cópia.
+let sessionsCache = null;
+function sessions() { return sessionsCache ??= read(K.sessions, {}); }
+addEventListener('storage', (e) => {
+  if (e.key === K.sessions || e.key === null) sessionsCache = null;
+  if (e.key === K.attempts || e.key === null) { attemptsCache = null; invalidate(); }
+  if (e.key === K.stars || e.key === null) starsCache = null;
+});
+export function getSession(id) { const x = sessions()[id]; return x ? structuredClone(x) : null; }
 export function saveSession(s) {
   const all = sessions();
   s.updated = Date.now();
@@ -174,10 +182,10 @@ export function wipeEverything() {
       try { localStorage.removeItem(k); } catch { /* ignorar */ }
     }
   }
-  attemptsCache = null; starsCache = null; invalidate();
+  attemptsCache = null; starsCache = null; sessionsCache = null; invalidate();
 }
 
 export function clearAll() {
   for (const k of [K.attempts, K.stars, K.sessions, K.presets]) localStorage.removeItem(k);
-  attemptsCache = null; starsCache = null; invalidate();
+  attemptsCache = null; starsCache = null; sessionsCache = null; invalidate();
 }

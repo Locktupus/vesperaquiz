@@ -16,14 +16,24 @@ export function filterPanel(o) {
   const expanded = new Set();
   const f = o.filters;
 
+  /* Quantas questões ficam se a faceta mudar para o valor dado. As outras
+     facetas filtram uma vez por desenho (pools), e cada valor só testa a sua
+     faceta: com 800 questões e 100 tópicos, era a parte lenta do painel. */
+  let pools = new Map();
+  const without = (key) => {
+    if (!pools.has(key)) pools.set(key, o.questions.filter((q) => matches(q, { ...f, [key]: EMPTY_FILTERS[key] })));
+    return pools.get(key);
+  };
   const countWith = (patch) => {
-    const probe = { ...f, ...patch };
+    const [key] = Object.keys(patch);
+    const only = { ...EMPTY_FILTERS, [key]: patch[key] };
     let n = 0;
-    for (const q of o.questions) if (matches(q, probe)) n++;
+    for (const q of without(key)) if (matches(q, only)) n++;
     return n;
   };
 
   const draw = () => {
+    pools = new Map();
     const scroller = root.closest('aside, .kdialog-body');
     const top = scroller?.scrollTop;
     root.replaceChildren();

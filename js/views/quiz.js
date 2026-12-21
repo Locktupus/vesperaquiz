@@ -149,37 +149,61 @@ export default async function quiz(ctx) {
   }
   const snippet = (q) => String(q.prompt || '').replace(/[*_`#>]+/g, '').replace(/\s+/g, ' ').trim();
 
+  /* Uma linha da lista (lateral ou folha). A assinatura diz quando é preciso
+     redesenhá-la: com 800 questões, refazer a lista toda a cada resposta
+     custava mais do que a própria questão. */
+  const rowSig = (id, i, flags) => `${stateOf(id)[0]}|${store.isStarred(id) ? 1 : 0}|${flags.has(id) ? 1 : 0}|${i === s.cur ? 1 : 0}`;
+  function listItem(id, i, onPick, flags) {
+    const { q } = map.get(id);
+    const [key, label, ic] = stateOf(id);
+    const starred = store.isStarred(id);
+    const flagged = flags.has(id);
+    const cur = i === s.cur;
+    const li = h('li', null, h('button', {
+      type: 'button', class: `qr-item is-${key}${cur ? ' is-current' : ''}`, 'aria-current': cur ? 'step' : null,
+      'aria-label': `Questão ${i + 1}, ${label}${flagged ? ', assinalada' : ''}${starred ? ', marcada' : ''}${cur ? ', atual' : ''}: ${snippet(q).slice(0, 90)}`,
+      title: `${i + 1}. ${snippet(q).slice(0, 120)}`,
+      onclick: () => onPick(i),
+    },
+    h('span', { class: 'qr-num', 'aria-hidden': 'true' }, String(i + 1)),
+    h('span', { class: 'qr-text', 'aria-hidden': 'true' }, snippet(q)),
+    h('span', { class: 'qr-side', 'aria-hidden': 'true' },
+      flagged ? icon('flag-fill', 'qr-flag') : null,
+      starred ? icon('star-fill', 'qr-star') : null,
+      h('span', { class: `qr-mark ${key}` }, ic ? icon(ic) : null))));
+    li._sig = rowSig(id, i, flags);
+    return li;
+  }
   function listItems(onPick) {
-    return s.ids.map((id, i) => {
-      const { q } = map.get(id);
-      const [key, label, ic] = stateOf(id);
-      const starred = store.isStarred(id);
-      const flagged = s.flags.includes(id);
-      const cur = i === s.cur;
-      return h('li', null, h('button', {
-        type: 'button', class: `qr-item is-${key}${cur ? ' is-current' : ''}`, 'aria-current': cur ? 'step' : null,
-        'aria-label': `Questão ${i + 1}, ${label}${flagged ? ', assinalada' : ''}${starred ? ', marcada' : ''}${cur ? ', atual' : ''}: ${snippet(q).slice(0, 90)}`,
-        title: `${i + 1}. ${snippet(q).slice(0, 120)}`,
-        onclick: () => onPick(i),
-      },
-      h('span', { class: 'qr-num', 'aria-hidden': 'true' }, String(i + 1)),
-      h('span', { class: 'qr-text', 'aria-hidden': 'true' }, snippet(q)),
-      h('span', { class: 'qr-side', 'aria-hidden': 'true' },
-        flagged ? icon('flag-fill', 'qr-flag') : null,
-        starred ? icon('star-fill', 'qr-star') : null,
-        h('span', { class: `qr-mark ${key}` }, ic ? icon(ic) : null))));
-    });
+    const flags = new Set(s.flags);
+    return s.ids.map((id, i) => listItem(id, i, onPick, flags));
   }
 
+  // Só se refazem as linhas que mudaram (estado, marca, bandeira, atual).
+  let railCur = -1;
+  // A lista lateral só existe em ecrãs com 1100 px ou mais; mais estreito, não se desenha.
+  const wideMq = matchMedia('(min-width: 1100px)');
+  const onWide = () => { if (wideMq.matches) drawRail(); };
+  wideMq.addEventListener('change', onWide);
+  ctx.onLeave(() => wideMq.removeEventListener('change', onWide));
   function drawRail() {
-    const keep = railList.scrollTop;
-    railList.replaceChildren(...listItems((i) => go(i)));
-    railList.scrollTop = keep;
+    if (!wideMq.matches) { railCur = -1; return; }
+    const flags = new Set(s.flags);
+    const rows = railList.children;
+    if (rows.length !== s.ids.length) {
+      railList.replaceChildren(...listItems((i) => go(i)));
+    } else {
+      s.ids.forEach((id, i) => {
+        if (rows[i]._sig !== rowSig(id, i, flags)) rows[i].replaceWith(listItem(id, i, (k) => go(k), flags));
+      });
+    }
     const done = s.ids.filter(answeredAt).length;
     railCount.textContent = `${done} / ${s.ids.length}`;
     const left = s.ids.length - done;
     railLeft.textContent = left ? `${left === 1 ? 'Falta 1 questão' : `Faltam ${left} questões`} por responder.` : 'Todas respondidas.';
     // a questão atual fica sempre à vista na lista, sem mexer na página
+    if (railCur === s.cur) return;
+    railCur = s.cur;
     const it = railList.querySelector('.is-current');
     if (it && railList.clientHeight) {
       const lr = railList.getBoundingClientRect(), r = it.getBoundingClientRect();
@@ -422,7 +446,8 @@ export default async function quiz(ctx) {
       }
       if (now - saveAt > 5000) { saveAt = now; save(); }
     };
-    const vis = () => { last = performance.now(); };
+    // Ao esconder ou fechar a página, grava já (senão perdiam-se até 5 s de tempo).
+    const vis = () => { if (document.hidden && !s.finished && !discarded) save(); last = performance.now(); };
     document.addEventListener('visibilitychange', vis);
     handle = setInterval(step, 1000);
     step();

@@ -4,7 +4,7 @@ import { accentStyle, paintStyle, BRAND, BRAND_PATTERN } from '../color.js';
 import { buildTree, termLabel, yearLabel } from '../curriculum.js';
 import { pageHeader, sectionHead, list, listRow, iconTile, progressPanel } from '../components/blocks.js';
 import * as store from '../store.js';
-import { loadLite, loadSubject, loadCurriculum, questionsByIds } from '../data.js';
+import { loadLite, loadSubject, loadCurriculum, questionsByIds, mayExist } from '../data.js';
 import { createSession, pickIds, newSeed, liteProgress, wrongIdsFor, streakDays, sessionScore, filterQuestions, canonicalOrder, dueIds, dueForecast, byPrefix, weakPick, EMPTY_FILTERS } from '../engine.js';
 import { importBankFlow, importBankFile } from './settings.js';
 
@@ -61,7 +61,6 @@ export default async function home(ctx) {
   /* coluna lateral */
   const aside = h('aside', { class: 'side-col' });
   const review = reviewCard(ctx, loaded);
-  if (review) aside.append(review);
   const done = store.finishedSessions().slice(0, 3);
   if (done.length) {
     aside.append(layerCard({ title: h('span', { class: 'kcard-title' }, icon('clock-counter-clockwise'), 'Últimos testes'), class: 'side-card', bodyClass: 'flush' },
@@ -83,7 +82,8 @@ export default async function home(ctx) {
     empty: 'Ainda sem respostas. O progresso fica guardado neste browser.',
     link: button({ variant: 'ghost', size: 'sm', class: 'prog-link', href: '#/estatisticas', iconEnd: 'arrow-right' }, 'Ver estatísticas'),
   });
-  root.append(h('div', { class: 'home-grid' }, progress, mainCol, aside));
+  root.append(h('div', { class: `home-grid${review ? ' has-now' : ''}` }, progress,
+    review ? h('div', { class: 'side-col now-col' }, review) : null, mainCol, aside.childElementCount ? aside : null));
   return root;
 }
 
@@ -91,9 +91,11 @@ export default async function home(ctx) {
    erradas para quem quer revê-las já. Só aparece depois das primeiras respostas. */
 export const REVIEW_MAX = 30;
 export function reviewCard(ctx, subjects) {
-  const keep = byPrefix(subjects);
+  // Questões apagadas do banco não contam (quando a disciplina já está carregada).
+  const inSubjects = byPrefix(subjects);
+  const keep = (id) => inSubjects(id) && mayExist(id);
   const due = dueIds(keep);
-  const wrong = wrongIdsFor(subjects);
+  const wrong = wrongIdsFor(subjects).filter(mayExist);
   if (!due.length && !wrong.length) return null;
   const tomorrow = due.length ? 0 : dueForecast(keep, 2)[1];
   const take = Math.min(REVIEW_MAX, due.length);
@@ -377,7 +379,10 @@ export async function startMixed(ctx, title, ids) {
   const found = await questionsByIds(ids);
   ids = ids.filter((id) => found.has(id));
   if (!ids.length) { toast('Estas questões já não existem no banco.'); return; }
-  const s = createSession({ subject: null, title, ids, config: { filters: EMPTY_FILTERS, n: ids.length, mode: 'treino', feedback: 'imediato', timer: 0 } });
+  // Tudo da mesma disciplina: o teste fica nela (cor, cabeçalho, «Novo teste igual»).
+  const subjects = new Set(ids.map((id) => found.get(id).subject.id));
+  const subject = subjects.size === 1 ? [...subjects][0] : null;
+  const s = createSession({ subject, title, ids, config: { filters: EMPTY_FILTERS, n: ids.length, mode: 'treino', feedback: 'imediato', timer: 0, picked: true } });
   ctx.navigate(`#/teste/${s.id}`);
 }
 

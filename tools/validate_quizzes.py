@@ -609,6 +609,21 @@ def main():
                 print(f"CORRIGIDO {where}: lastId = {subj['lastId']}")
             else:
                 err(where, f"'lastId' diz {last}, mas já há a questão n.º {top} (correr com --fix)")
+        # topics: n.º de tópicos principais, para o início não descarregar as taxonomias.
+        n_topics = sum(len(f.get("values", [])) for f in taxonomy.get("facets", []) if f.get("id") == "topic")
+        if subj.get("topics") != n_topics:
+            if fix:
+                subj["topics"] = n_topics
+                # ao lado de 'count', para se ler junto
+                if "count" in subj:
+                    items = [(k, v) for k, v in subj.items() if k != "topics"]
+                    i = [k for k, _ in items].index("count") + 1
+                    subj.clear()
+                    subj.update(items[:i] + [("topics", n_topics)] + items[i:])
+                changed = True
+                print(f"CORRIGIDO {where}: topics = {n_topics}")
+            else:
+                err(where, f"'topics' diz {subj.get('topics')}, a taxonomia tem {n_topics} tópicos principais (correr com --fix)")
         if subj.get("count") != total:
             if fix:
                 subj["count"] = total

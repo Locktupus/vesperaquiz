@@ -890,8 +890,13 @@ dialog.kdialog::backdrop { background: oklch(96% 0 0 / 0.8); }
 .home-grid > .prog-card { grid-area: prog; }
 .home-grid > .home-main { grid-area: main; min-width: 0; }
 .home-grid > aside { grid-area: side; }
+/* «Rever hoje» e «Começar já»: logo a seguir ao progresso, também no telemóvel
+   (na coluna lateral ficavam no fim da página, depois de todas as disciplinas). */
+.home-grid.has-now { grid-template-areas: "prog" "now" "main" "side"; }
+.home-grid > .now-col { grid-area: now; }
 @media (min-width: 1100px) {
   .home-grid { grid-template-columns: minmax(0, 1fr) 21rem; grid-template-rows: auto 1fr; grid-template-areas: "main prog" "main side"; gap: var(--s6) var(--s8); align-items: start; }
+  .home-grid.has-now { grid-template-rows: auto auto 1fr; grid-template-areas: "main prog" "main now" "main side"; }
 }
 .prog-card .kcard-body { gap: var(--s4); }
 .prog-top { display: flex; align-items: center; gap: var(--s4); }

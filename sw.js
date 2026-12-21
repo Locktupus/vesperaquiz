@@ -22,8 +22,9 @@ async function shell() {
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    // Um a um: um ficheiro que falhe não impede os outros.
-    await Promise.all((await shell()).map((u) => fetch(u, { cache: 'no-cache' })
+    // Um a um: um ficheiro que falhe não impede os outros. Da cache HTTP, se
+    // lá estiver: a página acabou de os descarregar, não vale a pena outra vez.
+    await Promise.all((await shell()).map((u) => fetch(u)
       .then((r) => (r.ok ? cache.put(u, r) : null)).catch(() => null)));
     await self.skipWaiting();
   })());

@@ -96,6 +96,7 @@
       "color": "#D3125B",
       "pattern": "seda",
       "count": 400,
+      "topics": 16,
       "lastId": 400,
       "shards": [
         "exames.json",
@@ -159,6 +160,7 @@
       "color": "#2E7D32",
       "pattern": "feixes",
       "count": 147,
+      "topics": 5,
       "lastId": 147,
       "shards": [
         "compilacao-luisa-pinto.json",
@@ -212,6 +214,7 @@
       "color": "#A8102E",
       "pattern": "nevoa",
       "count": 22,
+      "topics": 1,
       "lastId": 22,
       "shards": [
         "renal-casos-clinicos.json",
@@ -243,6 +246,7 @@
       "color": "#0E7C86",
       "pattern": "colinas",
       "count": 0,
+      "topics": 0,
       "lastId": 0,
       "shards": [],
       "presets": []
@@ -264,6 +268,7 @@
       ],
       "pattern": "relevo",
       "count": 799,
+      "topics": 4,
       "lastId": 799,
       "shards": [
         "exame-9900-1f.json",
@@ -390,6 +395,7 @@
       ],
       "pattern": "veus",
       "count": 0,
+      "topics": 0,
       "lastId": 0,
       "shards": [],
       "presets": []
@@ -411,6 +417,7 @@
       ],
       "pattern": "riscas",
       "count": 581,
+      "topics": 5,
       "lastId": 581,
       "shards": [
         "exame-1819-1f.json",
@@ -509,6 +516,7 @@
       "color": "#A3127F",
       "pattern": "arcos",
       "count": 0,
+      "topics": 16,
       "lastId": 0,
       "shards": [],
       "presets": []
@@ -530,6 +538,7 @@
       ],
       "pattern": "relevo",
       "count": 0,
+      "topics": 0,
       "lastId": 0,
       "shards": [],
       "presets": []
@@ -551,6 +560,7 @@
       ],
       "pattern": "riscas",
       "count": 0,
+      "topics": 0,
       "lastId": 0,
       "shards": [],
       "presets": []
@@ -572,6 +582,7 @@
       ],
       "pattern": "colinas",
       "count": 0,
+      "topics": 0,
       "lastId": 0,
       "shards": [],
       "presets": []
@@ -593,6 +604,7 @@
       ],
       "pattern": "veus",
       "count": 0,
+      "topics": 0,
       "lastId": 0,
       "shards": [],
       "presets": []
@@ -614,6 +626,7 @@
       ],
       "pattern": "arcos",
       "count": 0,
+      "topics": 0,
       "lastId": 0,
       "shards": [],
       "presets": []

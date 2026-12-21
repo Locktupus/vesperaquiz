@@ -3,9 +3,9 @@ import { K, layerCard, badge } from '../kumo.js';
 import { accentStyle } from '../color.js';
 import { pageHeader, sectionHead, statCard, list, listRow } from '../components/blocks.js';
 import * as store from '../store.js';
-import { loadCatalog, loadSubject, loadCurriculum } from '../data.js';
+import { loadCatalog, loadSubject, loadCurriculum, mayExist } from '../data.js';
 import { groupSubjects } from '../curriculum.js';
-import { subjectProgress, streakDays, sessionScore, filterQuestions, dueForecast, dueIds, canonicalOrder, newSeed, weakTopics, EMPTY_FILTERS } from '../engine.js';
+import { subjectProgress, streakDays, sessionScore, filterQuestions, dueForecast, dueIds, byPrefix, canonicalOrder, newSeed, weakTopics, EMPTY_FILTERS } from '../engine.js';
 import { startMixed, startWeak, REVIEW_MAX } from './home.js';
 
 export default async function stats(ctx) {
@@ -55,7 +55,10 @@ export default async function stats(ctx) {
     layerCard({ tag: 'div' }, chart, axis, legend, table)));
 
   /* revisões dos próximos 7 dias (revisão espaçada) */
-  const ahead = dueForecast();
+  // Aqui todas as disciplinas estão carregadas: deixa de fora as questões apagadas.
+  const inSubjects = byPrefix(subjects);
+  const exists = (id) => inSubjects(id) && mayExist(id);
+  const ahead = dueForecast(exists);
   if (ahead.some(Boolean)) {
     const aMax = Math.max(1, ...ahead);
     const dayName = (i) => {
@@ -64,7 +67,7 @@ export default async function stats(ctx) {
       const d = new Date(); d.setDate(d.getDate() + i);
       return d.toLocaleDateString('pt-PT', { weekday: 'short' }).replace('.', '').slice(0, 3);
     };
-    const due = dueIds();
+    const due = dueIds(exists);
     root.append(h('section', { class: 'section', 'aria-labelledby': 'h-ahead' },
       sectionHead({
         title: 'Revisões dos próximos dias', id: 'h-ahead', icon: 'calendar-dots',
