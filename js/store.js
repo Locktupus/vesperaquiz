@@ -185,6 +185,30 @@ export function wipeEverything() {
   attemptsCache = null; starsCache = null; sessionsCache = null; invalidate();
 }
 
+/** O que está guardado de uma disciplina (pelo prefixo dos IDs): respostas e testes. */
+const ofPrefix = (prefix) => (id) => id.split('-')[0] === prefix;
+const sessionOf = (x, subjectId, mine) => x.subject === subjectId || (!x.subject && x.ids?.length && x.ids.every(mine));
+export function subjectUsage(subjectId, prefix) {
+  const mine = ofPrefix(prefix);
+  return {
+    answers: attempts().filter(([id]) => mine(id)).length,
+    tests: Object.values(sessions()).filter((x) => sessionOf(x, subjectId, mine)).length,
+  };
+}
+/**
+ * Apaga o progresso de uma só disciplina: as respostas às suas questões e os
+ * testes dela (em curso e terminados). As questões marcadas ficam.
+ */
+export function clearSubject(subjectId, prefix) {
+  const mine = ofPrefix(prefix);
+  attemptsCache = attempts().filter(([id]) => !mine(id));
+  write(K.attempts, attemptsCache);
+  const all = sessions();
+  for (const [id, x] of Object.entries(all)) if (sessionOf(x, subjectId, mine)) delete all[id];
+  write(K.sessions, all);
+  invalidate();
+}
+
 export function clearAll() {
   for (const k of [K.attempts, K.stars, K.sessions, K.presets]) localStorage.removeItem(k);
   attemptsCache = null; starsCache = null; sessionsCache = null; invalidate();

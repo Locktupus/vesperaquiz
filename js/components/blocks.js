@@ -73,17 +73,29 @@ export function listRow({ href, onclick, lead, title, sub, trail, chevron = !!(h
 
 /* Cartão de progresso: um anel com a parte do banco já respondida e até três
    números que dizem alguma coisa. À direita na horizontal, no topo na vertical. */
-export function progressPanel({ seen, total, cells = [], empty, link, title = 'O seu progresso' }) {
-  const share = total ? seen / total : 0;
-  const pctTxt = `${Math.round(share * 100)}%`;
-  const ring = h('div', { class: 'prog-ring', style: { '--p': Math.round(share * 100) }, role: 'img', 'aria-label': `${pctTxt} respondidas` },
-    h('b', null, pctTxt));
+/**
+ * Cartão de progresso. Com `headline` ({ icon, value, label }) mostra um número
+ * em destaque num azulejo (o início: quantas questões o site tem); sem ele, o
+ * anel com a parte respondida (a disciplina).
+ */
+export function progressPanel({ seen, total, headline, cells = [], empty, link, title = 'O seu progresso' }) {
   const cell = ([ic, value, label, tone]) => h('div', { class: `prog-cell${tone ? ` ${tone}` : ''}` }, icon(ic), h('b', null, value), h('span', null, label));
-  return layerCard({ title: h('span', { class: 'kcard-title' }, icon('chart-bar'), title), class: 'prog-card', tag: 'section', 'aria-label': title },
-    h('div', { class: 'prog-top' }, ring,
+  let top;
+  if (headline) {
+    top = h('div', { class: 'prog-top' }, iconTile(headline.icon, null, null),
+      h('div', { class: 'prog-main' }, h('b', null, headline.value), h('span', null, headline.label)));
+  } else {
+    const share = total ? seen / total : 0;
+    const pctTxt = `${Math.round(share * 100)}%`;
+    const ring = h('div', { class: 'prog-ring', style: { '--p': Math.round(share * 100) }, role: 'img', 'aria-label': `${pctTxt} respondidas` },
+      h('b', null, pctTxt));
+    top = h('div', { class: 'prog-top' }, ring,
       h('div', { class: 'prog-main' },
         h('b', null, `${seen.toLocaleString('pt-PT')} de ${total.toLocaleString('pt-PT')}`),
-        h('span', null, 'questões já respondidas'))),
+        h('span', null, 'questões já respondidas')));
+  }
+  return layerCard({ title: h('span', { class: 'kcard-title' }, icon('chart-bar'), title), class: 'prog-card', tag: 'section', 'aria-label': title },
+    top,
     cells.length ? h('div', { class: 'prog-cells' }, cells.map(cell)) : (empty ? h('p', { class: 'prog-empty' }, empty) : null),
     link || null);
 }

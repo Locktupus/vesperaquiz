@@ -189,7 +189,6 @@ a.kbtn[data-variant="primary"] { color: #fff; }
   --sidebar-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
   --sidebar-active-bg: oklch(55% 0.2 262 / 0.1);
   --sidebar-bg: #FBFCFF;
-  --side: 0rem;
   min-height: 100dvh;
 }
 .app-sidebar { display: none; }
@@ -197,10 +196,19 @@ a.kbtn[data-variant="primary"] { color: #fff; }
 .page { max-width: var(--content); margin: 0 auto; padding-top: calc(env(safe-area-inset-top) + var(--s5)); }
 
 @media (min-width: 1000px) {
-  .app { --side: var(--sidebar-width); }
-  .app[data-state="collapsed"] { --side: var(--sidebar-width-icon); }
+  /* A largura da barra não passa por uma variável na .app: mudar uma variável
+     no topo obrigava o browser a recalcular o estilo da página inteira. Cada
+     elemento que depende dela tem a sua regra de «recolhida». */
+  .app[data-state="collapsed"] > .main { margin-left: var(--sidebar-width-icon); }
+  .app[data-state="collapsed"] .runner-foot, .app[data-state="collapsed"] .action-bar { left: var(--sidebar-width-icon); }
+  .app[data-state="collapsed"] .app-sidebar::before { transform: translateX(calc(var(--sidebar-width-icon) - var(--sidebar-width))); }
   .app-sidebar { display: block; position: fixed; inset: 0 auto 0 0; z-index: 20; height: 100dvh; }
-  .main { margin-left: var(--side); padding: 0 clamp(1.5rem, 3vw, 3rem) var(--s12); transition: margin-left var(--sidebar-animation-duration) var(--sidebar-easing); }
+  /* Sem transição na margem: a página mudava de largura em cada fotograma e os
+     padrões (SVG com desfoque e grão) voltavam a ser desenhados. Muda-se de uma
+     vez e desliza-se com transform (slideMain em main.js). */
+  .main { margin-left: var(--sidebar-width); padding: 0 clamp(1.5rem, 3vw, 3rem) var(--s12); }
+  .app .runner-foot, .app .action-bar { left: var(--sidebar-width); }
+  .app { overflow-x: clip; }
   .page { padding-top: var(--s8); }
   .tabbar { display: none !important; }
 }
@@ -222,7 +230,25 @@ a.kbtn[data-variant="primary"] { color: #fff; }
 .app-sidebar [data-sidebar="menu-button"][aria-current="page"] { background: #FFFFFF !important; box-shadow: 0 0 0 1px oklch(55% 0.15 262 / 0.2), 0 1px 3px oklch(35% 0.1 262 / 0.12); color: #0B1F4A !important; font-weight: 600; }
 .app-sidebar [data-sidebar="menu-button"] span { transition: opacity var(--sidebar-animation-duration) ease; }
 .app[data-state="collapsed"] .app-sidebar [data-sidebar="menu-button"] > div > span { opacity: 0; }
-.app-sidebar, .app-sidebar [data-sidebar="content-container"] { will-change: width; }
+/* O fundo, a borda e a sombra da barra estão num ::before que só desliza
+   (transform, sem voltar a desenhar); a barra em si fica transparente e só
+   muda de largura. Pintar o gradiente e a sombra desfocada em cada fotograma
+   era o que tornava abrir e fechar lento. */
+@media (min-width: 1000px) {
+  .app-sidebar::before {
+    content: ""; position: absolute; inset: 0 auto 0 0; z-index: 0; width: var(--sidebar-width); pointer-events: none;
+    background: linear-gradient(180deg, #F7F9FF 0%, #F3F7FD 55%, #F1F8F6 100%);
+    border-right: 1px solid oklch(55% 0.12 262 / 0.18);
+    box-shadow: 1px 0 0 oklch(100% 0 0 / 0.7) inset, 6px 0 24px -12px oklch(35% 0.1 262 / 0.25);
+    transform: none;
+    transition: transform var(--sidebar-animation-duration) var(--sidebar-easing);
+    will-change: transform;
+  }
+  .app-sidebar [data-sidebar="content-container"] { background: transparent !important; border-right-color: transparent !important; box-shadow: none !important; z-index: 1; }
+  /* durante a animação, sem a máscara de desvanecer da lista (refazia-se em cada fotograma) */
+  .app.sb-anim .side-scroll { -webkit-mask-image: none !important; mask-image: none !important; }
+}
+@media (prefers-reduced-motion: reduce) { .app-sidebar::before { transition: none; } }
 .side-brand { display: flex; align-items: center; gap: 0.625rem; flex: 1; min-width: 0; padding-left: 0.125rem; text-decoration: none; color: var(--text-color-kumo-strong); font-size: var(--text-lg); font-weight: 600; letter-spacing: -0.01em; }
 .brand-mark .icon { width: 1rem; height: 1rem; }
 .app[data-state="collapsed"] .side-brand { display: none; }
@@ -449,7 +475,7 @@ a.klist-row:hover, button.klist-row:hover, summary.klist-row:hover { background:
 @media (max-width: 1179px) {
   .action-bar {
     display: flex; gap: var(--s3); align-items: center; position: fixed; z-index: 25;
-    left: var(--side); right: 0; bottom: calc(var(--tabbar) + env(safe-area-inset-bottom));
+    left: 0; right: 0; bottom: calc(var(--tabbar) + env(safe-area-inset-bottom));
     padding: var(--s3) var(--s4); background: oklch(100% 0 0 / 0.9); border-top: 1px solid var(--line);
     -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
     transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease;
@@ -757,11 +783,10 @@ mark { background: #FEF08A; color: inherit; border-radius: 2px; padding: 0 1px; 
 .quiz-progress .count { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; font-size: var(--text-sm); color: var(--accent-ink); }
 .quiz-note { max-width: 58rem; margin: 0 auto var(--s4); }
 .runner-foot {
-  position: fixed; z-index: 25; left: var(--side); right: 0; bottom: 0;
+  position: fixed; z-index: 25; left: 0; right: 0; bottom: 0;
   padding: var(--s3) var(--s4) calc(env(safe-area-inset-bottom) + var(--s3));
   background: oklch(100% 0 0 / 0.9); border-top: 1px solid var(--line);
   -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
-  transition: left var(--sidebar-animation-duration, 250ms) var(--sidebar-easing, ease);
 }
 .runner-foot-in { display: grid; grid-template-columns: auto auto 1fr; gap: var(--s2); max-width: 86rem; margin: 0 auto; }
 .runner-foot-in .next { justify-self: end; min-width: min(100%, 13rem); justify-content: center; }
@@ -906,6 +931,9 @@ dialog.kdialog::backdrop { background: oklch(96% 0 0 / 0.8); }
   background: conic-gradient(from -90deg, var(--accent-lo), var(--accent) calc(var(--p) * 0.6%), var(--accent-hi) calc(var(--p) * 1%), var(--color-kumo-fill) 0); }
 .prog-ring::before { content: ""; grid-area: 1 / 1; width: 3.85rem; height: 3.85rem; border-radius: 50%; background: var(--color-kumo-base); }
 .prog-ring b { grid-area: 1 / 1; z-index: 1; font-size: var(--text-lg); font-weight: 700; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+.prog-top > .gtile { width: 3.5rem; height: 3.5rem; border-radius: 0.85rem; }
+.prog-top > .gtile .icon { width: 1.6rem; height: 1.6rem; }
+.clear-intro { margin: 0 0 var(--s3); }
 .prog-main { display: grid; gap: 0.15rem; min-width: 0; }
 .prog-main b { font-size: var(--text-xl); font-weight: 700; color: var(--text-color-kumo-strong); font-variant-numeric: tabular-nums; line-height: 1.2; }
 .prog-main span { font-size: var(--text-sm); color: var(--text-color-kumo-subtle); }
@@ -1017,8 +1045,8 @@ details.term:not(.is-empty):not([open]) > summary > .icon:first-of-type { color:
 @media (min-width: 1100px) {
   .has-qrail { --qside: 4.25rem; }
   .has-qrail[data-qrail="expanded"] { --qside: 19rem; }
-  .has-qrail .main { margin-right: var(--qside); transition: margin var(--sidebar-animation-duration) var(--sidebar-easing); }
-  .has-qrail .runner-foot { right: var(--qside); transition: left var(--sidebar-animation-duration) var(--sidebar-easing), right var(--sidebar-animation-duration) var(--sidebar-easing); }
+  .has-qrail .main { margin-right: var(--qside); }
+  .has-qrail .runner-foot { right: var(--qside); }
   .has-qrail .toast { right: calc(var(--qside) + 1rem); }
   .qrail {
     display: flex; flex-direction: column; position: fixed; z-index: 20; top: 0; right: 0; bottom: 0; width: var(--qside);
@@ -1268,6 +1296,10 @@ html[data-mode="dark"] .app { --sidebar-bg: #13161B; --sidebar-active-bg: oklch(
 html[data-mode="dark"] .app-sidebar { --accent: #4F7DE8; --accent-ink: #6090FD; --accent-soft: #142237; }
 html[data-mode="dark"] .app-sidebar [data-sidebar="content-container"] { background: linear-gradient(180deg, #15171D 0%, #13161B 55%, #121719 100%) !important;
   border-right-color: oklch(100% 0 0 / 0.07) !important; box-shadow: 1px 0 0 oklch(100% 0 0 / 0.03) inset, 6px 0 24px -12px oklch(0% 0 0 / 0.6); }
+@media (min-width: 1000px) {
+  html[data-mode="dark"] .app-sidebar::before { background: linear-gradient(180deg, #15171D 0%, #13161B 55%, #121719 100%); border-right-color: oklch(100% 0 0 / 0.07); box-shadow: 1px 0 0 oklch(100% 0 0 / 0.03) inset, 6px 0 24px -12px oklch(0% 0 0 / 0.6); }
+  html[data-mode="dark"] .app-sidebar [data-sidebar="content-container"] { background: transparent !important; border-right-color: transparent !important; box-shadow: none !important; }
+}
 html[data-mode="dark"] .app-sidebar [data-sidebar="header"], html[data-mode="dark"] .app-sidebar [data-sidebar="footer"] { border-color: oklch(100% 0 0 / 0.07) !important; }
 html[data-mode="dark"] .app-sidebar [data-sidebar="group-label"], html[data-mode="dark"] .side-group-toggle { color: #9AA6C2; }
 html[data-mode="dark"] .side-group-toggle .chev { color: #7C88A3; }

@@ -357,6 +357,10 @@ IDs estáveis, tentativas com data, importação por união.
   do mais fraco para o menos. Na disciplina, cartão «Pontos fracos»; no
   resultado e nas estatísticas, «Treinar pontos fracos». O teste leva até
   20 questões desses tópicos, primeiro as erradas e as novas.
+- **Apagar o progresso de uma disciplina** (Definições → Progresso):
+  `store.subjectUsage` e `store.clearSubject` apagam as respostas (pelo
+  prefixo do ID) e os testes dessa disciplina; as questões marcadas ficam.
+  A folha lista só as disciplinas com alguma coisa guardada e confirma antes.
 - **Não mudar os nomes das chaves nem o formato das tentativas** sem uma
   migração; apagaria o progresso de quem usa o site.
 - As chaves antigas (`mq_progress_*`, `mq_imported_bank`) são lidas uma vez por
@@ -407,7 +411,13 @@ cor fixa a `app.css`, acrescentar também a do modo escuro.
 - **Ícones**: só Phosphor, peso «regular» (e «fill» para estados como a estrela
   marcada, `star-fill`). Nada de Lucide, emojis ou SVG soltos.
 - **Barra lateral**: a Sidebar do Kumo, recolhível para só ícones (botão no
-  topo ou Ctrl/Cmd+B), com animação curta (170 ms). Distingue-se do conteúdo:
+  topo ou Ctrl/Cmd+B), com animação curta (170 ms) e leve: o fundo, a borda
+  e a sombra estão num `::before` que só desliza (transform); a página muda
+  de largura uma vez e os blocos deslizam até ao sítio (`slideMain` em
+  `main.js`, sem entrar em blocos com barras fixas). Nada de `transition` na
+  margem da página nem variáveis CSS mudadas na `.app` (recalculavam a página
+  inteira): cada elemento que depende da largura tem a sua regra
+  `.app[data-state="collapsed"] …`. Distingue-se do conteúdo:
   fundo com um leve tom da marca, borda e sombra, item ativo em branco com
   anel. O estado fica em `settings.sidebar`. Os grupos «1.º ano · 2.º sem.»
   abrem e fecham no rótulo (`settings.sideGroups`, por grupo); sem escolha,
@@ -446,7 +456,10 @@ cor fixa a `app.css`, acrescentar também a do modo escuro.
   e grão), `veus` (fitas translúcidas sobrepostas), `riscas` (riscas onduladas
   em diagonal, repetidas) e `arcos` (arcos largos concêntricos). Usar
   `paintStyle(cor, padrão)` para pôr os dois num elemento; o padrão nunca
-  aparece sem o seu gradiente.
+  aparece sem o seu gradiente. Cada padrão nasce como SVG e, quando o browser
+  está livre, passa a bitmap (WebP num `blob:`, `toBitmap` em `pattern.js`),
+  porque os filtros (desfoque, grão) custavam muito a redesenhar em cada
+  mudança de tamanho.
 - **Anos e semestres** em todo o lado: o início mostra o curso em pastas
   (separadores por ano, um bloco por semestre, pastas vazias fechadas), a
   barra lateral agrupa as disciplinas por «1.º ano · 2.º sem.», a página da
@@ -546,11 +559,12 @@ cor fixa a `app.css`, acrescentar também a do modo escuro.
   grelha): na horizontal por baixo do progresso, à direita; na vertical logo
   a seguir ao progresso, antes das disciplinas e dos tópicos.
 - **Progresso** (`progressPanel` em `blocks.js`): no início e na disciplina,
-  um só cartão com anel (parte do banco respondida) e no máximo três
-  números (início: certas, dias seguidos, testes feitos; disciplina: certas,
-  para rever hoje, marcadas). Na horizontal fica na coluna da direita, no topo;
-  na vertical fica antes do conteúdo. Nada de contagens que não ajudam (n.º
-  de disciplinas ou de questões).
+  um só cartão e no máximo três números. No início, em destaque, quantas
+  questões o site tem (`headline`: azulejo `books`, «1949 questões no
+  Véspera, em 5 disciplinas», sem os bancos importados), e certas, dias
+  seguidos, testes feitos. Na disciplina, o anel (parte do banco respondida)
+  e certas, para rever hoje, marcadas. Na horizontal fica na coluna da
+  direita, no topo; na vertical fica antes do conteúdo.
 - Início: o ano escolhe-se em cartões (`yearPicker`, grupo de rádio): número
   num azulejo da marca, nome do ano e o que tem; o escolhido fica com a
   lavagem e o anel da marca.

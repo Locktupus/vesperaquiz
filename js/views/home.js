@@ -19,7 +19,6 @@ export default async function home(ctx) {
   const loaded = await loadLite().catch(() => []);
   const attempts = store.allAttempts();
   const total = loaded.reduce((n, s) => n + s.nQ, 0);
-  const seen = loaded.reduce((n, s) => n + liteProgress(s).seen, 0);
   const ok = attempts.filter((a) => a[2] >= 1).length;
   const active = store.activeSessions();
   const root = h('div');
@@ -72,8 +71,11 @@ export default async function home(ctx) {
 
   const days = streakDays();
   const finished = store.finishedSessions().length;
+  // O número em destaque é o que o site tem (sem os bancos importados neste browser).
+  const hosted = loaded.filter((s) => !s.local && s.nQ);
+  const hostedQ = hosted.reduce((n, s) => n + s.nQ, 0);
   const progress = progressPanel({
-    seen, total,
+    headline: { icon: 'books', value: hostedQ.toLocaleString('pt-PT'), label: `questões no Véspera, em ${plural(hosted.length, 'disciplina', 'disciplinas')}` },
     cells: attempts.length ? [
       ['target', pct(ok / attempts.length), 'certas'],
       ['fire', String(days), days === 1 ? 'dia seguido' : 'dias seguidos'],

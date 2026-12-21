@@ -90,10 +90,40 @@ function setGroup(g, open, save) {
 
 function sidebarState() { return store.settings().sidebar === 'collapsed' ? 'collapsed' : 'expanded'; }
 
-function setSidebar(state, save = true) {
+/* A página muda de largura de uma só vez (um desenho) e depois desliza até
+   ao sítio com transform, que não obriga a desenhar de novo. Animar a margem
+   refazia a página e os padrões em cada fotograma. Desliza cada bloco da
+   página, e não a página inteira: um transform no pai tiraria as barras fixas
+   (rodapé do teste, «Começar» do construtor) do fundo do ecrã. */
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+function slideMain(change) {
+  const page = document.querySelector('.main > .page');
+  if (!page || reduceMotion.matches) { change(); return; }
+  const before = page.getBoundingClientRect().left;
+  app.classList.add('sb-anim');
+  change();
+  const dx = before - page.getBoundingClientRect().left;
+  const opts = { duration: 170, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' };
+  const slide = (el) => el.animate([{ transform: `translateX(${dx}px)` }, { transform: 'none' }], opts);
+  // Um bloco que tenha lá dentro uma barra fixa não pode levar transform (a barra
+  // deixava de estar presa ao fundo do ecrã): desce-se aos filhos dele.
+  const FIXED = '.runner-foot, .action-bar, .qrail';
+  const blocks = (box) => [...box.children].flatMap((el) => {
+    if (el.matches(FIXED)) return el.matches('.qrail') ? [] : [el];
+    if (el.querySelector(FIXED)) return blocks(el);
+    return getComputedStyle(el).position === 'fixed' ? [] : [el];
+  });
+  const anims = dx ? blocks(page).map(slide) : [];
+  const done = () => app.classList.remove('sb-anim');
+  if (anims.length) Promise.all(anims.map((a) => a.finished.catch(() => null))).then(done);
+  else setTimeout(done, 200);
+}
+
+function setSidebar(state, save = true, animate = save) {
   const aside = document.getElementById('sidebar');
   if (!aside) return;
   const open = state !== 'collapsed';
+  if (animate) { slideMain(() => setSidebar(state, save, false)); return; }
   for (const el of [aside, app]) el.dataset.state = open ? 'expanded' : 'collapsed';
   aside.style.width = open ? 'var(--sidebar-width)' : 'var(--sidebar-width-icon)';
   aside.querySelector('[data-sidebar="content-container"]').style.width = aside.style.width;

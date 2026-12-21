@@ -67,6 +67,10 @@ export default async function settingsView(ctx) {
           } catch (e) { toast(e instanceof SyntaxError ? 'O ficheiro não é JSON válido.' : e.message); }
         },
       }),
+      listRow({
+        lead: h('span', { class: 'row-icon' }, icon('eraser')), title: 'Apagar o progresso de uma disciplina', sub: 'As respostas e os testes de uma só disciplina; as outras ficam como estão.',
+        onclick: () => clearSubjectFlow(ctx),
+      }),
     ])),
     h('div', { class: 'danger-zone' },
       button({
@@ -165,6 +169,37 @@ async function freeIdOf(subj) {
     }
   }
   return { next: `${subj.prefix}-${pad(top + 1)}`, count };
+}
+
+/* Apagar o progresso de uma disciplina: escolhe-se na lista (só as que têm
+   alguma coisa guardada) e confirma-se. As questões marcadas ficam. */
+async function clearSubjectFlow(ctx) {
+  const subjects = (await loadCatalog())
+    .map((subj) => ({ subj, use: store.subjectUsage(subj.id, subj.prefix) }))
+    .filter(({ use }) => use.answers || use.tests);
+  const what = ({ answers, tests }) => [answers ? plural(answers, 'resposta', 'respostas') : null, tests ? plural(tests, 'teste', 'testes') : null].filter(Boolean).join(' e ');
+  const sh = sheet({
+    title: 'Apagar o progresso de uma disciplina',
+    grouped: true,
+    body: subjects.length
+      ? h('div', null,
+        h('p', { class: `${K.text.secondary} clear-intro` }, 'Escolha a disciplina. Apaga as respostas e os testes dela; as questões marcadas e as outras disciplinas ficam como estão.'),
+        list(subjects.map(({ subj, use }) => listRow({
+          lead: iconTile(subj.icon || 'books', subj, subj.pattern, 'sm'), title: subj.name, sub: what(use),
+          onclick: async () => {
+            if (!await confirmDialog({
+              title: `Apagar o progresso de ${subj.name}?`,
+              message: `${what(use).replace(/^./, (c) => c.toUpperCase())} desta disciplina. As questões marcadas ficam. Não pode ser desfeito.`,
+              confirm: 'Apagar', destructive: true,
+            })) return;
+            store.clearSubject(subj.id, subj.prefix);
+            sh.close();
+            toast(`Progresso de ${subj.name} apagado.`);
+            ctx.navigate('#/definicoes', { replace: true });
+          },
+        })), 'in-dialog'))
+      : h('p', { class: K.text.secondary }, 'Ainda não há progresso guardado em nenhuma disciplina.'),
+  });
 }
 
 /* O que dizer à IA: cola-se tal e qual numa conversa nova, com os três anexos. */

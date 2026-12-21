@@ -178,5 +178,44 @@ export function patternURL(kind, stops, detail = true) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice"><defs>${defs}</defs>${body}${detail ? grain(g) : ''}</svg>`;
   const url = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
   cache.set(key, url);
+  toBitmap(key, url, detail);
   return url;
+}
+
+/* Os padrões têm desfoque e grão (filtros SVG), que o browser volta a calcular
+   sempre que desenha o elemento noutro tamanho: ao abrir ou fechar a barra
+   lateral, ao rodar o telemóvel, em cada página nova. Por isso, quando o browser
+   está livre, cada padrão passa uma vez a imagem (bitmap), que custa pouco a
+   desenhar em qualquer tamanho, e os elementos que o usam trocam para ela. */
+const queue = [];
+let busy = false;
+function toBitmap(key, svgUrl, detail) {
+  if (typeof document === 'undefined' || !document.createElement('canvas').getContext) return;
+  queue.push([key, svgUrl, detail]);
+  if (busy) return;
+  busy = true;
+  const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 200));
+  const step = () => idle(async () => {
+    const job = queue.shift();
+    if (!job) { busy = false; return; }
+    await rasterize(...job).catch(() => null);
+    step();
+  }, { timeout: 2000 });
+  step();
+}
+async function rasterize(key, svgUrl, detail) {
+  const scale = detail ? 2.5 : 1; // capas largas (até ~1500 px) com nitidez; azulejos pequenos
+  const img = new Image();
+  img.src = svgUrl.slice(5, -2); // tira url(" … ")
+  await img.decode();
+  const canvas = document.createElement('canvas');
+  canvas.width = W * scale; canvas.height = H * scale;
+  canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+  const blob = await new Promise((r) => canvas.toBlob(r, 'image/webp', 0.9));
+  if (!blob) return;
+  const bitmapUrl = `url("${URL.createObjectURL(blob)}")`;
+  cache.set(key, bitmapUrl);
+  for (const el of document.querySelectorAll('[style*="--pattern"]')) {
+    if (el.style.getPropertyValue('--pattern') === svgUrl) el.style.setProperty('--pattern', bitmapUrl);
+  }
 }
