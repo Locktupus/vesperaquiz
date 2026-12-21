@@ -48,6 +48,7 @@ export function renderQuestion(o) {
       o.showMeta !== false ? h('div', { class: 'q-head' },
         ...(q.tags?.topic || []).map((t) => badge('secondary', topicPath(subject, t))),
         ...(q.tags?.source || []).map((x) => { const b = badge('outline', label(subject, 'source', x)); b.classList.add('q-src'); return b; }),
+        repeatBadge(q, subject),
         badge('outline', FORMATS[formatOf(q)])) : h('span', { class: 'q-head' }),
       o.topRight || null));
   }
@@ -72,6 +73,15 @@ export function renderQuestion(o) {
     if (fb) wrap.append(fb);
   }
   return wrap;
+}
+
+/* «Saiu em N exames»: a mesma pergunta noutros exames (data/<disciplina>/repeats.json). */
+export function repeatBadge(q, subject) {
+  if (!q._rep) return null;
+  const b = badge('outline', icon('repeat'), `Saiu em ${q._rep.n} exames`);
+  b.classList.add('q-rep');
+  b.title = `Saiu em: ${q._rep.sources.map((x) => label(subject, 'source', x)).join('; ')}`;
+  return b;
 }
 
 /* ---------- copiar a questão ---------- */
@@ -108,6 +118,7 @@ export function questionText(o) {
   const head = [subject?.name, o.number ? `Questão ${o.number}${o.total ? ` de ${o.total}` : ''}` : null,
     ...(q.tags?.source || []).map((x) => label(subject, 'source', x))].filter(Boolean);
   if (head.length) out.push(head.join(' · '));
+  if (q._rep) out.push(`Saiu em ${q._rep.n} exames: ${q._rep.sources.map((x) => label(subject, 'source', x)).join('; ')}`);
   const topics = (q.tags?.topic || []).map((t) => topicPath(subject, t));
   if (topics.length) out.push(`Tópico: ${topics.join('; ')}`);
   if (q.case) out.push('', 'Caso clínico:', q.case);

@@ -7,6 +7,7 @@ import { loadSubject, label, topicPath } from '../data.js';
 import { filterQuestions, filtersFromParams, filtersToParams, createSession, pickIds, newSeed, EMPTY_FILTERS } from '../engine.js';
 import { filterPanel } from '../components/filters.js';
 import { shareSheet } from '../share.js';
+import { printSheet } from '../print.js';
 
 /* Ritmos de exame (minutos por questão) para calcular o tempo total. */
 const PACES = [[1, '1 min'], [1.5, '1,5 min'], [2, '2 min'], [2.5, '2,5 min']];
@@ -200,7 +201,17 @@ export default async function builder(ctx) {
             syncUrl();
             shareSheet({ subject: s.id, title: presetName || titleFor(s, f), ids: pickIds(list, Math.min(cfg.n, list.length), cfg.seed), seed: cfg.seed, mode: cfg.mode, timer: cfg.timer });
           },
-        }, 'Partilhar teste'))));
+        }, 'Partilhar teste'),
+        button({
+          variant: 'secondary', icon: 'printer', class: 'grow', 'aria-haspopup': 'dialog',
+          onclick: () => {
+            const list = pool();
+            if (!list.length) return;
+            if (cfg.seed == null) cfg.seed = newSeed();
+            syncUrl();
+            printSheet({ title: presetName || titleFor(s, f), ids: pickIds(list, Math.min(cfg.n, list.length), cfg.seed), seed: cfg.seed });
+          },
+        }, 'Imprimir'))));
 
   const actionBar = h('div', { class: 'action-bar' }, makeStart('grow'));
   root.append(h('div', { class: 'builder' }, h('div', null, panel), h('aside', null, options)), actionBar);
@@ -227,6 +238,8 @@ function titleFor(s, f) {
   if (f.topic.length > 2) parts.push(`mais ${f.topic.length - 2}`);
   if (!parts.length && f.area.length) parts.push(...f.area.map((a) => label(s, 'area', a)));
   if (!parts.length && f.source.length === 1) parts.push(label(s, 'source', f.source[0]));
+  if (!parts.length && f.repeat >= 2) parts.push('Mais frequentes nos exames');
+  if (!parts.length && f.status === 'due') parts.push('Rever hoje');
   return parts.length ? parts.join(', ') : 'Teste personalizado';
 }
 
@@ -236,7 +249,7 @@ function savePreset(s, f, cfg, onSaved) {
   const save = () => {
     const name = input.value.trim();
     if (!name) { error.textContent = 'Dê um nome à predefinição.'; input.focus(); return; }
-    store.addPreset({ subject: s.id, name, filters: structuredClone({ topic: f.topic, area: f.area, source: f.source, format: f.format, status: f.status }), n: cfg.all ? null : cfg.n, mode: cfg.mode, timer: cfg.timer });
+    store.addPreset({ subject: s.id, name, filters: structuredClone({ topic: f.topic, area: f.area, source: f.source, format: f.format, status: f.status, ...(f.repeat >= 2 ? { repeat: f.repeat } : {}) }), n: cfg.all ? null : cfg.n, mode: cfg.mode, timer: cfg.timer });
     sh.close(); onSaved(name);
     toast(`«${name}» guardada. Aparece no início e na página da disciplina.`);
   };

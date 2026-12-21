@@ -1,5 +1,5 @@
 // Painel de filtros partilhado pelo construtor de testes e pelo explorador.
-import { h, icon, segmented, button } from '../ui.js';
+import { h, icon, button } from '../ui.js';
 import { K, layerCard, badge } from '../kumo.js';
 import { FORMATS, formatOf } from '../data.js';
 import { matches, EMPTY_FILTERS } from '../engine.js';
@@ -44,6 +44,15 @@ export function filterPanel(o) {
       }
     }
 
+    /* questões que voltaram a sair noutros exames (uma por grupo) */
+    const most = o.questions.reduce((m, q) => Math.max(m, q._rep?.n || 0), 0);
+    if (most >= 2) {
+      const levels = [];
+      for (let k = 2; k <= most; k++) levels.push(k);
+      root.append(group('Saiu em vários exames', h('div', { class: 'chips' },
+        levels.map((k) => chip(`${k} ou mais exames`, countWith({ repeat: k }), f.repeat === k, () => { f.repeat = f.repeat === k ? 0 : k; changed(); })))));
+    }
+
     /* formato */
     const present = new Set(o.questions.map(formatOf));
     if (o.questions.some((q) => q.case)) present.add('case');
@@ -54,18 +63,17 @@ export function filterPanel(o) {
           .map(({ k, text, n }) => chip(text, n, f.format.includes(k), () => toggle('format', k))))));
     }
 
-    /* estado */
+    /* estado: um de cada vez; nenhum escolhido é «todas» */
     if (o.showStatus !== false) {
-      root.append(h('div', { class: 'filter-group' },
-        h('p', { class: 'filter-label', id: 'lbl-status' }, 'Estado'),
-        segmented({
-          label: 'Estado', value: f.status || 'all',
-          options: [['all', 'Todas'], ['new', 'Novas'], ['wrong', 'Erradas'], ['starred', 'Marcadas']],
-          onChange: (v) => { f.status = v; changed(); },
-        })));
+      const states = [['new', 'Novas'], ['due', 'Rever hoje'], ['wrong', 'Erradas'], ['starred', 'Marcadas']]
+        .map(([v, text]) => ({ v, text, n: countWith({ status: v }) })).filter((x) => x.n > 0 || f.status === x.v);
+      if (states.length) {
+        root.append(group('Estado', h('div', { class: 'chips' },
+          states.map(({ v, text, n }) => chip(text, n, f.status === v, () => { f.status = f.status === v ? 'all' : v; changed(); })))));
+      }
     }
 
-    const any = ['topic', 'area', 'source', 'format'].some((k) => f[k]?.length) || (f.status && f.status !== 'all');
+    const any = ['topic', 'area', 'source', 'format'].some((k) => f[k]?.length) || (f.status && f.status !== 'all') || f.repeat >= 2;
     if (any) root.append(button({ variant: 'ghost', icon: 'x', class: 'clear-filters', onclick: () => { Object.assign(f, structuredClone({ ...EMPTY_FILTERS, q: f.q })); changed(); } }, 'Limpar filtros'));
     if (scroller && top != null) scroller.scrollTop = top;
   };

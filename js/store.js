@@ -40,14 +40,28 @@ export function amendLastAttempt(qid, score) {
   write(K.attempts, list); invalidate();
 }
 
-/** Estatística por questão: n.º de tentativas, certas e o resultado da última. */
+/** Dia do calendário local de um instante (segundos), como número inteiro. */
+export function dayOf(ts) {
+  const d = new Date(ts * 1000);
+  return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000);
+}
+
+/**
+ * Estatística por questão: n.º de tentativas, certas, o resultado da última e
+ * `streak`, quantas vezes seguidas acertou em dias diferentes (para a revisão
+ * espaçada: duas certas no mesmo dia contam como uma).
+ */
 export function questionStats() {
   if (statsCache) return statsCache;
   const m = new Map();
   for (const [id, ts, score] of attempts()) {
-    const s = m.get(id) || { n: 0, ok: 0, last: 0, lastScore: 0 };
+    const s = m.get(id) || { n: 0, ok: 0, last: 0, lastScore: 0, streak: 0, streakDay: null };
     s.n++; if (score >= 1) s.ok++;
-    if (ts >= s.last) { s.last = ts; s.lastScore = score; }
+    if (ts >= s.last) {
+      s.last = ts; s.lastScore = score;
+      if (score < 1) { s.streak = 0; s.streakDay = null; }
+      else if (dayOf(ts) !== s.streakDay) { s.streak++; s.streakDay = dayOf(ts); }
+    }
     m.set(id, s);
   }
   return (statsCache = m);

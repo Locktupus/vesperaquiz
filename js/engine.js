@@ -27,8 +27,9 @@ export function hash(str) {
 export function newSeed() { return Math.floor(Math.random() * 2 ** 31); }
 
 /* ---------- filtros ---------- */
-// filters = { topic:[], area:[], source:[], format:[], status:'all'|'new'|'wrong'|'starred', q:'' }
-export const EMPTY_FILTERS = { topic: [], area: [], source: [], format: [], status: 'all', q: '' };
+// filters = { topic:[], area:[], source:[], format:[], status:'all'|'new'|'due'|'wrong'|'starred', repeat: 0, q:'' }
+// repeat: só as questões que saíram em pelo menos esse n.º de exames (uma por grupo).
+export const EMPTY_FILTERS = { topic: [], area: [], source: [], format: [], status: 'all', repeat: 0, q: '' };
 
 // Um tópico selecionado inclui os seus subtópicos. "sistema=" escolhe só as questões
 // marcadas no próprio sistema, sem subtópico (aparece como "Outras" na árvore).
@@ -60,7 +61,9 @@ export function matches(q, f) {
     if (f.status === 'starred' && !store.isStarred(q.id)) return false;
     if (f.status === 'new' && store.statusOf(q.id) !== 'new') return false;
     if (f.status === 'wrong' && store.statusOf(q.id) !== 'wrong') return false;
+    if (f.status === 'due' && !isDue(q.id)) return false;
   }
+  if (f.repeat >= 2 && !(q._rep && q._rep.main && q._rep.n >= f.repeat)) return false;
   if (f.q) {
     const terms = normQuery(f.q).split(/\s+/).filter(Boolean);
     const hay = searchText(q);
@@ -75,6 +78,7 @@ const URLKEYS = { topic: 't', area: 'a', source: 'o', format: 'f' };
 export function filtersToParams(f, params = new URLSearchParams()) {
   for (const [k, p] of Object.entries(URLKEYS)) if (f[k]?.length) params.set(p, f[k].join(','));
   if (f.status && f.status !== 'all') params.set('e', f.status);
+  if (f.repeat >= 2) params.set('r', f.repeat);
   if (f.q) params.set('q', f.q);
   return params;
 }
@@ -82,6 +86,7 @@ export function filtersFromParams(params) {
   const f = structuredClone(EMPTY_FILTERS);
   for (const [k, p] of Object.entries(URLKEYS)) if (params.get(p)) f[k] = params.get(p).split(',').filter(Boolean);
   if (params.get('e')) f.status = params.get('e');
+  if (+params.get('r') >= 2) f.repeat = Math.round(+params.get('r'));
   if (params.get('q')) f.q = params.get('q');
   return f;
 }
@@ -254,4 +259,83 @@ export function streakDays() {
   if (!days.has(d.toDateString())) d.setDate(d.getDate() - 1);
   while (days.has(d.toDateString())) { n++; d.setDate(d.getDate() - 1); }
   return n;
+}
+
+/* ---------- revisão espaçada («Rever hoje») ---------- */
+/* Caixas de Leitner pelas tentativas já guardadas: uma errada volta no dia
+   seguinte; certa uma vez (em dias diferentes) volta em 3 dias, duas em 7,
+   três em 21 e daí em diante em 60. Não guarda nada de novo. */
+export const REVIEW_DAYS = [1, 3, 7, 21, 60];
+export const today = () => store.dayOf(Date.now() / 1000);
+export function dueDay(st) {
+  return store.dayOf(st.last) + REVIEW_DAYS[Math.min(st.lastScore < 1 ? 0 : st.streak, REVIEW_DAYS.length - 1)];
+}
+export function isDue(id, day = today()) {
+  const st = store.questionStats().get(id);
+  return !!st && dueDay(st) <= day;
+}
+/**
+ * Questões para rever até ao dia dado (hoje, por defeito), das mais atrasadas
+ * para as menos; nos mesmos dias, primeiro as erradas. `keep(id)` escolhe as
+ * disciplinas (pelo prefixo, sem carregar as questões).
+ */
+export function dueIds(keep = () => true, day = today()) {
+  const out = [];
+  for (const [id, st] of store.questionStats()) {
+    if (!keep(id)) continue;
+    const d = dueDay(st);
+    if (d <= day) out.push([id, d, st.lastScore >= 1 ? 1 : 0]);
+  }
+  return out.sort((a, b) => a[1] - b[1] || a[2] - b[2]).map((x) => x[0]);
+}
+/** Quantas ficam para rever em cada um dos próximos `n` dias (o dia 0 inclui as atrasadas). */
+export function dueForecast(keep = () => true, n = 7) {
+  const t = today();
+  const out = Array(n).fill(0);
+  for (const [id, st] of store.questionStats()) {
+    if (!keep(id)) continue;
+    const i = Math.max(0, dueDay(st) - t);
+    if (i < n) out[i]++;
+  }
+  return out;
+}
+export const byPrefix = (subjects) => {
+  const set = new Set(subjects.map((s) => s.prefix));
+  return (id) => set.has(id.split('-')[0]);
+};
+
+/* ---------- pontos fracos ---------- */
+/**
+ * Tópicos com mais erros na última tentativa de cada questão, ao nível em que
+ * as questões estão etiquetadas (subtópico ou tópico). Só conta tópicos com
+ * pelo menos `min` questões respondidas e algum erro. Do mais fraco para o
+ * menos fraco.
+ */
+export function weakTopics(subject, { min = 4, limit = 3 } = {}) {
+  const stats = store.questionStats();
+  const by = new Map();
+  for (const q of subject.questions) {
+    const st = stats.get(q.id);
+    if (!st) continue;
+    for (const t of q.tags?.topic || []) {
+      const e = by.get(t) || { id: t, n: 0, right: 0 };
+      e.n++; if (st.lastScore >= 1) e.right++;
+      by.set(t, e);
+    }
+  }
+  return [...by.values()]
+    .filter((e) => e.n >= min && e.right < e.n)
+    .sort((a, b) => a.right / a.n - b.right / b.n || b.n - a.n)
+    .slice(0, limit);
+}
+/**
+ * Questões para treinar uns tópicos: primeiro as erradas e as novas, depois
+ * as outras, até `n`, pela ordem canónica da semente.
+ */
+export function weakPick(subject, topicIds, n = 20, seed = newSeed()) {
+  const pool = filterQuestions(subject.questions, { ...EMPTY_FILTERS, topic: topicIds });
+  const rng = prng(seed);
+  const first = shuffle(pool.filter((q) => store.statusOf(q.id) !== 'right'), rng);
+  const rest = shuffle(pool.filter((q) => store.statusOf(q.id) === 'right'), rng);
+  return canonicalOrder([...first, ...rest].slice(0, n).map((q) => q.id), seed);
 }

@@ -4,9 +4,9 @@ import { pageHeader, sectionHead, list, listRow, progressPanel } from '../compon
 import { termLabel, yearLabel } from '../curriculum.js';
 import * as store from '../store.js';
 import { prune } from '../images.js';
-import { loadSubject, subjectMeta, isLoaded, resetCatalog, forget } from '../data.js';
-import { createSession, pickIds, newSeed, subjectProgress, filterQuestions, EMPTY_FILTERS } from '../engine.js';
-import { presetCard, resumeNote, discardButton } from './home.js';
+import { loadSubject, subjectMeta, isLoaded, resetCatalog, forget, label } from '../data.js';
+import { createSession, pickIds, newSeed, subjectProgress, filterQuestions, canonicalOrder, isDue, weakTopics, EMPTY_FILTERS } from '../engine.js';
+import { presetCard, resumeNote, discardButton, startWeak, REVIEW_MAX } from './home.js';
 
 export default async function subjectView(ctx) {
   const [id] = ctx.params;
@@ -62,6 +62,8 @@ async function renderSubject(ctx, s) {
   const wrong = s.questions.filter((q) => store.statusOf(q.id) === 'wrong');
   const starred = s.questions.filter((q) => store.isStarred(q.id));
   const unseen = s.questions.filter((q) => !stats.has(q.id));
+  const due = s.questions.filter((q) => isDue(q.id));
+  const weak = weakTopics(s);
   const topicFacet = s.taxonomy.facets.find((f) => f.id === 'topic');
   const presets = [...(s.presets || []).map((x) => ({ ...x, builtIn: true })), ...store.userPresets(s.id)];
   const start = (title, ids) => {
@@ -96,7 +98,7 @@ async function renderSubject(ctx, s) {
     seen: p.seen, total: p.total,
     cells: p.attempts ? [
       ['target', pct(p.accuracy), 'certas'],
-      ['arrow-counter-clockwise', String(wrong.length), 'por rever', wrong.length ? 'warn' : null],
+      ['calendar-dots', String(due.length), 'para rever hoje', due.length ? 'warn' : null],
       ['star', String(starred.length), starred.length === 1 ? 'marcada' : 'marcadas'],
     ] : [],
     empty: 'Ainda não respondeu a questões desta disciplina.',
@@ -107,6 +109,7 @@ async function renderSubject(ctx, s) {
 
   /* começar já */
   const quick = [
+    due.length ? ['calendar-dots', 'Rever hoje', plural(due.length, 'questão para rever', 'questões para rever'), () => start('Revisão de hoje', canonicalOrder(due.slice(0, REVIEW_MAX).map((q) => q.id), newSeed()))] : null,
     ['shuffle', 'Teste aleatório', `${Math.min(20, s.questions.length)} questões de todos os tópicos`, () => start('Teste aleatório', pickIds(s.questions, 20, newSeed()))],
     unseen.length && unseen.length < s.questions.length ? ['circle', 'Só questões novas', plural(unseen.length, 'por responder', 'por responder'), () => start('Questões novas', pickIds(unseen, 20, newSeed()))] : null,
     wrong.length ? ['arrow-counter-clockwise', 'Rever as que errei', plural(wrong.length, 'questão', 'questões'), () => start('Revisão de erros', pickIds(wrong, 40, newSeed()))] : null,
@@ -114,6 +117,16 @@ async function renderSubject(ctx, s) {
   ].filter(Boolean);
   aside.append(layerCard({ title: h('span', { class: 'kcard-title' }, icon('play'), 'Começar já'), class: 'side-card', bodyClass: 'flush' },
     list(quick.map(([ic, title, sub, fn]) => listRow({ onclick: fn, lead: h('span', { class: 'row-icon' }, icon(ic)), title, sub })))));
+
+  /* pontos fracos: os tópicos com mais erros na última tentativa */
+  if (weak.length) {
+    aside.append(layerCard({ title: h('span', { class: 'kcard-title' }, icon('target'), 'Pontos fracos'), class: 'side-card weak-card', bodyClass: 'flush' },
+      list(weak.map((t) => listRow({
+        href: `#/d/${s.id}/novo?t=${encodeURIComponent(t.id)}`, title: label(s, 'topic', t.id),
+        sub: `${t.right} de ${t.n} certas`, trail: bar(t.right / t.n, 'success'),
+      }))),
+      h('div', { class: 'card-foot' }, button({ variant: 'secondary', class: 'block', icon: 'play', onclick: () => startWeak(ctx, s, weak.map((t) => t.id)) }, 'Treinar pontos fracos'))));
+  }
 
   /* predefinições */
   if (presets.length) {

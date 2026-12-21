@@ -104,6 +104,7 @@ export default async function browse(ctx) {
             !subject ? h('span', null, s.name) : null,
             h('span', null, (q.tags.topic || []).map((t) => topicPath(s, t)).join('; ')),
             h('span', null, FORMATS[formatOf(q)]),
+            q._rep ? h('span', { class: 'state rep' }, icon('repeat'), `Saiu em ${q._rep.n} exames`) : null,
             st === 'right' ? h('span', { class: 'state ok' }, icon('check-circle'), 'Certa') : st === 'wrong' ? h('span', { class: 'state bad' }, icon('x-circle'), 'Errada') : null,
             starred ? h('span', { class: 'state star' }, icon('star-fill'), 'Marcada') : null)),
         icon('caret-down', 'chev')),

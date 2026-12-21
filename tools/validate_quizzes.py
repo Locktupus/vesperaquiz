@@ -9,6 +9,9 @@ Com --fix, as imagens que vêm dentro do JSON (data:image/...;base64,...) passam
 para ficheiros em data/<disciplina>/img/<id>.webp e o 'src' passa a esse caminho.
 Se o Pillow estiver instalado, são reduzidas (lado maior até 1600 px) e passadas a WebP.
 
+Com --fix, também escreve data/<disciplina>/repeats.json: as questões de exame
+que voltaram a sair noutros exames, agrupadas (o site mostra «Saiu em N exames»).
+
 Sem dependências obrigatórias. Código de saída 1 se houver erros, 0 caso contrário.
 """
 
@@ -104,6 +107,89 @@ def facet_values(taxonomy):
         walk(facet.get("values", []))
         out[facet.get("id")] = values
     return out
+
+
+# ---------- questões que voltam a sair em exames ----------
+REPEAT_STOP = set(
+    "a o as os de do da dos das e em no na nos nas um uma uns umas que se por para com ao aos "
+    "qual quais sobre seguintes seguinte afirmacoes afirmacao correta corretas incorreta errada "
+    "verdadeira falsa assinale selecione todas opcao opcoes mais menos sao esta este estas estes "
+    "nao relativamente relacao respeito ou pela pelo pelas pelos entre como sua seu suas seus tem ter".split())
+
+
+def exam_sources(taxonomy):
+    """Origens de exame da disciplina, pela ordem da taxonomia (cronológica)."""
+    for facet in taxonomy.get("facets", []):
+        if facet.get("id") == "source":
+            return [v.get("id") for v in facet.get("values", []) if str(v.get("id", "")).startswith("exame")]
+    return []
+
+
+def _tokens(text):
+    t = unicodedata.normalize("NFKD", (text or "").lower())
+    t = "".join(c for c in t if not unicodedata.combining(c))
+    return {w for w in re.findall(r"[a-z0-9]+", t) if w not in REPEAT_STOP and len(w) > 1}
+
+
+def _texts(q):
+    """(todas as respostas mostradas, só as certas) de uma questão."""
+    t = q.get("type")
+    if t == "choice":
+        ch = [c.get("text", "") for c in q.get("choices", []) if isinstance(c, dict)]
+        return ch, [c.get("text", "") for c in q.get("choices", []) if isinstance(c, dict) and c.get("correct")]
+    if t == "open":
+        return q.get("answers", []), q.get("answers", [])[:1]
+    if t == "cloze":
+        ss = [x for x in q.get("sentences", []) if isinstance(x, dict)]
+        return [f"{x.get('text', '')} {x.get('answer', '')}" for x in ss], [x.get("answer", "") for x in ss]
+    if t == "order":
+        return q.get("items", []), q.get("items", [])
+    return [], []
+
+
+def _jac(a, b):
+    return len(a & b) / len(a | b) if a | b else 0.0
+
+
+def repeat_groups(questions, sources):
+    """
+    Agrupa as questões de exames diferentes que são a mesma pergunta. As
+    transcrições reescrevem o texto, por isso compara palavras (sem acentos nem
+    palavras vazias): o texto todo muito parecido, ou o enunciado parecido com a
+    mesma resposta certa. Devolve grupos de IDs, ordenados.
+    """
+    exam = set(sources)
+    qs = []
+    for q in questions:
+        src = [x for x in (q.get("tags", {}).get("source") or []) if x in exam]
+        if not src or not isinstance(q.get("id"), str):
+            continue
+        shown, right = _texts(q)
+        stem = _tokens(f"{q.get('prompt', '')} {q.get('case') or ''}")
+        qs.append((q["id"], src[0], stem, _tokens(" ".join(right)), stem | _tokens(" ".join(shown))))
+    parent = {q[0]: q[0] for q in qs}
+
+    def find(x):
+        while parent.get(x, x) != x:
+            parent[x] = parent.get(parent[x], parent[x])
+            x = parent[x]
+        return x
+
+    for i in range(len(qs)):
+        a = qs[i]
+        for b in qs[i + 1:]:
+            if a[1] == b[1]:
+                continue
+            full, ans = _jac(a[4], b[4]), _jac(a[3], b[3])
+            same = full >= 0.7 or (full >= 0.5 and ans >= 0.5) or (
+                ans >= 0.8 and _jac(a[2], b[2]) >= 0.3 and min(len(a[2]), len(b[2])) >= 2)
+            if same:
+                parent[find(a[0])] = find(b[0])
+    groups = {}
+    for qid, *_ in qs:
+        groups.setdefault(find(qid), []).append(qid)
+    key = lambda i: (i.split("-")[0], int(i.split("-")[1]))
+    return sorted((sorted(g, key=key) for g in groups.values() if len(g) > 1), key=lambda g: key(g[0]))
 
 
 def check_question(where, q, facets):
@@ -446,6 +532,7 @@ def main():
             err(f"data/{sid}/taxonomy.json", "falta a faceta 'topic'")
 
         total, prefixes, top = 0, Counter(), 0
+        subject_questions = []
         for shard in subj.get("shards", []):
             rel = f"data/{sid}/{shard}"
             used_files.add(os.path.join(folder, shard))
@@ -471,6 +558,7 @@ def main():
                     prefixes[qid.split("-")[0]] += 1
                     top = max(top, int(qid.split("-")[1]))
                 check_question(rel, q, facets)
+                subject_questions.append(q)
                 if "image" in q:
                     shard_changed |= check_image(rel, q, sid, fix)
                 total += 1
@@ -495,6 +583,17 @@ def main():
             if preset.get("mode") not in (None, "treino", "exame"):
                 err(pw, "'mode' tem de ser 'treino' ou 'exame'")
             for fid, vals in (preset.get("filters") or {}).items():
+                if fid == "repeat":
+                    if not isinstance(vals, int) or vals < 2:
+                        err(pw, "o filtro 'repeat' é o n.º mínimo de exames (2 ou mais)")
+                    continue
+                if fid == "status":
+                    if vals not in ("all", "new", "due", "wrong", "starred"):
+                        err(pw, "o filtro 'status' tem de ser all, new, due, wrong ou starred")
+                    continue
+                if not isinstance(vals, list):
+                    err(pw, f"o filtro {fid!r} tem de ser uma lista")
+                    continue
                 for v in vals:
                     if fid not in facets or v not in facets[fid]:
                         err(pw, f"filtro {fid}={v!r} não existe em taxonomy.json")
@@ -518,11 +617,30 @@ def main():
             else:
                 err(where, f"'count' diz {subj.get('count')}, há {total} questões (correr com --fix)")
 
+        # Questões que voltaram a sair: só nas disciplinas com dois ou mais exames.
+        rep_path = os.path.join(folder, "repeats.json")
+        if len(exam_sources(taxonomy)) >= 2 and subject_questions:
+            groups = repeat_groups(subject_questions, exam_sources(taxonomy))
+            current = load(rep_path) if os.path.exists(rep_path) else None
+            if not current or current.get("groups") != groups:
+                if fix:
+                    with open(rep_path, "w", encoding="utf-8") as fh:
+                        fh.write('{\n  "note": "Gerado por tools/validate_quizzes.py --fix: questões de exame que voltaram a sair. Não editar à mão.",\n  "groups": [\n')
+                        fh.write(",\n".join(f"    {json.dumps(g)}" for g in groups))
+                        fh.write("\n  ]\n}\n" if groups else "  ]\n}\n")
+                    print(f"CORRIGIDO data/{sid}/repeats.json: {len(groups)} grupo(s) de questões repetidas")
+                elif current is None:
+                    err(f"data/{sid}/repeats.json", "falta o ficheiro das questões repetidas (correr com --fix)")
+                else:
+                    warn(f"data/{sid}/repeats.json", "desatualizado (correr com --fix)")
+        elif os.path.exists(rep_path):
+            warn(f"data/{sid}/repeats.json", "a disciplina não tem questões de dois ou mais exames; o ficheiro não é usado")
+
     for sid in seen_subjects:
         folder = os.path.join(DATA, sid)
         for f in sorted(os.listdir(folder)):
             path = os.path.join(folder, f)
-            if f.endswith(".json") and f != "taxonomy.json" and path not in used_files:
+            if f.endswith(".json") and f not in ("taxonomy.json", "repeats.json") and path not in used_files:
                 warn(f"data/{sid}/{f}", "não está listado em 'shards', por isso não aparece no site")
         img = os.path.join(folder, "img")
         if os.path.isdir(img):

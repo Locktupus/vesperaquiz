@@ -1,0 +1,28 @@
+{
+  "note": "Gerado por tools/validate_quizzes.py --fix: questões de exame que voltaram a sair. Não editar à mão.",
+  "groups": [
+    ["apa-0052", "apa-0099"],
+    ["apa-0062", "apa-0123"],
+    ["apa-0066", "apa-0132"],
+    ["apa-0067", "apa-0145"],
+    ["apa-0068", "apa-0246", "apa-0304"],
+    ["apa-0070", "apa-0125"],
+    ["apa-0071", "apa-0149"],
+    ["apa-0081", "apa-0276", "apa-0308"],
+    ["apa-0084", "apa-0237"],
+    ["apa-0085", "apa-0552"],
+    ["apa-0097", "apa-0129"],
+    ["apa-0115", "apa-0247"],
+    ["apa-0116", "apa-0243"],
+    ["apa-0174", "apa-0328"],
+    ["apa-0267", "apa-0275", "apa-0320"],
+    ["apa-0279", "apa-0296", "apa-0650"],
+    ["apa-0281", "apa-0310"],
+    ["apa-0346", "apa-0582"],
+    ["apa-0352", "apa-0665"],
+    ["apa-0355", "apa-0590"],
+    ["apa-0380", "apa-0420"],
+    ["apa-0524", "apa-0631"],
+    ["apa-0573", "apa-0670"]
+  ]
+}

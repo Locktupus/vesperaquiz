@@ -361,6 +361,15 @@
           },
           "mode": "exame",
           "timer": 50
+        },
+        {
+          "id": "frequentes",
+          "name": "Mais frequentes nos exames",
+          "description": "As perguntas que saíram em dois ou mais exames, uma de cada.",
+          "filters": {
+            "repeat": 2
+          },
+          "mode": "treino"
         }
       ]
     },
@@ -440,6 +449,15 @@
           },
           "mode": "exame",
           "timer": 45
+        },
+        {
+          "id": "frequentes",
+          "name": "Mais frequentes nos exames",
+          "description": "As perguntas que saíram em dois ou mais exames, uma de cada.",
+          "filters": {
+            "repeat": 2
+          },
+          "mode": "treino"
         },
         {
           "id": "respiratorio",

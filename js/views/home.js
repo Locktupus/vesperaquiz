@@ -5,7 +5,7 @@ import { buildTree, termLabel, yearLabel } from '../curriculum.js';
 import { pageHeader, sectionHead, list, listRow, iconTile, progressPanel } from '../components/blocks.js';
 import * as store from '../store.js';
 import { loadLite, loadSubject, loadCurriculum, questionsByIds } from '../data.js';
-import { createSession, pickIds, newSeed, liteProgress, wrongIdsFor, streakDays, sessionScore, filterQuestions, EMPTY_FILTERS } from '../engine.js';
+import { createSession, pickIds, newSeed, liteProgress, wrongIdsFor, streakDays, sessionScore, filterQuestions, canonicalOrder, dueIds, dueForecast, byPrefix, weakPick, EMPTY_FILTERS } from '../engine.js';
 import { importBankFlow, importBankFile } from './settings.js';
 
 function greeting() {
@@ -60,12 +60,8 @@ export default async function home(ctx) {
 
   /* coluna lateral */
   const aside = h('aside', { class: 'side-col' });
-  const wrongIds = wrongIdsFor(loaded);
-  if (wrongIds.length) {
-    aside.append(layerCard({ title: h('span', { class: 'kcard-title' }, icon('arrow-counter-clockwise'), 'Rever as que errei'), class: 'side-card' },
-      h('p', { class: K.text.secondary }, `${plural(wrongIds.length, 'questão errada', 'questões erradas')} na última tentativa.`),
-      button({ variant: 'secondary', class: 'block', iconEnd: 'arrow-right', onclick: () => startMixed(ctx, 'Revisão de erros', pickIds(wrongIds.map((id) => ({ id })), Math.min(40, wrongIds.length), newSeed())) }, 'Rever agora')));
-  }
+  const review = reviewCard(ctx, loaded);
+  if (review) aside.append(review);
   const done = store.finishedSessions().slice(0, 3);
   if (done.length) {
     aside.append(layerCard({ title: h('span', { class: 'kcard-title' }, icon('clock-counter-clockwise'), 'Últimos testes'), class: 'side-card', bodyClass: 'flush' },
@@ -89,6 +85,31 @@ export default async function home(ctx) {
   });
   root.append(h('div', { class: 'home-grid' }, progress, mainCol, aside));
   return root;
+}
+
+/* «Rever hoje»: as questões que a revisão espaçada traz de volta hoje, e as
+   erradas para quem quer revê-las já. Só aparece depois das primeiras respostas. */
+export const REVIEW_MAX = 30;
+export function reviewCard(ctx, subjects) {
+  const keep = byPrefix(subjects);
+  const due = dueIds(keep);
+  const wrong = wrongIdsFor(subjects);
+  if (!due.length && !wrong.length) return null;
+  const tomorrow = due.length ? 0 : dueForecast(keep, 2)[1];
+  const take = Math.min(REVIEW_MAX, due.length);
+  return layerCard({ title: h('span', { class: 'kcard-title' }, icon('calendar-dots'), 'Rever hoje'), class: 'side-card review-card' },
+    due.length
+      ? h('p', { class: 'review-count' }, h('b', null, String(due.length)), h('span', null, due.length === 1 ? 'questão para rever' : 'questões para rever'))
+      : h('p', { class: K.text.secondary }, tomorrow ? `Nada para rever hoje. Amanhã: ${plural(tomorrow, 'questão', 'questões')}.` : 'Nada para rever hoje.'),
+    h('p', { class: `${K.text.secondary} review-help` }, 'As erradas voltam no dia seguinte; as certas, ao fim de 3, 7 e 21 dias.'),
+    due.length ? button({
+      variant: 'primary', class: 'block', icon: 'play',
+      onclick: () => startMixed(ctx, 'Revisão de hoje', canonicalOrder(due.slice(0, take), newSeed())),
+    }, due.length > take ? `Rever as ${take} mais atrasadas` : 'Rever agora') : null,
+    wrong.length ? button({
+      variant: due.length ? 'ghost' : 'secondary', class: 'block', icon: 'arrow-counter-clockwise',
+      onclick: () => startMixed(ctx, 'Revisão de erros', pickIds(wrong.map((id) => ({ id })), Math.min(40, wrong.length), newSeed())),
+    }, `Só as que errei (${wrong.length})`) : null);
 }
 
 /* Predefinições só das disciplinas à vista: o ano escolhido e os semestres abertos. */
@@ -358,4 +379,16 @@ export async function startMixed(ctx, title, ids) {
   if (!ids.length) { toast('Estas questões já não existem no banco.'); return; }
   const s = createSession({ subject: null, title, ids, config: { filters: EMPTY_FILTERS, n: ids.length, mode: 'treino', feedback: 'imediato', timer: 0 } });
   ctx.navigate(`#/teste/${s.id}`);
+}
+
+/* Treinar pontos fracos: até 20 questões dos tópicos dados, primeiro as erradas e as novas. */
+export function startWeak(ctx, subject, topicIds) {
+  const seed = newSeed();
+  const ids = weakPick(subject, topicIds, 20, seed);
+  if (!ids.length) { toast('Não há questões nestes tópicos.'); return; }
+  const sess = createSession({
+    subject: subject.id, title: 'Pontos fracos', ids,
+    config: { filters: { ...EMPTY_FILTERS, topic: topicIds }, n: ids.length, mode: 'treino', feedback: 'imediato', timer: 0, seed },
+  });
+  ctx.navigate(`#/teste/${sess.id}`);
 }

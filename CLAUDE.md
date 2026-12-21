@@ -21,6 +21,7 @@ repositório é exatamente o que é servido. JavaScript em módulos ES nativos.
 | `quiz.html` | Só redireciona endereços antigos (`quiz.html?bank=...`). Não apagar. |
 | `404.html` | O GitHub Pages serve-o para caminhos que não existem; volta ao início. |
 | `manifest.webmanifest` | Instalar no ecrã inicial (nome, cores, ícones). |
+| `sw.js` | Service worker: o site funciona sem ligação (ver «Sem ligação»). |
 | `favicon.png`, `assets/favicon.svg`, `assets/icon-*.png`, `assets/apple-touch-icon.png` | Ícones: o azulejo da marca (gradiente e livro). |
 | `assets/og-image.jpg` | Imagem da pré-visualização quando se partilha a ligação (1200×630). |
 | `assets/kumo/kumo.css` | CSS do Kumo (Cloudflare, MIT), copiado tal como vem. Não editar. |
@@ -38,6 +39,7 @@ repositório é exatamente o que é servido. JavaScript em módulos ES nativos.
 | `js/store.js` | Tudo o que é guardado no browser (localStorage). |
 | `js/legacy.js` | Importação de ficheiros e recuperação do progresso da versão antiga. |
 | `js/share.js` | Partilhar um teste: codifica as questões, a ordem, o modo e o tempo numa ligação (`#/partilha?…`) e mostra a folha «Partilhar teste». |
+| `js/print.js` | Imprimir um teste (ou guardar em PDF): folha «Imprimir teste» e a página de impressão. |
 | `js/images.js` | Imagens das questões: figura com ampliação, imagens embutidas, IndexedDB dos bancos importados. |
 | `js/components/` | Questão (todos os formatos), caso clínico, filtros e blocos de página. |
 | `js/components/clinical.js` | Índice de valores clínicos (o que o caso clínico reconhece no texto). |
@@ -45,8 +47,10 @@ repositório é exatamente o que é servido. JavaScript em módulos ES nativos.
 | `data/subjects.json` | Catálogo de disciplinas. |
 | `data/<disciplina>/taxonomy.json` | Tópicos, áreas e origens permitidos nessa disciplina. |
 | `data/<disciplina>/*.json` | Questões, em ficheiros de arrumação («shards»). |
+| `data/<disciplina>/repeats.json` | Gerado pelo validador (`--fix`): questões de exame que voltaram a sair. Não editar à mão. |
 | `data/legacy-map.json` | Usado só para recuperar progresso antigo. Não editar. |
 | `tools/validate_quizzes.py` | Validador. Corre também no GitHub a cada push. |
+| `tools/render_check.py` | Abre o site sem janela (Playwright) e desenha cada questão; falha com erros na consola. Corre no GitHub (`render.yml`). |
 | `tools/icons.py` | Acrescenta ícones Phosphor ao sprite. |
 | `tools/kumo/` | Como atualizar o Kumo (só para quem mantém o site; nada corre no browser). |
 | `docs/QUESTION-FORMAT.md` | Especificação dos ficheiros de questões para outra IA (em inglês, conteúdo em pt-PT). Atualizar quando o formato mudar. |
@@ -302,10 +306,24 @@ está em `docs/QUESTION-FORMAT.md`. Resumo:
 
 ```sh
 python3 tools/validate_quizzes.py          # valida
-python3 tools/validate_quizzes.py --fix    # e atualiza as contagens
+python3 tools/validate_quizzes.py --fix    # e atualiza as contagens e repeats.json
+python3 tools/render_check.py              # desenha cada questão num browser sem janela
 ```
 
-Também corre automaticamente no GitHub em cada push que toque em `data/`.
+O validador corre no GitHub em cada push que toque em `data/` ou `js/`; o
+`render_check.py` (precisa de `pip install playwright` e
+`playwright install chromium`) corre em cada push que toque no site ou nos
+dados e demora uns minutos.
+
+**Questões repetidas** (`repeats.json`): nas disciplinas com dois ou mais
+exames na taxonomia, o `--fix` compara as questões de exames diferentes (palavras
+sem acentos nem palavras vazias: texto quase igual, ou enunciado parecido com a
+mesma resposta certa) e grava os grupos. O site marca cada questão com
+`q._rep` (n.º de exames, origens, e `main` na do exame mais recente), mostra
+«Saiu em N exames» e filtra com `repeat` (n.º mínimo de exames, uma questão por
+grupo; `r` no endereço). As predefinições «Mais frequentes nos exames» usam
+`"filters": { "repeat": 2 }`. Sem `--fix`, falta o ficheiro dá erro e um
+ficheiro desatualizado dá aviso.
 
 ## O que o browser guarda
 
@@ -314,6 +332,19 @@ questões marcadas, testes em curso e terminados, predefinições do utilizador,
 bancos importados e as definições. Está pensado para sincronização futura com contas:
 IDs estáveis, tentativas com data, importação por união.
 
+- **Revisão espaçada** («Rever hoje», `dueIds`, `isDue` em `engine.js`):
+  caixas de Leitner calculadas das tentativas que já existem, sem guardar
+  nada novo. Uma errada volta no dia seguinte; certa em dias seguidos
+  (`streak` em `questionStats`) volta em 3, 7, 21 e depois 60 dias. Aparece
+  no cartão «Rever hoje» do início, em «Começar já» e no progresso da
+  disciplina («para rever hoje»), no estado «Rever hoje» dos filtros
+  (`e=due`) e nas «Revisões dos próximos dias» das estatísticas. Um teste
+  de revisão leva no máximo 30, das mais atrasadas.
+- **Pontos fracos** (`weakTopics`, `weakPick`): tópicos ao nível da etiqueta
+  com pelo menos 4 questões respondidas e algum erro na última tentativa,
+  do mais fraco para o menos. Na disciplina, cartão «Pontos fracos»; no
+  resultado e nas estatísticas, «Treinar pontos fracos». O teste leva até
+  20 questões desses tópicos, primeiro as erradas e as novas.
 - **Não mudar os nomes das chaves nem o formato das tentativas** sem uma
   migração; apagaria o progresso de quem usa o site.
 - As chaves antigas (`mq_progress_*`, `mq_imported_bank`) são lidas uma vez por
@@ -497,7 +528,7 @@ cor fixa a `app.css`, acrescentar também a do modo escuro.
 - **Progresso** (`progressPanel` em `blocks.js`): no início e na disciplina,
   um só cartão com anel (parte do banco respondida) e no máximo três
   números (início: certas, dias seguidos, testes feitos; disciplina: certas,
-  por rever, marcadas). Na horizontal fica na coluna da direita, no topo;
+  para rever hoje, marcadas). Na horizontal fica na coluna da direita, no topo;
   na vertical fica antes do conteúdo. Nada de contagens que não ajudam (n.º
   de disciplinas ou de questões).
 - Início: o ano escolhe-se em cartões (`yearPicker`, grupo de rádio): número
@@ -572,6 +603,29 @@ cor fixa a `app.css`, acrescentar também a do modo escuro.
   o localStorage é partilhado com outros projetos), e recarrega.
 - O teste guarda o tempo de cada questão (`session.times`); o resultado mostra
   o tempo médio por resposta (sem gráfico).
+
+## Sem ligação
+
+`sw.js` guarda uma cópia de cada ficheiro do site que o browser pede, sempre
+com **rede primeiro** (com ligação o site é exatamente o publicado; nunca
+fica uma versão antiga presa). Se a rede falha ou demora mais de 4 s, usa a
+cópia. Ao instalar, guarda a página, os estilos, os ícones e os módulos que
+`index.html` lista (lidos da própria página); depois do arranque, quando o
+browser está livre, `main.js` pede os ecrãs (`js/views/`), para abrirem sem
+rede. As disciplinas ficam guardadas quando se abrem (o início já as
+descarrega em segundo plano); Definições → «Sem ligação» → «Guardar tudo»
+descarrega todas, com as imagens. «Recarregar» e «Apagar tudo» apagam a
+cópia. Só regista em `https:` e em `localhost`. Ao mudar a estratégia, mudar
+o nome da cache (`CACHE`) para a antiga ser apagada.
+
+## Imprimir
+
+«Imprimir» no construtor e no resultado abre a folha «Imprimir teste» com
+três escolhas (só as questões; com as soluções no fim; com a correção depois
+de cada questão; o resultado abre na última). `printTest` monta
+`#print-root` no `body`, espera pelas imagens e chama `window.print()`; o CSS
+de `@media print` (fim de `app.css`) esconde tudo o resto e imprime sempre em
+preto sobre branco. As opções saem com as letras do teste (a semente).
 
 ## Velocidade
 

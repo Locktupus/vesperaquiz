@@ -4,7 +4,7 @@ import { pageHeader, sectionHead, list, listRow, iconTile } from '../components/
 import { termLabel } from '../curriculum.js';
 import * as store from '../store.js';
 import { storeEmbedded, embedForExport, prune, wipeImages } from '../images.js';
-import { loadCatalog, resetCatalog } from '../data.js';
+import { loadCatalog, loadSubject, resetCatalog } from '../data.js';
 import { buildImport } from '../legacy.js';
 
 export default async function settingsView(ctx) {
@@ -111,6 +111,9 @@ export default async function settingsView(ctx) {
       h('a', { class: 'klist-row', href: 'https://github.com/Locktupus/vesperaquiz', target: '_blank', rel: 'noopener' },
         h('span', { class: 'grow' }, h('span', { class: 'row-title' }, 'Código e questões no GitHub')), icon('arrow-square-out', 'chev')),
     ]))));
+
+  /* sem ligação */
+  if ('serviceWorker' in navigator && 'caches' in window) side.append(offlineSection());
 
   /* reiniciar */
   side.append(h('section', { class: 'section', 'aria-labelledby': 'h-reset' },
@@ -219,6 +222,39 @@ async function downloadFile(path, name, type = 'application/json') {
  * (sem cache) tudo o que esta página carregou, tira um eventual service worker
  * deste caminho e abre o início.
  */
+/* Sem ligação: o que já se abriu fica guardado sozinho (sw.js); aqui
+   descarregam-se de uma vez todas as disciplinas, com as imagens. */
+function offlineSection() {
+  const status = h('p', { class: K.text.secondary, 'aria-live': 'polite' }, 'O site guarda sozinho o que já abriu. Para ter tudo, descarregue todas as disciplinas de uma vez (alguns MB).');
+  const btn = button({
+    variant: 'secondary', icon: 'cloud-arrow-down', onclick: async () => {
+      btn.disabled = true;
+      status.textContent = 'A descarregar…';
+      try {
+        if (!navigator.serviceWorker.controller) await navigator.serviceWorker.ready;
+        const subjects = (await loadCatalog()).filter((s) => !s.local && s.count);
+        let done = 0, files = 0;
+        for (const s of subjects) {
+          const loaded = await loadSubject(s.id);
+          const imgs = loaded.questions.map((q) => q.image?.src).filter((src) => src && src.startsWith('data/'));
+          await Promise.all(imgs.map((u) => fetch(u).then(() => { files++; }).catch(() => null)));
+          done++;
+          status.textContent = `A descarregar… ${done} de ${subjects.length} disciplinas`;
+        }
+        status.textContent = `Pronto: ${plural(done, 'disciplina guardada', 'disciplinas guardadas')}${files ? ` com ${plural(files, 'imagem', 'imagens')}` : ''}. Funcionam sem ligação neste browser.`;
+      } catch {
+        status.textContent = 'Não foi possível descarregar tudo. Verifique a ligação e tente outra vez.';
+      } finally { btn.disabled = false; }
+    },
+  }, 'Guardar tudo');
+  return h('section', { class: 'section', 'aria-labelledby': 'h-offline' },
+    sectionHead({ title: 'Sem ligação', id: 'h-offline', icon: 'cloud-check', sub: 'Sem internet, o site abre com o que já guardou neste browser.' }),
+    layerCard({ tag: 'div' },
+      h('div', { class: 'reset-row' },
+        h('div', { class: 'grow' }, h('b', null, 'Guardar tudo para usar sem ligação'), status),
+        btn)));
+}
+
 async function refreshSite() {
   toast('A recarregar a versão mais recente…');
   const base = new URL('./', location.href).href;
@@ -229,6 +265,9 @@ async function refreshSite() {
   try {
     const regs = (await navigator.serviceWorker?.getRegistrations?.()) || [];
     await Promise.all(regs.filter((r) => r.scope.startsWith(base)).map((r) => r.unregister()));
+  } catch { /* ignorar */ }
+  try {
+    for (const k of (await caches?.keys?.()) || []) if (k.startsWith('vespera-')) await caches.delete(k);
   } catch { /* ignorar */ }
   await Promise.all([...urls].map((u) => fetch(u, { cache: 'reload' }).catch(() => null)));
   history.replaceState(null, '', `${location.pathname}${location.search}#/`);

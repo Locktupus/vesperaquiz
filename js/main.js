@@ -286,6 +286,17 @@ async function injectIcons() {
   } catch { /* sem ícones, o texto continua legível */ }
 }
 
+/* Sem ligação: o service worker (sw.js) guarda uma cópia do que o site pede.
+   Quando o browser está livre, pede também os outros ecrãs, para abrirem sem
+   rede mesmo que ainda não tenham sido visitados. */
+function offlineReady() {
+  if (!('serviceWorker' in navigator) || !/^https:|^http:\/\/localhost|^http:\/\/127\./.test(location.href)) return;
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+  if (navigator.connection?.saveData) return;
+  const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 2500));
+  idle(() => ROUTES.forEach(([, load]) => load().catch(() => {})), { timeout: 8000 });
+}
+
 async function boot() {
   await injectIcons();
   applyTextSize(store.settings().textSize);
@@ -300,6 +311,7 @@ async function boot() {
     keyHandler(e);
   });
   await render();
+  offlineReady();
 
   if (!store.storageWorks()) toast('Este browser não deixa guardar dados. O progresso perde-se ao fechar a página.');
   const result = await migrateOldProgress();

@@ -101,6 +101,10 @@ export async function loadSubject(id) {
         ...meta.shards.map((s) => getJSON(`data/${id}/${s}`)),
       ]);
       taxonomy = tx; questions = shards.flatMap((s) => s.questions);
+      // Só as disciplinas com dois ou mais exames têm repeats.json (gerado pelo validador).
+      if (meta.shards.length && examSources(tx).length >= 2) {
+        markRepeats(questions, examSources(tx), await getJSON(`data/${id}/repeats.json`).catch(() => null));
+      }
     }
     const subj = index(meta, taxonomy, questions);
     subjects.set(id, subj);
@@ -108,6 +112,31 @@ export async function loadSubject(id) {
   })();
   loading.set(id, p);
   try { return await p; } finally { loading.delete(id); }
+}
+
+/* ---------- questões que voltaram a sair em exames ---------- */
+export function examSources(taxonomy) {
+  return (taxonomy?.facets?.find((f) => f.id === 'source')?.values || []).map((v) => v.id).filter((v) => v.startsWith('exame'));
+}
+
+/**
+ * Marca as questões que saíram em mais de um exame: `q._rep = { n, sources,
+ * main }`, com `n` exames diferentes, a lista das origens (mais antiga
+ * primeiro) e `main` na do exame mais recente, a que fica quando se quer
+ * uma só por grupo.
+ */
+function markRepeats(questions, sources, file) {
+  if (!Array.isArray(file?.groups)) return;
+  const order = new Map(sources.map((s, i) => [s, i]));
+  const byId = new Map(questions.map((q) => [q.id, q]));
+  const srcOf = (q) => (q.tags?.source || []).find((s) => order.has(s));
+  for (const g of file.groups) {
+    const qs = g.map((id) => byId.get(id)).filter((q) => q && srcOf(q));
+    const list = [...new Set(qs.map(srcOf))].sort((a, b) => order.get(a) - order.get(b));
+    if (list.length < 2) continue;
+    const main = qs.reduce((best, q) => (order.get(srcOf(q)) > order.get(srcOf(best)) ? q : best));
+    for (const q of qs) q._rep = { n: list.length, sources: list, main: q === main };
+  }
 }
 
 export async function loadAll() {
