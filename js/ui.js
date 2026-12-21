@@ -295,6 +295,7 @@ export const SHORTCUTS = [
   ['← →', 'Questão anterior ou seguinte'],
   ['S', 'Marcar a questão (fica em «Questões marcadas»)'],
   ['F', 'Assinalar a questão só neste teste'],
+  ['H', 'Realçar o texto selecionado'],
   ['M', 'Abrir ou recolher a lista de questões'],
   ['?', 'Mostrar estes atalhos'],
   ['Ctrl B', 'Recolher ou expandir a barra lateral'],

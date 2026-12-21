@@ -87,9 +87,9 @@ export default async function settingsView(ctx) {
 
   /* conteúdo */
   col.append(h('section', { class: 'section', 'aria-labelledby': 'h-content' },
-    sectionHead({ title: 'Escrever questões', id: 'h-content', icon: 'stethoscope', sub: 'Referência para quem acrescenta casos clínicos ao banco.' }),
+    sectionHead({ title: 'Escrever questões', id: 'h-content', icon: 'stethoscope', sub: 'Criar questões com uma IA e escrever casos clínicos.' }),
     layerCard({ tag: 'div', bodyClass: 'flush' }, list([
-      listRow({ onclick: () => generatorData(), lead: h('span', { class: 'row-icon' }, icon('file-code')), title: 'Dados para gerar questões', sub: 'Primeiro ID livre de cada disciplina, o ID da disciplina, a taxonomia e a especificação para outra IA.' }),
+      listRow({ onclick: () => generatorData(ctx), lead: h('span', { class: 'row-icon' }, icon('file-code')), title: 'Dados para gerar questões', sub: 'Como criar o seu teste com uma IA, e os dados de cada disciplina: primeiro ID livre, taxonomia e especificação.' }),
       listRow({ href: '#/valores', lead: h('span', { class: 'row-icon' }, icon('stethoscope')), title: 'Índice de valores clínicos', sub: 'Sinais vitais, escalas, antropometria e análises: como escrever e como aparecem.' }),
     ]))));
 
@@ -167,9 +167,34 @@ async function freeIdOf(subj) {
   return { next: `${subj.prefix}-${pad(top + 1)}`, count };
 }
 
-async function generatorData() {
+/* O que dizer à IA: cola-se tal e qual numa conversa nova, com os três anexos. */
+const aiMessage = (subj, next) => `Anexei três ficheiros: a especificação QUESTION-FORMAT.md, a taxonomia de ${subj.name} (${subj.id}.taxonomy.json) e o material de onde saem as questões.
+
+Cria um ficheiro de questões para o Véspera, seguindo a especificação à letra.
+- Disciplina: ${subj.name} (ID: ${subj.id})
+- Prefixo dos IDs: ${subj.prefix}
+- Primeiro ID livre: ${next} (numera a partir daqui, sem saltos)
+- Usa só etiquetas da taxonomia; se faltar alguma, pergunta-me antes de a criar.
+- Um só ficheiro por fonte: um exame inteiro fica num ficheiro, pela ordem do original.
+- Se for um exame, transcreve-o como diz o §10.4 e, depois do JSON, lista numa nota o que mudaste.`;
+
+/* Passos para quem quer fazer o seu teste com uma IA, por cima da lista das disciplinas. */
+function aiGuide(ctx, close) {
+  const steps = [
+    ['Junte os ficheiros', 'Descarregue a especificação («Especificação para a IA», em baixo) e a taxonomia da disciplina («Taxonomia», na lista).'],
+    ['Copie a mensagem', '«Copiar mensagem» na disciplina: leva o pedido, o ID da disciplina, o prefixo e o primeiro ID livre.'],
+    ['Envie tudo à IA', 'Numa conversa nova (Claude, ChatGPT, Gemini…), anexe a especificação, a taxonomia e o material (o PDF do exame, apontamentos ou slides) e cole a mensagem. A IA devolve um ficheiro JSON por fonte.'],
+    ['Importe o ficheiro', 'As questões ficam numa disciplina nova, só neste browser, com testes, revisão e estatísticas.', button({ variant: 'secondary', size: 'sm', icon: 'file-arrow-up', onclick: () => { close(); importBankFlow(ctx); } }, 'Importar ficheiro')],
+    ['Partilhe, se quiser', 'Para as questões entrarem no site para todos, envie o ficheiro a quem mantém o Véspera.'],
+  ];
+  return layerCard({ title: h('span', { class: 'kcard-title' }, icon('lightbulb'), 'Criar o seu teste com uma IA'), class: 'gen-guide', tag: 'div' },
+    h('ol', { class: 'gen-steps' }, steps.map(([title, text, extra]) => h('li', null, h('b', null, title), h('span', null, text), extra || null))),
+    h('p', { class: `${K.text.secondary} gen-tip` }, 'Disciplina ainda sem taxonomia? Comece pelo «Prompt para criar a taxonomia», em baixo.'));
+}
+
+async function generatorData(ctx) {
   const body = h('div', { class: 'gen-data' }, h('p', { class: K.text.secondary }, 'A ler os dados publicados…'));
-  sheet({
+  const sh = sheet({
     title: 'Dados para gerar questões', body, wide: true,
     foot: [
       button({ variant: 'secondary', icon: 'download-simple', onclick: () => downloadFile('docs/TAXONOMY-PROMPT.md', 'TAXONOMY-PROMPT.md', 'text/markdown') }, 'Prompt para criar a taxonomia'),
@@ -183,7 +208,7 @@ async function generatorData() {
   const rows = catalog.subjects.map((subj) => {
     const idCell = h('code', { class: 'gen-id' }, '…');
     const meta = h('span', { class: 'gen-meta' }, `ID da disciplina: ${subj.id} · prefixo: ${subj.prefix}`);
-    const copyBtn = button({ variant: 'secondary', size: 'sm', icon: 'copy', disabled: true }, 'Copiar');
+    const copyBtn = button({ variant: 'secondary', size: 'sm', icon: 'copy', disabled: true, title: 'Copia a mensagem para a IA, com os dados desta disciplina' }, 'Copiar mensagem');
     const row = h('div', { class: 'gen-row' },
       iconTile(subj.icon, subj, subj.pattern, 'sm'),
       h('div', { class: 'gen-main' },
@@ -199,14 +224,15 @@ async function generatorData() {
       meta.textContent = `ID da disciplina: ${subj.id} · prefixo: ${subj.prefix} · ${plural(count, 'questão', 'questões')}`;
       copyBtn.disabled = false;
       copyBtn.addEventListener('click', async () => {
-        const text = `Disciplina: ${subj.name}\nID da disciplina: ${subj.id}\nPrefixo dos IDs: ${subj.prefix}\nPrimeiro ID livre: ${next}`;
-        toast((await copyText(text)) ? `Copiado: ${subj.name}, primeiro ID livre ${next}.` : 'Não foi possível copiar.');
+        toast((await copyText(aiMessage(subj, next))) ? `Mensagem copiada (${subj.name}, a partir de ${next}). Cole-a na conversa com a IA.` : 'Não foi possível copiar.');
       });
     }).catch(() => { idCell.textContent = 'erro'; });
     return row;
   });
   body.replaceChildren(
-    h('p', { class: `${K.text.secondary} gen-intro` }, 'Para gerar questões noutra IA, dê-lhe a especificação, a taxonomia da disciplina e o primeiro ID livre. Os números vêm do site publicado neste momento: questões ainda por publicar não contam.'),
+    aiGuide(ctx, () => sh.close()),
+    h('h3', { class: 'gen-list-title' }, 'Disciplinas'),
+    h('p', { class: `${K.text.secondary} gen-intro` }, 'O primeiro ID livre vem do site publicado neste momento: questões ainda por publicar não contam.'),
     h('div', { class: 'gen-list' }, rows));
 }
 

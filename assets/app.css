@@ -828,9 +828,11 @@ dialog.kdialog::backdrop { background: oklch(96% 0 0 / 0.8); }
 .kdialog-body { padding: var(--s5); overflow-y: auto; flex: 1; min-height: 0; }
 .kdialog-body.grouped { background: var(--color-kumo-elevated); }
 .kdialog-body .filters { gap: var(--s3); }
-.kdialog-foot { display: flex; justify-content: flex-end; gap: var(--s2); padding: var(--s3) var(--s5) calc(var(--s3) + env(safe-area-inset-bottom)); border-top: 1px solid var(--color-kumo-hairline); }
+.kdialog-foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--s2); padding: var(--s3) var(--s5) calc(var(--s3) + env(safe-area-inset-bottom)); border-top: 1px solid var(--color-kumo-hairline); }
 .kdialog-alert { padding: var(--s5) var(--s5) var(--s4); display: grid; gap: var(--s2); }
 .kdialog-foot .discard { margin-right: auto; }
+/* No telemóvel, botões que não cabem lado a lado ficam um por linha, à largura toda. */
+@media (max-width: 30rem) { .kdialog-foot > .kbtn { flex: 1 1 100%; justify-content: center; } }
 .kbtn.discard { color: var(--bad-ink) !important; }
 .kdialog-alert + .kdialog-foot { border-top: 0; padding-top: 0; }
 .kdialog .klist.in-dialog { margin: calc(var(--s5) * -1); }
@@ -1152,6 +1154,15 @@ details.term:not(.is-empty):not([open]) > summary > .icon:first-of-type { color:
 /* ---------- realce a amarelo ---------- */
 mark.hl { background: #FFE27A; color: inherit; border-radius: 0.15em; -webkit-box-decoration-break: clone; box-decoration-break: clone; cursor: pointer; }
 mark.hl:hover { background: #FFD43B; }
+/* Barra junto ao texto selecionado («Realçar», «Copiar»): flutua sobre a página. */
+.hl-bar { position: fixed; top: 0; left: 0; z-index: 60; display: flex; gap: 0.25rem; padding: 0.25rem; border: 1px solid var(--color-kumo-hairline); border-radius: 0.75rem; background: var(--color-kumo-base); box-shadow: 0 8px 24px rgb(0 0 0 / 0.14), 0 1px 3px rgb(0 0 0 / 0.08); animation: hl-bar-in 120ms ease-out; }
+.hl-bar[hidden] { display: none; }
+.hl-bar .kbtn { box-shadow: none; }
+.hl-bar .kbtn .icon:first-child { color: #B7791F; }
+.hl-bar .kbtn + .kbtn .icon:first-child { color: var(--text-color-kumo-subtle); }
+@keyframes hl-bar-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .hl-bar { animation: none; } }
+@media (pointer: coarse) { .hl-bar .kbtn { min-height: 2.75rem; padding-inline: 0.85rem; } }
 .choice[aria-checked="true"] mark.hl, .choice.is-correct mark.hl, .choice.is-wrong mark.hl { background: #FFE27A; }
 .state.flagged { color: var(--text-color-kumo-default); }
 .state.flagged .icon { color: #D9480F; }
@@ -1164,6 +1175,16 @@ mark.hl:hover { background: #FFD43B; }
 .reset-row .grow { flex: 1 1 16rem; min-width: 0; }
 
 /* ---------- definições: dados para gerar questões ---------- */
+/* Criar o seu teste com uma IA: passos numerados por cima da lista */
+.gen-guide { margin-bottom: var(--s6); }
+.gen-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s4); counter-reset: step; }
+.gen-steps li { counter-increment: step; display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); column-gap: var(--s3); row-gap: 0.15rem; align-items: start; }
+.gen-steps li::before { content: counter(step); grid-row: 1 / span 3; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; font-size: var(--text-xs); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent-ink, var(--color-kumo-brand)); background: var(--accent-soft, color-mix(in oklab, var(--color-kumo-brand) 12%, transparent)); }
+.gen-steps b { color: var(--text-color-kumo-strong); line-height: 1.75rem; }
+.gen-steps span { color: var(--text-color-kumo-subtle); font-size: var(--text-sm); }
+.gen-steps .kbtn { justify-self: start; margin-top: var(--s2); }
+.gen-tip { margin: var(--s4) 0 0; padding-top: var(--s3); border-top: 1px solid var(--color-kumo-hairline); font-size: var(--text-sm); }
+.gen-list-title { font-size: var(--text-base); font-weight: 600; margin: 0 0 0.15rem; color: var(--text-color-kumo-strong); }
 .gen-intro { margin-bottom: var(--s4); }
 .gen-list { display: grid; border-radius: 0.75rem; box-shadow: 0 0 0 1px var(--color-kumo-hairline); overflow: hidden; }
 .gen-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: var(--s3) var(--s4); padding: var(--s3) var(--s4); background: var(--color-kumo-base); }
@@ -1273,6 +1294,9 @@ html[data-mode="dark"] .zoom-hint { background: oklch(20% 0 0 / 0.88); }
 html[data-mode="dark"] .choice .letter { box-shadow: inset 0 0 0 1px oklch(100% 0 0 / 0.08); }
 html[data-mode="dark"] .choice.is-struck .ctext { text-decoration-color: oklch(100% 0 0 / 0.55); }
 html[data-mode="dark"] mark, html[data-mode="dark"] mark.hl { color: #16181C; }
+html[data-mode="dark"] .hl-bar { box-shadow: 0 8px 24px rgb(0 0 0 / 0.5); }
+html[data-mode="dark"] .hl-bar .kbtn .icon:first-child { color: #F2C14E; }
+html[data-mode="dark"] .hl-bar .kbtn + .kbtn .icon:first-child { color: var(--text-color-kumo-subtle); }
 html[data-mode="dark"] mark.hl .md, html[data-mode="dark"] mark.hl * { color: #16181C; }
 
 /* teste: ferramentas e lista de questões */

@@ -470,7 +470,8 @@ export default async function quiz(ctx) {
       const confirm = qBox.querySelector('[data-confirm]:not([disabled])');
       if (confirm && !e.target.closest('button')) { confirm.click(); e.preventDefault(); }
       else if (!e.target.closest('button, a')) { mainBtn.click(); e.preventDefault(); }
-    } else if (key === 's') { toggleStar(); e.preventDefault(); }
+    } else if (key === 'h' && detachHl.highlight()) { e.preventDefault(); }
+    else if (key === 's') { toggleStar(); e.preventDefault(); }
     else if (key === 'f') { toggleFlag(); e.preventDefault(); }
     else if (key === 'm') { if (railShown()) setRail(document.body.dataset.qrail !== 'expanded'); else openNav(); e.preventDefault(); }
     else if (e.key === '?') {

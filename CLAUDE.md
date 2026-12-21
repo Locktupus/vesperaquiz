@@ -273,9 +273,13 @@ está em `docs/QUESTION-FORMAT.md`. Resumo:
 1. Ler `taxonomy.json` da disciplina e usar só etiquetas existentes; propor
    ao utilizador as que faltarem antes de as criar.
 2. Continuar a numeração a partir do primeiro ID livre (`lastId + 1`). No
-   site: Definições → «Dados para gerar questões», que mostra para cada
-   disciplina o ID, o prefixo e o primeiro ID livre (lidos do site publicado,
-   sem cache) e descarrega a taxonomia e esta especificação.
+   site: Definições → «Dados para gerar questões», que explica em cinco
+   passos como criar o seu teste com uma IA e mostra para cada disciplina o
+   ID, o prefixo e o primeiro ID livre (lidos do site publicado, sem cache),
+   com «Copiar mensagem» (o pedido pronto a colar na IA, `aiMessage` em
+   `settings.js`), e descarrega a taxonomia e esta especificação.
+2a. **Um ficheiro por fonte**: um exame inteiro num só ficheiro (não em
+   partes nem um por tópico); fontes diferentes em ficheiros diferentes.
 3. Variar os formatos quando o conteúdo se presta: sequências pedem `order`,
    termos com vários pares pedem `cloze`, nomes únicos pedem `open`.
 4. Em cada `choice`, escrever `why` para todas as opções erradas e uma
@@ -522,10 +526,14 @@ cor fixa a `app.css`, acrescentar também a do modo escuro.
   mentalmente; texto riscado e esbatido), só enquanto não está corrigida.
 - **Realce** (`js/components/highlight.js`): selecionar texto no enunciado,
   no caso, na tabela de valores, nas opções, nos porquês, na explicação ou
-  no raciocínio pinta-o a amarelo por trás (`mark.hl`); tocar num realce
-  apaga-o. As zonas têm `data-hl` com uma chave estável e os realces
-  guardam-se como intervalos de caracteres, por isso sobrevivem a cada novo
-  desenho. No ecrã tátil realça-se quando a seleção para de mudar.
+  no raciocínio **não muda nada** (o texto continua selecionado, para copiar
+  com Ctrl+C ou o menu do telemóvel); ao lado da seleção aparece a barra
+  `.hl-bar` com «Realçar» e «Copiar» (por cima no computador, por baixo no
+  ecrã tátil, onde o menu do sistema fica por cima). «Realçar» (ou a tecla H)
+  pinta a amarelo por trás (`mark.hl`); tocar num realce apaga-o (um clique
+  que fecha uma seleção não apaga). As zonas têm `data-hl` com uma chave
+  estável e os realces guardam-se como intervalos de caracteres, por isso
+  sobrevivem a cada novo desenho.
 - Sessão de teste: além das respostas, guarda `flags` (assinaladas),
   `strike` (opções riscadas) e `hl` (realces), só desse teste. O resultado
   mostra as assinaladas (filtro «Assinaladas») e os realces.

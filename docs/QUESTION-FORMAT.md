@@ -50,6 +50,17 @@ If the first free number is missing, ask for it. Never guess an id.
 
 Produce **one JSON document** and nothing inside it except data.
 
+**As few files as possible: one file per source.** A whole exam is one
+file (`exame-2526-1f`, every question of it, in the exam's order), a book
+chapter is one file, a set of notes is one file. Don't split a source into
+parts, batches or one file per topic, even when it is long: if you run out of
+room in one answer, continue the **same** file in the next answer (same
+`title`, ids carrying on from where you stopped) and say «continua» at the
+end, so the parts can be joined into one file. Only material from different
+sources (two exams, an exam and a chapter) goes into separate files, one each.
+Merging all sources into one big file is also wrong: each source keeps its own
+file.
+
 **File name.** Hand the JSON over as a file named so the maintainer knows
 what it is without opening it:
 `<subject id>_<source>_<first id>-<last number>.json`, all lowercase, with
@@ -691,6 +702,9 @@ Go through every question:
       A figure you couldn't crop has `pending` and is listed in the note.
 - [ ] A file with images was written with code and handed over as a file.
 - [ ] The file is named `<subject id>_<source>_<first id>-<last number>.json`.
+- [ ] One file per source: the whole exam (or chapter, or set of notes) is
+      in this one file, not split into parts; different sources are not
+      mixed in it.
 - [ ] Optional keys that are unused are absent, not empty.
 
 ## 13. A complete small file
