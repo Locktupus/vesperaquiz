@@ -1,4 +1,4 @@
-import { h, icon, stepper, plural, sheet, toast, button, subjectTile } from '../ui.js';
+import { h, icon, stepper, numberInput, plural, sheet, toast, button, subjectTile } from '../ui.js';
 import { K, layerCard, input as kinput, field } from '../kumo.js';
 import { pageHeader } from '../components/blocks.js';
 import { termLabel } from '../curriculum.js';
@@ -51,7 +51,7 @@ export default async function builder(ctx) {
     all: !(+q.get('n') > 0),
     n: Math.max(1, +q.get('n') || 1),
     mode: q.get('m') === 'exame' ? 'exame' : 'treino',
-    timer: +q.get('tm') > 0 ? snap5(+q.get('tm')) : 0,
+    timer: +q.get('tm') > 0 ? Math.min(300, Math.round(+q.get('tm'))) : 0,
     seed: q.get('s') ? +q.get('s') : null,
   };
   // Treino corrige cada resposta logo; exame só no fim. O tempo é à parte.
@@ -114,7 +114,12 @@ export default async function builder(ctx) {
       h('div', { class: 'option-row' },
         h('span', { class: 'opt-label' }, icon('timer'), 'Tempo limite'),
         h('div', { class: 'stepper', role: 'group', 'aria-label': 'Tempo limite' },
-          minus, h('output', { 'aria-live': 'polite', class: t ? '' : 'off' }, t ? `${t} min` : 'Sem limite'), plus)),
+          minus, numberInput({
+            value: t, min: 0, max: 300, emptyValue: 0, label: 'Tempo limite em minutos (0 ou vazio: sem limite)', class: `time${t ? '' : ' off'}`,
+            format: (v) => (v ? `${v} min` : 'Sem limite'),
+            // Escrito à mão, fica o valor exato (os botões é que andam de 5 em 5).
+            onCommit: (v) => { cfg.timer = v; drawTime(); syncUrl(); },
+          }), plus)),
       h('div', { class: 'quick-n', role: 'group', 'aria-label': 'Tempo total' },
         button({ variant: 'secondary', size: 'sm', class: 'toggle', 'aria-pressed': String(!t), onclick: () => setTimer(0) }, 'Sem limite'),
         TIME_PRESETS.map((m) => button({ variant: 'secondary', size: 'sm', class: 'toggle', 'aria-pressed': String(t === m), onclick: () => setTimer(m) }, `${m} min`))),

@@ -527,6 +527,11 @@ cor fixa a `app.css`, acrescentar também a do modo escuro.
   (`smoothRedraw` em `quiz.js`; nada com movimento reduzido).
 - Construtor: por defeito o teste leva **todas** as questões que os filtros
   deixam (sem `n` no endereço; `cfg.all`); escolher um número menor fixa-o.
+  O número de questões e o tempo limite também se escrevem à mão
+  (`numberInput` em `ui.js`, dentro do `stepper`): teclado numérico no
+  telemóvel, Enter ou sair confirma, Esc desfaz, setas sobem e descem,
+  fora do intervalo fica no limite; no tempo, 0 ou vazio é «Sem limite» e o
+  valor escrito fica exato (os botões andam de 5 em 5).
   As predefinições sem `n` também levam todas.
 - Construtor: só um «Começar» visível; a barra fixa em baixo some quando o
   botão do painel está no ecrã.

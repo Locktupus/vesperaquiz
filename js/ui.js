@@ -1,5 +1,5 @@
 // Pequenas ferramentas de interface partilhadas por todas as vistas.
-import { K, button, tabs, switchControl, empty } from './kumo.js';
+import { K, button, tabs, switchControl, empty, input as kinput } from './kumo.js';
 import { paintStyle } from './color.js';
 
 export { button };
@@ -201,14 +201,59 @@ export function toggleSwitch({ checked, onChange, label }) {
 }
 
 /** Contador com − e + (botões do Kumo). */
+/**
+ * Número que se escreve à mão (com teclado numérico no telemóvel). Fora do
+ * foco mostra o valor formatado («40», «30 min», «Sem limite»); ao entrar
+ * mostra só o número, selecionado. Enter ou sair do campo confirma, Esc
+ * desfaz, setas sobem e descem. Valores fora do intervalo ficam no limite.
+ */
+export function numberInput({ value, min = 1, max = 999, step = 1, label, format = (v) => String(v), emptyValue = null, onCommit, class: extra }) {
+  let current = value;
+  const el = kinput({
+    type: 'text', inputmode: 'numeric', autocomplete: 'off', enterkeyhint: 'done', spellcheck: 'false',
+    class: `num-input${extra ? ` ${extra}` : ''}`, 'aria-label': label, value: format(value),
+  });
+  const raw = (v) => (v === emptyValue && emptyValue === 0 ? '' : String(v));
+  const clamp = (v) => Math.min(max, Math.max(min, v));
+  // Ao entrar, o número fica todo selecionado: escrever substitui-o. O clique
+  // que dá o foco termina com um mouseup que desfaria a seleção; ignora-se esse.
+  let justFocused = false;
+  el.addEventListener('focus', () => { el.value = raw(current); el.select(); justFocused = true; setTimeout(() => { justFocused = false; }, 400); });
+  el.addEventListener('mouseup', (e) => { if (justFocused) { e.preventDefault(); justFocused = false; } });
+  el.addEventListener('input', () => { el.value = el.value.replace(/\D/g, '').slice(0, 4); });
+  el.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); el.blur(); }
+    else if (e.key === 'Escape') { el.value = raw(current); el.blur(); }
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      const n = parseInt(el.value, 10);
+      el.value = String(clamp((Number.isFinite(n) ? n : current) + (e.key === 'ArrowUp' ? step : -step)));
+    }
+  });
+  el.addEventListener('blur', () => {
+    const t = el.value.trim();
+    const n = t === '' ? (emptyValue ?? current) : parseInt(t, 10);
+    const v = clamp(Number.isFinite(n) ? n : current);
+    const changed = v !== current;
+    current = v;
+    el.value = format(v);
+    if (changed) onCommit?.(v);
+  });
+  /** Mostra outro valor sem avisar (não mexe enquanto a pessoa escreve). */
+  el.show = (v) => { current = v; if (document.activeElement !== el) el.value = format(v); };
+  el.setLimits = (lo, hi) => { min = lo; max = hi; };
+  return el;
+}
+
+/** − número + : o número também se escreve à mão (numberInput). */
 export function stepper({ value, min = 1, max = 999, step = 1, onChange, label, format = (v) => v }) {
-  const out = h('output', { 'aria-live': 'polite' }, format(value));
+  const out = numberInput({ value, min, max, step, label, format: (v) => String(format(v)), onCommit: (v) => set(v) });
   const minus = button({ variant: 'secondary', square: true, size: 'base', icon: 'minus', 'aria-label': `Menos (${label})` });
   const plus = button({ variant: 'secondary', square: true, size: 'base', icon: 'plus', 'aria-label': `Mais (${label})` });
   // silent: só mostra o valor, sem avisar quem usa o seletor.
   const set = (v, silent = false) => {
     value = Math.min(max, Math.max(min, v));
-    out.textContent = format(value);
+    out.show(value);
     minus.disabled = value <= min; plus.disabled = value >= max;
     if (!silent) onChange(value);
   };
@@ -216,7 +261,7 @@ export function stepper({ value, min = 1, max = 999, step = 1, onChange, label, 
   plus.addEventListener('click', () => set(value + step));
   minus.disabled = value <= min; plus.disabled = value >= max;
   const el = h('div', { class: 'stepper', role: 'group', 'aria-label': label }, minus, out, plus);
-  el.setMax = (m, silent = false) => { max = m; if (value > max) set(max, silent); plus.disabled = value >= max; };
+  el.setMax = (m, silent = false) => { max = m; out.setLimits(min, m); if (value > max) set(max, silent); plus.disabled = value >= max; };
   el.setValue = (v, silent = false) => set(v, silent);
   return el;
 }

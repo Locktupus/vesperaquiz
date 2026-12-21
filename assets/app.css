@@ -406,8 +406,6 @@ a.klist-row:hover, button.klist-row:hover, summary.klist-row:hover { background:
 .options > div:empty { display: none; }
 .opt-label { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 500; }
 .opt-label .icon { color: var(--accent); width: 1.1rem; height: 1.1rem; }
-.stepper output.off { font-weight: 500; color: var(--text-color-kumo-subtle); min-width: 6.5ch; }
-.stepper output { min-width: 4.5ch; }
 .time-box { border-top: 1px solid var(--color-kumo-hairline); }
 .pace { margin: 0 var(--s4) var(--s4); padding: var(--s3); border-radius: var(--radius); background: var(--accent-wash); box-shadow: inset 0 0 0 1px oklch(0% 0 0 / 0.05); }
 .pace-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); flex-wrap: wrap; }
@@ -431,7 +429,12 @@ a.klist-row:hover, button.klist-row:hover, summary.klist-row:hover { background:
 .quick-n:empty { display: none; }
 .start-stack { display: grid; gap: var(--s2); }
 .stepper { display: inline-flex; align-items: center; gap: var(--s2); }
-.stepper output { min-width: 3ch; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.stepper .num-input { width: 4.75rem; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; padding-left: 0.25rem; padding-right: 0.25rem; }
+.stepper .num-input.time { width: 7.25rem; }
+.stepper .num-input.off { font-weight: 500; color: var(--text-color-kumo-subtle); }
+.stepper .num-input:focus { color: var(--text-color-kumo-strong); }
+/* no telemóvel, 16 px para o Safari não aproximar a página ao tocar no campo */
+@media (hover: none) and (pointer: coarse) { .stepper .num-input { font-size: 16px; min-height: var(--tap, 2.75rem); } }
 .action-bar { display: none; }
 @media (max-width: 1179px) {
   .action-bar {
