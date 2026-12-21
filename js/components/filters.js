@@ -48,9 +48,9 @@ export function filterPanel(o) {
       const vals = facet.values.map((v) => ({ v, n: countWith({ [facet.id]: [v.id] }) })).filter((x) => x.n > 0 || f[facet.id]?.includes(x.v.id));
       if (vals.length < 2 && !f[facet.id]?.length) continue;
       if (facet.id === 'area') {
-        root.append(group(facet.label, h('div', { class: 'chips' }, vals.map(({ v, n }) => chip(v.label, n, f.area.includes(v.id), () => toggle('area', v.id))))));
+        root.append(group(facet.label, h('div', { class: 'chips' }, vals.map(({ v, n }) => chip(v.label, n, f.area.includes(v.id), (e) => toggle('area', v.id, e, vals.map((x) => x.v.id)))))));
       } else {
-        root.append(group(facet.label, vals.map(({ v, n }) => h('div', { class: 'row-wrap' }, checkRow(v.label, n, f[facet.id].includes(v.id) ? 'true' : 'false', () => toggle(facet.id, v.id))))));
+        root.append(group(facet.label, vals.map(({ v, n }) => h('div', { class: 'row-wrap' }, checkRow(v.label, n, f[facet.id].includes(v.id) ? 'true' : 'false', (e) => toggle(facet.id, v.id, e, vals.map((x) => x.v.id)))))));
       }
     }
 
@@ -70,7 +70,7 @@ export function filterPanel(o) {
     if (formats.length > 1) {
       root.append(group('Formato', h('div', { class: 'chips' },
         formats.map(([k, text]) => ({ k, text, n: countWith({ format: [k] }) })).filter((x) => x.n > 0 || f.format.includes(x.k))
-          .map(({ k, text, n }) => chip(text, n, f.format.includes(k), () => toggle('format', k))))));
+          .map(({ k, text, n }, _, all) => chip(text, n, f.format.includes(k), (e) => toggle('format', k, e, all.map((x) => x.k)))))));
     }
 
     /* estado: um de cada vez; nenhum escolhido é «todas» */
@@ -89,16 +89,30 @@ export function filterPanel(o) {
   };
 
   const changed = () => { o.onChange(); draw(); };
-  const toggle = (key, v) => {
-    const arr = f[key];
-    const i = arr.indexOf(v);
-    i >= 0 ? arr.splice(i, 1) : arr.push(v);
+  /* Shift+clique, como num explorador de ficheiros: marca (ou desmarca, se a
+     clicada estava marcada) tudo entre a última clicada sem Shift e esta, na
+     ordem em que aparecem. `anchors` guarda a última de cada lista. */
+  const anchors = {};
+  const range = (key, ids, id, e) => {
+    const a = anchors[key];
+    if (!e?.shiftKey || a == null || a === id || !ids.includes(a) || !ids.includes(id)) { anchors[key] = id; return null; }
+    getSelection()?.removeAllRanges(); // o Shift+clique não seleciona texto
+    const [i, j] = [ids.indexOf(a), ids.indexOf(id)].sort((x, y) => x - y);
+    return ids.slice(i, j + 1);
+  };
+  const toggle = (key, v, e, ids = [v]) => {
+    const sel = new Set(f[key]);
+    const span = range(key, ids, v, e);
+    const on = !sel.has(v);
+    for (const x of span || [v]) on ? sel.add(x) : sel.delete(x);
+    f[key] = [...sel];
     changed();
   };
 
   function topicTree(facet) {
     const sel = new Set(f.topic);
     const rows = [];
+    const parentIds = [], kidsOf = new Map(); // ordem à vista, para o Shift+clique
     for (const node of facet.values) {
       const kids = (node.children || []).slice();
       const exactKey = `${node.id}=`;
@@ -107,10 +121,14 @@ export function filterPanel(o) {
       const n = countWith({ topic: [node.id] });
       if (!n && !sel.has(node.id) && !kids.some((k) => sel.has(k.id))) continue;
       const state = sel.has(node.id) ? 'true' : kids.some((k) => sel.has(k.id)) ? 'mixed' : 'false';
+      parentIds.push(node.id); kidsOf.set(node.id, kids);
       const isOpen = expanded.has(node.id) ? true : expanded.has(`closed:${node.id}`) ? false : state === 'mixed';
-      const parentRow = checkRow(node.label, n, state, () => {
-        if (state === 'false') { kids.forEach((k) => sel.delete(k.id)); sel.add(node.id); }
-        else { sel.delete(node.id); kids.forEach((k) => sel.delete(k.id)); }
+      const parentRow = checkRow(node.label, n, state, (e) => {
+        const on = state === 'false';
+        for (const pid of range('topic', parentIds, node.id, e) || [node.id]) {
+          (kidsOf.get(pid) || []).forEach((k) => sel.delete(k.id));
+          on ? sel.add(pid) : sel.delete(pid);
+        }
         f.topic = [...sel]; changed();
       }, node.description);
       if (!kids.length) { rows.push(h('div', { class: 'row-wrap' }, parentRow)); continue; }
@@ -129,13 +147,13 @@ export function filterPanel(o) {
         rows.push(h('div', { class: 'tree-kids', id: kidsId }, kids.map((k) => {
           const kn = countWith({ topic: [k.id] });
           const kState = sel.has(node.id) || sel.has(k.id) ? 'true' : 'false';
-          return h('div', { class: 'row-wrap' }, checkRow(k.label, kn, kState, () => {
-            if (sel.has(node.id)) { sel.delete(node.id); kids.forEach((x) => { if (x.id !== k.id) sel.add(x.id); }); }
-            else if (sel.has(k.id)) sel.delete(k.id);
-            else {
-              sel.add(k.id);
-              if (kids.every((x) => sel.has(x.id))) { kids.forEach((x) => sel.delete(x.id)); sel.add(node.id); }
-            }
+          return h('div', { class: 'row-wrap' }, checkRow(k.label, kn, kState, (e) => {
+            const on = kState === 'false';
+            // o pai marcado é o mesmo que todos os filhos marcados: abre-se em filhos
+            if (sel.has(node.id)) { sel.delete(node.id); kids.forEach((x) => sel.add(x.id)); }
+            const span = range('topic', kids.map((x) => x.id), k.id, e) || [k.id];
+            for (const id of span) on ? sel.add(id) : sel.delete(id);
+            if (kids.every((x) => sel.has(x.id))) { kids.forEach((x) => sel.delete(x.id)); sel.add(node.id); }
             f.topic = [...sel]; changed();
           }, k.description));
         })));
@@ -147,6 +165,9 @@ export function filterPanel(o) {
   draw();
   return root;
 }
+
+// Shift+clique é para escolher um intervalo, não para selecionar texto.
+const noShiftSelect = (e) => { if (e.shiftKey) e.preventDefault(); };
 
 function group(title, content) {
   const id = `g-${Math.random().toString(36).slice(2, 7)}`;
@@ -164,13 +185,13 @@ function checkVisual(state) {
 
 function checkRow(text, n, state, onclick, title = null) {
   // title: a descrição do tópico na taxonomia, se houver (aparece ao passar o rato)
-  return h('button', { type: 'button', class: 'klist-row check-row', role: 'checkbox', 'aria-checked': state, onclick, title },
+  return h('button', { type: 'button', class: 'klist-row check-row', role: 'checkbox', 'aria-checked': state, onclick, onmousedown: noShiftSelect, title },
     checkVisual(state),
     h('span', { class: 'grow' }, text),
     h('span', { class: 'count' }, n));
 }
 
 function chip(text, n, on, onclick) {
-  return button({ variant: 'secondary', size: 'sm', class: 'toggle', 'aria-pressed': String(on), onclick },
+  return button({ variant: 'secondary', size: 'sm', class: 'toggle', 'aria-pressed': String(on), onclick, onmousedown: noShiftSelect },
     text, h('span', { class: 'count' }, n));
 }

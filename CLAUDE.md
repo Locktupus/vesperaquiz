@@ -598,6 +598,12 @@ cor fixa a `app.css`, acrescentar também a do modo escuro.
   fora do intervalo fica no limite; no tempo, 0 ou vazio é «Sem limite» e o
   valor escrito fica exato (os botões andam de 5 em 5).
   As predefinições sem `n` também levam todas.
+- **Filtros, Shift+clique** (`range` em `filters.js`): como num explorador
+  de ficheiros, marca (ou desmarca, se a clicada estava marcada) tudo entre a
+  última linha clicada sem Shift e esta, pela ordem à vista. Vale para as
+  origens, as áreas, os formatos, os tópicos principais e os subtópicos de um
+  mesmo tópico (todos os subtópicos marcados passam a ser o pai). Não se usa
+  nas escolhas de uma só opção (estado, «Saiu em vários exames»).
 - Construtor: só um «Começar» visível; a barra fixa em baixo some quando o
   botão do painel está no ecrã.
 - Construtor, opções: um só **Modo**, em dois cartões (Treino: correção e
