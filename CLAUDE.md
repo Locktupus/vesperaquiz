@@ -652,6 +652,25 @@ cor fixa a `app.css`, acrescentar também a do modo escuro.
 - O modo escuro do sistema (não o do site) não pode trazer cores: o gerador do Kumo retira as
   variantes `dark:` das classes, e `-webkit-tap-highlight-color` está desligado
   (o realce azul do toque aparecia por baixo da cor da disciplina).
+- **Tooltips**: sempre o do Kumo (`tooltip` em `kumo.js`), nunca o `title`
+  nativo num controlo. Lado (`side`: `bottom`, `top`, `right`, `left`) e
+  condição (`when`). Barra lateral: o botão de recolher (com a tecla), os
+  itens só com a barra recolhida (à direita) e as disciplinas em preparação;
+  lista de questões: o botão (tecla M), as linhas e «Terminar teste» só
+  recolhida (à esquerda); no teste: ações do topo, relógio, riscar, copiar e
+  «Saiu em N exames»; nas estatísticas, cada barra dos gráficos (por cima).
+  Fecha ao clicar e se o controlo for desenhado de novo.
+- **Números em células**: o progresso do início e da disciplina
+  (`.prog-cells`) e o resultado (`.score-facts`) usam as mesmas células
+  unidas por linhas finas, número grande e rótulo pequeno; no telemóvel o
+  resultado fica em duas colunas.
+- Ações destrutivas numa lista (Definições → «Apagar todo o progresso») são
+  uma linha `danger` da própria lista, em vermelho e com confirmação, não um
+  botão solto.
+- Gráficos das estatísticas: as barras enchem com o gradiente do sítio,
+  como as barras de progresso.
+- Construtor: por baixo de «Começar», «Partilhar teste» e «Imprimir» lado a
+  lado e «Guardar predefinição» numa linha própria, sem rótulos partidos.
 - Foco: só se move o foco por código quando a pessoa usa o teclado
   (`focusIfKeyboard`), para o Safari não desenhar anéis depois de um clique.
 - Desfoque (vidro) só nas barras fixas (separadores, rodapé do teste).

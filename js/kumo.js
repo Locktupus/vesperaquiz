@@ -168,23 +168,43 @@ export const text = (variant) => K.text[variant] || K.text.body;
 const TIP_POPUP = 'flex origin-[var(--transform-origin)] flex-col rounded-md bg-kumo-base px-2.5 py-1.5 text-sm text-kumo-default shadow-md outline outline-kumo-line transition-[transform,scale,opacity] duration-150 data-[starting-style]:scale-90 data-[starting-style]:opacity-0 data-[ending-style]:scale-90 data-[ending-style]:opacity-0 data-[instant]:duration-0 kumo-tooltip-popup';
 const TIP_ARROW = '<svg width="20" height="10" viewBox="0 0 20 10" fill="none"><path d="M9.66437 2.60207L4.80758 6.97318C4.07308 7.63423 3.11989 8 2.13172 8H0V10H20V8H18.5349C17.5468 8 16.5936 7.63423 15.8591 6.97318L11.0023 2.60207C10.622 2.2598 10.0447 2.25979 9.66437 2.60207Z" class="fill-kumo-base"/><path d="M8.99542 1.85876C9.75604 1.17425 10.9106 1.17422 11.6713 1.85878L16.5281 6.22989C17.0789 6.72568 17.7938 7.00001 18.5349 7.00001L15.89 7L11.0023 2.60207C10.622 2.2598 10.0447 2.2598 9.66436 2.60207L4.77734 7L2.13171 7.00001C2.87284 7.00001 3.58774 6.72568 4.13861 6.22989L8.99542 1.85876Z" class="fill-kumo-arrow-edge"/><path d="M10.3333 3.34539L5.47654 7.71648C4.55842 8.54279 3.36693 9 2.13172 9H0V8H2.13172C3.11989 8 4.07308 7.63423 4.80758 6.97318L9.66437 2.60207C10.0447 2.25979 10.622 2.2598 11.0023 2.60207L15.8591 6.97318C16.5936 7.63423 17.5468 8 18.5349 8H20V9H18.5349C17.2998 9 16.1083 8.54278 15.1901 7.71648L10.3333 3.34539Z" class="fill-kumo-arrow-stroke"/></svg>';
 let tipOpen = null, tipClosedAt = 0;
-export function tooltip(trigger, text, { key } = {}) {
+/**
+ * Põe um tooltip do Kumo num controlo. `text` (texto ou função), `key` (tecla
+ * de atalho, numa caixa à direita), `side` ('bottom', 'top', 'right',
+ * 'left') e `when` (função: só aparece quando devolve verdadeiro, por exemplo
+ * com a barra recolhida). Fecha ao clicar, ao sair, com Esc e se o controlo
+ * desaparecer da página.
+ */
+export function tooltip(trigger, text, { key, side = 'bottom', when } = {}) {
   let timer = 0;
   const show = (instant) => {
     clearTimeout(timer);
+    if (when && !when()) return;
     if (tipOpen) tipOpen.hide(true);
     const label = typeof text === 'function' ? text() : text;
-    const pop = h('div', { class: TIP_POPUP, role: 'tooltip', dataset: { side: 'bottom' } },
-      h('span', { class: 'tip-text' }, label, key ? h('kbd', { class: 'kbd' }, key) : null));
+    if (!label) return;
+    const keys = typeof key === 'function' ? key() : key;
+    const pop = h('div', { class: TIP_POPUP, role: 'tooltip', dataset: { side } },
+      h('span', { class: 'tip-text' }, h('span', null, label), keys ? h('kbd', { class: 'kbd' }, keys) : null));
     const arrow = h('span', { class: 'tip-arrow', html: TIP_ARROW });
-    const wrap = h('div', { class: 'kumo-tip' }, pop);
+    const wrap = h('div', { class: 'kumo-tip', dataset: { side } }, pop);
     pop.append(arrow);
     document.body.append(wrap);
-    const r = trigger.getBoundingClientRect(), w = wrap.offsetWidth;
-    const left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2));
-    wrap.style.left = `${left}px`; wrap.style.top = `${r.bottom + 10}px`;
-    arrow.style.left = `${r.left + r.width / 2 - left - 10}px`;
-    pop.style.setProperty('--transform-origin', `${r.left + r.width / 2 - left}px 0`);
+    const r = trigger.getBoundingClientRect(), w = wrap.offsetWidth, ht = wrap.offsetHeight, gap = 10;
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const clampX = (x) => Math.max(8, Math.min(innerWidth - w - 8, x));
+    const clampY = (y) => Math.max(8, Math.min(innerHeight - ht - 8, y));
+    let left, top;
+    if (side === 'right' || side === 'left') {
+      left = side === 'right' ? r.right + gap : r.left - w - gap; top = clampY(cy - ht / 2);
+      arrow.style.top = `${cy - top - 5}px`;
+      pop.style.setProperty('--transform-origin', `${side === 'right' ? 0 : w}px ${cy - top}px`);
+    } else {
+      left = clampX(cx - w / 2); top = side === 'top' ? r.top - ht - gap : r.bottom + gap;
+      arrow.style.left = `${cx - left - 10}px`;
+      pop.style.setProperty('--transform-origin', `${cx - left}px ${side === 'top' ? ht : 0}px`);
+    }
+    wrap.style.left = `${left}px`; wrap.style.top = `${top}px`;
     if (instant) pop.dataset.instant = '';
     else { pop.dataset.startingStyle = ''; requestAnimationFrame(() => requestAnimationFrame(() => delete pop.dataset.startingStyle)); }
     const me = { trigger, hide: (now) => {
@@ -193,6 +213,9 @@ export function tooltip(trigger, text, { key } = {}) {
       pop.dataset.endingStyle = ''; setTimeout(() => wrap.remove(), 160);
     } };
     tipOpen = me;
+    // o controlo pode ser desenhado de novo por baixo do tooltip
+    const watch = () => { if (tipOpen !== me) return; if (!trigger.isConnected) me.hide(true); else requestAnimationFrame(watch); };
+    requestAnimationFrame(watch);
   };
   const hide = () => { clearTimeout(timer); if (tipOpen?.trigger === trigger) tipOpen.hide(); };
   trigger.addEventListener('pointerenter', (e) => {

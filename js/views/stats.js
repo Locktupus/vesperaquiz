@@ -1,5 +1,5 @@
 import { h, icon, bar, plural, pct, fmtDate, subjectTile, emptyState, button } from '../ui.js';
-import { K, layerCard, badge } from '../kumo.js';
+import { K, layerCard, badge, tooltip } from '../kumo.js';
 import { accentStyle } from '../color.js';
 import { pageHeader, sectionHead, statCard, list, listRow } from '../components/blocks.js';
 import * as store from '../store.js';
@@ -42,8 +42,9 @@ export default async function stats(ctx) {
   }
   const max = Math.max(1, ...days.map((d) => d.n));
   const chart = h('div', { class: 'daychart', 'aria-hidden': 'true' },
-    days.map((d) => h('div', { class: 'day', title: `${d.d.toLocaleDateString('pt-PT')}: ${d.n} respostas, ${d.ok} certas` },
-      h('i', { style: { height: `${(d.n / max) * 100}%` } }, h('b', { style: { height: d.n ? `${(d.ok / d.n) * 100}%` : '0' } })))));
+    days.map((d) => tooltip(h('div', { class: 'day' },
+      h('i', { style: { height: `${(d.n / max) * 100}%` } }, h('b', { style: { height: d.n ? `${(d.ok / d.n) * 100}%` : '0' } }))),
+    `${d.d.toLocaleDateString('pt-PT', { weekday: 'short', day: 'numeric', month: 'short' })}: ${plural(d.n, 'resposta', 'respostas')}, ${d.ok} certas`, { side: 'top' })));
   const axis = h('div', { class: 'daychart-axis', 'aria-hidden': 'true' },
     days.map((d, i) => h('span', null, i % 2 === 1 || i === 13 ? String(d.d.getDate()) : '')));
   const legend = h('div', { class: 'legend-inline', 'aria-hidden': 'true' }, h('span', null, h('i', { class: 'lg-ok' }), 'Certas'), h('span', null, h('i', { class: 'lg-all' }), 'Outras respostas'));
@@ -76,8 +77,9 @@ export default async function stats(ctx) {
       }),
       layerCard({ tag: 'div' },
         h('div', { class: 'daychart ahead', 'aria-hidden': 'true' },
-          ahead.map((n, i) => h('div', { class: 'day', title: `${dayName(i)}: ${plural(n, 'questão', 'questões')}` },
-            h('span', { class: 'day-n' }, n ? String(n) : ''), h('i', { style: { height: `${(n / aMax) * 100}%` } })))),
+          ahead.map((n, i) => tooltip(h('div', { class: 'day' },
+            h('span', { class: 'day-n' }, n ? String(n) : ''), h('i', { style: { height: `${(n / aMax) * 100}%` } })),
+          `${dayName(i)}: ${plural(n, 'questão', 'questões')} para rever`, { side: 'top' }))),
         h('div', { class: 'daychart-axis ahead', 'aria-hidden': 'true' }, ahead.map((_, i) => h('span', null, dayName(i)))),
         h('table', { class: 'sr-only' }, h('caption', null, 'Questões a rever em cada um dos próximos 7 dias'),
           h('tbody', null, ahead.map((n, i) => h('tr', null, h('th', { scope: 'row' }, dayName(i)), h('td', null, plural(n, 'questão', 'questões')))))))));

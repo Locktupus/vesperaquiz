@@ -53,14 +53,14 @@ export default async function quiz(ctx) {
   // Tocar no relógio esconde-o (fica em settings.hideClock) e volta a mostrá-lo.
   // O tempo continua a contar; escondido, só fica vermelho nos últimos minutos.
   let clockHidden = !!store.settings().hideClock;
-  const clockBtn = h('button', { type: 'button', class: 'clock-btn' },
+  const clockBtn = tooltip(h('button', { type: 'button', class: 'clock-btn' },
     clock, h('span', { class: 'clock-eye', 'aria-hidden': 'true' }, icon('eye-slash')),
-    h('span', { class: 'clock-hidden', 'aria-hidden': 'true' }, icon('eye-slash'), h('span', null, 'Mostrar tempo')));
+    h('span', { class: 'clock-hidden', 'aria-hidden': 'true' }, icon('eye-slash'), h('span', null, 'Mostrar tempo'))),
+  () => (clockHidden ? 'Mostrar o tempo' : 'Esconder o tempo (continua a contar)'));
   const paintClock = () => {
     clockBtn.classList.toggle('is-hidden', clockHidden);
     clockBtn.setAttribute('aria-pressed', String(clockHidden));
     clockBtn.setAttribute('aria-label', clockHidden ? 'Mostrar o tempo' : 'Esconder o tempo');
-    clockBtn.title = clockHidden ? 'Mostrar o tempo' : 'Esconder o tempo (continua a contar)';
   };
   clockBtn.addEventListener('click', () => {
     clockHidden = !clockHidden;
@@ -96,10 +96,13 @@ export default async function quiz(ctx) {
   const railCount = h('span', { class: 'qr-count' });
   const footLeft = h('span', { class: 'foot-left' });
   // Mesmo botão e mesmo ícone da barra lateral, em espelho.
-  const railToggle = h('button', { type: 'button', class: `${K.sidebar.trigger} qrail-toggle`, html: K.sidebar.triggerSvg, 'aria-controls': 'qrail-list', onclick: () => setRail(document.body.dataset.qrail !== 'expanded') });
-  const finishBtn = h('button', { type: 'button', class: `${K.sidebar.button} bar-row qrail-finish`, dataset: { sidebar: 'menu-button' }, title: 'Terminar teste', onclick: () => finish() },
+  const railOpen = () => document.body.dataset.qrail === 'expanded';
+  const railToggle = tooltip(h('button', { type: 'button', class: `${K.sidebar.trigger} qrail-toggle`, html: K.sidebar.triggerSvg, 'aria-controls': 'qrail-list', onclick: () => setRail(!railOpen()) }),
+    () => (railOpen() ? 'Recolher a lista de questões' : 'Expandir a lista de questões'), { key: 'M', side: 'left' });
+  const finishBtn = tooltip(h('button', { type: 'button', class: `${K.sidebar.button} bar-row qrail-finish`, dataset: { sidebar: 'menu-button' }, 'aria-label': 'Terminar teste', onclick: () => finish() },
     h('div', { class: K.sidebar.buttonInner }, icon('flag-checkered', K.sidebar.buttonIcon),
-      h('span', { class: K.sidebar.buttonText }, h('span', { class: K.sidebar.buttonTextInner }, 'Terminar teste'))));
+      h('span', { class: K.sidebar.buttonText }, h('span', { class: K.sidebar.buttonTextInner }, 'Terminar teste')))),
+    'Terminar teste', { side: 'left', when: () => !railOpen() });
   const rail = h('aside', { class: 'qrail', 'aria-labelledby': 'qrail-title' },
     h('div', { class: 'qrail-head' }, railToggle, h('span', { class: 'qrail-title', id: 'qrail-title' }, 'Questões'), railCount),
     h('div', { class: 'qrail-body' }, railList),
@@ -111,7 +114,6 @@ export default async function quiz(ctx) {
     document.body.dataset.qrail = open ? 'expanded' : 'collapsed';
     railToggle.setAttribute('aria-expanded', String(open));
     railToggle.setAttribute('aria-label', open ? 'Recolher a lista de questões' : 'Expandir a lista de questões');
-    railToggle.title = `${open ? 'Recolher' : 'Expandir'} (M)`;
     railToggle.querySelector('path:last-child')?.setAttribute('class', `${TRIGGER_BAR} ${open ? 'translate-x-px' : 'translate-x-[10.5px]'}`);
     if (persist) store.setSetting('qrail', open ? 'expanded' : 'collapsed');
   }
@@ -173,7 +175,6 @@ export default async function quiz(ctx) {
     const li = h('li', null, h('button', {
       type: 'button', class: `qr-item is-${key}${cur ? ' is-current' : ''}`, 'aria-current': cur ? 'step' : null,
       'aria-label': `Questão ${i + 1}, ${label}${flagged ? ', assinalada' : ''}${starred ? ', marcada' : ''}${cur ? ', atual' : ''}: ${snippet(q).slice(0, 90)}`,
-      title: `${i + 1}. ${snippet(q).slice(0, 120)}`,
       onclick: () => onPick(i),
     },
     h('span', { class: 'qr-num', 'aria-hidden': 'true' }, String(i + 1)),
@@ -182,6 +183,10 @@ export default async function quiz(ctx) {
       flagged ? icon('flag-fill', 'qr-flag') : null,
       starred ? icon('star-fill', 'qr-star') : null,
       h('span', { class: `qr-mark ${key}` }, ic ? icon(ic) : null))));
+    // recolhida, a lista só tem números: o início do enunciado aparece ao lado
+    const text = snippet(q);
+    tooltip(li.firstChild, `${i + 1}. ${text.length > 110 ? `${text.slice(0, 110).trimEnd()}…` : text}`,
+      { side: 'left', when: () => !railOpen() && !!li.closest('.qrail') });
     li._sig = rowSig(id, i, flags);
     return li;
   }

@@ -71,14 +71,16 @@ export default async function settingsView(ctx) {
         lead: h('span', { class: 'row-icon' }, icon('eraser')), title: 'Apagar o progresso de uma disciplina', sub: 'As respostas e os testes de uma só disciplina; as outras ficam como estão.',
         onclick: () => clearSubjectFlow(ctx),
       }),
-    ])),
-    h('div', { class: 'danger-zone' },
-      button({
-        variant: 'destructive', icon: 'trash', disabled: !n, onclick: async () => {
+      // Apagar tudo fica na mesma lista, em vermelho e com confirmação.
+      n ? listRow({
+        cls: 'danger', lead: h('span', { class: 'row-icon' }, icon('trash')), title: 'Apagar todo o progresso', sub: 'Respostas, testes e questões marcadas de todas as disciplinas.',
+        onclick: async () => {
           if (!await confirmDialog({ title: 'Apagar todo o progresso?', message: `${plural(n, 'resposta', 'respostas')}, testes e questões marcadas deste browser. Não pode ser desfeito. Exporte primeiro se quiser guardar uma cópia.`, confirm: 'Apagar', destructive: true })) return;
           store.clearAll(); toast('Progresso apagado.'); ctx.navigate('#/definicoes', { replace: true });
         },
-      }, 'Apagar progresso'))));
+      }) : null,
+    ].filter(Boolean)))));
+
 
   /* bancos importados */
   const local = (await loadCatalog()).filter((s) => s.local);

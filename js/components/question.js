@@ -1,6 +1,6 @@
 // Uma questão, em qualquer formato, no modo de responder ou de rever.
 import { h, icon, focusIfKeyboard, usingKeyboard, copyText, toast } from '../ui.js';
-import { button, badge, input as kinput } from '../kumo.js';
+import { button, badge, input as kinput, tooltip } from '../kumo.js';
 import { md } from '../md.js';
 import { caseCard } from './case.js';
 import { questionFigure } from '../images.js';
@@ -80,8 +80,7 @@ export function repeatBadge(q, subject) {
   if (!q._rep) return null;
   const b = badge('outline', icon('repeat'), `Saiu em ${q._rep.n} exames`);
   b.classList.add('q-rep');
-  b.title = `Saiu em: ${q._rep.sources.map((x) => label(subject, 'source', x)).join('; ')}`;
-  return b;
+  return tooltip(b, `Saiu em: ${q._rep.sources.map((x) => label(subject, 'source', x)).join('; ')}`);
 }
 
 /* ---------- copiar a questão ---------- */
@@ -95,7 +94,7 @@ export function copyButton(o, extra = {}) {
   const label = h('span', { class: 'q-copy-label' }, 'Copiar');
   const btn = button({
     variant: 'ghost', size: 'sm', class: `q-copy${extra.class ? ` ${extra.class}` : ''}`,
-    title: 'Copiar a questão, as opções e o que está à vista', 'aria-label': 'Copiar a questão',
+    'aria-label': 'Copiar a questão',
     onclick: async (e) => {
       e.stopPropagation();
       const ok = await copyText(questionText(o));
@@ -106,7 +105,7 @@ export function copyButton(o, extra = {}) {
       setTimeout(() => { btn.classList.remove('done'); btn.replaceChildren(icon('copy'), label); }, 1800);
     },
   }, icon('copy'), label);
-  return btn;
+  return tooltip(btn, 'Copiar a questão, as opções e o que está à vista');
 }
 
 /** A questão em texto simples, com o que está à vista (a correção só se já houver). */
@@ -218,12 +217,11 @@ function choiceBody(o, locked) {
         e.preventDefault(); e.stopPropagation(); pick();
       });
     }
-    const strike = o.onStrike && !locked ? h('button', {
+    const strike = o.onStrike && !locked ? tooltip(h('button', {
       type: 'button', class: 'strike-btn', dataset: { orig }, 'aria-pressed': String(isStruck),
       'aria-label': `${isStruck ? 'Voltar a mostrar' : 'Riscar'} a opção ${LETTERS[pos]}`,
-      title: isStruck ? 'Tirar o risco' : 'Riscar esta opção',
       onclick: (e) => { e.stopPropagation(); o.onStrike(orig); },
-    }, icon('text-strikethrough')) : null;
+    }, icon('text-strikethrough')), isStruck ? 'Tirar o risco' : 'Riscar esta opção') : null;
     list.append(h('div', { class: `choice-row${strike ? ' has-strike' : ''}` }, opt, strike));
   });
   frag.push(list);

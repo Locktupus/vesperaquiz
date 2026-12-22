@@ -1,6 +1,6 @@
 // Arranque, navegação e moldura da aplicação.
 import { h, icon, toast, emptyState, subjectTile, button, applyTextSize, applyTheme } from './ui.js';
-import { K, input as kinput, TRIGGER_BAR } from './kumo.js';
+import { K, input as kinput, TRIGGER_BAR, tooltip } from './kumo.js';
 import { applyAccent, paintStyle, BRAND, BRAND_PATTERN } from './color.js';
 import { groupSubjects, yearLabel, semesterShort } from './curriculum.js';
 import * as store from './store.js';
@@ -47,12 +47,17 @@ function setAccent(color) {
 /* ---------- moldura: barra lateral do Kumo, recolhível ---------- */
 const SB = K.sidebar;
 
+const collapsed = () => app.dataset.state === 'collapsed';
+const MOD = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ B' : 'Ctrl B';
+
 function menuButton({ href, ic, text, key, color }) {
   const iconEl = icon(ic, SB.buttonIcon);
   if (color) { iconEl.classList.add('subject-icon'); iconEl.style.color = color; }
-  const a = h('a', {
-    href, class: SB.button, title: text, dataset: { nav: key || '', sidebar: 'menu-button', kumoComponent: 'Sidebar', kumoPart: 'menu-button' },
-  }, h('div', { class: SB.buttonInner }, iconEl, h('span', { class: SB.buttonText }, h('span', { class: SB.buttonTextInner }, text))));
+  const a = tooltip(h('a', {
+    href, class: SB.button, dataset: { nav: key || '', sidebar: 'menu-button', kumoComponent: 'Sidebar', kumoPart: 'menu-button' },
+  }, h('div', { class: SB.buttonInner }, iconEl, h('span', { class: SB.buttonText }, h('span', { class: SB.buttonTextInner }, text)))),
+  // com a barra recolhida só se veem os ícones: o nome aparece ao lado
+  () => a.dataset.tip || text, { side: 'right', when: () => collapsed() || !!a.dataset.tip });
   return h('li', { class: SB.menuItem, dataset: { sidebar: 'menu-item' } }, a);
 }
 
@@ -129,17 +134,16 @@ function setSidebar(state, save = true, animate = save) {
   const trigger = aside.querySelector('[data-sidebar="trigger"]');
   trigger.setAttribute('aria-expanded', String(open));
   trigger.setAttribute('aria-label', open ? 'Recolher a barra lateral' : 'Expandir a barra lateral');
-  trigger.title = `${open ? 'Recolher' : 'Expandir'} (Ctrl+B)`;
   trigger.querySelector('path:last-child')?.setAttribute('class', `${TRIGGER_BAR} ${open ? 'translate-x-px' : 'translate-x-[10.5px]'}`);
   if (save) store.setSetting('sidebar', open ? 'expanded' : 'collapsed');
 }
 
 function buildShell() {
-  const trigger = h('button', {
+  const trigger = tooltip(h('button', {
     type: 'button', class: SB.trigger, dataset: { sidebar: 'trigger', kumoComponent: 'Sidebar', kumoPart: 'trigger' },
     'aria-controls': 'sidebar', html: SB.triggerSvg,
     onclick: () => setSidebar(app.dataset.state === 'collapsed' ? 'expanded' : 'collapsed'),
-  });
+  }), () => (collapsed() ? 'Expandir a barra lateral' : 'Recolher a barra lateral'), { key: MOD, side: 'right' });
   const search = h('form', {
     class: 'side-search', role: 'search',
     onsubmit: (e) => { e.preventDefault(); const v = e.target.q.value.trim(); location.hash = `#/questoes${v ? `?q=${encodeURIComponent(v)}` : ''}`; },
@@ -162,11 +166,11 @@ function buildShell() {
           group(null, NAV.map(([href, ic, text, key]) => menuButton({ href, ic, text, key }))),
           h('div', { id: 'side-subjects' })))),
     h('div', { class: `${SB.footer} side-foot`, dataset: { sidebar: 'footer' } },
-      h('a', {
-        href: '#/definicoes', class: `${SB.button} bar-row`, dataset: { sidebar: 'menu-button' },
-        title: 'O progresso fica guardado neste browser. Em Definições pode guardar uma cópia ou apagá-lo.',
+      tooltip(h('a', {
+        href: '#/definicoes', class: `${SB.button} bar-row`, dataset: { sidebar: 'menu-button' }, 'aria-label': 'Guardado neste browser: abrir as Definições',
       }, h('div', { class: SB.buttonInner }, icon('hard-drives', SB.buttonIcon),
-        h('span', { class: SB.buttonText }, h('span', { class: SB.buttonTextInner }, 'Guardado neste browser')))))));
+        h('span', { class: SB.buttonText }, h('span', { class: SB.buttonTextInner }, 'Guardado neste browser')))),
+      'O progresso fica neste browser. Em Definições pode guardar uma cópia ou apagá-lo.', { side: 'right' }))));
 
   const tabbar = h('nav', { class: 'tabbar', 'aria-label': 'Navegação principal' },
     NAV.map(([href, ic, text, key]) => h('a', { href, dataset: { nav: key } }, icon(ic), h('span', null, text))));
@@ -193,7 +197,7 @@ async function fillSidebarSubjects(currentId) {
       g.year ? `${yearLabel(g.year)} · ${semesterShort(g.semester)}` : g.label,
       g.subjects.map((s) => {
         const li = menuButton({ href: `#/d/${s.id}`, ic: s.icon, text: s.name, key: `subject:${s.id}`, color: s.color });
-        if (s.count === 0 && !s.local) { li.classList.add('is-draft'); li.firstChild.title = `${s.name} (em preparação)`; }
+        if (s.count === 0 && !s.local) { li.classList.add('is-draft'); li.firstChild.dataset.tip = `${s.name}: em preparação, ainda sem questões`; }
         return li;
       }),
       `side-g${i}`,
