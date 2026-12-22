@@ -1,6 +1,6 @@
 // Arranque, navegação e moldura da aplicação.
 import { h, icon, toast, emptyState, subjectTile, button, applyTextSize, applyTheme } from './ui.js';
-import { K, input as kinput } from './kumo.js';
+import { K, input as kinput, TRIGGER_BAR } from './kumo.js';
 import { applyAccent, paintStyle, BRAND, BRAND_PATTERN } from './color.js';
 import { groupSubjects, yearLabel, semesterShort } from './curriculum.js';
 import * as store from './store.js';
@@ -46,7 +46,6 @@ function setAccent(color) {
 
 /* ---------- moldura: barra lateral do Kumo, recolhível ---------- */
 const SB = K.sidebar;
-const TRIGGER_BAR = 'transition-transform duration-(--sidebar-animation-duration) ease-(--sidebar-easing)';
 
 function menuButton({ href, ic, text, key, color }) {
   const iconEl = icon(ic, SB.buttonIcon);
@@ -163,7 +162,11 @@ function buildShell() {
           group(null, NAV.map(([href, ic, text, key]) => menuButton({ href, ic, text, key }))),
           h('div', { id: 'side-subjects' })))),
     h('div', { class: `${SB.footer} side-foot`, dataset: { sidebar: 'footer' } },
-      icon('hard-drives', SB.buttonIcon), h('span', { class: 'side-label' }, 'Progresso guardado neste browser'))));
+      h('a', {
+        href: '#/definicoes', class: `${SB.button} bar-row`, dataset: { sidebar: 'menu-button' },
+        title: 'O progresso fica guardado neste browser. Em Definições pode guardar uma cópia ou apagá-lo.',
+      }, h('div', { class: SB.buttonInner }, icon('hard-drives', SB.buttonIcon),
+        h('span', { class: SB.buttonText }, h('span', { class: SB.buttonTextInner }, 'Guardado neste browser')))))));
 
   const tabbar = h('nav', { class: 'tabbar', 'aria-label': 'Navegação principal' },
     NAV.map(([href, ic, text, key]) => h('a', { href, dataset: { nav: key } }, icon(ic), h('span', null, text))));

@@ -1,5 +1,5 @@
 import { h, icon, notFound, SHORTCUTS, sheet, confirmDialog, toast, fmtClock, focusIfKeyboard, button, subjectTile } from '../ui.js';
-import { K, badge, empty as kempty, banner as kbanner } from '../kumo.js';
+import { K, TRIGGER_BAR, badge, empty as kempty, banner as kbanner } from '../kumo.js';
 import * as store from '../store.js';
 import { questionsByIds, subjectMeta } from '../data.js';
 import { commit, grade, isAnswered, choiceOrder } from '../engine.js';
@@ -90,20 +90,25 @@ export default async function quiz(ctx) {
      aparece; abre-se numa folha pelo botão do rodapé. */
   const railList = h('ol', { class: 'qr-list', id: 'qrail-list', 'aria-label': 'Questões do teste' });
   const railCount = h('span', { class: 'qr-count' });
-  const railLeft = h('p', { class: 'qr-left' });
-  const railToggle = h('button', { type: 'button', class: 'qrail-toggle', 'aria-controls': 'qrail-list', onclick: () => setRail(document.body.dataset.qrail !== 'expanded') }, icon('sidebar-simple'));
-  const finishBtn = button({ variant: 'secondary', class: 'block qrail-finish', icon: 'flag-checkered', title: 'Terminar teste', onclick: () => finish() }, h('span', { class: 'qrail-label' }, 'Terminar teste'));
+  const footLeft = h('span', { class: 'foot-left' });
+  // Mesmo botão e mesmo ícone da barra lateral, em espelho.
+  const railToggle = h('button', { type: 'button', class: `${K.sidebar.trigger} qrail-toggle`, html: K.sidebar.triggerSvg, 'aria-controls': 'qrail-list', onclick: () => setRail(document.body.dataset.qrail !== 'expanded') });
+  const finishBtn = h('button', { type: 'button', class: `${K.sidebar.button} bar-row qrail-finish`, dataset: { sidebar: 'menu-button' }, title: 'Terminar teste', onclick: () => finish() },
+    h('div', { class: K.sidebar.buttonInner }, icon('flag-checkered', K.sidebar.buttonIcon),
+      h('span', { class: K.sidebar.buttonText }, h('span', { class: K.sidebar.buttonTextInner }, 'Terminar teste'))));
   const rail = h('aside', { class: 'qrail', 'aria-labelledby': 'qrail-title' },
     h('div', { class: 'qrail-head' }, railToggle, h('span', { class: 'qrail-title', id: 'qrail-title' }, 'Questões'), railCount),
     h('div', { class: 'qrail-body' }, railList),
-    h('div', { class: 'qrail-foot' }, railLeft,
-      matchMedia('(any-pointer: fine)').matches ? h('p', { class: 'qr-hint keys' }, icon('keyboard'), h('span', null, 'Prima ', h('kbd', { class: 'kbd' }, '?'), ' para ver os atalhos.')) : null,
-      finishBtn));
+    h('div', { class: 'qrail-foot' }, finishBtn));
+  // No rodapé do teste, entre «Anterior» e «Seguinte» (só com a lista à direita).
+  const footInfo = h('p', { class: 'foot-info' }, footLeft,
+    matchMedia('(any-pointer: fine)').matches ? h('span', { class: 'foot-keys' }, 'Prima ', h('kbd', { class: 'kbd' }, '?'), ' para ver os atalhos') : null);
   function setRail(open, persist = true) {
     document.body.dataset.qrail = open ? 'expanded' : 'collapsed';
     railToggle.setAttribute('aria-expanded', String(open));
     railToggle.setAttribute('aria-label', open ? 'Recolher a lista de questões' : 'Expandir a lista de questões');
     railToggle.title = `${open ? 'Recolher' : 'Expandir'} (M)`;
+    railToggle.querySelector('path:last-child')?.setAttribute('class', `${TRIGGER_BAR} ${open ? 'translate-x-px' : 'translate-x-[10.5px]'}`);
     if (persist) store.setSetting('qrail', open ? 'expanded' : 'collapsed');
   }
   document.body.classList.add('has-qrail');
@@ -126,7 +131,7 @@ export default async function quiz(ctx) {
     missing.length ? kbanner({ variant: 'alert', icon: 'info', class: 'quiz-note' }, `${missing.length === 1 ? 'Uma questão foi removida' : `${missing.length} questões foram removidas`} do banco desde que este teste começou.`) : null,
     h('div', { class: 'runner-body' }, qBox),
     rail,
-    h('div', { class: 'runner-foot' }, h('div', { class: 'runner-foot-in' }, prevBtn, gridBtn, mainBtn))].filter(Boolean));
+    h('div', { class: 'runner-foot' }, h('div', { class: 'runner-foot-in' }, prevBtn, gridBtn, footInfo, mainBtn))].filter(Boolean));
 
   const current = () => map.get(s.ids[s.cur]);
   const setProgress = (n) => {
@@ -200,7 +205,7 @@ export default async function quiz(ctx) {
     const done = s.ids.filter(answeredAt).length;
     railCount.textContent = `${done} / ${s.ids.length}`;
     const left = s.ids.length - done;
-    railLeft.textContent = left ? `${left === 1 ? 'Falta 1 questão' : `Faltam ${left} questões`} por responder.` : 'Todas respondidas.';
+    footLeft.textContent = left ? `${left === 1 ? 'Falta 1 questão' : `Faltam ${left} questões`} por responder` : 'Todas respondidas';
     // a questão atual fica sempre à vista na lista, sem mexer na página
     if (railCur === s.cur) return;
     railCur = s.cur;

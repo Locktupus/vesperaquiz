@@ -423,8 +423,17 @@ cor fixa a `app.css`, acrescentar também a do modo escuro.
   abrem e fecham no rótulo (`settings.sideGroups`, por grupo); sem escolha,
   abre-se o que tem questões e fecha-se o que só tem disciplinas em
   preparação. A disciplina aberta nunca fica escondida num grupo fechado, e
-  com a barra recolhida aparecem todos os ícones. O rodapé tem espaço por
-  baixo. No telemóvel há a barra de separadores em baixo.
+  com a barra recolhida aparecem todos os ícones. O rodapé é uma só linha
+  como os itens, «Guardado neste browser», que abre as Definições. No
+  telemóvel há a barra de separadores em baixo.
+- **As duas barras são o mesmo material**: a lateral (esquerda) e a lista
+  de questões (direita) partilham as larguras (`--sidebar-width`,
+  `--sidebar-width-icon`, em `:root`), o fundo e as linhas (`--bar-bg`,
+  `--bar-line`, `--bar-sep`, com valores do modo escuro), o botão de abrir
+  e fechar do Kumo (em espelho), a altura e o realce dos itens e o item
+  atual (branco com anel). Os rodapés das duas e o rodapé do teste têm a
+  mesma altura (`--bar-foot`), para as três linhas de baixo ficarem
+  alinhadas. Ao mudar uma, mudar a outra.
 - **Hierarquia da cor**, sempre a mesma:
   1. *Identidade*: gradiente completo com o seu padrão. Só nas capas
      (`pageHeader({ cover })`, início e página da disciplina) e nos azulejos de
@@ -509,17 +518,18 @@ cor fixa a `app.css`, acrescentar também a do modo escuro.
   a resposta certa, os porquês, a explicação, o raciocínio e a fonte. Antes
   de responder nunca leva a resposta.
 - **Lista de questões** (`qrail` em `quiz.js`): em ecrãs com 1100 px ou mais,
-  painel encostado à direita, de cima a baixo, como a barra lateral à
-  esquerda mas neutro (sem azul da marca, porque está dentro da cor da
-  disciplina). Recolhe-se até ficar só com os números (tecla M ou botão no
+  painel encostado à direita, de cima a baixo, igual à barra lateral à
+  esquerda (ver acima). Recolhe-se até ficar só com os números (tecla M ou botão no
   topo; fica em `settings.qrail`, recolhido por defeito); o conteúdo e o
   rodapé do teste afastam-se dele (`--qside`). Expandido, cada linha tem
   número, início do enunciado (duas linhas), bandeira se assinalada,
   estrela se marcada e marca de estado (certa, errada, parcial, respondida,
   por responder), nunca só por cor; recolhido, o número com as marcas nos
-  cantos. O número e o círculo à volta ficam sempre neutros: só a marca diz
-  se está certa ou errada. A atual vai com o número no gradiente. Em baixo, quantas faltam,
-  a dica dos atalhos (só com teclado) e «Terminar teste». Em ecrãs mais estreitos a mesma lista
+  cantos. O número e o círculo à volta ficam sempre na cor da barra: só a
+  marca diz se está certa ou errada. A atual vai com o número no gradiente.
+  Em baixo, só «Terminar teste»; quantas faltam e a dica dos atalhos (só
+  com teclado) ficam ao centro do rodapé do teste (`foot-info`), entre
+  «Anterior» e «Seguinte». Em ecrãs mais estreitos a mesma lista
   abre numa folha pelo botão do rodapé, do mesmo tamanho que «Anterior».
 - **Questão** (`renderQuestion`): quatro partes, `q-top` (enunciado),
   `q-ctx` (imagem, caso, valores), `q-ans` (respostas) e `q-fb` (correção).

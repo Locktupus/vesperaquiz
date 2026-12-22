@@ -6,6 +6,8 @@ import { KUMO as K } from './kumo-classes.js';
 import { h, icon } from './ui.js';
 
 export { K };
+// Barra do ícone de abrir e fechar a barra lateral (desliza com o estado).
+export const TRIGGER_BAR = 'transition-transform duration-(--sidebar-animation-duration) ease-(--sidebar-easing)';
 const cx = (...a) => a.filter(Boolean).join(' ');
 
 /* ---------- Button ---------- */
