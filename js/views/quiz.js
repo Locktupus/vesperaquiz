@@ -352,6 +352,39 @@ export default async function quiz(ctx) {
     window.scrollTo({ top: 0 });
   }
 
+  /* Repor a questão (tecla R): como se ainda não lhe tivesse tocado neste
+     teste. Apaga a resposta, a correção, os riscos, os realces, a bandeira e o
+     tempo; se a resposta já tinha contado (treino), tira essa tentativa das
+     estatísticas. A estrela fica: é das «Questões marcadas», não do teste.
+     O aviso traz «Desfazer». */
+  function resetQuestion() {
+    const id = current().q.id;
+    const before = {
+      answer: s.answers[id], result: s.results[id], strike: s.strike[id], hl: s.hl[id],
+      time: s.times[id], flagged: s.flags.includes(id),
+    };
+    if (before.answer == null && !before.result && !before.strike && !before.hl && !before.flagged) {
+      toast('Esta questão já está como nova.'); return;
+    }
+    const counted = immediate && before.result && !before.result.detail?.unanswered;
+    const attempt = counted ? store.removeLastAttempt(id) : null;
+    delete s.answers[id]; delete s.results[id]; delete s.strike[id]; delete s.hl[id]; delete s.times[id];
+    s.flags = s.flags.filter((x) => x !== id);
+    save(); smoothRedraw(() => draw({ keepFocus: true }), 'just-changed');
+    toast('Questão reposta.', {
+      action: 'Desfazer',
+      onAction: () => {
+        if (s.finished || discarded) return;
+        const put = (o, v) => { if (v == null) delete o[id]; else o[id] = v; };
+        put(s.answers, before.answer); put(s.results, before.result); put(s.strike, before.strike);
+        put(s.hl, before.hl); put(s.times, before.time);
+        if (before.flagged && !s.flags.includes(id)) s.flags = [...s.flags, id];
+        store.restoreAttempt(attempt);
+        save(); smoothRedraw(() => draw({ keepFocus: true }), 'just-changed');
+      },
+    });
+  }
+
   function toggleFlag() {
     const id = current().q.id;
     const on = !s.flags.includes(id);
@@ -473,6 +506,7 @@ export default async function quiz(ctx) {
     } else if (key === 'h' && detachHl.highlight()) { e.preventDefault(); }
     else if (key === 's') { toggleStar(); e.preventDefault(); }
     else if (key === 'f') { toggleFlag(); e.preventDefault(); }
+    else if (key === 'r' && !e.metaKey && !e.ctrlKey) { resetQuestion(); e.preventDefault(); }
     else if (key === 'm') { if (railShown()) setRail(document.body.dataset.qrail !== 'expanded'); else openNav(); e.preventDefault(); }
     else if (e.key === '?') {
       sheet({ title: 'Atalhos de teclado', grouped: true, body: list(SHORTCUTS.map(([k, d]) => listRow({ title: d, trail: h('kbd', { class: 'kbd' }, k) })), 'in-dialog') });

@@ -870,6 +870,9 @@ dialog.kdialog::backdrop { background: oklch(96% 0 0 / 0.8); }
   transition: opacity 0.2s, transform 0.2s ease-out;
 }
 .toast:empty { display: none; }
+.toast.has-action { display: flex; align-items: center; gap: var(--s3); }
+.toast.has-action.show { pointer-events: auto; }
+.toast .toast-action { flex: none; margin: -0.25rem -0.5rem -0.25rem 0; font-weight: 600; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 @media (min-width: 1000px) { .toast { left: auto; right: var(--s6); bottom: var(--s6); transform: translateY(0.75rem); } .toast.show { transform: none; } }
 .focus-mode .toast { bottom: calc(env(safe-area-inset-bottom) + 5.5rem); }

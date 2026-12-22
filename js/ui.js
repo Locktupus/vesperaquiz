@@ -90,14 +90,16 @@ export function fmtDate(ts) {
 
 /* ---------- aviso (Toast do Kumo) ---------- */
 let toastTimer;
-export function toast(msg) {
+/** Aviso curto em baixo. Com `action`, leva um botão (por exemplo «Desfazer») e fica mais tempo. */
+export function toast(msg, { action, onAction } = {}) {
   const t = document.getElementById('toast');
   if (!t) return;
-  t.className = `${K.toast.root} toast`;
+  t.className = `${K.toast.root} toast${action ? ' has-action' : ''}`;
   t.replaceChildren(h('p', { class: K.toast.title }, msg));
+  if (action) t.append(button({ variant: 'ghost', size: 'sm', class: 'toast-action', onclick: () => { t.classList.remove('show'); onAction?.(); } }, action));
   t.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+  toastTimer = setTimeout(() => t.classList.remove('show'), action ? 6000 : 3200);
 }
 
 /* ---------- diálogos (Dialog do Kumo sobre <dialog> nativo) ---------- */
@@ -296,6 +298,7 @@ export const SHORTCUTS = [
   ['S', 'Marcar a questão (fica em «Questões marcadas»)'],
   ['F', 'Assinalar a questão só neste teste'],
   ['H', 'Realçar o texto selecionado'],
+  ['R', 'Repor a questão: apaga a resposta, os riscos e os realces'],
   ['M', 'Abrir ou recolher a lista de questões'],
   ['?', 'Mostrar estes atalhos'],
   ['Ctrl B', 'Recolher ou expandir a barra lateral'],

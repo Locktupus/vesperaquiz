@@ -33,6 +33,25 @@ export function addAttempt(qid, score, when = Date.now()) {
   write(K.attempts, list); invalidate();
 }
 export function allAttempts() { return attempts(); }
+/** Tira a tentativa mais recente de uma questão (repor a questão num teste) e devolve-a, para a poder voltar a pôr. */
+export function removeLastAttempt(qid) {
+  const list = attempts();
+  for (let i = list.length - 1; i >= 0; i--) {
+    if (list[i][0] !== qid) continue;
+    const [gone] = list.splice(i, 1);
+    write(K.attempts, list); invalidate();
+    return gone;
+  }
+  return null;
+}
+/** Volta a pôr uma tentativa tirada por `removeLastAttempt` (Desfazer). */
+export function restoreAttempt(entry) {
+  if (!entry) return;
+  const list = attempts();
+  list.push(entry);
+  list.sort((a, b) => a[1] - b[1]);
+  write(K.attempts, list); invalidate();
+}
 /** Corrige a pontuação da tentativa mais recente (ex.: "a minha resposta também está certa"). */
 export function amendLastAttempt(qid, score) {
   const list = attempts();

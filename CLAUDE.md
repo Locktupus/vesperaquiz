@@ -547,6 +547,11 @@ cor fixa a `app.css`, acrescentar também a do modo escuro.
   que fecha uma seleção não apaga). As zonas têm `data-hl` com uma chave
   estável e os realces guardam-se como intervalos de caracteres, por isso
   sobrevivem a cada novo desenho.
+- **Repor a questão** (tecla R, `resetQuestion` em `quiz.js`): deixa a
+  questão como se ainda não lhe tivesse tocado neste teste: apaga a resposta,
+  a correção, os riscos, os realces, a bandeira e o tempo; se a resposta já
+  tinha contado (treino), tira essa tentativa (`store.removeLastAttempt`).
+  A estrela fica. O aviso traz «Desfazer» (`toast(msg, { action, onAction })`).
 - Sessão de teste: além das respostas, guarda `flags` (assinaladas),
   `strike` (opções riscadas) e `hl` (realces), só desse teste. O resultado
   mostra as assinaladas (filtro «Assinaladas») e os realces.
