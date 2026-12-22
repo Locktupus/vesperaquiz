@@ -496,12 +496,18 @@ cor fixa a `app.css`, acrescentar também a do modo escuro.
 - Letra: a do sistema (a do Kumo). Tamanhos do Kumo passados a `rem` em
   `app.css`; no computador o tamanho base acompanha o ecrã. Não usar px fixos
   em layout.
-- Teste: um só cartão de cabeçalho. No topo, «Sair» e as ações, botões
-  secundários do Kumo separados (`.qtool`; no telemóvel só ícone, 44 px):
-  «Marcar» (estrela dourada; marcada fica com fundo amarelo; guarda-se em
-  «Questões marcadas»), «Assinalar» (bandeira laranja; só neste teste, para
-  voltar a ela e rever no resultado, tecla F) e «Descartar» (ícone vermelho,
-  sempre com confirmação). No
+- Teste: um só cartão de cabeçalho. No topo, «Sair» e a barra de ações
+  (`.tools`), como numa aplicação profissional: as ações da **questão** num
+  grupo segmentado (`.tool-group`, uma superfície branca com divisória e
+  anel leve na cor do sítio), «Marcar» (estrela; guarda-se em «Questões
+  marcadas», tecla S) e «Assinalar» (bandeira; só neste teste, para voltar
+  a ela e rever no resultado, tecla F). Os ícones são neutros e só ganham
+  cor quando ligados (estrela cheia dourada, bandeira cheia laranja, fundo
+  leve); o rótulo passa a «Marcada»/«Assinalada» sem mudar a largura
+  (`toolLabel`). Depois de uma divisória, as ações do **teste**, só ícone e
+  sem moldura (`.qicon`, Kumo `ghost`, com `title` e `aria-label`):
+  «Partilhar» e «Descartar» (o caixote só fica vermelho ao passar o rato;
+  sempre com confirmação). No telemóvel tudo só ícone, 44 px. No
   corpo: azulejo da disciplina e o **relógio**: com tempo limite, contagem
   decrescente num arco SVG de 6/7 de círculo, aberto em baixo, que se esvazia
   da direita para a esquerda (vermelho nos últimos 10 % ou 5 min; com horas,

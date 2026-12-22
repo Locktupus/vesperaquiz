@@ -11,6 +11,14 @@ import { shareSheet } from '../share.js';
 // Arco do relógio: 6/7 do círculo, com a abertura centrada em baixo.
 const ARC_R = 43, ARC_C = 700, ARC_LEN = 600, ARC_START = 90 + 360 / 14;
 
+// Rótulo que muda com o estado («Marcar» / «Marcada») sem mudar a largura do
+// botão: as duas palavras ocupam a mesma célula e só uma se vê.
+function toolLabel(on, off, onText) {
+  return h('span', { class: 'tool-label swap' },
+    h('span', { 'aria-hidden': String(!on), class: on ? '' : 'off' }, onText),
+    h('span', { 'aria-hidden': String(on), class: on ? 'off' : '' }, off));
+}
+
 export default async function quiz(ctx) {
   const [sid] = ctx.params;
   const s = store.getSession(sid);
@@ -79,8 +87,8 @@ export default async function quiz(ctx) {
   s.hl = s.hl || {};
   const starBtn = button({ variant: 'secondary', class: 'qtool star', 'aria-pressed': 'false', title: 'Marcar para rever em «Questões marcadas» (S)', onclick: () => toggleStar() }, icon('star'), h('span', { class: 'tool-label' }, 'Marcar'));
   const flagBtn = button({ variant: 'secondary', class: 'qtool flag', 'aria-pressed': 'false', title: 'Assinalar só neste teste, para voltar a ela (F)', onclick: () => toggleFlag() }, icon('flag'), h('span', { class: 'tool-label' }, 'Assinalar'));
-  const shareBtn = button({ variant: 'secondary', class: 'qtool share', title: 'Partilhar este teste para outra pessoa o fazer também', 'aria-label': 'Partilhar este teste', 'aria-haspopup': 'dialog', onclick: () => shareSheet({ subject: s.subject, title: s.title, ids: s.ids, seed: s.seed, mode: immediate ? 'treino' : 'exame', timer: s.config.timer || 0, pos: s.cur }) }, icon('share-network'), h('span', { class: 'tool-label' }, 'Partilhar'));
-  const discardBtn = button({ variant: 'secondary', class: 'qtool discard', title: 'Descartar este teste', onclick: () => discard() }, icon('trash'), h('span', { class: 'tool-label' }, 'Descartar'));
+  const shareBtn = button({ variant: 'ghost', square: true, class: 'qicon share', title: 'Partilhar este teste', 'aria-label': 'Partilhar este teste', 'aria-haspopup': 'dialog', onclick: () => shareSheet({ subject: s.subject, title: s.title, ids: s.ids, seed: s.seed, mode: immediate ? 'treino' : 'exame', timer: s.config.timer || 0, pos: s.cur }) }, icon('share-network'));
+  const discardBtn = button({ variant: 'ghost', square: true, class: 'qicon discard', title: 'Descartar este teste', 'aria-label': 'Descartar este teste', onclick: () => discard() }, icon('trash'));
   const prevBtn = button({ variant: 'secondary', size: 'lg', icon: 'caret-left', class: 'prev', 'aria-label': 'Questão anterior', onclick: () => go(s.cur - 1) }, h('span', { class: 'prev-label' }, 'Anterior'));
   let mainBtn = button({ variant: 'primary', size: 'lg', class: 'next' });
   const gridBtn = button({ variant: 'secondary', size: 'lg', icon: 'list-numbers', class: 'nav-btn', 'aria-label': 'Lista de questões', 'aria-haspopup': 'dialog', onclick: () => openNav() }, h('span', { class: 'prev-label' }, 'Questões'));
@@ -122,7 +130,9 @@ export default async function quiz(ctx) {
     h('section', { class: `${K.layerCard.root} quiz-head`, 'aria-labelledby': 'quiz-title' },
       h('div', { class: `${K.layerCard.secondary} kcard-head runner-nav` },
         button({ variant: 'ghost', size: 'sm', icon: 'caret-left', href: exitHref, class: 'backlink', onclick: () => { save(); toast('Progresso guardado. Pode continuar mais tarde.'); } }, 'Sair', h('span', { class: 'sr-only' }, ' do teste (o progresso fica guardado)')),
-        h('div', { class: 'tools', role: 'toolbar', 'aria-label': 'Ações do teste' }, starBtn, flagBtn, shareBtn, discardBtn)),
+        h('div', { class: 'tools', role: 'toolbar', 'aria-label': 'Ações do teste' },
+          // a questão (marcar, assinalar) num grupo; o teste (partilhar, descartar) à parte, só ícones
+          h('div', { class: 'tool-group' }, starBtn, flagBtn), h('span', { class: 'tool-sep', 'aria-hidden': 'true' }), shareBtn, discardBtn)),
       h('div', { class: `${K.layerCard.primary} quiz-head-in` },
         headTile,
         h('div', { class: 'quiz-head-text' }, h('div', { id: 'quiz-title' }, headTitle), headSub, h('div', { class: 'quiz-chips' }, chips)),
@@ -230,11 +240,11 @@ export default async function quiz(ctx) {
     headSub.textContent = s.subject ? s.title : `${s.title}, várias disciplinas`;
     const starred = store.isStarred(q.id);
     starBtn.setAttribute('aria-pressed', String(starred));
-    starBtn.replaceChildren(icon(starred ? 'star-fill' : 'star'), h('span', { class: 'tool-label' }, starred ? 'Marcada' : 'Marcar'));
+    starBtn.replaceChildren(icon(starred ? 'star-fill' : 'star'), toolLabel(starred, 'Marcar', 'Marcada'));
     starBtn.setAttribute('aria-label', 'Marcar esta questão para rever');
     const flagged = s.flags.includes(q.id);
     flagBtn.setAttribute('aria-pressed', String(flagged));
-    flagBtn.replaceChildren(icon(flagged ? 'flag-fill' : 'flag'), h('span', { class: 'tool-label' }, flagged ? 'Assinalada' : 'Assinalar'));
+    flagBtn.replaceChildren(icon(flagged ? 'flag-fill' : 'flag'), toolLabel(flagged, 'Assinalar', 'Assinalada'));
     flagBtn.setAttribute('aria-label', 'Assinalar esta questão neste teste');
     prevBtn.disabled = s.cur === 0;
 

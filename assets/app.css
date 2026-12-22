@@ -1023,15 +1023,35 @@ details.term:not(.is-empty):not([open]) > summary > .icon:first-of-type { color:
 
 
 /* ---------- teste: ações do cabeçalho ---------- */
-.runner-nav .tools { display: flex; align-items: center; gap: var(--s2); }
-.kbtn.qtool { min-height: 2.25rem; padding-left: 0.75rem; padding-right: 0.85rem; gap: 0.45rem; font-size: var(--text-sm); }
-.kbtn.qtool .icon { width: 1.05rem; height: 1.05rem; }
-.kbtn.qtool.star .icon { color: var(--accent); }
-.kbtn.qtool.star[aria-pressed="true"] { background: var(--accent-soft) !important; color: var(--accent-ink) !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent); }
-.kbtn.qtool.star[aria-pressed="true"] .icon { color: var(--star); }
-.kbtn.qtool.discard .icon { color: var(--bad); }
-.kbtn.qtool.discard:hover { background: var(--bad-soft) !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bad) 40%, transparent); }
-@media (max-width: 640px) { .kbtn.qtool { width: 2.75rem; min-height: 2.75rem; padding: 0; justify-content: center; } }
+.runner-nav .tools { display: flex; align-items: center; gap: 0.25rem; }
+/* Barra do teste. A questão (marcar, assinalar) é um grupo segmentado: uma
+   só superfície com divisória, ícones neutros que só ganham cor quando
+   ligados. O teste (partilhar, descartar) são ícones sem moldura, à parte. */
+.runner-nav { --tool-ring: color-mix(in srgb, var(--accent) 14%, oklch(0% 0 0 / 0.1)); }
+.tool-group { display: inline-flex; border-radius: 0.5rem; background: var(--color-kumo-base); box-shadow: 0 0 0 1px var(--tool-ring), 0 1px 2px oklch(0% 0 0 / 0.05); overflow: hidden; margin-right: 0.25rem; }
+.tool-group .kbtn { min-height: 2.25rem; padding: 0 0.85rem 0 0.7rem; gap: 0.45rem; font-size: var(--text-sm); border-radius: 0 !important; box-shadow: none !important; background: transparent !important; color: var(--text-color-kumo-default) !important; transition: background-color 0.12s ease; }
+.tool-group .kbtn + .kbtn { border-left: 1px solid var(--tool-ring); }
+.tool-group .kbtn:hover { background: oklch(0% 0 0 / 0.035) !important; }
+.tool-group .kbtn .icon { width: 1.05rem; height: 1.05rem; color: var(--text-color-kumo-subtle); }
+.tool-group .kbtn.star[aria-pressed="true"] { background: #FFF6DA !important; }
+.tool-group .kbtn.star[aria-pressed="true"] .icon { color: #D99100; }
+.tool-group .kbtn.flag[aria-pressed="true"] { background: #FFF0E8 !important; }
+.tool-group .kbtn.flag[aria-pressed="true"] .icon { color: #D9480F; }
+.tool-group .kbtn:focus-visible { outline: 2px solid var(--color-kumo-brand); outline-offset: -2px; }
+.tool-label.swap { display: inline-grid; }
+.tool-label.swap > span { grid-area: 1 / 1; text-align: left; }
+.tool-label.swap > .off { visibility: hidden; }
+.tool-sep { width: 1px; height: 1.25rem; background: var(--tool-ring); margin: 0 0.25rem; }
+.kbtn.qicon { width: 2.25rem; height: 2.25rem; color: var(--text-color-kumo-subtle) !important; transition: background-color 0.12s ease, color 0.12s ease; }
+.kbtn.qicon .icon { width: 1.15rem; height: 1.15rem; color: inherit; }
+.kbtn.qicon.discard { color: var(--text-color-kumo-subtle) !important; }
+.kbtn.qicon:hover { background: oklch(0% 0 0 / 0.05) !important; color: var(--text-color-kumo-strong) !important; }
+.kbtn.qicon.discard:hover { background: var(--bad-soft) !important; color: var(--bad-ink) !important; }
+@media (max-width: 640px) {
+  .tool-group .kbtn { width: 2.75rem; height: 2.75rem; min-height: 2.75rem; padding: 0; justify-content: center; }
+  .kbtn.qicon { width: 2.75rem; height: 2.75rem; }
+  .tool-sep { margin: 0 0.125rem; }
+}
 
 /* ---------- teste: relógio ---------- */
 .countdown { position: relative; width: 5rem; height: 5rem; flex: none; display: grid; place-items: center; }
@@ -1173,13 +1193,6 @@ details.term:not(.is-empty):not([open]) > summary > .icon:first-of-type { color:
 @media (max-width: 640px) { .runner-foot-in .prev, .runner-foot-in .nav-btn { min-width: 0; width: 3.5rem; padding-left: 0; padding-right: 0; } }
 
 /* ---------- teste: ações ---------- */
-.kbtn.qtool.star .icon { color: var(--star); }
-.kbtn.qtool.star:hover { background: #FFF8E1 !important; box-shadow: inset 0 0 0 1px #F3D27A; }
-.kbtn.qtool.star[aria-pressed="true"] { background: #FFF1BF !important; box-shadow: inset 0 0 0 1px #E9B949, 0 1px 2px oklch(60% 0.12 85 / 0.25); }
-.kbtn.qtool.star[aria-pressed="true"] .icon { color: #D99100; }
-.kbtn.qtool.flag .icon { color: #D9480F; }
-.kbtn.qtool.flag:hover { background: #FFF3EC !important; box-shadow: inset 0 0 0 1px #F7B58F; }
-.kbtn.qtool.flag[aria-pressed="true"] { background: #FFE8DC !important; box-shadow: inset 0 0 0 1px #F08C5A; }
 
 /* ---------- teste: menos cor onde não acrescenta ---------- */
 .focus-mode .q-topline { background: var(--color-kumo-elevated); }
@@ -1366,12 +1379,15 @@ html[data-mode="dark"] .hl-bar .kbtn + .kbtn .icon:first-child { color: var(--te
 html[data-mode="dark"] mark.hl .md, html[data-mode="dark"] mark.hl * { color: #16181C; }
 
 /* teste: ferramentas e lista de questões */
-html[data-mode="dark"] .kbtn.qtool.star:hover { background: #2A2414 !important; box-shadow: inset 0 0 0 1px #6B5420; }
-html[data-mode="dark"] .kbtn.qtool.star[aria-pressed="true"] { background: #3A2F10 !important; box-shadow: inset 0 0 0 1px #8A6A1E; }
-html[data-mode="dark"] .kbtn.qtool.star[aria-pressed="true"] .icon { color: #F2B42C; }
-html[data-mode="dark"] .kbtn.qtool.flag .icon, html[data-mode="dark"] .qr-flag, html[data-mode="dark"] .state.flagged .icon { color: #FF8A57; }
-html[data-mode="dark"] .kbtn.qtool.flag:hover { background: #2E1C14 !important; box-shadow: inset 0 0 0 1px #7A3F22; }
-html[data-mode="dark"] .kbtn.qtool.flag[aria-pressed="true"] { background: #3A2014 !important; box-shadow: inset 0 0 0 1px #A85A33; }
+html[data-mode="dark"] .runner-nav { --tool-ring: oklch(100% 0 0 / 0.1); }
+html[data-mode="dark"] .tool-group { box-shadow: 0 0 0 1px var(--tool-ring), 0 1px 2px oklch(0% 0 0 / 0.3); }
+html[data-mode="dark"] .tool-group .kbtn:hover, html[data-mode="dark"] .kbtn.qicon:hover { background: oklch(100% 0 0 / 0.06) !important; }
+html[data-mode="dark"] .kbtn.qicon.discard:hover { background: oklch(63% 0.2 25 / 0.15) !important; }
+html[data-mode="dark"] .tool-group .kbtn.star[aria-pressed="true"] { background: #3A2F10 !important; }
+html[data-mode="dark"] .tool-group .kbtn.star[aria-pressed="true"] .icon { color: #F2B42C; }
+html[data-mode="dark"] .tool-group .kbtn.flag[aria-pressed="true"] { background: #3A2014 !important; }
+html[data-mode="dark"] .tool-group .kbtn.flag[aria-pressed="true"] .icon { color: #FF8A57; }
+html[data-mode="dark"] .qr-flag, html[data-mode="dark"] .state.flagged .icon { color: #FF8A57; }
 @media (min-width: 1100px) {
   html[data-mode="dark"] .qrail { box-shadow: 1px 0 0 oklch(100% 0 0 / 0.03) inset, -6px 0 24px -12px var(--bar-glow); }
 }
