@@ -160,3 +160,53 @@ export function empty({ icon: ic = 'info', title, text, action, heading = 'h2' }
 
 /* ---------- Text ---------- */
 export const text = (variant) => K.text[variant] || K.text.body;
+
+/* Tooltip do Kumo (Base UI) em DOM simples: as mesmas classes do popup e a
+   mesma seta. Aparece ao passar o rato (depois de um instante; logo a seguir
+   se outro acabou de fechar) e com o foco pelo teclado; nunca ao toque.
+   O texto pode mudar com o estado: `text` pode ser uma função. */
+const TIP_POPUP = 'flex origin-[var(--transform-origin)] flex-col rounded-md bg-kumo-base px-2.5 py-1.5 text-sm text-kumo-default shadow-md outline outline-kumo-line transition-[transform,scale,opacity] duration-150 data-[starting-style]:scale-90 data-[starting-style]:opacity-0 data-[ending-style]:scale-90 data-[ending-style]:opacity-0 data-[instant]:duration-0 kumo-tooltip-popup';
+const TIP_ARROW = '<svg width="20" height="10" viewBox="0 0 20 10" fill="none"><path d="M9.66437 2.60207L4.80758 6.97318C4.07308 7.63423 3.11989 8 2.13172 8H0V10H20V8H18.5349C17.5468 8 16.5936 7.63423 15.8591 6.97318L11.0023 2.60207C10.622 2.2598 10.0447 2.25979 9.66437 2.60207Z" class="fill-kumo-base"/><path d="M8.99542 1.85876C9.75604 1.17425 10.9106 1.17422 11.6713 1.85878L16.5281 6.22989C17.0789 6.72568 17.7938 7.00001 18.5349 7.00001L15.89 7L11.0023 2.60207C10.622 2.2598 10.0447 2.2598 9.66436 2.60207L4.77734 7L2.13171 7.00001C2.87284 7.00001 3.58774 6.72568 4.13861 6.22989L8.99542 1.85876Z" class="fill-kumo-arrow-edge"/><path d="M10.3333 3.34539L5.47654 7.71648C4.55842 8.54279 3.36693 9 2.13172 9H0V8H2.13172C3.11989 8 4.07308 7.63423 4.80758 6.97318L9.66437 2.60207C10.0447 2.25979 10.622 2.2598 11.0023 2.60207L15.8591 6.97318C16.5936 7.63423 17.5468 8 18.5349 8H20V9H18.5349C17.2998 9 16.1083 8.54278 15.1901 7.71648L10.3333 3.34539Z" class="fill-kumo-arrow-stroke"/></svg>';
+let tipOpen = null, tipClosedAt = 0;
+export function tooltip(trigger, text, { key } = {}) {
+  let timer = 0;
+  const show = (instant) => {
+    clearTimeout(timer);
+    if (tipOpen) tipOpen.hide(true);
+    const label = typeof text === 'function' ? text() : text;
+    const pop = h('div', { class: TIP_POPUP, role: 'tooltip', dataset: { side: 'bottom' } },
+      h('span', { class: 'tip-text' }, label, key ? h('kbd', { class: 'kbd' }, key) : null));
+    const arrow = h('span', { class: 'tip-arrow', html: TIP_ARROW });
+    const wrap = h('div', { class: 'kumo-tip' }, pop);
+    pop.append(arrow);
+    document.body.append(wrap);
+    const r = trigger.getBoundingClientRect(), w = wrap.offsetWidth;
+    const left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2));
+    wrap.style.left = `${left}px`; wrap.style.top = `${r.bottom + 10}px`;
+    arrow.style.left = `${r.left + r.width / 2 - left - 10}px`;
+    pop.style.setProperty('--transform-origin', `${r.left + r.width / 2 - left}px 0`);
+    if (instant) pop.dataset.instant = '';
+    else { pop.dataset.startingStyle = ''; requestAnimationFrame(() => requestAnimationFrame(() => delete pop.dataset.startingStyle)); }
+    const me = { trigger, hide: (now) => {
+      if (tipOpen === me) { tipOpen = null; tipClosedAt = performance.now(); }
+      if (now) { wrap.remove(); return; }
+      pop.dataset.endingStyle = ''; setTimeout(() => wrap.remove(), 160);
+    } };
+    tipOpen = me;
+  };
+  const hide = () => { clearTimeout(timer); if (tipOpen?.trigger === trigger) tipOpen.hide(); };
+  trigger.addEventListener('pointerenter', (e) => {
+    if (e.pointerType === 'touch') return;
+    const warm = performance.now() - tipClosedAt < 400;
+    timer = setTimeout(() => show(warm), warm ? 0 : 450);
+  });
+  trigger.addEventListener('pointerleave', hide);
+  trigger.addEventListener('pointerdown', hide);
+  trigger.addEventListener('focus', () => { if (trigger.matches(':focus-visible')) show(); });
+  trigger.addEventListener('blur', hide);
+  trigger.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+  return trigger;
+}
+// Um tooltip aberto fecha quando a página muda por baixo dele.
+addEventListener('hashchange', () => tipOpen?.hide(true));
+addEventListener('scroll', () => tipOpen?.hide(true), { passive: true, capture: true });

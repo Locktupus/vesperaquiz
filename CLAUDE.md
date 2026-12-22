@@ -497,17 +497,18 @@ cor fixa a `app.css`, acrescentar também a do modo escuro.
   `app.css`; no computador o tamanho base acompanha o ecrã. Não usar px fixos
   em layout.
 - Teste: um só cartão de cabeçalho. No topo, «Sair» e a barra de ações
-  (`.tools`), como numa aplicação profissional: as ações da **questão** num
-  grupo segmentado (`.tool-group`, uma superfície branca com divisória e
-  anel leve na cor do sítio), «Marcar» (estrela; guarda-se em «Questões
-  marcadas», tecla S) e «Assinalar» (bandeira; só neste teste, para voltar
-  a ela e rever no resultado, tecla F). Os ícones são neutros e só ganham
-  cor quando ligados (estrela cheia dourada, bandeira cheia laranja, fundo
-  leve); o rótulo passa a «Marcada»/«Assinalada» sem mudar a largura
-  (`toolLabel`). Depois de uma divisória, as ações do **teste**, só ícone e
-  sem moldura (`.qicon`, Kumo `ghost`, com `title` e `aria-label`):
-  «Partilhar» e «Descartar» (o caixote só fica vermelho ao passar o rato;
-  sempre com confirmação). No telemóvel tudo só ícone, 44 px. No
+  (`.tools`): quatro botões só com ícone (Kumo `ghost`, `.qicon`), como no
+  Kumo. Primeiro os da **questão**: «Marcar» (estrela; guarda-se em
+  «Questões marcadas», tecla S) e «Assinalar» (bandeira; só neste teste,
+  para voltar a ela e rever no resultado, tecla F); depois de uma divisória,
+  os do **teste**: «Partilhar» e «Descartar» (sempre com confirmação; o
+  caixote só fica vermelho ao passar o rato). Os ícones são neutros;
+  ligados, a estrela e a bandeira ficam cheias e com cor (dourada,
+  laranja). O nome de cada um aparece num **tooltip do Kumo** (`tooltip` em
+  `kumo.js`: as classes e a seta do Tooltip do Kumo, ao passar o rato
+  depois de um instante ou com o foco pelo teclado, nunca ao toque), com a
+  tecla de atalho e o texto do estado («Marcar para rever» / «Desmarcar a
+  questão»). Nada de `title` nativo nestes botões. No telemóvel, 44 px. No
   corpo: azulejo da disciplina e o **relógio**: com tempo limite, contagem
   decrescente num arco SVG de 6/7 de círculo, aberto em baixo, que se esvazia
   da direita para a esquerda (vermelho nos últimos 10 % ou 5 min; com horas,
