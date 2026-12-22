@@ -177,7 +177,7 @@ export default async function quiz(ctx) {
       'aria-label': `Questão ${i + 1}, ${label}${flagged ? ', assinalada' : ''}${starred ? ', marcada' : ''}${cur ? ', atual' : ''}: ${snippet(q).slice(0, 90)}`,
       onclick: () => onPick(i),
     },
-    h('span', { class: 'qr-num', 'aria-hidden': 'true' }, String(i + 1)),
+    h('span', { class: `qr-num${i >= 99 ? ' n3' : ''}`, 'aria-hidden': 'true' }, String(i + 1)),
     h('span', { class: 'qr-text', 'aria-hidden': 'true' }, snippet(q)),
     h('span', { class: 'qr-side', 'aria-hidden': 'true' },
       flagged ? icon('flag-fill', 'qr-flag') : null,

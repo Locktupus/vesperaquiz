@@ -529,8 +529,10 @@ cor fixa a `app.css`, acrescentar também a do modo escuro.
   rodapé do teste afastam-se dele (`--qside`). Expandido, cada linha tem
   número, início do enunciado (duas linhas), bandeira se assinalada,
   estrela se marcada e marca de estado (certa, errada, parcial, respondida,
-  por responder), nunca só por cor; recolhido, o número com as marcas nos
-  cantos. O número e o círculo à volta ficam sempre na cor da barra: só a
+  por responder), nunca só por cor; recolhido, o número (largura fixa; com
+  três algarismos, letra mais pequena) com as marcas presas aos cantos por
+  fora, como distintivos, sem tapar os algarismos: estado em baixo à
+  direita, estrela em cima à direita, bandeira em cima à esquerda. O número e o círculo à volta ficam sempre na cor da barra: só a
   marca diz se está certa ou errada. A atual vai com o número no gradiente.
   Em baixo, só «Terminar teste»; quantas faltam e a dica dos atalhos (só
   com teclado) ficam ao centro do rodapé do teste (`foot-info`), entre

@@ -1146,14 +1146,20 @@ details.term:not(.is-empty):not([open]) > summary > .icon:first-of-type { color:
 .has-qrail:not([data-qrail="expanded"]) .qrail .bar-row { padding: 0; justify-content: center; }
 .has-qrail:not([data-qrail="expanded"]) .qrail .qr-list { padding: 0.75rem 0.6875rem; }
 .has-qrail:not([data-qrail="expanded"]) .qrail .qr-item { grid-template-columns: 1fr; justify-items: center; padding: 0; position: relative; }
-.has-qrail:not([data-qrail="expanded"]) .qrail .qr-num { width: auto; min-width: 1.9rem; height: 1.6rem; padding: 0 0.2rem; letter-spacing: -0.03em; }
-.has-qrail:not([data-qrail="expanded"]) .qrail .qr-side { position: absolute; inset: 0; pointer-events: none; }
-.has-qrail:not([data-qrail="expanded"]) .qrail .qr-mark { position: absolute; right: -0.2rem; bottom: 0.1rem; width: 0.95rem; height: 0.95rem; box-shadow: 0 0 0 2px var(--bar-mid); }
+/* Recolhida: as marcas ficam presas aos cantos do número, por fora dele, como
+   os distintivos de um ícone; nunca por cima dos algarismos. O número tem
+   largura fixa (com três algarismos, letra mais pequena) e a caixa das marcas
+   é exatamente a do número. */
+.has-qrail:not([data-qrail="expanded"]) .qrail .qr-num { width: 2rem; height: 1.6rem; padding: 0; }
+.has-qrail:not([data-qrail="expanded"]) .qrail .qr-num.n3 { font-size: var(--text-xs); letter-spacing: -0.04em; }
+.has-qrail:not([data-qrail="expanded"]) .qrail .qr-side { position: absolute; left: 50%; top: 50%; width: 2rem; height: 1.6rem; margin: -0.8rem 0 0 -1rem; pointer-events: none; }
+.has-qrail:not([data-qrail="expanded"]) .qrail .qr-mark { position: absolute; right: -0.5rem; bottom: -0.3rem; width: 0.9rem; height: 0.9rem; box-shadow: 0 0 0 2px var(--bar-mid); }
 .has-qrail:not([data-qrail="expanded"]) .qrail .qr-item.is-current .qr-mark { box-shadow: 0 0 0 2px #FFFFFF; }
 .has-qrail:not([data-qrail="expanded"]) .qrail .qr-mark.none { display: none; }
-.has-qrail:not([data-qrail="expanded"]) .qrail .qr-mark .icon { width: 0.6rem; height: 0.6rem; }
-.has-qrail:not([data-qrail="expanded"]) .qrail .qr-flag { position: absolute; left: -0.2rem; top: 0.05rem; }
-.has-qrail:not([data-qrail="expanded"]) .qrail .qr-star { position: absolute; right: -0.2rem; top: 0.05rem; }
+.has-qrail:not([data-qrail="expanded"]) .qrail .qr-mark .icon { width: 0.55rem; height: 0.55rem; }
+.has-qrail:not([data-qrail="expanded"]) .qrail .qr-flag, .has-qrail:not([data-qrail="expanded"]) .qrail .qr-star { position: absolute; top: -0.35rem; width: 0.8rem; height: 0.8rem; filter: drop-shadow(0 0 1.5px var(--bar-mid)) drop-shadow(0 0 1px var(--bar-mid)); }
+.has-qrail:not([data-qrail="expanded"]) .qrail .qr-flag { left: -0.5rem; }
+.has-qrail:not([data-qrail="expanded"]) .qrail .qr-star { right: -0.5rem; }
 /* linhas da lista (painel e folha) */
 .qr-list { list-style: none; margin: 0; display: grid; gap: 2px; }
 .qr-item { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; align-items: center; gap: 0.6rem; padding: 0.45rem 0.5rem; border-radius: 0.6rem; cursor: pointer; min-height: 2.75rem; }
