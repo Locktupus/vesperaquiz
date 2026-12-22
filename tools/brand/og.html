@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Imagem de partilha (assets/og-image.jpg). Abrir a partir da raiz do site a 1200×630 e capturar; ver tools/brand/make_icons.py. -->
+<style>
+*{box-sizing:border-box} html,body{margin:0}
+body{width:1200px;height:630px;overflow:hidden;font-family:Inter,system-ui,sans-serif;color:#fff;position:relative;background:linear-gradient(135deg,#1548E8 0%,#0B6FDB 38%,#0A8FA6 72%,#17A47C 100%)}
+.pat{position:absolute;inset:0;background-size:cover;background-position:center;opacity:1}
+.shade{position:absolute;inset:0;background:radial-gradient(120% 90% at 0% 0%,rgba(255,255,255,.16),transparent 55%),linear-gradient(90deg,rgba(8,30,90,.28),rgba(8,30,90,0) 60%)}
+.left{position:absolute;left:84px;top:112px;width:610px}
+.tile{width:96px;height:96px;border-radius:22px;box-shadow:0 14px 34px rgba(4,20,70,.35),0 0 0 2px rgba(255,255,255,.35);display:block}
+h1{font-size:104px;line-height:1;margin:34px 0 0;font-weight:800;letter-spacing:-.035em}
+.tag{font-size:32px;line-height:1.3;margin:18px 0 0;font-weight:500;color:rgba(255,255,255,.92);letter-spacing:-.01em}
+.pills{display:flex;flex-wrap:nowrap;gap:8px;margin-top:38px}
+.pill{display:flex;align-items:center;gap:8px;padding:9px 14px 9px 12px;border-radius:999px;background:rgba(255,255,255,.15);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.32);font-size:17px;font-weight:600;white-space:nowrap}
+.card{position:absolute;left:712px;top:74px;width:408px;border-radius:22px;background:#fff;color:#16181C;box-shadow:0 30px 70px rgba(3,18,60,.42),0 2px 6px rgba(3,18,60,.2);overflow:hidden;transform:rotate(1.6deg)}
+.head{display:flex;align-items:center;gap:10px;padding:16px 20px;background:linear-gradient(90deg,#FBEAF2,#FDF1EC);border-bottom:1px solid #F1DCE6;font-size:15px;font-weight:600;color:#A02D62}
+.head .sq{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#C43C78,#E0759E)}
+.head .src{margin-left:auto;color:#62656B;font-weight:500}
+.body{padding:20px 22px 22px}
+.q{font-size:21px;line-height:1.35;font-weight:650;letter-spacing:-.01em;margin:0 0 16px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;box-shadow:inset 0 0 0 1px #E3E5EA;font-size:17px;font-weight:500}
+li .l{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;color:#A02D62;background:#FBEAF2}
+li.right{background:#EAF7EF;box-shadow:inset 0 0 0 1.5px #2E9E5B;color:#14532D;font-weight:650}
+li.right .l{background:#2E9E5B;color:#fff}
+li svg{margin-left:auto;color:#2E9E5B}
+.verdict{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:15px;font-weight:650;color:#1F7A45}
+</style></head><body>
+<div class="pat" id="pat"></div><div class="shade"></div>
+<div class="left">
+  <img class="tile" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%231548E8'/><stop offset='.38' stop-color='%230B6FDB'/><stop offset='.72' stop-color='%230A8FA6'/><stop offset='1' stop-color='%2317A47C'/></linearGradient><radialGradient id='l' cx='.22' cy='.12' r='.85'><stop offset='0' stop-color='%23fff' stop-opacity='.26'/><stop offset='1' stop-color='%23fff' stop-opacity='0'/></radialGradient><clipPath id='c'><rect width='512' height='512' rx='112'/></clipPath></defs><g clip-path='url(%23c)'><rect width='512' height='512' fill='url(%23g)'/><path d='M0 318C96 282 196 352 300 334C392 318 450 282 512 292V512H0Z' fill='%23fff' fill-opacity='.09'/><path d='M0 392C110 360 214 424 318 404C404 388 462 360 512 368V512H0Z' fill='%23fff' fill-opacity='.08'/><rect width='512' height='512' fill='url(%23l)'/></g><path transform='translate(89.6 82.6) scale(1.3)' fill='%23fff' d='M232,44H160a43.86,43.86,0,0,0-32,13.85A43.86,43.86,0,0,0,96,44H24A12,12,0,0,0,12,56V200a12,12,0,0,0,12,12H96a20,20,0,0,1,20,20,12,12,0,0,0,24,0,20,20,0,0,1,20-20h72a12,12,0,0,0,12-12V56A12,12,0,0,0,232,44ZM96,188H36V68H96a20,20,0,0,1,20,20V192.81A43.79,43.79,0,0,0,96,188Zm124,0H160a43.71,43.71,0,0,0-20,4.83V88a20,20,0,0,1,20-20h60Z'/></svg>">
+  <h1>Véspera</h1>
+  <p class="tag">Banco de questões da<br>NOVA Medical School</p>
+  <div class="pills"><span class="pill"><svg viewBox="0 0 256 256" width="22" height="22" fill="currentColor"><path d="M216,40H40A16,16,0,0,0,24,56V216a8,8,0,0,0,11.58,7.16L64,208.94l28.42,14.22a8,8,0,0,0,7.16,0L128,208.94l28.42,14.22a8,8,0,0,0,7.16,0L192,208.94l28.42,14.22A8,8,0,0,0,232,216V56A16,16,0,0,0,216,40Zm0,163.06-20.42-10.22a8,8,0,0,0-7.16,0L160,207.06l-28.42-14.22a8,8,0,0,0-7.16,0L96,207.06,67.58,192.84a8,8,0,0,0-7.16,0L40,203.06V56H216ZM60.42,167.16a8,8,0,0,0,10.74-3.58L76.94,152h38.12l5.78,11.58a8,8,0,1,0,14.32-7.16l-32-64a8,8,0,0,0-14.32,0l-32,64A8,8,0,0,0,60.42,167.16ZM96,113.89,107.06,136H84.94ZM136,128a8,8,0,0,1,8-8h16V104a8,8,0,0,1,16,0v16h16a8,8,0,0,1,0,16H176v16a8,8,0,0,1-16,0V136H144A8,8,0,0,1,136,128Z"/></svg>Exames anteriores</span><span class="pill"><svg viewBox="0 0 256 256" width="22" height="22" fill="currentColor"><path d="M220,160a12,12,0,1,1-12-12A12,12,0,0,1,220,160Zm-4.55,39.29A48.08,48.08,0,0,1,168,240H144a48.05,48.05,0,0,1-48-48V151.49A64,64,0,0,1,40,88V40a8,8,0,0,1,8-8H72a8,8,0,0,1,0,16H56V88a48,48,0,0,0,48.64,48c26.11-.34,47.36-22.25,47.36-48.83V48H136a8,8,0,0,1,0-16h24a8,8,0,0,1,8,8V87.17c0,32.84-24.53,60.29-56,64.31V192a32,32,0,0,0,32,32h24a32.06,32.06,0,0,0,31.22-25,40,40,0,1,1,16.23.27ZM232,160a24,24,0,1,0-24,24A24,24,0,0,0,232,160Z"/></svg>Casos clínicos</span><span class="pill"><svg viewBox="0 0 256 256" width="22" height="22" fill="currentColor"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-38.34-85.66a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L116,164.69l42.34-42.35A8,8,0,0,1,169.66,122.34Z"/></svg>Revisão espaçada</span></div>
+</div>
+<div class="card">
+  <div class="head"><span class="sq"><svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor"><path d="M152,112a8,8,0,0,1-8,8H120v24a8,8,0,0,1-16,0V120H80a8,8,0,0,1,0-16h24V80a8,8,0,0,1,16,0v24h24A8,8,0,0,1,152,112Zm77.66,117.66a8,8,0,0,1-11.32,0l-50.06-50.07a88.11,88.11,0,1,1,11.31-11.31l50.07,50.06A8,8,0,0,1,229.66,229.66ZM112,184a72,72,0,1,0-72-72A72.08,72.08,0,0,0,112,184Z"/></svg></span>Anatomia Patológica 1<span class="src">Exame 2025/26</span></div>
+  <div class="body"><p class="q">Qual dos seguintes tumores é maligno, apesar de o nome terminar em «-oma»?</p>
+  <ul><li class=""><span class="l">A</span><span class="t">Condroma</span></li><li class=""><span class="l">B</span><span class="t">Fibroma</span></li><li class=""><span class="l">C</span><span class="t">Adenoma</span></li><li class=""><span class="l">D</span><span class="t">Papiloma</span></li><li class="right"><span class="l">E</span><span class="t">Mesotelioma</span><svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg></li></ul>
+  <div class="verdict"><svg viewBox="0 0 256 256" width="16" height="16" fill="currentColor"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg>Certa</div></div>
+</div>
+<script type="module">
+import { patternURL } from '/js/pattern.js';
+import { BRAND_STOPS } from '/js/color.js';
+document.getElementById('pat').style.backgroundImage = patternURL('ondas', BRAND_STOPS, true).replace(/^url/, 'url');
+window.ready = true;
+</script></body></html>

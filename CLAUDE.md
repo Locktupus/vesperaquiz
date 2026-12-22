@@ -22,8 +22,8 @@ repositório é exatamente o que é servido. JavaScript em módulos ES nativos.
 | `404.html` | O GitHub Pages serve-o para caminhos que não existem; volta ao início. |
 | `manifest.webmanifest` | Instalar no ecrã inicial (nome, cores, ícones). |
 | `sw.js` | Service worker: o site funciona sem ligação (ver «Sem ligação»). |
-| `favicon.png`, `assets/favicon.svg`, `assets/icon-*.png`, `assets/apple-touch-icon.png` | Ícones: o azulejo da marca (gradiente e livro). |
-| `assets/og-image.jpg` | Imagem da pré-visualização quando se partilha a ligação (1200×630). |
+| `favicon.png`, `assets/favicon.svg`, `assets/icon-*.png`, `assets/apple-touch-icon.png` | Ícones: o azulejo da marca (gradiente, ondas leves e o livro em peso «bold», legível a 16 px). `icon-maskable-512.png` sem cantos para o Android. Gerados por `tools/brand/make_icons.py`. |
+| `assets/og-image.jpg` | Imagem da pré-visualização quando se partilha a ligação (1200×630): marca à esquerda, uma questão de exame respondida à direita. Gerada a partir de `tools/brand/og.html`; ao mudá-la, subir o `?v=` em `og:image` e `twitter:image` (`index.html`) para as redes voltarem a buscá-la. |
 | `assets/kumo/kumo.css` | CSS do Kumo (Cloudflare, MIT), copiado tal como vem. Não editar. |
 | `assets/app.css` | Moldura e partes próprias do site, sobre os tokens do Kumo. Modo claro e, no fim, o bloco do modo escuro. |
 | `assets/icons.svg` | Sprite de ícones Phosphor (licença em `assets/LICENSE-phosphor.txt`). |
