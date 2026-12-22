@@ -74,7 +74,7 @@ export function valueRows(q, metrics = vitalsOf(q.case)) {
  */
 export function valuesTable(rows, { toggle = true, title = 'Valores', compact = false } = {}) {
   if (!rows.length) return null;
-  let refs = toggle ? store.settings().caseRefs !== false : true;
+  let refs = toggle ? store.settings().caseRefs === true : true; // escondidas por defeito
   const groups = GROUPS.map((g) => ({ ...g, items: rows.filter((r) => r.group === g.id) })).filter((g) => g.items.length);
   const many = groups.length > 1;
   const table = h('table', { class: `${K.table.table} values` },

@@ -496,19 +496,17 @@ cor fixa a `app.css`, acrescentar também a do modo escuro.
 - Letra: a do sistema (a do Kumo). Tamanhos do Kumo passados a `rem` em
   `app.css`; no computador o tamanho base acompanha o ecrã. Não usar px fixos
   em layout.
-- Teste: um só cartão de cabeçalho. No topo, «Sair» e a barra de ações
-  (`.tools`): quatro botões só com ícone (Kumo `ghost`, `.qicon`), como no
-  Kumo. Primeiro os da **questão**: «Marcar» (estrela; guarda-se em
-  «Questões marcadas», tecla S) e «Assinalar» (bandeira; só neste teste,
-  para voltar a ela e rever no resultado, tecla F); depois de uma divisória,
-  os do **teste**: «Partilhar» e «Descartar» (sempre com confirmação; o
-  caixote só fica vermelho ao passar o rato). Os ícones são neutros;
-  ligados, a estrela e a bandeira ficam cheias e com cor (dourada,
-  laranja). O nome de cada um aparece num **tooltip do Kumo** (`tooltip` em
-  `kumo.js`: as classes e a seta do Tooltip do Kumo, ao passar o rato
-  depois de um instante ou com o foco pelo teclado, nunca ao toque), com a
-  tecla de atalho e o texto do estado («Marcar para rever» / «Desmarcar a
-  questão»). Nada de `title` nativo nestes botões. No telemóvel, 44 px. No
+- Teste: um só cartão de cabeçalho. No topo, «Sair» e só as ações do
+  **teste**, botões só com ícone (Kumo `ghost`, `.qicon`): «Partilhar» e
+  «Descartar» (sempre com confirmação; o caixote só fica vermelho ao passar
+  o rato). As ações da **questão** vivem na própria questão, no canto da
+  linha do topo (`.q-actions`, por `tools` em `renderQuestion`), antes de
+  «Copiar» e do mesmo tamanho: «Marcar» (estrela; guarda-se em «Questões
+  marcadas», tecla S) e «Assinalar» (bandeira; só neste teste, para voltar a
+  ela e rever no resultado, tecla F). Ícones neutros; ligados, a estrela e a
+  bandeira ficam cheias e com cor (dourada, laranja). O nome de cada um
+  aparece num tooltip do Kumo, com a tecla e o texto do estado («Marcar
+  para rever» / «Desmarcar a questão»). No ecrã tátil, 44 px. No
   corpo: azulejo da disciplina e o **relógio**: com tempo limite, contagem
   decrescente num arco SVG de 6/7 de círculo, aberto em baixo, que se esvazia
   da direita para a esquerda (vermelho nos últimos 10 % ou 5 min; com horas,
@@ -518,8 +516,8 @@ cor fixa a `app.css`, acrescentar também a do modo escuro.
   telemóvel só o ícone), o tempo continua a contar e, escondido, o botão só
   fica vermelho nos últimos minutos. Em baixo, a barra «5 / 20».
 - **Copiar a questão** (`copyButton` e `questionText` em `question.js`):
-  «Copiar» no canto da linha do topo de cada questão (teste e resultado; no
-  explorador, na fila de botões). Copia em texto simples o que está à vista:
+  «Copiar» no canto da linha do topo de cada questão, só ícone com tooltip
+  (teste e resultado; no explorador, na fila de botões, com rótulo). Copia em texto simples o que está à vista:
   disciplina, origem, tópico, caso, análises, descrição da imagem, enunciado
   e opções com as letras desta ordem; depois de corrigida, também a escolha,
   a resposta certa, os porquês, a explicação, o raciocínio e a fonte. Antes
@@ -542,8 +540,11 @@ cor fixa a `app.css`, acrescentar também a do modo escuro.
   `q-ctx` (imagem, caso, valores), `q-ans` (respostas) e `q-fb` (correção).
   Lê-se primeiro o contexto: o enunciado, em letra grande, fica logo antes
   das opções. A classe `layout-*` diz o que a questão tem: `stem` (só
-  enunciado: coluna central; opções curtas em duas colunas), `case`, `labs`,
-  `image` e `image-case`. Na vertical: contexto, enunciado, respostas,
+  enunciado: coluna central; opções em duas colunas só quando todas têm até
+  30 caracteres, e cada linha com a mesma altura), `case`, `labs`,
+  `image`, `image-case` e `case-short` (caso com menos de 360 caracteres, sem
+  análises nem imagem: fica por cima do enunciado, centrado como `stem`,
+  porque ao lado deixava meio ecrã vazio). Na vertical: contexto, enunciado, respostas,
   correção. Na horizontal, quando a própria questão tem pelo menos 52 rem
   de largura (container query em `.q-wrap`, porque as barras laterais tiram
   espaço): contexto à esquerda, fixo ao descer e com deslocamento próprio;
@@ -554,6 +555,9 @@ cor fixa a `app.css`, acrescentar também a do modo escuro.
   a clique, Espaço, Enter e às teclas A–E/1–5, e ignora o clique que termina
   uma seleção de texto. Cada uma tem um botão para a **riscar** (eliminar
   mentalmente; texto riscado e esbatido), só enquanto não está corrigida.
+  Escolhida, a opção guarda o anel e o fundo da cor mesmo com o rato por
+  cima. Ao escolher, só a opção que mudou assenta com a animação
+  (`just-picked`, comparando o estado antes e depois do redesenho).
 - **Realce** (`js/components/highlight.js`): selecionar texto no enunciado,
   no caso, na tabela de valores, nas opções, nos porquês, na explicação ou
   no raciocínio **não muda nada** (o texto continua selecionado, para copiar
@@ -608,7 +612,7 @@ cor fixa a `app.css`, acrescentar também a do modo escuro.
   referência tem só o intervalo, sem cores, ícones nem «alto/baixo» (a fonte
   fica no título da célula). Um botão que diz o que faz, «Mostrar
   referências» / «Esconder referências», mostra ou esconde a coluna (fica em
-  `settings.caseRefs`). No telemóvel a tabela desliza na horizontal.
+  `settings.caseRefs`; escondida por defeito). No telemóvel a tabela desliza na horizontal.
 - Depois de responder, a altura da questão acompanha a mudança e a correção,
   as explicações e a referência entram por ordem com um desvanecer curto
   (`smoothRedraw` em `quiz.js`; nada com movimento reduzido).

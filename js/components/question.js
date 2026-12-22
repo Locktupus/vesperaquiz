@@ -23,6 +23,7 @@ const LETTERS = 'ABCDEFGHIJ';
  * @param o.showMeta     mostrar tópico e origem
  * @param o.struck       Set com as opções riscadas (índices originais)
  * @param o.onStrike     (índice original) => void; sem isto não há botão de riscar
+ * @param o.tools        botões da questão no topo, antes de «Copiar» (no teste: marcar e assinalar)
  */
 export function renderQuestion(o) {
   const { q, subject } = o;
@@ -35,15 +36,21 @@ export function renderQuestion(o) {
   // análises) e o enunciado fica logo antes das opções: na vertical, um a
   // seguir ao outro; na horizontal, contexto à esquerda e enunciado com as
   // respostas à direita.
-  const kind = !hasCtx ? 'stem' : hasImage && (hasCaseText || hasLabs) ? 'image-case' : hasImage ? 'image' : hasCaseText ? 'case' : 'labs';
-  const shortChoices = q.type === 'choice' && q.choices.length >= 4 && q.choices.every((c) => c.text.length <= 60);
-  const wrap = h('article', { class: `q layout-${kind}${shortChoices && !hasCtx ? ' short-choices' : ''}`, 'aria-labelledby': `p-${q.id}` });
+  // Um caso curto (uma ou duas frases, sem análises nem imagem) não ganha
+  // coluna própria: ficava ao lado do enunciado com meio ecrã vazio por baixo.
+  const shortCase = hasCaseText && !hasLabs && !hasImage && q.case.length < 360;
+  const kind = !hasCtx ? 'stem' : shortCase ? 'case-short' : hasImage && (hasCaseText || hasLabs) ? 'image-case' : hasImage ? 'image' : hasCaseText ? 'case' : 'labs';
+  // Duas colunas só quando todas as opções cabem numa linha; senão ficavam
+  // caixas de alturas diferentes lado a lado.
+  const shortChoices = q.type === 'choice' && q.choices.length >= 4 && q.choices.every((c) => c.text.length <= 30);
+  const wrap = h('article', { class: `q layout-${kind}${shortChoices && (!hasCtx || shortCase) ? ' short-choices' : ''}`, 'aria-labelledby': `p-${q.id}` });
 
   /* enunciado */
   const top = h('header', { class: 'q-top' });
   if (o.number || o.topRight || o.showMeta !== false) {
+    // à direita: as ações desta questão (marcar, assinalar, no teste) e copiar
     top.append(h('div', { class: 'q-topline' },
-      copyButton(o),
+      h('div', { class: 'q-actions' }, ...(o.tools || []), copyButton(o)),
       o.number ? h('span', { class: 'q-pill' }, h('b', null, String(o.number)), o.total ? h('span', null, ` de ${o.total}`) : null) : null,
       o.showMeta !== false ? h('div', { class: 'q-head' },
         ...(q.tags?.topic || []).map((t) => badge('secondary', topicPath(subject, t))),

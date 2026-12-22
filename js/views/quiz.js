@@ -79,9 +79,9 @@ export default async function quiz(ctx) {
   s.hl = s.hl || {};
   // Ações só com ícone, como «Partilhar» e «Descartar»; o nome aparece num
   // tooltip do Kumo ao passar o rato (e com o foco pelo teclado).
-  const starBtn = tooltip(button({ variant: 'ghost', square: true, class: 'qicon star', 'aria-pressed': 'false', onclick: () => toggleStar() }, icon('star')),
+  const starBtn = tooltip(button({ variant: 'ghost', square: true, class: 'qicon qtool-q star', 'aria-pressed': 'false', onclick: () => toggleStar() }, icon('star')),
     () => (starBtn.getAttribute('aria-pressed') === 'true' ? 'Desmarcar a questão' : 'Marcar para rever'), { key: 'S' });
-  const flagBtn = tooltip(button({ variant: 'ghost', square: true, class: 'qicon flag', 'aria-pressed': 'false', onclick: () => toggleFlag() }, icon('flag')),
+  const flagBtn = tooltip(button({ variant: 'ghost', square: true, class: 'qicon qtool-q flag', 'aria-pressed': 'false', onclick: () => toggleFlag() }, icon('flag')),
     () => (flagBtn.getAttribute('aria-pressed') === 'true' ? 'Tirar a bandeira' : 'Assinalar neste teste'), { key: 'F' });
   const shareBtn = tooltip(button({ variant: 'ghost', square: true, class: 'qicon share', 'aria-label': 'Partilhar este teste', 'aria-haspopup': 'dialog', onclick: () => shareSheet({ subject: s.subject, title: s.title, ids: s.ids, seed: s.seed, mode: immediate ? 'treino' : 'exame', timer: s.config.timer || 0, pos: s.cur }) }, icon('share-network')), 'Partilhar o teste');
   const discardBtn = tooltip(button({ variant: 'ghost', square: true, class: 'qicon discard', 'aria-label': 'Descartar este teste', onclick: () => discard() }, icon('trash')), 'Descartar o teste');
@@ -129,8 +129,8 @@ export default async function quiz(ctx) {
       h('div', { class: `${K.layerCard.secondary} kcard-head runner-nav` },
         button({ variant: 'ghost', size: 'sm', icon: 'caret-left', href: exitHref, class: 'backlink', onclick: () => { save(); toast('Progresso guardado. Pode continuar mais tarde.'); } }, 'Sair', h('span', { class: 'sr-only' }, ' do teste (o progresso fica guardado)')),
         h('div', { class: 'tools', role: 'toolbar', 'aria-label': 'Ações do teste' },
-          // a questão (marcar, assinalar) e, depois da divisória, o teste (partilhar, descartar)
-          starBtn, flagBtn, h('span', { class: 'tool-sep', 'aria-hidden': 'true' }), shareBtn, discardBtn)),
+          // no topo só as ações do teste; marcar e assinalar vivem na própria questão
+          shareBtn, discardBtn)),
       h('div', { class: `${K.layerCard.primary} quiz-head-in` },
         headTile,
         h('div', { class: 'quiz-head-text' }, h('div', { id: 'quiz-title' }, headTitle), headSub, h('div', { class: 'quiz-chips' }, chips)),
@@ -256,6 +256,7 @@ export default async function quiz(ctx) {
       onOverride: () => override(q),
       struck: new Set(s.strike[q.id] || []),
       onStrike: (orig) => toggleStrike(q, orig),
+      tools: [starBtn, flagBtn],
     });
     qBox.replaceChildren(node);
     applyHighlights(qBox, s.hl[q.id]);
@@ -311,10 +312,19 @@ export default async function quiz(ctx) {
   /* Redesenho suave: a altura acompanha a mudança e o que aparece entra com
      um desvanecer curto, em vez de saltar. */
   let revealTimer;
+  // Estado de cada opção e espaço antes do redesenho: depois, só a que mudou
+  // assenta com a animação (antes piscavam todas as escolhidas).
+  const pickSig = () => [...qBox.querySelectorAll('.q-ans .choice, .q-ans .blank')].map((el) => `${el.getAttribute('aria-checked')}|${el.textContent}`);
   function smoothRedraw(fn, cls = 'just-graded') {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { fn(); return; }
     const before = qBox.offsetHeight;
+    const was = cls === 'just-changed' ? pickSig() : null;
     fn();
+    if (was) {
+      qBox.querySelectorAll('.q-ans .choice, .q-ans .blank').forEach((el, i) => {
+        if (`${el.getAttribute('aria-checked')}|${el.textContent}` !== was[i] && (el.getAttribute('aria-checked') === 'true' || el.classList.contains('filled'))) el.classList.add('just-picked');
+      });
+    }
     qBox.classList.remove('just-graded', 'just-changed');
     void qBox.offsetWidth;
     qBox.classList.add(cls);
