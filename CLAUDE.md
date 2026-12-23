@@ -4,6 +4,14 @@ Banco de questões de estudo para a NOVA Medical School. Site estático servido
 por GitHub Pages: sem build, sem dependências, sem framework. O que está no
 repositório é exatamente o que é servido. JavaScript em módulos ES nativos.
 
+**Feito por estudantes, não oficial.** O Véspera não é um site da NOVA
+Medical School nem tem ligação à faculdade, e diz isso onde se apresenta:
+`description` e `og:description` em `index.html`, o `og:image:alt`, a
+imagem de partilha (`tools/brand/og.html`), o `manifest.webmanifest`, o
+subtítulo da capa do início (`home.js`) e Definições → Sobre («Feito por
+estudantes»). Texto novo que apresente o site nunca diz «da NOVA» como se
+fosse dela: «feito por estudantes da NOVA Medical School».
+
 ## Idioma
 
 - Interface em português de Portugal, norma atual (AO90): «correta», «ação».

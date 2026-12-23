@@ -30,7 +30,7 @@ export default async function home(ctx) {
     tile: iconTile('book-open', BRAND, BRAND_PATTERN, 'xl'),
     kicker: `${greeting()}. ${today.replace(/^./, (c) => c.toUpperCase())}.`,
     title: 'Véspera',
-    sub: 'Banco de questões da NOVA Medicina: casos clínicos, exames de anos anteriores e bancos temáticos.',
+    sub: 'Banco de questões feito por estudantes da NOVA Medicina, sem ligação oficial à faculdade: casos clínicos, exames de anos anteriores e bancos temáticos.',
     actions: total ? [
       button({ variant: 'secondary', icon: 'magnifying-glass', href: '#/questoes' }, 'Explorar questões'),
       button({ variant: 'primary', icon: 'plus', onclick: () => chooseSubject(ctx, loaded.filter((x) => x.nQ)) }, 'Criar teste'),

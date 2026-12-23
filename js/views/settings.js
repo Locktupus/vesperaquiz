@@ -113,6 +113,7 @@ export default async function settingsView(ctx) {
   side.append(h('section', { class: 'section', 'aria-labelledby': 'h-about' },
     sectionHead({ title: 'Sobre', id: 'h-about', icon: 'info', sub: 'Interface com os estilos do Kumo (Cloudflare, MIT) e ícones Phosphor (MIT).' }),
     layerCard({ tag: 'div', bodyClass: 'flush' }, list([
+      listRow({ lead: h('span', { class: 'row-icon' }, icon('student')), title: 'Feito por estudantes', sub: 'O Véspera é um projeto de estudantes. Não é um site oficial da NOVA Medical School nem tem ligação à faculdade.', chevron: false }),
       listRow({ title: 'Questões no banco', chevron: false, trail: badge('secondary', String(total)) }),
       h('a', { class: 'klist-row', href: 'https://github.com/Locktupus/vesperaquiz', target: '_blank', rel: 'noopener' },
         h('span', { class: 'grow' }, h('span', { class: 'row-title' }, 'Código e questões no GitHub')), icon('arrow-square-out', 'chev')),

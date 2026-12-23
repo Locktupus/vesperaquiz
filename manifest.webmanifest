@@ -1,7 +1,7 @@
 {
   "name": "Véspera",
   "short_name": "Véspera",
-  "description": "Banco de questões de estudo para a NOVA Medical School.",
+  "description": "Banco de questões feito por estudantes da NOVA Medical School. Não é um site oficial da faculdade.",
   "lang": "pt-PT",
   "start_url": "./",
   "scope": "./",
