@@ -722,8 +722,12 @@ de cada questão; o resultado abre na última). `printTest` monta
 de `@media print` (fim de `app.css`) esconde tudo o resto e imprime sempre em
 preto sobre branco. As opções saem com as letras do teste (a semente).
 A folha usa a página com nome `pr` (`@page pr`, A4, sem margens), para o
-browser não imprimir o título, o endereço e a data; as margens vêm da tabela
-`.pr-frame`, cujo `thead` e `tfoot` vazios se repetem em cada página. Durante
+browser não imprimir o título, o endereço, as páginas e a data; o Firefox só
+olha para a página por defeito, por isso `printTest` junta também, só
+enquanto imprime, `<style id="print-page">@page { margin: 0 }`. As margens
+vêm da tabela `.pr-frame`, cujo `thead` e `tfoot` vazios se repetem em cada
+página. As soluções vão numa segunda `.pr-frame` (`pr-break`, começa noutra
+página): dentro de uma célula de tabela o Firefox não muda de página. Durante
 a impressão, `document.title` passa a ser o nome do teste (é o nome do PDF).
 As soluções vão numa página à parte, numeradas, em três colunas.
 

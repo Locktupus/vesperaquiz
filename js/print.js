@@ -69,17 +69,23 @@ export async function printTest({ title, ids, seed = 0, mode = 'none' }) {
         h('p', null, [subjects.join(', '), `${list.length} ${list.length === 1 ? 'questão' : 'questões'}`, date].filter(Boolean).join(' · '))),
       h('span', { class: 'pr-brand' }, 'Véspera')),
     list.map(({ q, subject }, i) => printQuestion(q, subject, i + 1, seed, mode === 'full', pending)));
-  if (mode === 'key') body.append(answerKey(list, seed, title));
   // As margens da página são nossas (@page sem margens tira o cabeçalho e o
   // rodapé do browser: título, endereço, data). A tabela repete o espaço de
-  // cima e de baixo em todas as páginas.
+  // cima e de baixo em todas as páginas. As soluções vão numa tabela à parte:
+  // o Firefox não muda de página dentro de uma célula, só entre blocos.
+  const frame = (content, cls = '') => h('table', { class: `pr-frame ${cls}`.trim(), role: 'presentation' },
+    h('thead', null, h('tr', null, h('td', null, h('div', { class: 'pr-space' })))),
+    h('tfoot', null, h('tr', null, h('td', null, h('div', { class: 'pr-space' })))),
+    h('tbody', null, h('tr', null, h('td', null, content))));
   const root = h('div', { id: 'print-root', class: 'print-root' },
-    h('table', { class: 'pr-frame', role: 'presentation' },
-      h('thead', null, h('tr', null, h('td', null, h('div', { class: 'pr-space' })))),
-      h('tfoot', null, h('tr', null, h('td', null, h('div', { class: 'pr-space' })))),
-      h('tbody', null, h('tr', null, h('td', null, body)))));
+    frame(body), mode === 'key' ? frame(answerKey(list, seed, title), 'pr-break') : null);
+  // O Firefox só deixa de imprimir o título, o endereço, as páginas e a data
+  // quando a margem da página por defeito é zero (não olha para @page pr).
+  const pageRule = h('style', { id: 'print-page' }, '@page { size: A4; margin: 0; }');
 
   document.getElementById('print-root')?.remove();
+  document.getElementById('print-page')?.remove();
+  document.head.append(pageRule);
   document.body.append(root);
   document.body.classList.add('printing');
   // O nome do PDF guardado vem do título da página.
@@ -87,7 +93,7 @@ export async function printTest({ title, ids, seed = 0, mode = 'none' }) {
   document.title = [title || 'Teste', subjects.length === 1 ? subjects[0] : null].filter(Boolean).join(' - ');
   await Promise.all(pending);
   await Promise.all([...root.querySelectorAll('img')].map((img) => img.decode?.().catch(() => null)));
-  const done = () => { root.remove(); document.body.classList.remove('printing'); document.title = pageTitle; };
+  const done = () => { root.remove(); pageRule.remove(); document.body.classList.remove('printing'); document.title = pageTitle; };
   addEventListener('afterprint', done, { once: true });
   window.print();
   // Alguns browsers (no telemóvel) não avisam quando o diálogo fecha.
