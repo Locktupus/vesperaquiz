@@ -941,6 +941,13 @@ dialog.kdialog::backdrop { background: oklch(96% 0 0 / 0.8); }
 @media (pointer: coarse) { .q-topline .q-actions .kbtn { width: 2.75rem; height: 2.75rem; } .q-topline .q-actions { margin: -0.55rem -0.6rem -0.55rem 0; } }
 .q-topline .q-pill { grid-area: pill; }
 .q-topline .q-head { grid-area: head; }
+/* Estreito (telemóvel, ou com as duas barras abertas): o número e as ações
+   na primeira linha, as etiquetas por baixo com a largura toda, em vez de
+   ficarem espremidas entre os dois e partidas palavra a palavra. */
+@container qwrap (max-width: 40rem) {
+  .q-topline { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "pill . copy" "head head head"; align-items: center; row-gap: 0.5rem; }
+  .q-head > [data-kumo-component="Badge"] { border-radius: 0.6rem; }
+}
 .q-head > [data-kumo-component="Badge"] { white-space: normal; height: auto; min-height: 1.375rem; max-width: 100%; text-align: left; line-height: 1.3; padding-top: 0.125rem; padding-bottom: 0.125rem; }
 @media (max-width: 640px) {
   .q-prompt { font-size: 1.1875rem; }

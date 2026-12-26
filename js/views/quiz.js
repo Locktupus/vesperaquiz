@@ -231,6 +231,11 @@ export default async function quiz(ctx) {
   const save = () => store.saveSession(s);
 
   function draw({ keepFocus = false } = {}) {
+    // A opção tocada fica com o foco; se o redesenho a tirasse da página, o
+    // browser do telemóvel saltava. Guarda-se qual era para a focar outra vez,
+    // sem deslocar a página.
+    const ae = document.activeElement;
+    const focusKey = keepFocus && ae && qBox.contains(ae) && ae.matches('.choice, .blank') ? `${ae.className.split(' ')[0]}:${ae.dataset.pos ?? [...qBox.querySelectorAll('.blank')].indexOf(ae)}` : null;
     const { q, subject } = current();
     const result = immediate ? s.results[q.id] : undefined;
     const answered = s.ids.filter((id) => (immediate ? s.results[id] : isAnswered(map.get(id).q, s.answers[id]))).length;
@@ -263,6 +268,11 @@ export default async function quiz(ctx) {
 
     setMain(immediate ? !!result : isAnswered(q, s.answers[q.id]));
     if (!keepFocus) focusIfKeyboard(qBox.querySelector('.choice:not([aria-disabled="true"]), .blank, input.open-input, .order button:not([disabled])'));
+    else if (focusKey) {
+      const [kind, key] = focusKey.split(':');
+      const el = kind === 'choice' ? qBox.querySelector(`.choice[data-pos="${key}"]`) : qBox.querySelectorAll('.blank')[+key];
+      el?.focus({ preventScroll: true });
+    }
   }
 
   /* botão principal: cheio quando já há resposta, discreto quando é para saltar */

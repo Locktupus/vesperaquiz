@@ -523,6 +523,10 @@ cor fixa a `app.css`, acrescentar também a do modo escuro.
   (`settings.hideClock`, para todos os testes): fica «Mostrar tempo» (no
   telemóvel só o ícone), o tempo continua a contar e, escondido, o botão só
   fica vermelho nos últimos minutos. Em baixo, a barra «5 / 20».
+- **Linha do topo da questão** (`.q-topline`): número, etiquetas e ações
+  lado a lado; quando a questão é estreita (`@container qwrap` até 40 rem:
+  telemóvel, ou com as duas barras abertas) o número e as ações ficam na
+  primeira linha e as etiquetas por baixo, com a largura toda.
 - **Copiar a questão** (`copyButton` e `questionText` em `question.js`):
   «Copiar» no canto da linha do topo de cada questão, só ícone com tooltip
   (teste e resultado; no explorador, na fila de botões, com rótulo). Copia em texto simples o que está à vista:
@@ -566,7 +570,11 @@ cor fixa a `app.css`, acrescentar também a do modo escuro.
   uma seleção de texto. Cada uma tem um botão para a **riscar** (eliminar
   mentalmente; texto riscado e esbatido), só enquanto não está corrigida.
   Escolhida, a opção guarda o anel e o fundo da cor mesmo com o rato por
-  cima. Ao escolher, só a opção que mudou assenta com a animação
+  cima. Um toque com o dedo não dá foco à opção (`mousedown`
+  com `preventDefault` só quando o `pointerdown` foi de toque): o redesenho
+  tirava a opção focada da página e o browser do telemóvel fazia saltar o
+  ecrã. Com teclado, o foco volta à mesma opção depois do redesenho
+  (`preventScroll`). Ao escolher, só a opção que mudou assenta com a animação
   (`just-picked`, comparando o estado antes e depois do redesenho).
 - **Realce** (`js/components/highlight.js`): selecionar texto no enunciado,
   no caso, na tabela de valores, nas opções, nos porquês, na explicação ou

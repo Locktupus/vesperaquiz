@@ -214,6 +214,13 @@ function choiceBody(o, locked) {
           o.onAnswer([orig], { submit: !!o.immediate });
         }
       };
+      // Um toque com o dedo não dá foco à opção: o redesenho a seguir tirava-a
+      // da página com o foco dentro, e o browser do telemóvel fazia saltar o
+      // ecrã. O teclado continua a focar (tabindex) e o toque longo continua a
+      // selecionar texto (não passa por aqui).
+      let touch = false;
+      opt.addEventListener('pointerdown', (e) => { touch = e.pointerType === 'touch'; });
+      opt.addEventListener('mousedown', (e) => { if (touch) e.preventDefault(); });
       opt.addEventListener('click', () => {
         const sel = getSelection();
         if (sel && !sel.isCollapsed && opt.contains(sel.anchorNode)) return; // a selecionar texto, não a responder
