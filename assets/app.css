@@ -1408,6 +1408,7 @@ html[data-mode="dark"] .runner-nav { --tool-ring: oklch(100% 0 0 / 0.1); }
 html[data-mode="dark"] .kbtn.qicon.star[aria-pressed="true"] { color: #F2B42C !important; }
 html[data-mode="dark"] .kbtn.qicon.flag[aria-pressed="true"] { color: #FF8A57 !important; }
 html[data-mode="dark"] .kbtn.qicon.discard:hover { background: oklch(63% 0.2 25 / 0.15) !important; }
+html[data-mode="dark"] .pause-card { box-shadow: 0 10px 30px -12px oklch(0% 0 0 / 0.6), 0 0 0 1px oklch(100% 0 0 / 0.08); }
 html[data-mode="dark"] .qr-flag, html[data-mode="dark"] .state.flagged .icon { color: #FF8A57; }
 @media (min-width: 1100px) {
   html[data-mode="dark"] .qrail { box-shadow: 1px 0 0 oklch(100% 0 0 / 0.03) inset, -6px 0 24px -12px var(--bar-glow); }
@@ -1428,6 +1429,18 @@ html[data-mode="dark"] .size-sample, html[data-mode="dark"] .kbd { color: var(--
 .look-card .opt-label .icon { width: 1.1rem; height: 1.1rem; color: var(--accent); }
 
 /* ---------- relógio: tocar para esconder ou mostrar ---------- */
+.clock-group { display: flex; align-items: center; gap: 0.25rem; flex: none; }
+/* Pausa: a questão fica desfocada e inerte por trás do cartão «Teste em pausa». */
+.runner-body { position: relative; }
+.runner-body.is-paused .q-wrap { filter: blur(10px); opacity: 0.45; pointer-events: none; user-select: none; transition: filter 0.18s ease, opacity 0.18s ease; }
+.pause-cover { position: absolute; inset: 0; z-index: 6; display: flex; justify-content: center; align-items: flex-start; padding-top: clamp(1rem, 8vh, 5rem); }
+.pause-cover[hidden] { display: none; }
+.pause-card { width: min(100%, 26rem); padding: var(--s5) var(--s4); box-shadow: 0 10px 30px -12px oklch(0% 0 0 / 0.25), 0 0 0 1px var(--color-kumo-hairline); }
+.pause-card .kempty-icon { color: var(--accent); }
+.pause-card > .kempty { border: 0 !important; background: transparent !important; box-shadow: none !important; padding: 0 !important; min-height: 0 !important; }
+.pause-card > .kempty p { max-width: 22rem; }
+.clock-btn .paused, .countdown.paused, .clock-up.paused { opacity: 0.55; }
+@media (prefers-reduced-motion: reduce) { .runner-body.is-paused .q-wrap { transition: none; } }
 .clock-btn { all: unset; position: relative; flex: none; cursor: pointer; border-radius: 0.875rem; display: grid; place-items: center; -webkit-tap-highlight-color: transparent; }
 .clock-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .clock-btn .clock-hidden { display: none; }

@@ -522,7 +522,13 @@ cor fixa a `app.css`, acrescentar também a do modo escuro.
   sem limite, só o tempo decorrido, sem anel. Tocar no relógio esconde-o
   (`settings.hideClock`, para todos os testes): fica «Mostrar tempo» (no
   telemóvel só o ícone), o tempo continua a contar e, escondido, o botão só
-  fica vermelho nos últimos minutos. Em baixo, a barra «5 / 20».
+  fica vermelho nos últimos minutos. Ao lado do relógio, **«Pausar»**
+  (`.pause-btn`, Kumo `ghost`, tecla P, tooltip): o relógio e o tempo de cada
+  questão param, a questão fica desfocada e inerte por trás do cartão «Teste
+  em pausa» com «Retomar» (para não se ler com o tempo parado) e as teclas
+  não respondem nem mudam de questão (Enter ou P retomam). Fica na sessão
+  (`s.paused`), por isso continua em pausa depois de recarregar.
+  Em baixo, a barra «5 / 20».
 - **Linha do topo da questão** (`.q-topline`): número, etiquetas e ações
   lado a lado; quando a questão é estreita (`@container qwrap` até 40 rem:
   telemóvel, ou com as duas barras abertas) o número e as ações ficam na

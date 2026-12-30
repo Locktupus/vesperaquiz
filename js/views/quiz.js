@@ -68,6 +68,29 @@ export default async function quiz(ctx) {
     paintClock();
   });
   paintClock();
+  // Pausa: o relógio e o tempo de cada questão param, e a questão fica
+  // desfocada por trás de um cartão com «Retomar» (não se lê com o tempo
+  // parado). Fica na sessão (s.paused), por isso sobrevive a recarregar.
+  const pauseBtn = tooltip(button({ variant: 'ghost', square: true, class: 'qicon pause-btn', onclick: () => setPaused(!s.paused) }, icon('pause')),
+    () => (s.paused ? 'Retomar o teste' : 'Pausar o teste'), { key: 'P' });
+  const resumeBtn = button({ variant: 'primary', icon: 'play', onclick: () => setPaused(false) }, 'Retomar');
+  const pauseCard = h('div', { class: 'pause-cover', hidden: true },
+    h('div', { class: `${K.layerCard.root} pause-card`, role: 'status' },
+      kempty({ icon: 'pause', title: 'Teste em pausa', text: 'O tempo parou. Quando quiser, continue de onde ficou.', action: resumeBtn })));
+  const runnerBody = h('div', { class: 'runner-body' }, pauseCard, qBox);
+  function setPaused(on, { quiet = false } = {}) {
+    if (on) s.paused = true; else delete s.paused;
+    runnerBody.classList.toggle('is-paused', !!on);
+    pauseCard.hidden = !on;
+    qBox.inert = !!on;
+    clock.classList.toggle('paused', !!on);
+    pauseBtn.setAttribute('aria-pressed', String(!!on));
+    pauseBtn.setAttribute('aria-label', on ? 'Retomar o teste' : 'Pausar o teste');
+    pauseBtn.replaceChildren(icon(on ? 'play' : 'pause'));
+    if (quiet) return;
+    save();
+    if (on) focusIfKeyboard(resumeBtn);
+  }
   const progressFill = h('div', { class: `${K.meter.fill} kfill`, style: { width: '0%' } });
   const track = h('div', { class: `${K.meter.track} track`, role: 'progressbar', 'aria-label': 'Questões respondidas', 'aria-valuemin': '0', 'aria-valuemax': String(s.ids.length) }, progressFill);
   const countEl = h('span', { class: 'count', 'aria-hidden': 'true' });
@@ -134,10 +157,10 @@ export default async function quiz(ctx) {
       h('div', { class: `${K.layerCard.primary} quiz-head-in` },
         headTile,
         h('div', { class: 'quiz-head-text' }, h('div', { id: 'quiz-title' }, headTitle), headSub, h('div', { class: 'quiz-chips' }, chips)),
-        clockBtn),
+        h('div', { class: 'clock-group' }, pauseBtn, clockBtn)),
       h('div', { class: 'quiz-progress' }, track, countEl)),
     missing.length ? kbanner({ variant: 'alert', icon: 'info', class: 'quiz-note' }, `${missing.length === 1 ? 'Uma questão foi removida' : `${missing.length} questões foram removidas`} do banco desde que este teste começou.`) : null,
-    h('div', { class: 'runner-body' }, qBox),
+    runnerBody,
     rail,
     h('div', { class: 'runner-foot' }, h('div', { class: 'runner-foot-in' }, prevBtn, gridBtn, footInfo, mainBtn))].filter(Boolean));
 
@@ -490,7 +513,7 @@ export default async function quiz(ctx) {
     let last = performance.now(), saveAt = 0, handle = null;
     const step = () => {
       const now = performance.now();
-      if (!document.hidden) {
+      if (!document.hidden && !s.paused) {
         const dt = (now - last) / 1000;
         s.elapsed += dt;
         // tempo por questão: conta enquanto a questão está aberta e ainda não foi corrigida
@@ -528,6 +551,9 @@ export default async function quiz(ctx) {
   ctx.setKeys((e) => {
     const { q } = current();
     const key = e.key.toLowerCase();
+    if (key === 'p' && !e.metaKey && !e.ctrlKey && !e.altKey) { setPaused(!s.paused); e.preventDefault(); return; }
+    // em pausa, as teclas não respondem nem mudam de questão
+    if (s.paused) { if (e.key === 'Enter' && document.activeElement !== resumeBtn) { setPaused(false); e.preventDefault(); } return; }
     if (q.type === 'choice' && !(immediate && s.results[q.id])) {
       const order = choiceOrder(q, s.seed);
       const idx = /^[1-9]$/.test(key) ? +key - 1 : 'abcdefghij'.indexOf(key);
@@ -557,5 +583,6 @@ export default async function quiz(ctx) {
   ctx.onLeave(detachHl);
 
   draw();
+  if (s.paused) setPaused(true, { quiet: true });
   return root;
 }

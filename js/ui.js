@@ -300,6 +300,7 @@ export const SHORTCUTS = [
   ['H', 'Realçar o texto selecionado'],
   ['R', 'Repor a questão: apaga a resposta, os riscos e os realces'],
   ['M', 'Abrir ou recolher a lista de questões'],
+  ['P', 'Pausar ou retomar o teste (o tempo para)'],
   ['?', 'Mostrar estes atalhos'],
   ['Ctrl B', 'Recolher ou expandir a barra lateral'],
 ];
