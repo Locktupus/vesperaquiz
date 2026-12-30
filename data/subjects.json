@@ -301,6 +301,43 @@
       ],
       "presets": [
         {
+          "id": "exame-formato",
+          "name": "Exame no formato atual",
+          "description": "Com o número de questões e o tempo do exame atual, tiradas de todos os exames anteriores.",
+          "filters": {
+            "source": [
+              "exame-9900-1f",
+              "exame-0203-1f",
+              "exame-0506-1f",
+              "exame-0607-1f",
+              "exame-0809-1f",
+              "exame-1011-1f",
+              "exame-1213-1f",
+              "exame-1213-2f",
+              "exame-1314-1f",
+              "exame-1314-2f",
+              "exame-1516-1f",
+              "exame-1516-2f",
+              "exame-1617-1f",
+              "exame-1617-2f",
+              "exame-1718-1f",
+              "exame-1718-2f",
+              "exame-1819-1f",
+              "exame-1920-1f",
+              "exame-1920-2f",
+              "exame-2122-1f",
+              "exame-2223-1f",
+              "exame-2223-2f",
+              "exame-2324-1f",
+              "exame-2324-2f",
+              "exame-2526-1f"
+            ]
+          },
+          "n": 55,
+          "mode": "exame",
+          "timer": 70
+        },
+        {
           "id": "exames",
           "name": "Simulação de exame",
           "description": "Questões de todos os exames, de 1999/00 a 2025/26, como no dia do exame.",
