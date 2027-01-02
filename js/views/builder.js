@@ -203,7 +203,7 @@ export default async function builder(ctx) {
           },
         }, 'Partilhar teste'),
         button({
-          variant: 'secondary', icon: 'printer', class: 'grow', 'aria-haspopup': 'dialog',
+          variant: 'secondary', icon: 'file-pdf', class: 'grow', 'aria-haspopup': 'dialog',
           onclick: () => {
             const list = pool();
             if (!list.length) return;
@@ -211,7 +211,7 @@ export default async function builder(ctx) {
             syncUrl();
             printSheet({ title: presetName || titleFor(s, f), ids: pickIds(list, Math.min(cfg.n, list.length), cfg.seed), seed: cfg.seed });
           },
-        }, 'Imprimir'))));
+        }, 'Descarregar PDF'))));
 
   const actionBar = h('div', { class: 'action-bar' }, makeStart('grow'));
   root.append(h('div', { class: 'builder' }, h('div', null, panel), h('aside', null, options)), actionBar);

@@ -47,7 +47,7 @@ fosse dela: «feito por estudantes da NOVA Medical School».
 | `js/store.js` | Tudo o que é guardado no browser (localStorage). |
 | `js/legacy.js` | Importação de ficheiros e recuperação do progresso da versão antiga. |
 | `js/share.js` | Partilhar um teste: codifica as questões, a ordem, o modo e o tempo numa ligação (`#/partilha?…`) e mostra a folha «Partilhar teste». |
-| `js/print.js` | Imprimir um teste (ou guardar em PDF): folha «Imprimir teste» e a página de impressão. |
+| `js/print.js` | Descarregar um teste em PDF: folha «Descarregar PDF» e a página que dá o PDF. |
 | `js/images.js` | Imagens das questões: figura com ampliação, imagens embutidas, IndexedDB dos bancos importados. |
 | `js/components/` | Questão (todos os formatos), caso clínico, filtros e blocos de página. |
 | `js/components/clinical.js` | Índice de valores clínicos (o que o caso clínico reconhece no texto). |
@@ -698,7 +698,7 @@ cor fixa a `app.css`, acrescentar também a do modo escuro.
   botão solto.
 - Gráficos das estatísticas: as barras enchem com o gradiente do sítio,
   como as barras de progresso.
-- Construtor: por baixo de «Começar», «Partilhar teste» e «Imprimir» lado a
+- Construtor: por baixo de «Começar», «Partilhar teste» e «Descarregar PDF» lado a
   lado e «Guardar predefinição» numa linha própria, sem rótulos partidos.
 - Foco: só se move o foco por código quando a pessoa usa o teclado
   (`focusIfKeyboard`), para o Safari não desenhar anéis depois de um clique.
@@ -728,9 +728,13 @@ descarrega todas, com as imagens. «Recarregar» e «Apagar tudo» apagam a
 cópia. Só regista em `https:` e em `localhost`. Ao mudar a estratégia, mudar
 o nome da cache (`CACHE`) para a antiga ser apagada.
 
-## Imprimir
+## Descarregar em PDF
 
-«Imprimir» no construtor e no resultado abre a folha «Imprimir teste» com
+O botão é para **descarregar o PDF**, não para imprimir: nunca lhe chamar
+«Imprimir» na interface. «Descarregar PDF» (ícone `file-pdf`) no construtor
+e no resultado abre a folha «Descarregar PDF» (botão «Descarregar»), que diz
+para escolher «Guardar como PDF» no diálogo do browser: é a única forma de um
+site estático sem bibliotecas dar o PDF com este aspeto. A folha tem
 três escolhas (só as questões; com as soluções no fim; com a correção depois
 de cada questão; o resultado abre na última). `printTest` monta
 `#print-root` no `body`, espera pelas imagens e chama `window.print()`; o CSS

@@ -82,7 +82,7 @@ export default async function results(ctx) {
       href: `#/d/${meta.id}/novo?${(() => { const p = filtersToParams(s.config.filters); p.set('n', s.config.n); p.set('m', s.config.mode); if (s.config.timer) p.set('tm', s.config.timer); return p; })()}`,
     }, 'Novo teste igual') : null,
     button({ variant: 'secondary', icon: 'share-network', 'aria-haspopup': 'dialog', onclick: () => shareSheet({ subject: s.subject, title: s.title, ids: s.ids, seed: s.seed, mode: s.config.feedback === 'fim' ? 'exame' : 'treino', timer: s.config.timer || 0 }) }, 'Partilhar teste'),
-    button({ variant: 'secondary', icon: 'printer', 'aria-haspopup': 'dialog', onclick: () => printSheet({ title: s.title, ids, seed: s.seed, mode: 'full' }) }, 'Imprimir'),
+    button({ variant: 'secondary', icon: 'file-pdf', 'aria-haspopup': 'dialog', onclick: () => printSheet({ title: s.title, ids, seed: s.seed, mode: 'full' }) }, 'Descarregar PDF'),
     button({ variant: 'secondary', href: meta ? `#/d/${meta.id}` : '#/' }, 'Concluir'));
   root.append(actions);
 

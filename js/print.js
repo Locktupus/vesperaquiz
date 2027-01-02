@@ -1,4 +1,4 @@
-// Imprimir um teste (ou guardar em PDF): todas as questões numa folha simples,
+// Descarregar um teste em PDF: todas as questões numa folha simples,
 // com as opções pela mesma ordem e as mesmas letras do teste no ecrã (a
 // semente). Pode levar as soluções no fim ou a correção depois de cada questão.
 import { h, icon, sheet, toast, button } from './ui.js';
@@ -9,15 +9,15 @@ import { resolveSrc } from './images.js';
 
 const LETTERS = 'ABCDEFGHIJ';
 const MODES = [
-  ['none', 'file-text', 'Só as questões', 'Para resolver no papel, sem respostas.'],
+  ['none', 'file-text', 'Só as questões', 'Para resolver sem ajuda, sem respostas.'],
   ['key', 'list-checks', 'Com as soluções no fim', 'Uma grelha com as respostas certas na última página.'],
   ['full', 'lightbulb', 'Com a correção', 'A resposta certa e a explicação depois de cada questão.'],
 ];
 
-/** Folha «Imprimir»: escolhe o que leva e abre o diálogo de impressão do browser. */
+/** Folha «Descarregar PDF»: escolhe o que leva e abre o diálogo do browser para guardar o PDF. */
 export function printSheet(test) {
   let mode = test.mode || 'none';
-  const cards = h('div', { class: 'mode-cards print-modes', role: 'radiogroup', 'aria-label': 'O que imprimir' });
+  const cards = h('div', { class: 'mode-cards print-modes', role: 'radiogroup', 'aria-label': 'O que leva o PDF' });
   const draw = () => cards.replaceChildren(...MODES.map(([v, ic, title, text], i) => {
     const on = mode === v;
     return h('button', {
@@ -37,18 +37,18 @@ export function printSheet(test) {
   }));
   draw();
   const go = button({
-    variant: 'primary', icon: 'printer', onclick: async () => {
+    variant: 'primary', icon: 'download-simple', onclick: async () => {
       go.disabled = true;
       try { await printTest({ ...test, mode }); sh.close(); }
-      catch { toast('Não foi possível preparar a impressão. Verifique a ligação.'); }
+      catch { toast('Não foi possível preparar o PDF. Verifique a ligação.'); }
       finally { go.disabled = false; }
     },
-  }, 'Imprimir');
+  }, 'Descarregar');
   const n = test.ids.length;
   const sh = sheet({
-    title: 'Imprimir teste',
+    title: 'Descarregar PDF',
     body: h('div', { class: 'print-body' },
-      h('p', null, n === 1 ? 'A questão sai' : `As ${n} questões saem`, ' pela ordem do teste e com as mesmas letras nas opções. Para um PDF, escolha «Guardar como PDF» no diálogo de impressão.'),
+      h('p', null, n === 1 ? 'A questão sai' : `As ${n} questões saem`, ' pela ordem do teste e com as mesmas letras nas opções. No diálogo que se abre, escolha «Guardar como PDF» como destino.'),
       cards),
     foot: [button({ variant: 'secondary', onclick: () => sh.close() }, 'Cancelar'), go],
   });
